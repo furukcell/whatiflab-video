@@ -15,8 +15,8 @@ jobs:
           python-version: '3.12'
       - name: FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Ücretsiz Türkçe neural ses motoru (Microsoft Edge TTS)
-        run: pip install edge-tts
+      - name: Python ses kütüphaneleri
+        run: pip install edge-tts numpy
       - name: Seslendirmeyi üret (Microsoft Ahmet Neural)
         run: mkdir -p out && python tts_edge.py lines.json out tr-TR-AhmetNeural
       - name: Gerçek sürelere göre zamanlama + tek parça ses
