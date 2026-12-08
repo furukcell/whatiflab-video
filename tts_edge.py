@@ -5,7 +5,7 @@ import asyncio, json, os, sys, subprocess, tempfile
 import edge_tts
 
 VOICE = sys.argv[3] if len(sys.argv) > 3 else "tr-TR-AhmetNeural"
-RATE = os.environ.get("TTS_RATE", "-5%")
+RATE = os.environ.get("TTS_RATE", "+8%")
 PITCH = os.environ.get("TTS_PITCH", "-1Hz")
 
 async def synthesize(text, mp3_path):
