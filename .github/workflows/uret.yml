@@ -15,10 +15,10 @@ jobs:
           python-version: '3.12'
       - name: FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Python ses kütüphaneleri
-        run: pip install edge-tts numpy
-      - name: Seslendirmeyi üret (Microsoft Ahmet Neural)
-        run: mkdir -p out && python tts_edge.py lines.json out tr-TR-AhmetNeural
+      - name: Türkçe ses motoru (yazgi-tts)
+        run: pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" soundfile numpy scipy
+      - name: Seslendirmeyi üret (52 cümle)
+        run: mkdir -p out && python tts_yazgi.py lines.json out male-01
       - name: Gerçek sürelere göre zamanlama + tek parça ses
         run: python make_timing.py && python build_voice.py
       - name: Render parçalarını planla
