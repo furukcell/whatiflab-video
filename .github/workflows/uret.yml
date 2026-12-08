@@ -19,6 +19,13 @@ jobs:
         run: pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" soundfile numpy scipy
       - name: Seslendirmeyi üret (52 cümle)
         run: mkdir -p out && python tts_yazgi.py lines.json out male-01
+      - name: Anlatımı hafif hızlandır (tempo korunarak)
+        run: |
+          for f in out/*.wav; do
+            tmp="${f%.wav}.fast.wav"
+            ffmpeg -y -v error -i "$f" -filter:a "atempo=1.10" "$tmp"
+            mv "$tmp" "$f"
+          done
       - name: Gerçek sürelere göre zamanlama + tek parça ses
         run: python make_timing.py && python build_voice.py
       - name: Render parçalarını planla
