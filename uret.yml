@@ -1,0 +1,93 @@
+name: Üret
+
+on: workflow_dispatch
+
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Türkçe ses motoru (yazgi-tts)
+        run: pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" soundfile numpy scipy
+      - name: Seslendirmeyi üret (52 cümle)
+        run: mkdir -p out && python tts_yazgi.py lines.json out male-01
+      - name: Gerçek sürelere göre zamanlama + tek parça ses
+        run: python make_timing.py && python build_voice.py
+      - name: Render parçalarını planla
+        id: m
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          T = json.load(open('src/timing.json')); total = math.ceil(T['total'] * T['fps']); n = 8; per = math.ceil(total / n)
+          inc = [{'i': k, 'range': f"{k*per}-{min(total-1,(k+1)*per-1)}"} for k in range(n) if k*per < total]
+          print('matrix=' + json.dumps({'include': inc}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: timing, path: src/timing.json }
+      - uses: actions/upload-artifact@v4
+        with: { name: ses-wav, path: "out/*.wav" }
+
+  render:
+    needs: ses
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.ses.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Yazı tipi ve tarayıcı kütüphaneleri
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-inter fonts-dejavu-core libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
+          fc-list | grep -i "Inter" | head -3
+      - uses: actions/download-artifact@v4
+        with: { name: timing, path: src }
+      - run: npm install
+      - name: Kareleri render et (${{ matrix.range }})
+        run: npx remotion render src/index.ts Main out/part_${{ matrix.i }}.mp4 --frames=${{ matrix.range }} --codec=h264 --crf=18 --muted --gl=swangle
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.i }}", path: "out/part_${{ matrix.i }}.mp4" }
+
+  birlestir:
+    needs: [ses, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with: { name: timing, path: src }
+      - uses: actions/download-artifact@v4
+        with: { name: ses-wav, path: out }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-*", path: out/parts, merge-multiple: true }
+      - name: Parçaları birleştir
+        run: |
+          cd out
+          for f in $(ls parts/part_*.mp4 | sort -V); do echo "file '$f'" >> list.txt; done
+          cat list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+      - name: Müzik ve efektler
+        run: python gen_audio.py
+      - name: Ses + müzik + efekt + video
+        run: chmod +x mux.sh && ./mux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WhatIfLab-video
+          path: |
+            out/final.mp4
+            out/voice.wav

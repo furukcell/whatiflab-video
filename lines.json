@@ -1,0 +1,262 @@
+[
+ {
+  "base": "s1_01",
+  "text": "Bir sabah uyandığını düşün. Kahvaltıya oturuyorsun.",
+  "seed": 7
+ },
+ {
+  "base": "s1_02",
+  "text": "Masada yumurta var, peynir var, zeytin var... Ama ekmek yok.",
+  "seed": 7
+ },
+ {
+  "base": "s1_03",
+  "text": "Simit yok. Makarna yok. Bulgur pilavı yok.",
+  "seed": 7
+ },
+ {
+  "base": "s1_04",
+  "text": "İstanbul'da bir martı, hayatında ilk kez simitsiz bir sabaha uyanmış. Muhtemelen şu an ciddi bir varoluş krizi yaşıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s1_05",
+  "text": "Ama mesele yalnızca kahvaltı değil.",
+  "seed": 7
+ },
+ {
+  "base": "s1_06",
+  "text": "Çünkü buğday, insanlık tarihinin en önemli tarım ürünlerinden biriydi.",
+  "seed": 7
+ },
+ {
+  "base": "s1_07",
+  "text": "Peki ya buğday hiç var olmasaydı?",
+  "seed": 7
+ },
+ {
+  "base": "s2_01",
+  "text": "Yaklaşık on bin yıl önce, insanlık tarihinin büyük dönüm noktalarından biri yaşandı.",
+  "seed": 7
+ },
+ {
+  "base": "s2_02",
+  "text": "İnsanlar yalnızca avlanıp toplayarak yaşamak yerine bitkileri yetiştirmeye, hayvanları evcilleştirmeye ve kalıcı yerleşimler kurmaya başladı.",
+  "seed": 7
+ },
+ {
+  "base": "s2_03",
+  "text": "Bereketli Hilal olarak bilinen bölgede buğday ve arpa gibi tahılların evcilleştirilmesi bu dönüşümde önemli rol oynadı.",
+  "seed": 7
+ },
+ {
+  "base": "s2_04",
+  "text": "Ama buğdayı denklemden çıkaralım.",
+  "seed": 7
+ },
+ {
+  "base": "s2_05",
+  "text": "İnsanlar tarımı tamamen bırakır mıydı? Hayır.",
+  "seed": 7
+ },
+ {
+  "base": "s2_06",
+  "text": "Mercimek, bezelye, nohut gibi baklagiller; pirinç, darı ve başka tahıllar; farklı coğrafyalarda yetişen kök bitkileri insanlığın beslenmesini sağlayabilirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s2_07",
+  "text": "Ancak tarımın hangi bölgelerde yoğunlaşacağı, hangi bitkilerin temel gıda olacağı ve yerleşik hayatın nasıl yayılacağı değişebilirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s2_08",
+  "text": "Yani medeniyetin hikâyesi yine yazılırdı. Ama belki başka bir coğrafyada, başka bir ürünün etrafında.",
+  "seed": 7
+ },
+ {
+  "base": "s3_01",
+  "text": "Bir düşün: Fazla ürün üretebiliyorsan, herkesin yiyecek bulmak için tarlada çalışması gerekmez.",
+  "seed": 7
+ },
+ {
+  "base": "s3_02",
+  "text": "Birileri zanaatkâr olur. Birileri tüccar. Birileri asker, yönetici veya inşaatçı.",
+  "seed": 7
+ },
+ {
+  "base": "s3_03",
+  "text": "Ürün depolarsın, takas edersin, vergi toplarsın. Yerleşimler büyür.",
+  "seed": 7
+ },
+ {
+  "base": "s3_04",
+  "text": "Buğdayın olmadığı bir dünyada da bu gelişmeler yaşanabilirdi. Fakat başka ürünler farklı depolama, yetiştirme ve taşıma koşulları gerektirecekti.",
+  "seed": 7
+ },
+ {
+  "base": "s3_05",
+  "text": "Örneğin pirincin öne çıktığı bölgelerle darı veya mısırın öne çıktığı bölgelerin tarım düzeni aynı değil.",
+  "seed": 7
+ },
+ {
+  "base": "s3_06",
+  "text": "Belki de bildiğimiz bazı şehirler hiç kurulmayacak, bazılarıysa çok daha erken önem kazanacaktı.",
+  "seed": 7
+ },
+ {
+  "base": "s3_07",
+  "text": "Tarihî haritamız, bugün bildiğimizden oldukça farklı görünebilirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s4_01",
+  "text": "Şimdi işin başka bir tarafına bakalım: Savaş.",
+  "seed": 7
+ },
+ {
+  "base": "s4_02",
+  "text": "Bir ordu yalnızca askerlerden oluşmaz. On binlerce insanı beslemek, hayvanları doyurmak, yiyeceği depolamak ve cepheye taşımak gerekir.",
+  "seed": 7
+ },
+ {
+  "base": "s4_03",
+  "text": "Tarih boyunca tahıllar, orduların beslenmesinde ve devletlerin vergi sistemlerinde önemli yer tuttu.",
+  "seed": 7
+ },
+ {
+  "base": "s4_04",
+  "text": "Buğdayın olmadığı dünyada ordular başka ürünlere dayanırdı. Ama bu ürünlerin saklanması, taşınması ve yetiştirilmesi farklı lojistik düzenler gerektirebilirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s4_05",
+  "text": "Belki bazı seferler daha zorlaşır, bazı ticaret yolları önem kazanırdı.",
+  "seed": 7
+ },
+ {
+  "base": "s4_06",
+  "text": "Belki de bazı imparatorlukların yükselişi ve gerileyişi farklı bir hikâye yazardı.",
+  "seed": 7
+ },
+ {
+  "base": "s4_07",
+  "text": "Ama unutma: Bir imparatorluğu yalnızca bir tahıl kurmaz. Coğrafya, teknoloji, siyaset ve insan gücü de en az onun kadar önemlidir.",
+  "seed": 7
+ },
+ {
+  "base": "s5_01",
+  "text": "Buğdayın olmadığı bir dünyada sofralar kadar ekonomi de değişirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s5_02",
+  "text": "Bugün buğday; tarım, gıda sanayisi, hayvancılık, uluslararası ticaret ve lojistik zincirlerinin önemli bir parçası.",
+  "seed": 7
+ },
+ {
+  "base": "s5_03",
+  "text": "Buğday ortadan kalksaydı bu sektörlerin bir bölümü başka ürünlere yönelirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s5_04",
+  "text": "Un fabrikaları başka hammaddeler işlerdi. Ekmek üreticileri farklı tarifler geliştirirdi. Hayvan yemi üretiminde başka tahıllar ve bitkiler daha fazla önem kazanabilirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s5_05",
+  "text": "Belki mısır, pirinç, patates veya başka ürünlerin küresel ticaretteki ağırlığı artardı.",
+  "seed": 7
+ },
+ {
+  "base": "s5_06",
+  "text": "Yani buğdayın yokluğu, yalnızca bir gıdanın eksilmesi değil; ekonomik dengelerin yeniden şekillenmesi anlamına gelebilirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s6_01",
+  "text": "Şimdi kendi mutfağımıza dönelim.",
+  "seed": 7
+ },
+ {
+  "base": "s6_02",
+  "text": "Ekmek yerine ne yiyecektik? Makarna olmayacak mıydı? Bulgur pilavı olmayacak mıydı?",
+  "seed": 7
+ },
+ {
+  "base": "s6_03",
+  "text": "Bugün bildiğimiz buğday temelli yemeklerin çoğu ya hiç ortaya çıkmayacak ya da başka malzemelerle bambaşka tariflere dönüşecekti.",
+  "seed": 7
+ },
+ {
+  "base": "s6_04",
+  "text": "Mısır, pirinç, patates ve baklagiller farklı toplumların temel gıdaları hâline gelebilirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s6_05",
+  "text": "Beslenme açısından da tek bir sonuçtan söz edemeyiz. Çünkü sağlık, yalnızca buğday tüketip tüketmemeye değil; toplam beslenme düzenine, gıdaların çeşitliliğine ve yaşam koşullarına bağlı.",
+  "seed": 7
+ },
+ {
+  "base": "s6_06",
+  "text": "Kısacası dünya mutfağı bugün bildiğimizden çok farklı olurdu.",
+  "seed": 7
+ },
+ {
+  "base": "s6_07",
+  "text": "Ve evet... Kahvaltıda ekmek banacak bir şey bulmak için biraz daha yaratıcı olmamız gerekebilirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s7_01",
+  "text": "Bugün yaşadığımız dünyaya geri dönelim.",
+  "seed": 7
+ },
+ {
+  "base": "s7_02",
+  "text": "Süpermarket rafları farklı olurdu. Gıda şirketlerinin ürünleri değişirdi. Tarım teknolojileri başka bitkilere odaklanırdı.",
+  "seed": 7
+ },
+ {
+  "base": "s7_03",
+  "text": "Bazı bölgeler, tarih boyunca başka ürünler sayesinde zenginleşebilirdi. Bazı ülkelerin tarımsal ihracatı bugünkünden çok farklı olurdu.",
+  "seed": 7
+ },
+ {
+  "base": "s7_04",
+  "text": "Belki bugün dünyanın en büyük tarım güçleri olarak bildiğimiz ülkelerin listesi bile değişirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s7_05",
+  "text": "Ama bir şey değişmezdi: İnsanlar yine üretmenin, ticaret yapmanın, daha iyi yaşamanın ve kaynaklarını korumanın yollarını arardı.",
+  "seed": 7
+ },
+ {
+  "base": "s8_01",
+  "text": "Buğday hiç var olmasaydı insanlık yok olmazdı.",
+  "seed": 7
+ },
+ {
+  "base": "s8_02",
+  "text": "Tarım yine gelişirdi. Şehirler yine kurulurdu. İmparatorluklar yine yükselir, savaşlar yine yaşanırdı.",
+  "seed": 7
+ },
+ {
+  "base": "s8_03",
+  "text": "Ama belki bugün bildiğimiz dünya, bambaşka bir hikâyenin sonucu olurdu.",
+  "seed": 7
+ },
+ {
+  "base": "s8_04",
+  "text": "Çünkü bazen medeniyetin kaderini değiştiren şey, koca bir savaş değil... Bir avuç tohumdur.",
+  "seed": 7
+ },
+ {
+  "base": "s8_05",
+  "text": "Peki sırada hangi ihtimali inceleyelim?",
+  "seed": 7
+ }
+]
