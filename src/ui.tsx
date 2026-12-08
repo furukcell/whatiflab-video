@@ -1,0 +1,82 @@
+import React from 'react';
+import { spring, useVideoConfig } from 'remotion';
+import { FPS, LINES } from './timing';
+
+export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+export const ease = (x: number) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+export const easeOut = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
+export const FONT = 'Inter, "DejaVu Sans", sans-serif';
+
+export type Seg = { t: string; c?: string };
+export const BigText: React.FC<{ t: number; start: number; end?: number; y: number; lines: Seg[][]; max?: number; base?: number }> = ({ t, start, end, y, lines, max = 960, base = 150 }) => {
+  const { fps } = useVideoConfig();
+  if (t < start || (end !== undefined && t > end + 0.3)) return null;
+  const s = spring({ frame: (t - start) * fps, fps, config: { damping: 9, mass: 0.7, stiffness: 170 } });
+  const out = end !== undefined ? 1 - clamp((t - end) / 0.25) : 1;
+  return (
+    <div style={{ position: 'absolute', left: 0, width: 1080, top: y, transform: `translateY(-50%) scale(${0.55 + 0.45 * s})`, opacity: clamp(s * 2) * out, textAlign: 'center' }}>
+      {lines.map((ln, i) => {
+        const chars = ln.reduce((a, x) => a + x.t.length, 0);
+        const size = Math.min(base, max / (chars * 0.74));
+        return (
+          <div key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.04, letterSpacing: -1, whiteSpace: 'nowrap', paintOrder: 'stroke fill', WebkitTextStroke: `${Math.max(8, size * 0.1)}px #0a0a0a`, textShadow: '0 10px 28px rgba(0,0,0,0.55)' }}>
+            {ln.map((x, k) => <span key={k} style={{ color: x.c || '#fff' }}>{x.t}</span>)}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/* ---- Altyazı (kelime kelime vurgulu) ---- */
+const KEY = new Set(['ekmek', 'yok', 'simit', 'buğday', 'medeniyet', 'şehirlerimiz', 'savaşlarımız', 'dünyamız', 'değişirdi']);
+const cl = (w: string) => w.replace(/[.,!?…]/g, '').toLocaleLowerCase('tr');
+type Chunk = { start: number; end: number; words: { w: string; start: number; end: number }[] };
+const chunks: Chunk[] = [];
+for (const L of LINES) {
+  let cur: any[] = [];
+  L.words.forEach((w: any, i: number) => {
+    cur.push(w);
+    if (cur.length >= 4 || /[.!?,…]$/.test(w.w) || i === L.words.length - 1) {
+      chunks.push({ start: cur[0].start - 0.05, end: cur[cur.length - 1].end + 0.35, words: cur });
+      cur = [];
+    }
+  });
+}
+chunks.forEach((c, i) => { if (chunks[i + 1]) c.end = Math.min(c.end, chunks[i + 1].start); });
+
+export const Subtitles: React.FC<{ t: number }> = ({ t }) => {
+  const c = chunks.find((x) => t >= x.start && t < x.end);
+  if (!c) return null;
+  return (
+    <div style={{ position: 'absolute', left: 60, width: 960, top: 1450, minHeight: 170, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'flex-start', columnGap: 30, rowGap: 4 }}>
+      {c.words.map((w, i) => {
+        const active = t >= w.start && t < w.end;
+        const key = KEY.has(cl(w.w));
+        const pop = active ? 1 + 0.1 * Math.sin(clamp((t - w.start) / 0.18) * Math.PI) : 1;
+        return <span key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: 1.12, color: active || key ? '#ffd21f' : '#fff', transform: `scale(${pop})`, display: 'inline-block', paintOrder: 'stroke fill', WebkitTextStroke: '11px #0a0a0a', textShadow: '0 6px 18px rgba(0,0,0,0.6)' }}>{w.w}</span>;
+      })}
+    </div>
+  );
+};
+
+export const Vignette: React.FC = () => (
+  <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'linear-gradient(rgba(0,0,0,0.42) 0, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.5) 100%), radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)' }} />
+);
+
+export const slide = (t: number, B: number, mode: 'out' | 'in', axis: 'x' | 'y', D = 0.12) => {
+  const p = clamp((t - (B - D)) / (2 * D));
+  const e = ease(p);
+  const size = axis === 'x' ? 1080 : 1920;
+  const off = mode === 'out' ? -size * e : size * (1 - e);
+  const blur = Math.sin(p * Math.PI) * 26;
+  const visible = mode === 'out' ? p < 1 : p > 0;
+  return { visible, style: { position: 'absolute', inset: 0, overflow: 'hidden', transform: axis === 'x' ? `translateX(${off}px)` : `translateY(${off}px)`, filter: blur > 0.5 ? `blur(${blur}px)` : undefined } as React.CSSProperties };
+};
+export { FPS };
+
+export const Chip: React.FC<{ txt: string; at: number; t: number; x: number; y: number; col?: string; size?: number }> = ({ txt, at, t, x, y, col = '#ffd21f', size = 38 }) => {
+  const a = easeOut((t - at) / 0.3); if (a <= 0) return null;
+  return <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${0.6 + 0.4 * a})`, opacity: a, fontFamily: FONT, fontWeight: 900, fontSize: size, color: '#111', background: col, borderRadius: 40, padding: '8px 24px', border: '5px solid #0a0a0a', boxShadow: '0 8px 20px rgba(0,0,0,0.5)', whiteSpace: 'nowrap' }}>{txt}</div>;
+};
+export const CITIES_LL: [number, number][] = [[139.7,35.7],[77.2,28.6],[121.5,31.2],[-46.6,-23.5],[-99.1,19.4],[31.2,30.0],[72.9,19.1],[116.4,39.9],[90.4,23.8],[135.5,34.7],[-74,40.7],[67,24.9],[29,41],[3.4,6.5],[37.6,55.8],[-0.1,51.5],[2.3,48.9],[-118.2,34.0],[-58.4,-34.6],[106.8,-6.2],[127,37.6],[100.5,13.8],[51.4,35.7],[-77,-12],[28,-26.2],[36.8,-1.3],[151.2,-33.9],[-87.6,41.9],[-79.4,43.7],[-3.7,40.4],[13.4,52.5],[12.5,41.9],[46.7,24.7],[-74.1,4.7],[15.3,-4.3],[121,14.6],[114.2,22.3],[106.7,10.8],[44.4,33.3],[38.7,9.0]];

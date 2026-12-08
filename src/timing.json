@@ -1,0 +1,3612 @@
+{
+ "fps": 30,
+ "total": 360.167,
+ "measured": false,
+ "lines": [
+  {
+   "id": "s1_01",
+   "scene": "s1",
+   "text": "Bir sabah uyandığını düşün. Kahvaltıya oturuyorsun.",
+   "start": 3.2,
+   "end": 6.967,
+   "words": [
+    {
+     "w": "Bir",
+     "start": 3.2,
+     "end": 3.501
+    },
+    {
+     "w": "sabah",
+     "start": 3.501,
+     "end": 3.953
+    },
+    {
+     "w": "uyandığını",
+     "start": 3.953,
+     "end": 4.782
+    },
+    {
+     "w": "düşün.",
+     "start": 4.782,
+     "end": 5.234
+    },
+    {
+     "w": "Kahvaltıya",
+     "start": 5.234,
+     "end": 6.063
+    },
+    {
+     "w": "oturuyorsun.",
+     "start": 6.063,
+     "end": 6.967
+    }
+   ]
+  },
+  {
+   "id": "s1_02",
+   "scene": "s1",
+   "text": "Masada yumurta var, peynir var, zeytin var... Ama ekmek yok.",
+   "start": 7.317,
+   "end": 11.917,
+   "words": [
+    {
+     "w": "Masada",
+     "start": 7.317,
+     "end": 7.902
+    },
+    {
+     "w": "yumurta",
+     "start": 7.902,
+     "end": 8.571
+    },
+    {
+     "w": "var,",
+     "start": 8.571,
+     "end": 8.906
+    },
+    {
+     "w": "peynir",
+     "start": 8.906,
+     "end": 9.491
+    },
+    {
+     "w": "var,",
+     "start": 9.491,
+     "end": 9.826
+    },
+    {
+     "w": "zeytin",
+     "start": 9.826,
+     "end": 10.411
+    },
+    {
+     "w": "var...",
+     "start": 10.411,
+     "end": 10.746
+    },
+    {
+     "w": "Ama",
+     "start": 10.746,
+     "end": 11.08
+    },
+    {
+     "w": "ekmek",
+     "start": 11.08,
+     "end": 11.582
+    },
+    {
+     "w": "yok.",
+     "start": 11.582,
+     "end": 11.917
+    }
+   ]
+  },
+  {
+   "id": "s1_03",
+   "scene": "s1",
+   "text": "Simit yok. Makarna yok. Bulgur pilavı yok.",
+   "start": 12.267,
+   "end": 15.617,
+   "words": [
+    {
+     "w": "Simit",
+     "start": 12.267,
+     "end": 12.769
+    },
+    {
+     "w": "yok.",
+     "start": 12.769,
+     "end": 13.104
+    },
+    {
+     "w": "Makarna",
+     "start": 13.104,
+     "end": 13.774
+    },
+    {
+     "w": "yok.",
+     "start": 13.774,
+     "end": 14.109
+    },
+    {
+     "w": "Bulgur",
+     "start": 14.109,
+     "end": 14.695
+    },
+    {
+     "w": "pilavı",
+     "start": 14.695,
+     "end": 15.282
+    },
+    {
+     "w": "yok.",
+     "start": 15.282,
+     "end": 15.617
+    }
+   ]
+  },
+  {
+   "id": "s1_04",
+   "scene": "s1",
+   "text": "İstanbul'da bir martı, hayatında ilk kez simitsiz bir sabaha uyanmış. Muhtemelen şu an ciddi bir varoluş krizi yaşıyor.",
+   "start": 15.967,
+   "end": 24.2,
+   "words": [
+    {
+     "w": "İstanbul'da",
+     "start": 15.967,
+     "end": 16.811
+    },
+    {
+     "w": "bir",
+     "start": 16.811,
+     "end": 17.093
+    },
+    {
+     "w": "martı,",
+     "start": 17.093,
+     "end": 17.515
+    },
+    {
+     "w": "hayatında",
+     "start": 17.515,
+     "end": 18.219
+    },
+    {
+     "w": "ilk",
+     "start": 18.219,
+     "end": 18.5
+    },
+    {
+     "w": "kez",
+     "start": 18.5,
+     "end": 18.781
+    },
+    {
+     "w": "simitsiz",
+     "start": 18.781,
+     "end": 19.415
+    },
+    {
+     "w": "bir",
+     "start": 19.415,
+     "end": 19.696
+    },
+    {
+     "w": "sabaha",
+     "start": 19.696,
+     "end": 20.189
+    },
+    {
+     "w": "uyanmış.",
+     "start": 20.189,
+     "end": 20.752
+    },
+    {
+     "w": "Muhtemelen",
+     "start": 20.752,
+     "end": 21.526
+    },
+    {
+     "w": "şu",
+     "start": 21.526,
+     "end": 21.737
+    },
+    {
+     "w": "an",
+     "start": 21.737,
+     "end": 21.948
+    },
+    {
+     "w": "ciddi",
+     "start": 21.948,
+     "end": 22.37
+    },
+    {
+     "w": "bir",
+     "start": 22.37,
+     "end": 22.652
+    },
+    {
+     "w": "varoluş",
+     "start": 22.652,
+     "end": 23.215
+    },
+    {
+     "w": "krizi",
+     "start": 23.215,
+     "end": 23.637
+    },
+    {
+     "w": "yaşıyor.",
+     "start": 23.637,
+     "end": 24.2
+    }
+   ]
+  },
+  {
+   "id": "s1_05",
+   "scene": "s1",
+   "text": "Ama mesele yalnızca kahvaltı değil.",
+   "start": 24.55,
+   "end": 27.067,
+   "words": [
+    {
+     "w": "Ama",
+     "start": 24.55,
+     "end": 24.838
+    },
+    {
+     "w": "mesele",
+     "start": 24.838,
+     "end": 25.341
+    },
+    {
+     "w": "yalnızca",
+     "start": 25.341,
+     "end": 25.988
+    },
+    {
+     "w": "kahvaltı",
+     "start": 25.988,
+     "end": 26.635
+    },
+    {
+     "w": "değil.",
+     "start": 26.635,
+     "end": 27.067
+    }
+   ]
+  },
+  {
+   "id": "s1_06",
+   "scene": "s1",
+   "text": "Çünkü buğday, insanlık tarihinin en önemli tarım ürünlerinden biriydi.",
+   "start": 27.417,
+   "end": 32.2,
+   "words": [
+    {
+     "w": "Çünkü",
+     "start": 27.417,
+     "end": 27.833
+    },
+    {
+     "w": "buğday,",
+     "start": 27.833,
+     "end": 28.318
+    },
+    {
+     "w": "insanlık",
+     "start": 28.318,
+     "end": 28.942
+    },
+    {
+     "w": "tarihinin",
+     "start": 28.942,
+     "end": 29.635
+    },
+    {
+     "w": "en",
+     "start": 29.635,
+     "end": 29.843
+    },
+    {
+     "w": "önemli",
+     "start": 29.843,
+     "end": 30.328
+    },
+    {
+     "w": "tarım",
+     "start": 30.328,
+     "end": 30.744
+    },
+    {
+     "w": "ürünlerinden",
+     "start": 30.744,
+     "end": 31.645
+    },
+    {
+     "w": "biriydi.",
+     "start": 31.645,
+     "end": 32.2
+    }
+   ]
+  },
+  {
+   "id": "s1_07",
+   "scene": "s1",
+   "text": "Peki ya buğday hiç var olmasaydı?",
+   "start": 32.55,
+   "end": 34.933,
+   "words": [
+    {
+     "w": "Peki",
+     "start": 32.55,
+     "end": 32.911
+    },
+    {
+     "w": "ya",
+     "start": 32.911,
+     "end": 33.128
+    },
+    {
+     "w": "buğday",
+     "start": 33.128,
+     "end": 33.633
+    },
+    {
+     "w": "hiç",
+     "start": 33.633,
+     "end": 33.922
+    },
+    {
+     "w": "var",
+     "start": 33.922,
+     "end": 34.211
+    },
+    {
+     "w": "olmasaydı?",
+     "start": 34.211,
+     "end": 34.933
+    }
+   ]
+  },
+  {
+   "id": "s2_01",
+   "scene": "s2",
+   "text": "Yaklaşık on bin yıl önce, insanlık tarihinin büyük dönüm noktalarından biri yaşandı.",
+   "start": 35.833,
+   "end": 41.55,
+   "words": [
+    {
+     "w": "Yaklaşık",
+     "start": 35.833,
+     "end": 36.453
+    },
+    {
+     "w": "on",
+     "start": 36.453,
+     "end": 36.66
+    },
+    {
+     "w": "bin",
+     "start": 36.66,
+     "end": 36.935
+    },
+    {
+     "w": "yıl",
+     "start": 36.935,
+     "end": 37.211
+    },
+    {
+     "w": "önce,",
+     "start": 37.211,
+     "end": 37.555
+    },
+    {
+     "w": "insanlık",
+     "start": 37.555,
+     "end": 38.175
+    },
+    {
+     "w": "tarihinin",
+     "start": 38.175,
+     "end": 38.864
+    },
+    {
+     "w": "büyük",
+     "start": 38.864,
+     "end": 39.277
+    },
+    {
+     "w": "dönüm",
+     "start": 39.277,
+     "end": 39.69
+    },
+    {
+     "w": "noktalarından",
+     "start": 39.69,
+     "end": 40.655
+    },
+    {
+     "w": "biri",
+     "start": 40.655,
+     "end": 40.999
+    },
+    {
+     "w": "yaşandı.",
+     "start": 40.999,
+     "end": 41.55
+    }
+   ]
+  },
+  {
+   "id": "s2_02",
+   "scene": "s2",
+   "text": "İnsanlar yalnızca avlanıp toplayarak yaşamak yerine bitkileri yetiştirmeye, hayvanları evcilleştirmeye ve kalıcı yerleşimler kurmaya başladı.",
+   "start": 41.9,
+   "end": 51.417,
+   "words": [
+    {
+     "w": "İnsanlar",
+     "start": 41.9,
+     "end": 42.512
+    },
+    {
+     "w": "yalnızca",
+     "start": 42.512,
+     "end": 43.124
+    },
+    {
+     "w": "avlanıp",
+     "start": 43.124,
+     "end": 43.667
+    },
+    {
+     "w": "toplayarak",
+     "start": 43.667,
+     "end": 44.415
+    },
+    {
+     "w": "yaşamak",
+     "start": 44.415,
+     "end": 44.959
+    },
+    {
+     "w": "yerine",
+     "start": 44.959,
+     "end": 45.435
+    },
+    {
+     "w": "bitkileri",
+     "start": 45.435,
+     "end": 46.115
+    },
+    {
+     "w": "yetiştirmeye,",
+     "start": 46.115,
+     "end": 46.998
+    },
+    {
+     "w": "hayvanları",
+     "start": 46.998,
+     "end": 47.746
+    },
+    {
+     "w": "evcilleştirmeye",
+     "start": 47.746,
+     "end": 48.834
+    },
+    {
+     "w": "ve",
+     "start": 48.834,
+     "end": 49.037
+    },
+    {
+     "w": "kalıcı",
+     "start": 49.037,
+     "end": 49.513
+    },
+    {
+     "w": "yerleşimler",
+     "start": 49.513,
+     "end": 50.329
+    },
+    {
+     "w": "kurmaya",
+     "start": 50.329,
+     "end": 50.873
+    },
+    {
+     "w": "başladı.",
+     "start": 50.873,
+     "end": 51.417
+    }
+   ]
+  },
+  {
+   "id": "s2_03",
+   "scene": "s2",
+   "text": "Bereketli Hilal olarak bilinen bölgede buğday ve arpa gibi tahılların evcilleştirilmesi bu dönüşümde önemli rol oynadı.",
+   "start": 51.767,
+   "end": 59.883,
+   "words": [
+    {
+     "w": "Bereketli",
+     "start": 51.767,
+     "end": 52.449
+    },
+    {
+     "w": "Hilal",
+     "start": 52.449,
+     "end": 52.858
+    },
+    {
+     "w": "olarak",
+     "start": 52.858,
+     "end": 53.335
+    },
+    {
+     "w": "bilinen",
+     "start": 53.335,
+     "end": 53.881
+    },
+    {
+     "w": "bölgede",
+     "start": 53.881,
+     "end": 54.427
+    },
+    {
+     "w": "buğday",
+     "start": 54.427,
+     "end": 54.904
+    },
+    {
+     "w": "ve",
+     "start": 54.904,
+     "end": 55.109
+    },
+    {
+     "w": "arpa",
+     "start": 55.109,
+     "end": 55.45
+    },
+    {
+     "w": "gibi",
+     "start": 55.45,
+     "end": 55.791
+    },
+    {
+     "w": "tahılların",
+     "start": 55.791,
+     "end": 56.541
+    },
+    {
+     "w": "evcilleştirilmesi",
+     "start": 56.541,
+     "end": 57.769
+    },
+    {
+     "w": "bu",
+     "start": 57.769,
+     "end": 57.974
+    },
+    {
+     "w": "dönüşümde",
+     "start": 57.974,
+     "end": 58.656
+    },
+    {
+     "w": "önemli",
+     "start": 58.656,
+     "end": 59.133
+    },
+    {
+     "w": "rol",
+     "start": 59.133,
+     "end": 59.406
+    },
+    {
+     "w": "oynadı.",
+     "start": 59.406,
+     "end": 59.883
+    }
+   ]
+  },
+  {
+   "id": "s2_04",
+   "scene": "s2",
+   "text": "Ama buğdayı denklemden çıkaralım.",
+   "start": 60.233,
+   "end": 62.617,
+   "words": [
+    {
+     "w": "Ama",
+     "start": 60.233,
+     "end": 60.522
+    },
+    {
+     "w": "buğdayı",
+     "start": 60.522,
+     "end": 61.1
+    },
+    {
+     "w": "denklemden",
+     "start": 61.1,
+     "end": 61.894
+    },
+    {
+     "w": "çıkaralım.",
+     "start": 61.894,
+     "end": 62.617
+    }
+   ]
+  },
+  {
+   "id": "s2_05",
+   "scene": "s2",
+   "text": "İnsanlar tarımı tamamen bırakır mıydı? Hayır.",
+   "start": 62.967,
+   "end": 66.333,
+   "words": [
+    {
+     "w": "İnsanlar",
+     "start": 62.967,
+     "end": 63.655
+    },
+    {
+     "w": "tarımı",
+     "start": 63.655,
+     "end": 64.191
+    },
+    {
+     "w": "tamamen",
+     "start": 64.191,
+     "end": 64.803
+    },
+    {
+     "w": "bırakır",
+     "start": 64.803,
+     "end": 65.415
+    },
+    {
+     "w": "mıydı?",
+     "start": 65.415,
+     "end": 65.874
+    },
+    {
+     "w": "Hayır.",
+     "start": 65.874,
+     "end": 66.333
+    }
+   ]
+  },
+  {
+   "id": "s2_06",
+   "scene": "s2",
+   "text": "Mercimek, bezelye, nohut gibi baklagiller; pirinç, darı ve başka tahıllar; farklı coğrafyalarda yetişen kök bitkileri insanlığın beslenmesini sağlayabilirdi.",
+   "start": 66.683,
+   "end": 77.0,
+   "words": [
+    {
+     "w": "Mercimek,",
+     "start": 66.683,
+     "end": 67.294
+    },
+    {
+     "w": "bezelye,",
+     "start": 67.294,
+     "end": 67.837
+    },
+    {
+     "w": "nohut",
+     "start": 67.837,
+     "end": 68.244
+    },
+    {
+     "w": "gibi",
+     "start": 68.244,
+     "end": 68.584
+    },
+    {
+     "w": "baklagiller;",
+     "start": 68.584,
+     "end": 69.398
+    },
+    {
+     "w": "pirinç,",
+     "start": 69.398,
+     "end": 69.873
+    },
+    {
+     "w": "darı",
+     "start": 69.873,
+     "end": 70.213
+    },
+    {
+     "w": "ve",
+     "start": 70.213,
+     "end": 70.416
+    },
+    {
+     "w": "başka",
+     "start": 70.416,
+     "end": 70.824
+    },
+    {
+     "w": "tahıllar;",
+     "start": 70.824,
+     "end": 71.434
+    },
+    {
+     "w": "farklı",
+     "start": 71.434,
+     "end": 71.91
+    },
+    {
+     "w": "coğrafyalarda",
+     "start": 71.91,
+     "end": 72.86
+    },
+    {
+     "w": "yetişen",
+     "start": 72.86,
+     "end": 73.403
+    },
+    {
+     "w": "kök",
+     "start": 73.403,
+     "end": 73.674
+    },
+    {
+     "w": "bitkileri",
+     "start": 73.674,
+     "end": 74.353
+    },
+    {
+     "w": "insanlığın",
+     "start": 74.353,
+     "end": 75.1
+    },
+    {
+     "w": "beslenmesini",
+     "start": 75.1,
+     "end": 75.982
+    },
+    {
+     "w": "sağlayabilirdi.",
+     "start": 75.982,
+     "end": 77.0
+    }
+   ]
+  },
+  {
+   "id": "s2_07",
+   "scene": "s2",
+   "text": "Ancak tarımın hangi bölgelerde yoğunlaşacağı, hangi bitkilerin temel gıda olacağı ve yerleşik hayatın nasıl yayılacağı değişebilirdi.",
+   "start": 77.35,
+   "end": 86.333,
+   "words": [
+    {
+     "w": "Ancak",
+     "start": 77.35,
+     "end": 77.758
+    },
+    {
+     "w": "tarımın",
+     "start": 77.758,
+     "end": 78.303
+    },
+    {
+     "w": "hangi",
+     "start": 78.303,
+     "end": 78.711
+    },
+    {
+     "w": "bölgelerde",
+     "start": 78.711,
+     "end": 79.46
+    },
+    {
+     "w": "yoğunlaşacağı,",
+     "start": 79.46,
+     "end": 80.413
+    },
+    {
+     "w": "hangi",
+     "start": 80.413,
+     "end": 80.821
+    },
+    {
+     "w": "bitkilerin",
+     "start": 80.821,
+     "end": 81.569
+    },
+    {
+     "w": "temel",
+     "start": 81.569,
+     "end": 81.978
+    },
+    {
+     "w": "gıda",
+     "start": 81.978,
+     "end": 82.318
+    },
+    {
+     "w": "olacağı",
+     "start": 82.318,
+     "end": 82.863
+    },
+    {
+     "w": "ve",
+     "start": 82.863,
+     "end": 83.067
+    },
+    {
+     "w": "yerleşik",
+     "start": 83.067,
+     "end": 83.679
+    },
+    {
+     "w": "hayatın",
+     "start": 83.679,
+     "end": 84.224
+    },
+    {
+     "w": "nasıl",
+     "start": 84.224,
+     "end": 84.632
+    },
+    {
+     "w": "yayılacağı",
+     "start": 84.632,
+     "end": 85.381
+    },
+    {
+     "w": "değişebilirdi.",
+     "start": 85.381,
+     "end": 86.333
+    }
+   ]
+  },
+  {
+   "id": "s2_08",
+   "scene": "s2",
+   "text": "Yani medeniyetin hikâyesi yine yazılırdı. Ama belki başka bir coğrafyada, başka bir ürünün etrafında.",
+   "start": 86.683,
+   "end": 93.717,
+   "words": [
+    {
+     "w": "Yani",
+     "start": 86.683,
+     "end": 87.039
+    },
+    {
+     "w": "medeniyetin",
+     "start": 87.039,
+     "end": 87.891
+    },
+    {
+     "w": "hikâyesi",
+     "start": 87.891,
+     "end": 88.53
+    },
+    {
+     "w": "yine",
+     "start": 88.53,
+     "end": 88.886
+    },
+    {
+     "w": "yazılırdı.",
+     "start": 88.886,
+     "end": 89.596
+    },
+    {
+     "w": "Ama",
+     "start": 89.596,
+     "end": 89.88
+    },
+    {
+     "w": "belki",
+     "start": 89.88,
+     "end": 90.307
+    },
+    {
+     "w": "başka",
+     "start": 90.307,
+     "end": 90.733
+    },
+    {
+     "w": "bir",
+     "start": 90.733,
+     "end": 91.017
+    },
+    {
+     "w": "coğrafyada,",
+     "start": 91.017,
+     "end": 91.798
+    },
+    {
+     "w": "başka",
+     "start": 91.798,
+     "end": 92.225
+    },
+    {
+     "w": "bir",
+     "start": 92.225,
+     "end": 92.509
+    },
+    {
+     "w": "ürünün",
+     "start": 92.509,
+     "end": 93.006
+    },
+    {
+     "w": "etrafında.",
+     "start": 93.006,
+     "end": 93.717
+    }
+   ]
+  },
+  {
+   "id": "s3_01",
+   "scene": "s3",
+   "text": "Bir düşün: Fazla ürün üretebiliyorsan, herkesin yiyecek bulmak için tarlada çalışması gerekmez.",
+   "start": 94.617,
+   "end": 101.0,
+   "words": [
+    {
+     "w": "Bir",
+     "start": 94.617,
+     "end": 94.891
+    },
+    {
+     "w": "düşün:",
+     "start": 94.891,
+     "end": 95.303
+    },
+    {
+     "w": "Fazla",
+     "start": 95.303,
+     "end": 95.715
+    },
+    {
+     "w": "ürün",
+     "start": 95.715,
+     "end": 96.058
+    },
+    {
+     "w": "üretebiliyorsan,",
+     "start": 96.058,
+     "end": 97.156
+    },
+    {
+     "w": "herkesin",
+     "start": 97.156,
+     "end": 97.774
+    },
+    {
+     "w": "yiyecek",
+     "start": 97.774,
+     "end": 98.323
+    },
+    {
+     "w": "bulmak",
+     "start": 98.323,
+     "end": 98.804
+    },
+    {
+     "w": "için",
+     "start": 98.804,
+     "end": 99.147
+    },
+    {
+     "w": "tarlada",
+     "start": 99.147,
+     "end": 99.696
+    },
+    {
+     "w": "çalışması",
+     "start": 99.696,
+     "end": 100.382
+    },
+    {
+     "w": "gerekmez.",
+     "start": 100.382,
+     "end": 101.0
+    }
+   ]
+  },
+  {
+   "id": "s3_02",
+   "scene": "s3",
+   "text": "Birileri zanaatkâr olur. Birileri tüccar. Birileri asker, yönetici veya inşaatçı.",
+   "start": 101.35,
+   "end": 107.233,
+   "words": [
+    {
+     "w": "Birileri",
+     "start": 101.35,
+     "end": 102.029
+    },
+    {
+     "w": "zanaatkâr",
+     "start": 102.029,
+     "end": 102.783
+    },
+    {
+     "w": "olur.",
+     "start": 102.783,
+     "end": 103.16
+    },
+    {
+     "w": "Birileri",
+     "start": 103.16,
+     "end": 103.839
+    },
+    {
+     "w": "tüccar.",
+     "start": 103.839,
+     "end": 104.367
+    },
+    {
+     "w": "Birileri",
+     "start": 104.367,
+     "end": 105.046
+    },
+    {
+     "w": "asker,",
+     "start": 105.046,
+     "end": 105.499
+    },
+    {
+     "w": "yönetici",
+     "start": 105.499,
+     "end": 106.177
+    },
+    {
+     "w": "veya",
+     "start": 106.177,
+     "end": 106.554
+    },
+    {
+     "w": "inşaatçı.",
+     "start": 106.554,
+     "end": 107.233
+    }
+   ]
+  },
+  {
+   "id": "s3_03",
+   "scene": "s3",
+   "text": "Ürün depolarsın, takas edersin, vergi toplarsın. Yerleşimler büyür.",
+   "start": 107.583,
+   "end": 112.283,
+   "words": [
+    {
+     "w": "Ürün",
+     "start": 107.583,
+     "end": 107.951
+    },
+    {
+     "w": "depolarsın,",
+     "start": 107.951,
+     "end": 108.758
+    },
+    {
+     "w": "takas",
+     "start": 108.758,
+     "end": 109.199
+    },
+    {
+     "w": "edersin,",
+     "start": 109.199,
+     "end": 109.786
+    },
+    {
+     "w": "vergi",
+     "start": 109.786,
+     "end": 110.227
+    },
+    {
+     "w": "toplarsın.",
+     "start": 110.227,
+     "end": 110.961
+    },
+    {
+     "w": "Yerleşimler",
+     "start": 110.961,
+     "end": 111.843
+    },
+    {
+     "w": "büyür.",
+     "start": 111.843,
+     "end": 112.283
+    }
+   ]
+  },
+  {
+   "id": "s3_04",
+   "scene": "s3",
+   "text": "Buğdayın olmadığı bir dünyada da bu gelişmeler yaşanabilirdi. Fakat başka ürünler farklı depolama, yetiştirme ve taşıma koşulları gerektirecekti.",
+   "start": 112.633,
+   "end": 122.6,
+   "words": [
+    {
+     "w": "Buğdayın",
+     "start": 112.633,
+     "end": 113.261
+    },
+    {
+     "w": "olmadığı",
+     "start": 113.261,
+     "end": 113.888
+    },
+    {
+     "w": "bir",
+     "start": 113.888,
+     "end": 114.167
+    },
+    {
+     "w": "dünyada",
+     "start": 114.167,
+     "end": 114.724
+    },
+    {
+     "w": "da",
+     "start": 114.724,
+     "end": 114.933
+    },
+    {
+     "w": "bu",
+     "start": 114.933,
+     "end": 115.142
+    },
+    {
+     "w": "gelişmeler",
+     "start": 115.142,
+     "end": 115.909
+    },
+    {
+     "w": "yaşanabilirdi.",
+     "start": 115.909,
+     "end": 116.885
+    },
+    {
+     "w": "Fakat",
+     "start": 116.885,
+     "end": 117.303
+    },
+    {
+     "w": "başka",
+     "start": 117.303,
+     "end": 117.721
+    },
+    {
+     "w": "ürünler",
+     "start": 117.721,
+     "end": 118.279
+    },
+    {
+     "w": "farklı",
+     "start": 118.279,
+     "end": 118.767
+    },
+    {
+     "w": "depolama,",
+     "start": 118.767,
+     "end": 119.394
+    },
+    {
+     "w": "yetiştirme",
+     "start": 119.394,
+     "end": 120.161
+    },
+    {
+     "w": "ve",
+     "start": 120.161,
+     "end": 120.37
+    },
+    {
+     "w": "taşıma",
+     "start": 120.37,
+     "end": 120.858
+    },
+    {
+     "w": "koşulları",
+     "start": 120.858,
+     "end": 121.555
+    },
+    {
+     "w": "gerektirecekti.",
+     "start": 121.555,
+     "end": 122.6
+    }
+   ]
+  },
+  {
+   "id": "s3_05",
+   "scene": "s3",
+   "text": "Örneğin pirincin öne çıktığı bölgelerle darı veya mısırın öne çıktığı bölgelerin tarım düzeni aynı değil.",
+   "start": 122.95,
+   "end": 130.133,
+   "words": [
+    {
+     "w": "Örneğin",
+     "start": 122.95,
+     "end": 123.497
+    },
+    {
+     "w": "pirincin",
+     "start": 123.497,
+     "end": 124.113
+    },
+    {
+     "w": "öne",
+     "start": 124.113,
+     "end": 124.387
+    },
+    {
+     "w": "çıktığı",
+     "start": 124.387,
+     "end": 124.934
+    },
+    {
+     "w": "bölgelerle",
+     "start": 124.934,
+     "end": 125.687
+    },
+    {
+     "w": "darı",
+     "start": 125.687,
+     "end": 126.029
+    },
+    {
+     "w": "veya",
+     "start": 126.029,
+     "end": 126.371
+    },
+    {
+     "w": "mısırın",
+     "start": 126.371,
+     "end": 126.918
+    },
+    {
+     "w": "öne",
+     "start": 126.918,
+     "end": 127.192
+    },
+    {
+     "w": "çıktığı",
+     "start": 127.192,
+     "end": 127.739
+    },
+    {
+     "w": "bölgelerin",
+     "start": 127.739,
+     "end": 128.491
+    },
+    {
+     "w": "tarım",
+     "start": 128.491,
+     "end": 128.902
+    },
+    {
+     "w": "düzeni",
+     "start": 128.902,
+     "end": 129.381
+    },
+    {
+     "w": "aynı",
+     "start": 129.381,
+     "end": 129.723
+    },
+    {
+     "w": "değil.",
+     "start": 129.723,
+     "end": 130.133
+    }
+   ]
+  },
+  {
+   "id": "s3_06",
+   "scene": "s3",
+   "text": "Belki de bildiğimiz bazı şehirler hiç kurulmayacak, bazılarıysa çok daha erken önem kazanacaktı.",
+   "start": 130.483,
+   "end": 137.0,
+   "words": [
+    {
+     "w": "Belki",
+     "start": 130.483,
+     "end": 130.895
+    },
+    {
+     "w": "de",
+     "start": 130.895,
+     "end": 131.101
+    },
+    {
+     "w": "bildiğimiz",
+     "start": 131.101,
+     "end": 131.855
+    },
+    {
+     "w": "bazı",
+     "start": 131.855,
+     "end": 132.198
+    },
+    {
+     "w": "şehirler",
+     "start": 132.198,
+     "end": 132.816
+    },
+    {
+     "w": "hiç",
+     "start": 132.816,
+     "end": 133.09
+    },
+    {
+     "w": "kurulmayacak,",
+     "start": 133.09,
+     "end": 133.982
+    },
+    {
+     "w": "bazılarıysa",
+     "start": 133.982,
+     "end": 134.805
+    },
+    {
+     "w": "çok",
+     "start": 134.805,
+     "end": 135.079
+    },
+    {
+     "w": "daha",
+     "start": 135.079,
+     "end": 135.422
+    },
+    {
+     "w": "erken",
+     "start": 135.422,
+     "end": 135.834
+    },
+    {
+     "w": "önem",
+     "start": 135.834,
+     "end": 136.177
+    },
+    {
+     "w": "kazanacaktı.",
+     "start": 136.177,
+     "end": 137.0
+    }
+   ]
+  },
+  {
+   "id": "s3_07",
+   "scene": "s3",
+   "text": "Tarihî haritamız, bugün bildiğimizden oldukça farklı görünebilirdi.",
+   "start": 137.35,
+   "end": 141.933,
+   "words": [
+    {
+     "w": "Tarihî",
+     "start": 137.35,
+     "end": 137.836
+    },
+    {
+     "w": "haritamız,",
+     "start": 137.836,
+     "end": 138.531
+    },
+    {
+     "w": "bugün",
+     "start": 138.531,
+     "end": 138.947
+    },
+    {
+     "w": "bildiğimizden",
+     "start": 138.947,
+     "end": 139.919
+    },
+    {
+     "w": "oldukça",
+     "start": 139.919,
+     "end": 140.475
+    },
+    {
+     "w": "farklı",
+     "start": 140.475,
+     "end": 140.961
+    },
+    {
+     "w": "görünebilirdi.",
+     "start": 140.961,
+     "end": 141.933
+    }
+   ]
+  },
+  {
+   "id": "s4_01",
+   "scene": "s4",
+   "text": "Şimdi işin başka bir tarafına bakalım: Savaş.",
+   "start": 142.833,
+   "end": 145.95,
+   "words": [
+    {
+     "w": "Şimdi",
+     "start": 142.833,
+     "end": 143.258
+    },
+    {
+     "w": "işin",
+     "start": 143.258,
+     "end": 143.612
+    },
+    {
+     "w": "başka",
+     "start": 143.612,
+     "end": 144.037
+    },
+    {
+     "w": "bir",
+     "start": 144.037,
+     "end": 144.321
+    },
+    {
+     "w": "tarafına",
+     "start": 144.321,
+     "end": 144.958
+    },
+    {
+     "w": "bakalım:",
+     "start": 144.958,
+     "end": 145.525
+    },
+    {
+     "w": "Savaş.",
+     "start": 145.525,
+     "end": 145.95
+    }
+   ]
+  },
+  {
+   "id": "s4_02",
+   "scene": "s4",
+   "text": "Bir ordu yalnızca askerlerden oluşmaz. On binlerce insanı beslemek, hayvanları doyurmak, yiyeceği depolamak ve cepheye taşımak gerekir.",
+   "start": 146.3,
+   "end": 155.533,
+   "words": [
+    {
+     "w": "Bir",
+     "start": 146.3,
+     "end": 146.58
+    },
+    {
+     "w": "ordu",
+     "start": 146.58,
+     "end": 146.93
+    },
+    {
+     "w": "yalnızca",
+     "start": 146.93,
+     "end": 147.559
+    },
+    {
+     "w": "askerlerden",
+     "start": 147.559,
+     "end": 148.398
+    },
+    {
+     "w": "oluşmaz.",
+     "start": 148.398,
+     "end": 148.958
+    },
+    {
+     "w": "On",
+     "start": 148.958,
+     "end": 149.168
+    },
+    {
+     "w": "binlerce",
+     "start": 149.168,
+     "end": 149.797
+    },
+    {
+     "w": "insanı",
+     "start": 149.797,
+     "end": 150.287
+    },
+    {
+     "w": "beslemek,",
+     "start": 150.287,
+     "end": 150.917
+    },
+    {
+     "w": "hayvanları",
+     "start": 150.917,
+     "end": 151.686
+    },
+    {
+     "w": "doyurmak,",
+     "start": 151.686,
+     "end": 152.316
+    },
+    {
+     "w": "yiyeceği",
+     "start": 152.316,
+     "end": 152.945
+    },
+    {
+     "w": "depolamak",
+     "start": 152.945,
+     "end": 153.645
+    },
+    {
+     "w": "ve",
+     "start": 153.645,
+     "end": 153.855
+    },
+    {
+     "w": "cepheye",
+     "start": 153.855,
+     "end": 154.414
+    },
+    {
+     "w": "taşımak",
+     "start": 154.414,
+     "end": 154.974
+    },
+    {
+     "w": "gerekir.",
+     "start": 154.974,
+     "end": 155.533
+    }
+   ]
+  },
+  {
+   "id": "s4_03",
+   "scene": "s4",
+   "text": "Tarih boyunca tahıllar, orduların beslenmesinde ve devletlerin vergi sistemlerinde önemli yer tuttu.",
+   "start": 155.883,
+   "end": 162.667,
+   "words": [
+    {
+     "w": "Tarih",
+     "start": 155.883,
+     "end": 156.294
+    },
+    {
+     "w": "boyunca",
+     "start": 156.294,
+     "end": 156.843
+    },
+    {
+     "w": "tahıllar,",
+     "start": 156.843,
+     "end": 157.459
+    },
+    {
+     "w": "orduların",
+     "start": 157.459,
+     "end": 158.144
+    },
+    {
+     "w": "beslenmesinde",
+     "start": 158.144,
+     "end": 159.104
+    },
+    {
+     "w": "ve",
+     "start": 159.104,
+     "end": 159.309
+    },
+    {
+     "w": "devletlerin",
+     "start": 159.309,
+     "end": 160.131
+    },
+    {
+     "w": "vergi",
+     "start": 160.131,
+     "end": 160.543
+    },
+    {
+     "w": "sistemlerinde",
+     "start": 160.543,
+     "end": 161.502
+    },
+    {
+     "w": "önemli",
+     "start": 161.502,
+     "end": 161.981
+    },
+    {
+     "w": "yer",
+     "start": 161.981,
+     "end": 162.256
+    },
+    {
+     "w": "tuttu.",
+     "start": 162.256,
+     "end": 162.667
+    }
+   ]
+  },
+  {
+   "id": "s4_04",
+   "scene": "s4",
+   "text": "Buğdayın olmadığı dünyada ordular başka ürünlere dayanırdı. Ama bu ürünlerin saklanması, taşınması ve yetiştirilmesi farklı lojistik düzenler gerektirebilirdi.",
+   "start": 163.017,
+   "end": 173.917,
+   "words": [
+    {
+     "w": "Buğdayın",
+     "start": 163.017,
+     "end": 163.642
+    },
+    {
+     "w": "olmadığı",
+     "start": 163.642,
+     "end": 164.266
+    },
+    {
+     "w": "dünyada",
+     "start": 164.266,
+     "end": 164.822
+    },
+    {
+     "w": "ordular",
+     "start": 164.822,
+     "end": 165.377
+    },
+    {
+     "w": "başka",
+     "start": 165.377,
+     "end": 165.794
+    },
+    {
+     "w": "ürünlere",
+     "start": 165.794,
+     "end": 166.419
+    },
+    {
+     "w": "dayanırdı.",
+     "start": 166.419,
+     "end": 167.113
+    },
+    {
+     "w": "Ama",
+     "start": 167.113,
+     "end": 167.391
+    },
+    {
+     "w": "bu",
+     "start": 167.391,
+     "end": 167.599
+    },
+    {
+     "w": "ürünlerin",
+     "start": 167.599,
+     "end": 168.293
+    },
+    {
+     "w": "saklanması,",
+     "start": 168.293,
+     "end": 169.057
+    },
+    {
+     "w": "taşınması",
+     "start": 169.057,
+     "end": 169.751
+    },
+    {
+     "w": "ve",
+     "start": 169.751,
+     "end": 169.959
+    },
+    {
+     "w": "yetiştirilmesi",
+     "start": 169.959,
+     "end": 171.001
+    },
+    {
+     "w": "farklı",
+     "start": 171.001,
+     "end": 171.487
+    },
+    {
+     "w": "lojistik",
+     "start": 171.487,
+     "end": 172.112
+    },
+    {
+     "w": "düzenler",
+     "start": 172.112,
+     "end": 172.736
+    },
+    {
+     "w": "gerektirebilirdi.",
+     "start": 172.736,
+     "end": 173.917
+    }
+   ]
+  },
+  {
+   "id": "s4_05",
+   "scene": "s4",
+   "text": "Belki bazı seferler daha zorlaşır, bazı ticaret yolları önem kazanırdı.",
+   "start": 174.267,
+   "end": 179.117,
+   "words": [
+    {
+     "w": "Belki",
+     "start": 174.267,
+     "end": 174.682
+    },
+    {
+     "w": "bazı",
+     "start": 174.682,
+     "end": 175.029
+    },
+    {
+     "w": "seferler",
+     "start": 175.029,
+     "end": 175.652
+    },
+    {
+     "w": "daha",
+     "start": 175.652,
+     "end": 175.999
+    },
+    {
+     "w": "zorlaşır,",
+     "start": 175.999,
+     "end": 176.622
+    },
+    {
+     "w": "bazı",
+     "start": 176.622,
+     "end": 176.969
+    },
+    {
+     "w": "ticaret",
+     "start": 176.969,
+     "end": 177.523
+    },
+    {
+     "w": "yolları",
+     "start": 177.523,
+     "end": 178.077
+    },
+    {
+     "w": "önem",
+     "start": 178.077,
+     "end": 178.424
+    },
+    {
+     "w": "kazanırdı.",
+     "start": 178.424,
+     "end": 179.117
+    }
+   ]
+  },
+  {
+   "id": "s4_06",
+   "scene": "s4",
+   "text": "Belki de bazı imparatorlukların yükselişi ve gerileyişi farklı bir hikâye yazardı.",
+   "start": 179.467,
+   "end": 185.117,
+   "words": [
+    {
+     "w": "Belki",
+     "start": 179.467,
+     "end": 179.88
+    },
+    {
+     "w": "de",
+     "start": 179.88,
+     "end": 180.087
+    },
+    {
+     "w": "bazı",
+     "start": 180.087,
+     "end": 180.431
+    },
+    {
+     "w": "imparatorlukların",
+     "start": 180.431,
+     "end": 181.672
+    },
+    {
+     "w": "yükselişi",
+     "start": 181.672,
+     "end": 182.361
+    },
+    {
+     "w": "ve",
+     "start": 182.361,
+     "end": 182.567
+    },
+    {
+     "w": "gerileyişi",
+     "start": 182.567,
+     "end": 183.325
+    },
+    {
+     "w": "farklı",
+     "start": 183.325,
+     "end": 183.808
+    },
+    {
+     "w": "bir",
+     "start": 183.808,
+     "end": 184.083
+    },
+    {
+     "w": "hikâye",
+     "start": 184.083,
+     "end": 184.565
+    },
+    {
+     "w": "yazardı.",
+     "start": 184.565,
+     "end": 185.117
+    }
+   ]
+  },
+  {
+   "id": "s4_07",
+   "scene": "s4",
+   "text": "Ama unutma: Bir imparatorluğu yalnızca bir tahıl kurmaz. Coğrafya, teknoloji, siyaset ve insan gücü de en az onun kadar önemlidir.",
+   "start": 185.467,
+   "end": 194.3,
+   "words": [
+    {
+     "w": "Ama",
+     "start": 185.467,
+     "end": 185.747
+    },
+    {
+     "w": "unutma:",
+     "start": 185.747,
+     "end": 186.238
+    },
+    {
+     "w": "Bir",
+     "start": 186.238,
+     "end": 186.518
+    },
+    {
+     "w": "imparatorluğu",
+     "start": 186.518,
+     "end": 187.5
+    },
+    {
+     "w": "yalnızca",
+     "start": 187.5,
+     "end": 188.131
+    },
+    {
+     "w": "bir",
+     "start": 188.131,
+     "end": 188.411
+    },
+    {
+     "w": "tahıl",
+     "start": 188.411,
+     "end": 188.832
+    },
+    {
+     "w": "kurmaz.",
+     "start": 188.832,
+     "end": 189.322
+    },
+    {
+     "w": "Coğrafya,",
+     "start": 189.322,
+     "end": 189.953
+    },
+    {
+     "w": "teknoloji,",
+     "start": 189.953,
+     "end": 190.654
+    },
+    {
+     "w": "siyaset",
+     "start": 190.654,
+     "end": 191.215
+    },
+    {
+     "w": "ve",
+     "start": 191.215,
+     "end": 191.426
+    },
+    {
+     "w": "insan",
+     "start": 191.426,
+     "end": 191.846
+    },
+    {
+     "w": "gücü",
+     "start": 191.846,
+     "end": 192.197
+    },
+    {
+     "w": "de",
+     "start": 192.197,
+     "end": 192.407
+    },
+    {
+     "w": "en",
+     "start": 192.407,
+     "end": 192.617
+    },
+    {
+     "w": "az",
+     "start": 192.617,
+     "end": 192.828
+    },
+    {
+     "w": "onun",
+     "start": 192.828,
+     "end": 193.178
+    },
+    {
+     "w": "kadar",
+     "start": 193.178,
+     "end": 193.599
+    },
+    {
+     "w": "önemlidir.",
+     "start": 193.599,
+     "end": 194.3
+    }
+   ]
+  },
+  {
+   "id": "s5_01",
+   "scene": "s5",
+   "text": "Buğdayın olmadığı bir dünyada sofralar kadar ekonomi de değişirdi.",
+   "start": 195.2,
+   "end": 199.783,
+   "words": [
+    {
+     "w": "Buğdayın",
+     "start": 195.2,
+     "end": 195.825
+    },
+    {
+     "w": "olmadığı",
+     "start": 195.825,
+     "end": 196.45
+    },
+    {
+     "w": "bir",
+     "start": 196.45,
+     "end": 196.728
+    },
+    {
+     "w": "dünyada",
+     "start": 196.728,
+     "end": 197.283
+    },
+    {
+     "w": "sofralar",
+     "start": 197.283,
+     "end": 197.908
+    },
+    {
+     "w": "kadar",
+     "start": 197.908,
+     "end": 198.325
+    },
+    {
+     "w": "ekonomi",
+     "start": 198.325,
+     "end": 198.881
+    },
+    {
+     "w": "de",
+     "start": 198.881,
+     "end": 199.089
+    },
+    {
+     "w": "değişirdi.",
+     "start": 199.089,
+     "end": 199.783
+    }
+   ]
+  },
+  {
+   "id": "s5_02",
+   "scene": "s5",
+   "text": "Bugün buğday; tarım, gıda sanayisi, hayvancılık, uluslararası ticaret ve lojistik zincirlerinin önemli bir parçası.",
+   "start": 200.133,
+   "end": 207.717,
+   "words": [
+    {
+     "w": "Bugün",
+     "start": 200.133,
+     "end": 200.543
+    },
+    {
+     "w": "buğday;",
+     "start": 200.543,
+     "end": 201.021
+    },
+    {
+     "w": "tarım,",
+     "start": 201.021,
+     "end": 201.431
+    },
+    {
+     "w": "gıda",
+     "start": 201.431,
+     "end": 201.773
+    },
+    {
+     "w": "sanayisi,",
+     "start": 201.773,
+     "end": 202.388
+    },
+    {
+     "w": "hayvancılık,",
+     "start": 202.388,
+     "end": 203.208
+    },
+    {
+     "w": "uluslararası",
+     "start": 203.208,
+     "end": 204.096
+    },
+    {
+     "w": "ticaret",
+     "start": 204.096,
+     "end": 204.642
+    },
+    {
+     "w": "ve",
+     "start": 204.642,
+     "end": 204.847
+    },
+    {
+     "w": "lojistik",
+     "start": 204.847,
+     "end": 205.462
+    },
+    {
+     "w": "zincirlerinin",
+     "start": 205.462,
+     "end": 206.419
+    },
+    {
+     "w": "önemli",
+     "start": 206.419,
+     "end": 206.897
+    },
+    {
+     "w": "bir",
+     "start": 206.897,
+     "end": 207.17
+    },
+    {
+     "w": "parçası.",
+     "start": 207.17,
+     "end": 207.717
+    }
+   ]
+  },
+  {
+   "id": "s5_03",
+   "scene": "s5",
+   "text": "Buğday ortadan kalksaydı bu sektörlerin bir bölümü başka ürünlere yönelirdi.",
+   "start": 208.067,
+   "end": 213.317,
+   "words": [
+    {
+     "w": "Buğday",
+     "start": 208.067,
+     "end": 208.55
+    },
+    {
+     "w": "ortadan",
+     "start": 208.55,
+     "end": 209.103
+    },
+    {
+     "w": "kalksaydı",
+     "start": 209.103,
+     "end": 209.794
+    },
+    {
+     "w": "bu",
+     "start": 209.794,
+     "end": 210.001
+    },
+    {
+     "w": "sektörlerin",
+     "start": 210.001,
+     "end": 210.83
+    },
+    {
+     "w": "bir",
+     "start": 210.83,
+     "end": 211.106
+    },
+    {
+     "w": "bölümü",
+     "start": 211.106,
+     "end": 211.59
+    },
+    {
+     "w": "başka",
+     "start": 211.59,
+     "end": 212.004
+    },
+    {
+     "w": "ürünlere",
+     "start": 212.004,
+     "end": 212.626
+    },
+    {
+     "w": "yönelirdi.",
+     "start": 212.626,
+     "end": 213.317
+    }
+   ]
+  },
+  {
+   "id": "s5_04",
+   "scene": "s5",
+   "text": "Un fabrikaları başka hammaddeler işlerdi. Ekmek üreticileri farklı tarifler geliştirirdi. Hayvan yemi üretiminde başka tahıllar ve bitkiler daha fazla önem kazanabilirdi.",
+   "start": 213.667,
+   "end": 225.55,
+   "words": [
+    {
+     "w": "Un",
+     "start": 213.667,
+     "end": 213.879
+    },
+    {
+     "w": "fabrikaları",
+     "start": 213.879,
+     "end": 214.728
+    },
+    {
+     "w": "başka",
+     "start": 214.728,
+     "end": 215.152
+    },
+    {
+     "w": "hammaddeler",
+     "start": 215.152,
+     "end": 216.001
+    },
+    {
+     "w": "işlerdi.",
+     "start": 216.001,
+     "end": 216.567
+    },
+    {
+     "w": "Ekmek",
+     "start": 216.567,
+     "end": 216.991
+    },
+    {
+     "w": "üreticileri",
+     "start": 216.991,
+     "end": 217.84
+    },
+    {
+     "w": "farklı",
+     "start": 217.84,
+     "end": 218.335
+    },
+    {
+     "w": "tarifler",
+     "start": 218.335,
+     "end": 218.972
+    },
+    {
+     "w": "geliştirirdi.",
+     "start": 218.972,
+     "end": 219.891
+    },
+    {
+     "w": "Hayvan",
+     "start": 219.891,
+     "end": 220.386
+    },
+    {
+     "w": "yemi",
+     "start": 220.386,
+     "end": 220.74
+    },
+    {
+     "w": "üretiminde",
+     "start": 220.74,
+     "end": 221.518
+    },
+    {
+     "w": "başka",
+     "start": 221.518,
+     "end": 221.943
+    },
+    {
+     "w": "tahıllar",
+     "start": 221.943,
+     "end": 222.579
+    },
+    {
+     "w": "ve",
+     "start": 222.579,
+     "end": 222.791
+    },
+    {
+     "w": "bitkiler",
+     "start": 222.791,
+     "end": 223.428
+    },
+    {
+     "w": "daha",
+     "start": 223.428,
+     "end": 223.782
+    },
+    {
+     "w": "fazla",
+     "start": 223.782,
+     "end": 224.206
+    },
+    {
+     "w": "önem",
+     "start": 224.206,
+     "end": 224.56
+    },
+    {
+     "w": "kazanabilirdi.",
+     "start": 224.56,
+     "end": 225.55
+    }
+   ]
+  },
+  {
+   "id": "s5_05",
+   "scene": "s5",
+   "text": "Belki mısır, pirinç, patates veya başka ürünlerin küresel ticaretteki ağırlığı artardı.",
+   "start": 225.9,
+   "end": 231.75,
+   "words": [
+    {
+     "w": "Belki",
+     "start": 225.9,
+     "end": 226.313
+    },
+    {
+     "w": "mısır,",
+     "start": 226.313,
+     "end": 226.726
+    },
+    {
+     "w": "pirinç,",
+     "start": 226.726,
+     "end": 227.208
+    },
+    {
+     "w": "patates",
+     "start": 227.208,
+     "end": 227.758
+    },
+    {
+     "w": "veya",
+     "start": 227.758,
+     "end": 228.102
+    },
+    {
+     "w": "başka",
+     "start": 228.102,
+     "end": 228.515
+    },
+    {
+     "w": "ürünlerin",
+     "start": 228.515,
+     "end": 229.204
+    },
+    {
+     "w": "küresel",
+     "start": 229.204,
+     "end": 229.754
+    },
+    {
+     "w": "ticaretteki",
+     "start": 229.754,
+     "end": 230.58
+    },
+    {
+     "w": "ağırlığı",
+     "start": 230.58,
+     "end": 231.199
+    },
+    {
+     "w": "artardı.",
+     "start": 231.199,
+     "end": 231.75
+    }
+   ]
+  },
+  {
+   "id": "s5_06",
+   "scene": "s5",
+   "text": "Yani buğdayın yokluğu, yalnızca bir gıdanın eksilmesi değil; ekonomik dengelerin yeniden şekillenmesi anlamına gelebilirdi.",
+   "start": 232.1,
+   "end": 240.35,
+   "words": [
+    {
+     "w": "Yani",
+     "start": 232.1,
+     "end": 232.441
+    },
+    {
+     "w": "buğdayın",
+     "start": 232.441,
+     "end": 233.055
+    },
+    {
+     "w": "yokluğu,",
+     "start": 233.055,
+     "end": 233.6
+    },
+    {
+     "w": "yalnızca",
+     "start": 233.6,
+     "end": 234.214
+    },
+    {
+     "w": "bir",
+     "start": 234.214,
+     "end": 234.486
+    },
+    {
+     "w": "gıdanın",
+     "start": 234.486,
+     "end": 235.032
+    },
+    {
+     "w": "eksilmesi",
+     "start": 235.032,
+     "end": 235.714
+    },
+    {
+     "w": "değil;",
+     "start": 235.714,
+     "end": 236.123
+    },
+    {
+     "w": "ekonomik",
+     "start": 236.123,
+     "end": 236.736
+    },
+    {
+     "w": "dengelerin",
+     "start": 236.736,
+     "end": 237.486
+    },
+    {
+     "w": "yeniden",
+     "start": 237.486,
+     "end": 238.032
+    },
+    {
+     "w": "şekillenmesi",
+     "start": 238.032,
+     "end": 238.918
+    },
+    {
+     "w": "anlamına",
+     "start": 238.918,
+     "end": 239.532
+    },
+    {
+     "w": "gelebilirdi.",
+     "start": 239.532,
+     "end": 240.35
+    }
+   ]
+  },
+  {
+   "id": "s6_01",
+   "scene": "s6",
+   "text": "Şimdi kendi mutfağımıza dönelim.",
+   "start": 241.25,
+   "end": 243.567,
+   "words": [
+    {
+     "w": "Şimdi",
+     "start": 241.25,
+     "end": 241.684
+    },
+    {
+     "w": "kendi",
+     "start": 241.684,
+     "end": 242.119
+    },
+    {
+     "w": "mutfağımıza",
+     "start": 242.119,
+     "end": 242.987
+    },
+    {
+     "w": "dönelim.",
+     "start": 242.987,
+     "end": 243.567
+    }
+   ]
+  },
+  {
+   "id": "s6_02",
+   "scene": "s6",
+   "text": "Ekmek yerine ne yiyecektik? Makarna olmayacak mıydı? Bulgur pilavı olmayacak mıydı?",
+   "start": 243.917,
+   "end": 250.0,
+   "words": [
+    {
+     "w": "Ekmek",
+     "start": 243.917,
+     "end": 244.367
+    },
+    {
+     "w": "yerine",
+     "start": 244.367,
+     "end": 244.893
+    },
+    {
+     "w": "ne",
+     "start": 244.893,
+     "end": 245.118
+    },
+    {
+     "w": "yiyecektik?",
+     "start": 245.118,
+     "end": 245.944
+    },
+    {
+     "w": "Makarna",
+     "start": 245.944,
+     "end": 246.545
+    },
+    {
+     "w": "olmayacak",
+     "start": 246.545,
+     "end": 247.296
+    },
+    {
+     "w": "mıydı?",
+     "start": 247.296,
+     "end": 247.747
+    },
+    {
+     "w": "Bulgur",
+     "start": 247.747,
+     "end": 248.273
+    },
+    {
+     "w": "pilavı",
+     "start": 248.273,
+     "end": 248.798
+    },
+    {
+     "w": "olmayacak",
+     "start": 248.798,
+     "end": 249.549
+    },
+    {
+     "w": "mıydı?",
+     "start": 249.549,
+     "end": 250.0
+    }
+   ]
+  },
+  {
+   "id": "s6_03",
+   "scene": "s6",
+   "text": "Bugün bildiğimiz buğday temelli yemeklerin çoğu ya hiç ortaya çıkmayacak ya da başka malzemelerle bambaşka tariflere dönüşecekti.",
+   "start": 250.35,
+   "end": 259.133,
+   "words": [
+    {
+     "w": "Bugün",
+     "start": 250.35,
+     "end": 250.759
+    },
+    {
+     "w": "bildiğimiz",
+     "start": 250.759,
+     "end": 251.507
+    },
+    {
+     "w": "buğday",
+     "start": 251.507,
+     "end": 251.984
+    },
+    {
+     "w": "temelli",
+     "start": 251.984,
+     "end": 252.529
+    },
+    {
+     "w": "yemeklerin",
+     "start": 252.529,
+     "end": 253.278
+    },
+    {
+     "w": "çoğu",
+     "start": 253.278,
+     "end": 253.618
+    },
+    {
+     "w": "ya",
+     "start": 253.618,
+     "end": 253.822
+    },
+    {
+     "w": "hiç",
+     "start": 253.822,
+     "end": 254.095
+    },
+    {
+     "w": "ortaya",
+     "start": 254.095,
+     "end": 254.571
+    },
+    {
+     "w": "çıkmayacak",
+     "start": 254.571,
+     "end": 255.32
+    },
+    {
+     "w": "ya",
+     "start": 255.32,
+     "end": 255.525
+    },
+    {
+     "w": "da",
+     "start": 255.525,
+     "end": 255.729
+    },
+    {
+     "w": "başka",
+     "start": 255.729,
+     "end": 256.137
+    },
+    {
+     "w": "malzemelerle",
+     "start": 256.137,
+     "end": 257.023
+    },
+    {
+     "w": "bambaşka",
+     "start": 257.023,
+     "end": 257.635
+    },
+    {
+     "w": "tariflere",
+     "start": 257.635,
+     "end": 258.316
+    },
+    {
+     "w": "dönüşecekti.",
+     "start": 258.316,
+     "end": 259.133
+    }
+   ]
+  },
+  {
+   "id": "s6_04",
+   "scene": "s6",
+   "text": "Mısır, pirinç, patates ve baklagiller farklı toplumların temel gıdaları hâline gelebilirdi.",
+   "start": 259.483,
+   "end": 265.6,
+   "words": [
+    {
+     "w": "Mısır,",
+     "start": 259.483,
+     "end": 259.896
+    },
+    {
+     "w": "pirinç,",
+     "start": 259.896,
+     "end": 260.377
+    },
+    {
+     "w": "patates",
+     "start": 260.377,
+     "end": 260.927
+    },
+    {
+     "w": "ve",
+     "start": 260.927,
+     "end": 261.133
+    },
+    {
+     "w": "baklagiller",
+     "start": 261.133,
+     "end": 261.957
+    },
+    {
+     "w": "farklı",
+     "start": 261.957,
+     "end": 262.439
+    },
+    {
+     "w": "toplumların",
+     "start": 262.439,
+     "end": 263.263
+    },
+    {
+     "w": "temel",
+     "start": 263.263,
+     "end": 263.676
+    },
+    {
+     "w": "gıdaları",
+     "start": 263.676,
+     "end": 264.294
+    },
+    {
+     "w": "hâline",
+     "start": 264.294,
+     "end": 264.775
+    },
+    {
+     "w": "gelebilirdi.",
+     "start": 264.775,
+     "end": 265.6
+    }
+   ]
+  },
+  {
+   "id": "s6_05",
+   "scene": "s6",
+   "text": "Beslenme açısından da tek bir sonuçtan söz edemeyiz. Çünkü sağlık, yalnızca buğday tüketip tüketmemeye değil; toplam beslenme düzenine, gıdaların çeşitliliğine ve yaşam koşullarına bağlı.",
+   "start": 265.95,
+   "end": 278.583,
+   "words": [
+    {
+     "w": "Beslenme",
+     "start": 265.95,
+     "end": 266.571
+    },
+    {
+     "w": "açısından",
+     "start": 266.571,
+     "end": 267.262
+    },
+    {
+     "w": "da",
+     "start": 267.262,
+     "end": 267.469
+    },
+    {
+     "w": "tek",
+     "start": 267.469,
+     "end": 267.745
+    },
+    {
+     "w": "bir",
+     "start": 267.745,
+     "end": 268.021
+    },
+    {
+     "w": "sonuçtan",
+     "start": 268.021,
+     "end": 268.642
+    },
+    {
+     "w": "söz",
+     "start": 268.642,
+     "end": 268.918
+    },
+    {
+     "w": "edemeyiz.",
+     "start": 268.918,
+     "end": 269.54
+    },
+    {
+     "w": "Çünkü",
+     "start": 269.54,
+     "end": 269.954
+    },
+    {
+     "w": "sağlık,",
+     "start": 269.954,
+     "end": 270.437
+    },
+    {
+     "w": "yalnızca",
+     "start": 270.437,
+     "end": 271.059
+    },
+    {
+     "w": "buğday",
+     "start": 271.059,
+     "end": 271.542
+    },
+    {
+     "w": "tüketip",
+     "start": 271.542,
+     "end": 272.094
+    },
+    {
+     "w": "tüketmemeye",
+     "start": 272.094,
+     "end": 272.922
+    },
+    {
+     "w": "değil;",
+     "start": 272.922,
+     "end": 273.337
+    },
+    {
+     "w": "toplam",
+     "start": 273.337,
+     "end": 273.82
+    },
+    {
+     "w": "beslenme",
+     "start": 273.82,
+     "end": 274.441
+    },
+    {
+     "w": "düzenine,",
+     "start": 274.441,
+     "end": 275.063
+    },
+    {
+     "w": "gıdaların",
+     "start": 275.063,
+     "end": 275.753
+    },
+    {
+     "w": "çeşitliliğine",
+     "start": 275.753,
+     "end": 276.719
+    },
+    {
+     "w": "ve",
+     "start": 276.719,
+     "end": 276.927
+    },
+    {
+     "w": "yaşam",
+     "start": 276.927,
+     "end": 277.341
+    },
+    {
+     "w": "koşullarına",
+     "start": 277.341,
+     "end": 278.169
+    },
+    {
+     "w": "bağlı.",
+     "start": 278.169,
+     "end": 278.583
+    }
+   ]
+  },
+  {
+   "id": "s6_06",
+   "scene": "s6",
+   "text": "Kısacası dünya mutfağı bugün bildiğimizden çok farklı olurdu.",
+   "start": 278.933,
+   "end": 283.183,
+   "words": [
+    {
+     "w": "Kısacası",
+     "start": 278.933,
+     "end": 279.56
+    },
+    {
+     "w": "dünya",
+     "start": 279.56,
+     "end": 279.978
+    },
+    {
+     "w": "mutfağı",
+     "start": 279.978,
+     "end": 280.536
+    },
+    {
+     "w": "bugün",
+     "start": 280.536,
+     "end": 280.954
+    },
+    {
+     "w": "bildiğimizden",
+     "start": 280.954,
+     "end": 281.929
+    },
+    {
+     "w": "çok",
+     "start": 281.929,
+     "end": 282.208
+    },
+    {
+     "w": "farklı",
+     "start": 282.208,
+     "end": 282.696
+    },
+    {
+     "w": "olurdu.",
+     "start": 282.696,
+     "end": 283.183
+    }
+   ]
+  },
+  {
+   "id": "s6_07",
+   "scene": "s6",
+   "text": "Ve evet... Kahvaltıda ekmek banacak bir şey bulmak için biraz daha yaratıcı olmamız gerekebilirdi.",
+   "start": 283.533,
+   "end": 290.8,
+   "words": [
+    {
+     "w": "Ve",
+     "start": 283.533,
+     "end": 283.763
+    },
+    {
+     "w": "evet...",
+     "start": 283.763,
+     "end": 284.145
+    },
+    {
+     "w": "Kahvaltıda",
+     "start": 284.145,
+     "end": 284.987
+    },
+    {
+     "w": "ekmek",
+     "start": 284.987,
+     "end": 285.446
+    },
+    {
+     "w": "banacak",
+     "start": 285.446,
+     "end": 286.058
+    },
+    {
+     "w": "bir",
+     "start": 286.058,
+     "end": 286.364
+    },
+    {
+     "w": "şey",
+     "start": 286.364,
+     "end": 286.669
+    },
+    {
+     "w": "bulmak",
+     "start": 286.669,
+     "end": 287.205
+    },
+    {
+     "w": "için",
+     "start": 287.205,
+     "end": 287.587
+    },
+    {
+     "w": "biraz",
+     "start": 287.587,
+     "end": 288.046
+    },
+    {
+     "w": "daha",
+     "start": 288.046,
+     "end": 288.429
+    },
+    {
+     "w": "yaratıcı",
+     "start": 288.429,
+     "end": 289.117
+    },
+    {
+     "w": "olmamız",
+     "start": 289.117,
+     "end": 289.729
+    },
+    {
+     "w": "gerekebilirdi.",
+     "start": 289.729,
+     "end": 290.8
+    }
+   ]
+  },
+  {
+   "id": "s7_01",
+   "scene": "s7",
+   "text": "Bugün yaşadığımız dünyaya geri dönelim.",
+   "start": 291.7,
+   "end": 294.483,
+   "words": [
+    {
+     "w": "Bugün",
+     "start": 291.7,
+     "end": 292.128
+    },
+    {
+     "w": "yaşadığımız",
+     "start": 292.128,
+     "end": 292.985
+    },
+    {
+     "w": "dünyaya",
+     "start": 292.985,
+     "end": 293.556
+    },
+    {
+     "w": "geri",
+     "start": 293.556,
+     "end": 293.912
+    },
+    {
+     "w": "dönelim.",
+     "start": 293.912,
+     "end": 294.483
+    }
+   ]
+  },
+  {
+   "id": "s7_02",
+   "scene": "s7",
+   "text": "Süpermarket rafları farklı olurdu. Gıda şirketlerinin ürünleri değişirdi. Tarım teknolojileri başka bitkilere odaklanırdı.",
+   "start": 294.833,
+   "end": 303.517,
+   "words": [
+    {
+     "w": "Süpermarket",
+     "start": 294.833,
+     "end": 295.702
+    },
+    {
+     "w": "rafları",
+     "start": 295.702,
+     "end": 296.281
+    },
+    {
+     "w": "farklı",
+     "start": 296.281,
+     "end": 296.787
+    },
+    {
+     "w": "olurdu.",
+     "start": 296.787,
+     "end": 297.294
+    },
+    {
+     "w": "Gıda",
+     "start": 297.294,
+     "end": 297.655
+    },
+    {
+     "w": "şirketlerinin",
+     "start": 297.655,
+     "end": 298.668
+    },
+    {
+     "w": "ürünleri",
+     "start": 298.668,
+     "end": 299.32
+    },
+    {
+     "w": "değişirdi.",
+     "start": 299.32,
+     "end": 300.043
+    },
+    {
+     "w": "Tarım",
+     "start": 300.043,
+     "end": 300.478
+    },
+    {
+     "w": "teknolojileri",
+     "start": 300.478,
+     "end": 301.491
+    },
+    {
+     "w": "başka",
+     "start": 301.491,
+     "end": 301.925
+    },
+    {
+     "w": "bitkilere",
+     "start": 301.925,
+     "end": 302.648
+    },
+    {
+     "w": "odaklanırdı.",
+     "start": 302.648,
+     "end": 303.517
+    }
+   ]
+  },
+  {
+   "id": "s7_03",
+   "scene": "s7",
+   "text": "Bazı bölgeler, tarih boyunca başka ürünler sayesinde zenginleşebilirdi. Bazı ülkelerin tarımsal ihracatı bugünkünden çok farklı olurdu.",
+   "start": 303.867,
+   "end": 313.167,
+   "words": [
+    {
+     "w": "Bazı",
+     "start": 303.867,
+     "end": 304.216
+    },
+    {
+     "w": "bölgeler,",
+     "start": 304.216,
+     "end": 304.846
+    },
+    {
+     "w": "tarih",
+     "start": 304.846,
+     "end": 305.265
+    },
+    {
+     "w": "boyunca",
+     "start": 305.265,
+     "end": 305.825
+    },
+    {
+     "w": "başka",
+     "start": 305.825,
+     "end": 306.244
+    },
+    {
+     "w": "ürünler",
+     "start": 306.244,
+     "end": 306.804
+    },
+    {
+     "w": "sayesinde",
+     "start": 306.804,
+     "end": 307.503
+    },
+    {
+     "w": "zenginleşebilirdi.",
+     "start": 307.503,
+     "end": 308.761
+    },
+    {
+     "w": "Bazı",
+     "start": 308.761,
+     "end": 309.111
+    },
+    {
+     "w": "ülkelerin",
+     "start": 309.111,
+     "end": 309.81
+    },
+    {
+     "w": "tarımsal",
+     "start": 309.81,
+     "end": 310.44
+    },
+    {
+     "w": "ihracatı",
+     "start": 310.44,
+     "end": 311.069
+    },
+    {
+     "w": "bugünkünden",
+     "start": 311.069,
+     "end": 311.908
+    },
+    {
+     "w": "çok",
+     "start": 311.908,
+     "end": 312.188
+    },
+    {
+     "w": "farklı",
+     "start": 312.188,
+     "end": 312.677
+    },
+    {
+     "w": "olurdu.",
+     "start": 312.677,
+     "end": 313.167
+    }
+   ]
+  },
+  {
+   "id": "s7_04",
+   "scene": "s7",
+   "text": "Belki bugün dünyanın en büyük tarım güçleri olarak bildiğimiz ülkelerin listesi bile değişirdi.",
+   "start": 313.517,
+   "end": 320.033,
+   "words": [
+    {
+     "w": "Belki",
+     "start": 313.517,
+     "end": 313.928
+    },
+    {
+     "w": "bugün",
+     "start": 313.928,
+     "end": 314.34
+    },
+    {
+     "w": "dünyanın",
+     "start": 314.34,
+     "end": 314.957
+    },
+    {
+     "w": "en",
+     "start": 314.957,
+     "end": 315.163
+    },
+    {
+     "w": "büyük",
+     "start": 315.163,
+     "end": 315.575
+    },
+    {
+     "w": "tarım",
+     "start": 315.575,
+     "end": 315.986
+    },
+    {
+     "w": "güçleri",
+     "start": 315.986,
+     "end": 316.535
+    },
+    {
+     "w": "olarak",
+     "start": 316.535,
+     "end": 317.015
+    },
+    {
+     "w": "bildiğimiz",
+     "start": 317.015,
+     "end": 317.77
+    },
+    {
+     "w": "ülkelerin",
+     "start": 317.77,
+     "end": 318.456
+    },
+    {
+     "w": "listesi",
+     "start": 318.456,
+     "end": 319.004
+    },
+    {
+     "w": "bile",
+     "start": 319.004,
+     "end": 319.347
+    },
+    {
+     "w": "değişirdi.",
+     "start": 319.347,
+     "end": 320.033
+    }
+   ]
+  },
+  {
+   "id": "s7_05",
+   "scene": "s7",
+   "text": "Ama bir şey değişmezdi: İnsanlar yine üretmenin, ticaret yapmanın, daha iyi yaşamanın ve kaynaklarını korumanın yollarını arardı.",
+   "start": 320.383,
+   "end": 328.967,
+   "words": [
+    {
+     "w": "Ama",
+     "start": 320.383,
+     "end": 320.656
+    },
+    {
+     "w": "bir",
+     "start": 320.656,
+     "end": 320.928
+    },
+    {
+     "w": "şey",
+     "start": 320.928,
+     "end": 321.201
+    },
+    {
+     "w": "değişmezdi:",
+     "start": 321.201,
+     "end": 321.95
+    },
+    {
+     "w": "İnsanlar",
+     "start": 321.95,
+     "end": 322.563
+    },
+    {
+     "w": "yine",
+     "start": 322.563,
+     "end": 322.904
+    },
+    {
+     "w": "üretmenin,",
+     "start": 322.904,
+     "end": 323.585
+    },
+    {
+     "w": "ticaret",
+     "start": 323.585,
+     "end": 324.13
+    },
+    {
+     "w": "yapmanın,",
+     "start": 324.13,
+     "end": 324.743
+    },
+    {
+     "w": "daha",
+     "start": 324.743,
+     "end": 325.084
+    },
+    {
+     "w": "iyi",
+     "start": 325.084,
+     "end": 325.356
+    },
+    {
+     "w": "yaşamanın",
+     "start": 325.356,
+     "end": 326.037
+    },
+    {
+     "w": "ve",
+     "start": 326.037,
+     "end": 326.242
+    },
+    {
+     "w": "kaynaklarını",
+     "start": 326.242,
+     "end": 327.127
+    },
+    {
+     "w": "korumanın",
+     "start": 327.127,
+     "end": 327.809
+    },
+    {
+     "w": "yollarını",
+     "start": 327.809,
+     "end": 328.49
+    },
+    {
+     "w": "arardı.",
+     "start": 328.49,
+     "end": 328.967
+    }
+   ]
+  },
+  {
+   "id": "s8_01",
+   "scene": "s8",
+   "text": "Buğday hiç var olmasaydı insanlık yok olmazdı.",
+   "start": 329.867,
+   "end": 333.117,
+   "words": [
+    {
+     "w": "Buğday",
+     "start": 329.867,
+     "end": 330.361
+    },
+    {
+     "w": "hiç",
+     "start": 330.361,
+     "end": 330.644
+    },
+    {
+     "w": "var",
+     "start": 330.644,
+     "end": 330.926
+    },
+    {
+     "w": "olmasaydı",
+     "start": 330.926,
+     "end": 331.633
+    },
+    {
+     "w": "insanlık",
+     "start": 331.633,
+     "end": 332.269
+    },
+    {
+     "w": "yok",
+     "start": 332.269,
+     "end": 332.551
+    },
+    {
+     "w": "olmazdı.",
+     "start": 332.551,
+     "end": 333.117
+    }
+   ]
+  },
+  {
+   "id": "s8_02",
+   "scene": "s8",
+   "text": "Tarım yine gelişirdi. Şehirler yine kurulurdu. İmparatorluklar yine yükselir, savaşlar yine yaşanırdı.",
+   "start": 333.467,
+   "end": 340.75,
+   "words": [
+    {
+     "w": "Tarım",
+     "start": 333.467,
+     "end": 333.908
+    },
+    {
+     "w": "yine",
+     "start": 333.908,
+     "end": 334.276
+    },
+    {
+     "w": "gelişirdi.",
+     "start": 334.276,
+     "end": 335.012
+    },
+    {
+     "w": "Şehirler",
+     "start": 335.012,
+     "end": 335.674
+    },
+    {
+     "w": "yine",
+     "start": 335.674,
+     "end": 336.042
+    },
+    {
+     "w": "kurulurdu.",
+     "start": 336.042,
+     "end": 336.777
+    },
+    {
+     "w": "İmparatorluklar",
+     "start": 336.777,
+     "end": 337.954
+    },
+    {
+     "w": "yine",
+     "start": 337.954,
+     "end": 338.322
+    },
+    {
+     "w": "yükselir,",
+     "start": 338.322,
+     "end": 338.984
+    },
+    {
+     "w": "savaşlar",
+     "start": 338.984,
+     "end": 339.646
+    },
+    {
+     "w": "yine",
+     "start": 339.646,
+     "end": 340.014
+    },
+    {
+     "w": "yaşanırdı.",
+     "start": 340.014,
+     "end": 340.75
+    }
+   ]
+  },
+  {
+   "id": "s8_03",
+   "scene": "s8",
+   "text": "Ama belki bugün bildiğimiz dünya, bambaşka bir hikâyenin sonucu olurdu.",
+   "start": 341.1,
+   "end": 345.95,
+   "words": [
+    {
+     "w": "Ama",
+     "start": 341.1,
+     "end": 341.377
+    },
+    {
+     "w": "belki",
+     "start": 341.377,
+     "end": 341.793
+    },
+    {
+     "w": "bugün",
+     "start": 341.793,
+     "end": 342.209
+    },
+    {
+     "w": "bildiğimiz",
+     "start": 342.209,
+     "end": 342.971
+    },
+    {
+     "w": "dünya,",
+     "start": 342.971,
+     "end": 343.386
+    },
+    {
+     "w": "bambaşka",
+     "start": 343.386,
+     "end": 344.01
+    },
+    {
+     "w": "bir",
+     "start": 344.01,
+     "end": 344.287
+    },
+    {
+     "w": "hikâyenin",
+     "start": 344.287,
+     "end": 344.98
+    },
+    {
+     "w": "sonucu",
+     "start": 344.98,
+     "end": 345.465
+    },
+    {
+     "w": "olurdu.",
+     "start": 345.465,
+     "end": 345.95
+    }
+   ]
+  },
+  {
+   "id": "s8_04",
+   "scene": "s8",
+   "text": "Çünkü bazen medeniyetin kaderini değiştiren şey, koca bir savaş değil... Bir avuç tohumdur.",
+   "start": 346.3,
+   "end": 353.033,
+   "words": [
+    {
+     "w": "Çünkü",
+     "start": 346.3,
+     "end": 346.764
+    },
+    {
+     "w": "bazen",
+     "start": 346.764,
+     "end": 347.229
+    },
+    {
+     "w": "medeniyetin",
+     "start": 347.229,
+     "end": 348.157
+    },
+    {
+     "w": "kaderini",
+     "start": 348.157,
+     "end": 348.854
+    },
+    {
+     "w": "değiştiren",
+     "start": 348.854,
+     "end": 349.705
+    },
+    {
+     "w": "şey,",
+     "start": 349.705,
+     "end": 350.015
+    },
+    {
+     "w": "koca",
+     "start": 350.015,
+     "end": 350.402
+    },
+    {
+     "w": "bir",
+     "start": 350.402,
+     "end": 350.711
+    },
+    {
+     "w": "savaş",
+     "start": 350.711,
+     "end": 351.176
+    },
+    {
+     "w": "değil...",
+     "start": 351.176,
+     "end": 351.64
+    },
+    {
+     "w": "Bir",
+     "start": 351.64,
+     "end": 351.95
+    },
+    {
+     "w": "avuç",
+     "start": 351.95,
+     "end": 352.337
+    },
+    {
+     "w": "tohumdur.",
+     "start": 352.337,
+     "end": 353.033
+    }
+   ]
+  },
+  {
+   "id": "s8_05",
+   "scene": "s8",
+   "text": "Peki sırada hangi ihtimali inceleyelim?",
+   "start": 353.383,
+   "end": 356.167,
+   "words": [
+    {
+     "w": "Peki",
+     "start": 353.383,
+     "end": 353.74
+    },
+    {
+     "w": "sırada",
+     "start": 353.74,
+     "end": 354.24
+    },
+    {
+     "w": "hangi",
+     "start": 354.24,
+     "end": 354.668
+    },
+    {
+     "w": "ihtimali",
+     "start": 354.668,
+     "end": 355.31
+    },
+    {
+     "w": "inceleyelim?",
+     "start": 355.31,
+     "end": 356.167
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 35.333
+  },
+  {
+   "id": "s2",
+   "start": 35.333,
+   "end": 94.117
+  },
+  {
+   "id": "s3",
+   "start": 94.117,
+   "end": 142.333
+  },
+  {
+   "id": "s4",
+   "start": 142.333,
+   "end": 194.7
+  },
+  {
+   "id": "s5",
+   "start": 194.7,
+   "end": 240.75
+  },
+  {
+   "id": "s6",
+   "start": 240.75,
+   "end": 291.2
+  },
+  {
+   "id": "s7",
+   "start": 291.2,
+   "end": 329.367
+  },
+  {
+   "id": "s8",
+   "start": 329.367,
+   "end": 360.167
+  }
+ ]
+}
