@@ -1,467 +1,422 @@
 [
  {
   "base": "s1_01",
-  "text": "İki bin yirmi altı yılındayız.",
+  "text": "Pazartesi sabahı. Saat sekiz kırk beş.",
   "seed": 7
  },
  {
   "base": "s1_02",
-  "text": "Dünya nüfusu milyarlarca insan.",
+  "text": "Milyarlarca insan uyanıyor.",
   "seed": 7
  },
  {
   "base": "s1_03",
-  "text": "Teknoloji gelişmiş. Şehirler büyümüş. İnsanlık uzaya çıkmış.",
+  "text": "Ve hiçbirinin elinde bir fincan yok.",
   "seed": 7
  },
  {
   "base": "s1_04",
-  "text": "Ama bu dünyada çok önemli bir şey eksik.",
+  "text": "Kahve yok. Kahvehane yok. Kahve kokusu yok.",
   "seed": 7
  },
  {
   "base": "s1_05",
-  "text": "Evinde kedi besleyen hiç kimse yok.",
+  "text": "Ofislerde toplantılar başlıyor.",
   "seed": 7
  },
  {
   "base": "s1_06",
-  "text": "Kedi maması sektörü yok. Kedi videoları yok. Kedi kafeleri yok.",
+  "text": "Ama kimse toplantıda değil. Çünkü kimse uyanık değil.",
   "seed": 7
  },
  {
   "base": "s1_07",
-  "text": "Ve en önemlisi…",
+  "text": "Peki ya kahve hiçbir zaman keşfedilmeseydi?",
   "seed": 7
  },
  {
   "base": "s1_08",
-  "text": "Gece saat dört on yedide uykunuzun üzerine oturan bir canlı da yok.",
+  "text": "Dünya nasıl işlerdi?",
   "seed": 7
  },
  {
   "base": "s1_09",
-  "text": "Peki ya kediler hiçbir zaman evcilleştirilmeseydi?",
+  "text": "Simülasyonu başlatıyoruz.",
   "seed": 7
  },
  {
   "base": "s1_10",
-  "text": "İnsanlık tarihi nasıl değişirdi?",
-  "seed": 7
- },
- {
-  "base": "s1_11",
-  "text": "Bunu öğrenmek için simülasyonu başlatıyoruz.",
-  "seed": 7
- },
- {
-  "base": "s1_12",
-  "text": "Başlangıç noktası: Yaklaşık on bin yıl önce.",
+  "text": "Başlangıç noktası: Yaklaşık bin iki yüz yıl önce. Etiyopya.",
   "seed": 7
  },
  {
   "base": "s2_01",
-  "text": "İnsanlar tarıma yeni başlamıştı.",
+  "text": "Efsaneye göre kahveyi bir çoban buldu.",
   "seed": 7
  },
  {
   "base": "s2_02",
-  "text": "Buğday ekiyor, arpa yetiştiriyor ve hasatlarını depoluyorlardı.",
+  "text": "Keçileri kırmızı meyvelerden yedi ve bütün gece zıpladı.",
   "seed": 7
  },
  {
   "base": "s2_03",
-  "text": "Ancak depolarda davetsiz misafirler vardı.",
+  "text": "Çoban da meyveleri denedi. Ve gözüne uyku girmedi.",
   "seed": 7
  },
  {
   "base": "s2_04",
-  "text": "Fareler!",
-  "seed": 7
- },
- {
-  "base": "s2_05",
-  "text": "Ve farelerin peşinde de yabani kediler…",
-  "seed": 7
- },
- {
-  "base": "s2_06",
-  "text": "Normal tarihte bu karşılaşma, insanlarla kediler arasında binlerce yıl sürecek bir yakınlaşmanın kapısını araladı.",
-  "seed": 7
- },
- {
-  "base": "s2_07",
   "text": "Ama simülasyonumuzda küçük bir değişiklik yapıyoruz.",
   "seed": 7
  },
  {
+  "base": "s2_05",
+  "text": "Keçiler o çalılara hiç yaklaşmıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s2_06",
+  "text": "Meyveler olgunlaşıyor. Düşüyor. Toprağa karışıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s2_07",
+  "text": "Çoban akşam olunca uyuyor. Gayet de huzurlu.",
+  "seed": 7
+ },
+ {
   "base": "s2_08",
-  "text": "Yabani kediler insan yerleşimlerine yaklaşmıyor.",
-  "seed": 7
- },
- {
-  "base": "s2_09",
-  "text": "İnsanlar da onları evcilleştirmiyor.",
-  "seed": 7
- },
- {
-  "base": "s2_10",
-  "text": "Kediler kendi hayatlarına devam ediyor.",
-  "seed": 7
- },
- {
-  "base": "s2_11",
-  "text": "İnsanlık ise fare sorunuyla baş başa kalıyor.",
-  "seed": 7
- },
- {
-  "base": "s2_12",
-  "text": "İlk sonuç: Tahıl depoları için daha fazla güvenlik önlemi.",
-  "seed": 7
- },
- {
-  "base": "s2_13",
-  "text": "Tarihin ilk fare kapanı endüstrisinin temelleri atılıyor.",
-  "seed": 7
- },
- {
-  "base": "s2_14",
-  "text": "Evet, yanlış duymadınız.",
-  "seed": 7
- },
- {
-  "base": "s2_15",
-  "text": "Belki de insanlık tarihinin ilk büyük girişimcisi, fare kapanı satan bir köylü olacaktı.",
+  "text": "Tarihin en büyük uyanışı, bir keçinin dikkatsizliğine bağlıymış.",
   "seed": 7
  },
  {
   "base": "s3_01",
-  "text": "Şimdi binlerce yıl ileri sarıyoruz.",
+  "text": "Gerçek tarihte kahve, Yemen'de bir gece arkadaşı oldu.",
   "seed": 7
  },
  {
   "base": "s3_02",
-  "text": "Antik Mısır!",
+  "text": "Uzun gece sohbetleri ve ibadetler için uyanık kalmak gerekiyordu.",
   "seed": 7
  },
  {
   "base": "s3_03",
-  "text": "Normal tarihte kediler burada yalnızca hayvan değildi. Kültürün, inançların ve günlük yaşamın önemli bir parçası haline gelmişlerdi.",
-  "seed": 7
- },
- {
-  "base": "s3_04",
   "text": "Peki simülasyonumuzda?",
   "seed": 7
  },
  {
+  "base": "s3_04",
+  "text": "Kimse uyanık kalamıyor.",
+  "seed": 7
+ },
+ {
   "base": "s3_05",
-  "text": "Evcil kedi yok.",
+  "text": "Geceler kısalıyor. Akşam sohbetleri erkenden bitiyor.",
   "seed": 7
  },
  {
   "base": "s3_06",
-  "text": "Kediler kutsal bir ev arkadaşı değil. İnsanlardan uzak yaşayan yabani avcılar.",
+  "text": "İnsanlar güneşle yatıp güneşle kalkıyor.",
   "seed": 7
  },
  {
   "base": "s3_07",
-  "text": "Kedi figürleri, heykeller ve kediler etrafında gelişen kültürel gelenekler bambaşka şekilleniyor.",
+  "text": "Uzun gece sohbetleri tarihe karışıyor.",
   "seed": 7
  },
  {
   "base": "s3_08",
-  "text": "Mısırlılar belki de başka hayvanlara sembolik anlamlar yükleyecekti.",
+  "text": "Ve belki de ilk kez bir toplum, tam sekiz saat uyuyor.",
   "seed": 7
  },
  {
   "base": "s3_09",
-  "text": "Düşünsenize…",
+  "text": "Ama bunun bir bedeli var.",
   "seed": 7
  },
  {
   "base": "s3_10",
-  "text": "Bugün kedili Mısır resimleri yerine her yerde kutsal bir kaz figürü olabilirdi.",
-  "seed": 7
- },
- {
-  "base": "s3_11",
-  "text": "Ve belki de bugün internette şöyle bir akım vardı:",
-  "seed": 7
- },
- {
-  "base": "s3_12",
-  "text": "Antik Mısır kedileri neden sevmiyordu?",
+  "text": "Çünkü sabaha karşı hiç kimse sadece bir fincan daha demiyor.",
   "seed": 7
  },
  {
   "base": "s4_01",
-  "text": "Simülasyon devam ediyor.",
+  "text": "Şimdi İstanbul'dayız.",
   "seed": 7
  },
  {
   "base": "s4_02",
-  "text": "Orta Çağ'a geldik.",
+  "text": "Gerçek tarihte kahvehaneler, şehrin ikinci salonu oldu.",
   "seed": 7
  },
  {
   "base": "s4_03",
-  "text": "Şehirler büyüyor. Limanlar gelişiyor. Ticaret artıyor.",
+  "text": "Sohbet edilen, satranç oynanan, haberlerin yayıldığı yerlerdi.",
   "seed": 7
  },
  {
   "base": "s4_04",
-  "text": "Ama bir sorun var.",
+  "text": "Burada ise dükkânlar boş.",
   "seed": 7
  },
  {
   "base": "s4_05",
-  "text": "Fareler!",
+  "text": "İnsanlar nerede buluşacağını bilmiyor.",
   "seed": 7
  },
  {
   "base": "s4_06",
-  "text": "Kediler yok diye fareler dünyayı ele geçirmedi elbette.",
+  "text": "Çaycı yok. Kahveci yok. Falcı da yok.",
   "seed": 7
  },
  {
   "base": "s4_07",
-  "text": "Ancak insanların kullandığı doğal kemirgen kontrolünün önemli bir parçası eksik.",
+  "text": "Çünkü \"kahve falı\" diye bir şey hiç icat edilmiyor.",
   "seed": 7
  },
  {
   "base": "s4_08",
-  "text": "İnsanlar daha fazla kapan, daha iyi depolar ve farklı hayvanlardan yardım almak zorunda kalıyor.",
+  "text": "Bir de şu söz var:",
   "seed": 7
  },
  {
   "base": "s4_09",
-  "text": "Köpekler, gelincikler ve diğer avcı hayvanlar bazı bölgelerde daha önemli hale geliyor.",
+  "text": "Bir fincan kahvenin kırk yıl hatırı var.",
   "seed": 7
  },
  {
   "base": "s4_10",
-  "text": "Fare kapanı ustaları zenginleşiyor.",
+  "text": "Bu evrende o söz hiç söylenmiyor.",
   "seed": 7
  },
  {
   "base": "s4_11",
-  "text": "Hatta belki de tarihin en büyük ticaret imparatorluklarından biri, fare kapanı üreticilerinden çıkıyor.",
-  "seed": 7
- },
- {
-  "base": "s4_12",
-  "text": "Bir düşünün…",
-  "seed": 7
- },
- {
-  "base": "s4_13",
-  "text": "Bugün teknoloji milyarderleri var.",
-  "seed": 7
- },
- {
-  "base": "s4_14",
-  "text": "Bu evrende ise dünyanın en zengin insanı, fare kapanı satıyor.",
+  "text": "Yani insanlar hatır konusunda bir fincan çayla yetinmek zorunda.",
   "seed": 7
  },
  {
   "base": "s5_01",
-  "text": "Şimdi Osmanlı dönemine geçiyoruz.",
+  "text": "Avrupa'da kahvehaneler, fikirlerin buluştuğu yerler oldu.",
   "seed": 7
  },
  {
   "base": "s5_02",
-  "text": "İstanbul!",
+  "text": "Tüccarlar, yazarlar ve bilim insanları aynı masada oturdu.",
   "seed": 7
  },
  {
   "base": "s5_03",
-  "text": "Normal dünyada kediler, şehrin sokaklarında ve insanların günlük hayatında önemli bir yer edinmişti.",
+  "text": "Hatta dünyanın en ünlü sigorta şirketlerinden biri, bir kahvehanede doğdu.",
   "seed": 7
  },
  {
   "base": "s5_04",
-  "text": "Ama bizim simülasyonumuzda durum farklı.",
+  "text": "Bizim simülasyonumuzda ise?",
   "seed": 7
  },
  {
   "base": "s5_05",
-  "text": "Kediler hâlâ var.",
+  "text": "Fikirler daha geç geliyor.",
   "seed": 7
  },
  {
   "base": "s5_06",
-  "text": "Fakat evcil değiller.",
+  "text": "Toplantılar daha uzun sürüyor.",
   "seed": 7
  },
  {
   "base": "s5_07",
-  "text": "İnsanlardan kaçıyorlar. Çatılarda dolaşıyorlar. Limanlarda avlanıyorlar.",
+  "text": "Ve kimse bir şey söylemeden önce üç kez esniyor.",
   "seed": 7
  },
  {
   "base": "s5_08",
-  "text": "İstanbul'un sokaklarında insanlarla dostluk kuran kediler yerine, uzaktan izleyen yabani kediler var.",
+  "text": "Aydınlanma çağı yine geliyor.",
   "seed": 7
  },
  {
   "base": "s5_09",
-  "text": "İnsanlar onlara yemek vermeye çalışıyor.",
+  "text": "Ama bu sefer biraz mahmur, biraz isteksiz.",
   "seed": 7
  },
  {
   "base": "s5_10",
-  "text": "Kediler ise insanlara bakıp şöyle düşünüyor:",
-  "seed": 7
- },
- {
-  "base": "s5_11",
-  "text": "Bu iki ayaklılar yine ne istiyor?",
-  "seed": 7
- },
- {
-  "base": "s5_12",
-  "text": "Belki de İstanbul'un en büyük turistik aktivitesi, bir yabani kediyi yakından görebilmek olacaktı.",
+  "text": "Belki de tarihin en büyük bilimsel buluşları, bir fincan kahve eksikliğinden yüzünü ekşitti.",
   "seed": 7
  },
  {
   "base": "s6_01",
-  "text": "Sanayi Devrimi başladı.",
+  "text": "Şimdi yeniden iki bin yirmi altı.",
   "seed": 7
  },
  {
   "base": "s6_02",
-  "text": "Fabrikalar kuruldu. Limanlar büyüdü. Depolar doldu.",
+  "text": "Ofisler var. Toplantılar var. Teslim tarihleri var.",
   "seed": 7
  },
  {
   "base": "s6_03",
-  "text": "İnsanlık teknoloji geliştirmeye devam etti.",
+  "text": "Ama mutfaktaki o makine yok.",
   "seed": 7
  },
  {
   "base": "s6_04",
-  "text": "Ama kemirgenlerle mücadele hâlâ önemli bir sorun.",
+  "text": "İş arkadaşları birbirine \"kahve içelim mi?\" demiyor.",
   "seed": 7
  },
  {
   "base": "s6_05",
-  "text": "Bu nedenle haşere kontrolü, depolama teknolojileri ve alternatif avcı hayvanların kullanımı daha da gelişmiş olabilir.",
+  "text": "Peki ne diyorlar?",
   "seed": 7
  },
  {
   "base": "s6_06",
-  "text": "Ve sonunda iki bin yirmi altı yılına ulaşıyoruz.",
+  "text": "Biraz yürüyelim mi?",
   "seed": 7
  },
  {
   "base": "s6_07",
-  "text": "Şimdi simülasyonun en ilginç bölümüne geldik.",
+  "text": "Bir su alalım mı?",
   "seed": 7
  },
  {
   "base": "s6_08",
-  "text": "Evcil kedi olmadığı için kedi maması pazarı hiç oluşmadı.",
+  "text": "Ya sen hâlâ uyanık mısın?",
   "seed": 7
  },
  {
   "base": "s6_09",
-  "text": "Kedi oyuncakları yok.",
+  "text": "Toplantılar bir saat sürüyor.",
   "seed": 7
  },
  {
   "base": "s6_10",
-  "text": "Kedi otelleri yok.",
+  "text": "Çünkü kimse bir şeyi ilk seferde anlamıyor.",
   "seed": 7
  },
  {
   "base": "s6_11",
-  "text": "Kedi kuaförleri yok.",
+  "text": "E-postalar \"Sayın ilgili, bir de bakar mısınız\" diye başlıyor.",
   "seed": 7
  },
  {
   "base": "s6_12",
-  "text": "Veterinerlerin kedi hastaları yok.",
+  "text": "Ve öğlen olduğunda hepsi aynı cümleyi kuruyor:",
   "seed": 7
  },
  {
   "base": "s6_13",
-  "text": "Ama boşluğu başka sektörler doldurmuş olabilir.",
-  "seed": 7
- },
- {
-  "base": "s6_14",
-  "text": "Belki köpekler çok daha fazla evde yaşıyor.",
-  "seed": 7
- },
- {
-  "base": "s6_15",
-  "text": "Belki gelincik sahiplenmek dünyanın en popüler hobisi.",
-  "seed": 7
- },
- {
-  "base": "s6_16",
-  "text": "Ve internet?",
-  "seed": 7
- },
- {
-  "base": "s6_17",
-  "text": "İşte asıl felaket burada.",
+  "text": "Ben bugün hiçbir şey yapmadım.",
   "seed": 7
  },
  {
   "base": "s7_01",
-  "text": "İki bin yirmi altı yılında sosyal medya platformlarını inceliyoruz.",
+  "text": "Şimdi Türkiye'ye geliyoruz.",
   "seed": 7
  },
  {
   "base": "s7_02",
-  "text": "Kedi videoları yok.",
+  "text": "Bir akşam. Güzel bir salon. Çiçekler, lokumlar, gergin bir sessizlik.",
   "seed": 7
  },
  {
   "base": "s7_03",
-  "text": "Kutuya giren kedi yok.",
+  "text": "Kız isteme töreni.",
   "seed": 7
  },
  {
   "base": "s7_04",
-  "text": "Masadan eşya atan kedi yok.",
+  "text": "Normal dünyada bu gecenin en önemli anı bellidir.",
   "seed": 7
  },
  {
   "base": "s7_05",
-  "text": "Bilgisayarın klavyesine yatan kedi yok.",
+  "text": "Kahve!",
   "seed": 7
  },
  {
   "base": "s7_06",
-  "text": "Milyonlarca insanın telefonunda tek bir kedi fotoğrafı bile bulunmuyor.",
+  "text": "Gelin adayı fincanı getirir. Damat adayı içer.",
   "seed": 7
  },
  {
   "base": "s7_07",
-  "text": "İnternetin en büyük eğlence kaynaklarından biri hiç doğmamış.",
+  "text": "Ve fincanda tuz vardır.",
   "seed": 7
  },
  {
   "base": "s7_08",
-  "text": "Bu boşluğu köpekler, kuşlar ve diğer hayvanlar dolduruyor.",
+  "text": "Çünkü kahvenin tuzu, damadın sabrını ölçer.",
   "seed": 7
  },
  {
   "base": "s7_09",
-  "text": "Ama yine de bir şey eksik.",
+  "text": "Ama bizim simülasyonumuzda kahve yok.",
   "seed": 7
  },
  {
   "base": "s7_10",
-  "text": "İnsanlık binlerce yıldır bir canlıya bakıp aynı soruyu sormuyor:",
+  "text": "Aile bir an duraksıyor.",
   "seed": 7
  },
  {
   "base": "s7_11",
-  "text": "Bu hayvan neden bana böyle bakıyor?",
+  "text": "Çay denendi. Ama çaya tuz koymak kimsenin içine sinmedi.",
+  "seed": 7
+ },
+ {
+  "base": "s7_12",
+  "text": "Sonunda gelin adayı, elinde tepsiyle giriyor.",
+  "seed": 7
+ },
+ {
+  "base": "s7_13",
+  "text": "Tepsinin üstünde tuzlu bir bardak su.",
+  "seed": 7
+ },
+ {
+  "base": "s7_14",
+  "text": "Damat adayı içiyor.",
+  "seed": 7
+ },
+ {
+  "base": "s7_15",
+  "text": "Ve kız babası ağır ağır soruyor:",
+  "seed": 7
+ },
+ {
+  "base": "s7_16",
+  "text": "Evladım, nasıl?",
+  "seed": 7
+ },
+ {
+  "base": "s7_17",
+  "text": "Damat adayı omuz silkiyor:",
+  "seed": 7
+ },
+ {
+  "base": "s7_18",
+  "text": "Su gibi.",
+  "seed": 7
+ },
+ {
+  "base": "s7_19",
+  "text": "Sabır testi başarısız. Çünkü bu bir test değil, su.",
+  "seed": 7
+ },
+ {
+  "base": "s7_20",
+  "text": "Böylece tarihin en kolay damat adayı, hiç çaba harcamadan sınavı geçiyor.",
+  "seed": 7
+ },
+ {
+  "base": "s7_21",
+  "text": "Gelin adayı ise ilk kez ciddi bir hayal kırıklığı yaşıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s7_22",
+  "text": "Çünkü bunca yıldır beklediği intikam fırsatı, hiçbir zaman doğmadı.",
   "seed": 7
  },
  {
@@ -476,7 +431,7 @@
  },
  {
   "base": "s8_03",
-  "text": "Kedilerin evcilleştirilmediği bir dünyada insanlık yine tarım yaptı.",
+  "text": "Kahvenin keşfedilmediği bir dünyada insanlık yine tarım yaptı.",
   "seed": 7
  },
  {
@@ -496,71 +451,61 @@
  },
  {
   "base": "s8_07",
-  "text": "Farelerle mücadele için farklı çözümler üretti.",
+  "text": "Ama her şey biraz daha yavaş, biraz daha uykulu ilerledi.",
   "seed": 7
  },
  {
   "base": "s8_08",
-  "text": "Bazı hayvanların insanlarla ilişkisi değişti.",
+  "text": "İnsanlık, tarih boyunca milyarlarca kez aynı şeyi söyleme fırsatını hiç bulamadı:",
   "seed": 7
  },
  {
   "base": "s8_09",
-  "text": "Kültür, ekonomi ve günlük yaşam bambaşka şekillendi.",
+  "text": "Kahve olmadan ben kendime gelemem.",
   "seed": 7
  },
  {
   "base": "s8_10",
-  "text": "Ancak bütün bu değişimlerin arasında çok önemli bir şey kayboldu.",
-  "seed": 7
- },
- {
-  "base": "s8_11",
-  "text": "İnsanlık, tarih boyunca milyonlarca kez aynı şeyi söyleme fırsatını hiç bulamadı:",
-  "seed": 7
- },
- {
-  "base": "s8_12",
-  "text": "Benim kedim çok tatlı ama biraz deli.",
-  "seed": 7
- },
- {
-  "base": "s8_13",
   "text": "Ve belki de en önemlisi…",
   "seed": 7
  },
  {
-  "base": "s8_14",
-  "text": "Sabah saat dört on yedide yüzünüze oturup sizi uyandıran kimse olmadı.",
+  "base": "s8_11",
+  "text": "Pazartesi sabahı sekiz kırk beşte, kimse bir fincan kahveyle hayata başlamadı.",
   "seed": 7
  },
  {
-  "base": "s8_15",
-  "text": "İnsanlık sonunda huzurlu bir uykuya kavuştu.",
+  "base": "s8_12",
+  "text": "İnsanlık sonunda erken yattı.",
   "seed": 7
  },
  {
-  "base": "s8_16",
+  "base": "s8_13",
   "text": "Ama bunun bedeli biraz ağırdı.",
   "seed": 7
  },
  {
+  "base": "s8_14",
+  "text": "Çünkü artık sabahlar da kimseye ait değildi.",
+  "seed": 7
+ },
+ {
+  "base": "s8_15",
+  "text": "WHAT IF LAB.",
+  "seed": 7
+ },
+ {
+  "base": "s8_16",
+  "text": "Bir küçük değişiklik…",
+  "seed": 7
+ },
+ {
   "base": "s8_17",
-  "text": "Çünkü internette artık kedi videosu yoktu.",
+  "text": "Bambaşka bir dünya.",
   "seed": 7
  },
  {
   "base": "s8_18",
-  "text": "What If Lab.",
-  "seed": 7
- },
- {
-  "base": "s8_19",
-  "text": "Bir küçük değişiklik… Bambaşka bir dünya.",
-  "seed": 7
- },
- {
-  "base": "s8_20",
   "text": "Peki sıradaki simülasyonda neyi değiştirelim?",
   "seed": 7
  }
