@@ -69,7 +69,7 @@ def fsnap():                                                             # parma
     n = int(0.09 * SR); x = np.arange(n) / SR
     return (signal.sosfilt(signal.butter(2, [1500, 4000], 'bp', fs=SR, output='sos'), rng.standard_normal(n)) * np.exp(-x * 55)).astype(np.float32)
 level = {'s1': 0.7, 's2': 0.9, 's3': 0.85, 's4': 1.0, 's5': 0.8, 's6': 1.0, 's7': 0.75, 's8': 0.7}
-calm = [(LN['s1_07']['start'], LN['s1_09']['start']), (LN['s8_10']['start'], LN['s8_17']['start'])]
+calm = [(LN['s1_07']['start'], LN['s1_09']['start']), (LN['s8_10']['start'], LN['s8_14']['start'])]
 def scene_at(tm):
     return next((k for k, s in SC.items() if s['start'] <= tm < s['end']), 's8')
 bar = 0
@@ -95,7 +95,21 @@ for t0 in np.arange(0, DUR, BEAT * 4):
 fade = np.clip(np.minimum(np.arange(N) / SR / 1.0, (DUR - np.arange(N) / SR) / 3.0), 0, 1).astype(np.float32)
 music *= fade
 music = reverb(music, 0.14, 1.0)
-TI, LOGO = LN['s1_09']['start'], LN['s8_18']['start']
+def bleat(dur=0.7, base=430):                                            # keçi melemesi
+    n = int(dur * SR); tt = np.arange(n) / SR; u = tt / dur
+    f = base * (1 + 0.04 * np.sin(2 * np.pi * 28 * tt)) * (1 - 0.15 * u)
+    ph = np.cumsum(f) / SR
+    x = 2 * (ph % 1) - 1
+    x = signal.sosfilt(signal.butter(2, [600, 2200], 'bp', fs=SR, output='sos'), x) * (0.6 + 0.4 * np.sin(2 * np.pi * 28 * tt))
+    x *= np.sin(np.pi * u) ** 0.5
+    return (x / (np.abs(x).max() + 1e-9)).astype(np.float32)
+def trombone(f0, dur=0.55):                                              # üzgün trombon
+    n = int(dur * SR); tt = np.arange(n) / SR; f = f0 * (1 - 0.06 * tt / dur) * (1 + 0.012 * np.sin(2 * np.pi * 6 * tt))
+    ph = np.cumsum(f) / SR; x = 2 * (ph % 1) - 1
+    x = signal.sosfilt(signal.butter(2, 900, 'lp', fs=SR, output='sos'), x)
+    return (x * np.minimum(1, tt / 0.04) * np.exp(-tt * 1.8) * 0.9).astype(np.float32)
+
+TI, LOGO = LN['s1_09']['start'], LN['s8_15']['start']
 for at in (TI, LOGO): put(music, thump(1.6, 90, 28) * 1.5 + sweep_noise(1.6, 3000, 300, 1.2) * 0.4, at, g=0.9)
 put(music, sweep_noise(TI - LN['s1_07']['start'], 300, 7000, 1.6, ramp=True), LN['s1_07']['start'], g=0.4)
 music /= np.abs(music).max()
@@ -104,30 +118,44 @@ music /= np.abs(music).max()
 sfx = np.zeros((2, N), np.float32)
 def whoosh(at, dur=0.5, f0=500, f1=5000, g=0.5, pan=0.0): put(sfx, sweep_noise(dur, f0, f1), at, pan, g)
 def pop(at, g=0.8): put(sfx, thump(0.4, 170, 55), at, g=g * 0.9); put(sfx, click(), at, g=g * 0.5)
-def snap(at): put(sfx, click(), at, g=1.0); put(sfx, ping(2400, 0.25), at, g=0.35); put(sfx, thump(0.2, 250, 90), at, g=0.6)
+def stamp(at): put(sfx, thump(0.35, 120, 40), at, g=1.0); put(sfx, click(), at, g=0.8)
+def clink(at, f=3520): put(sfx, ping(f, 0.35), at, g=0.28)
+def alarm(at, n=4): [put(sfx, ping(1976, 0.16), at + k * 0.22, g=0.3) for k in range(n)]
 for sid in list(SC)[1:]: whoosh(SC[sid]['start'] - 0.1, 0.32, 700, 6500, 0.5)
 # büyük yazılar
-for lid in ('s1_05', 's2_04', 's2_07', 's3_02', 's3_05', 's4_02', 's4_05', 's5_02', 's5_05', 's6_16', 's6_17', 's7_02', 's8_01', 's8_20'): pop(wt(lid))
-# üstü çizilen kartlar ve damgalar
-for k in range(3): pop(wt('s1_06') + 0.35 + k * 0.9, 0.6)
-for k in range(8, 13): pop(wt('s6_%02d' % k) + 0.6, 0.7)
-# miyavlar: (cümle, gecikme, perde)
-for lid, dt, f in [('s1_09', 0.9, 620), ('s2_05', 1.0, 540), ('s2_10', 0.5, 480), ('s5_10', 0.2, 700), ('s7_09', 0.4, 520), ('s7_11', 1.0, 650), ('s8_12', 1.4, 720), ('s8_20', 2.0, 600)]:
-    put(sfx, meow(0.7, f), wt(lid) + dt, g=0.3)
-# kapanlar
-snap(wt('s2_13') + 1.3)
-snap(wt('s4_11') + 2.9)
-snap(wt('s8_07') + 0.9)
-# fare ciyaklaması
-for lid in ('s2_04', 's4_05', 's6_04'):
-    for k in range(7): put(sfx, ping(3200 + 250 * (k % 3), 0.07), wt(lid) + 0.2 + k * 0.17, pan=(-0.5 if k % 2 else 0.5), g=0.2)
-# 04.17 alarmı
-for lid in ('s1_08', 's8_14'):
-    for k in range(4): put(sfx, ping(1976, 0.16), wt(lid) + 1.0 + k * 0.22, g=0.3)
-# kaz, sahne büyüsü, kapanış
-for i, f in enumerate([1175, 1397, 1568, 1760]): put(sfx, ping(f, 0.9), wt('s3_10') + 0.3 + i * 0.3, g=0.22)
+for lid in ('s1_01', 's1_03', 's2_04', 's3_04', 's4_04', 's4_09', 's5_05', 's6_03', 's6_09', 's7_03', 's7_05', 's7_13', 's7_20', 's8_01', 's8_18'): pop(wt(lid))
+# üstü çizilen kartlar
+for k in range(3): pop(wt('s1_04') + 0.35 + k * 0.8, 0.6)
+for k in range(3): pop(wt('s4_06') + 0.35 + k * 0.6, 0.6)
+# damgalar
+stamp(wt('s4_10') + 0.8); stamp(wt('s7_09') + 0.9); stamp(wt('s7_19') + 0.4); stamp(wt('s7_22') + 1.2)
+# 08.45 alarmı
+alarm(wt('s1_01') - 0.1); alarm(wt('s8_11') + 0.3)
+# simülasyon cızırtısı
+put(sfx, sweep_noise(0.9, 6000, 300, 1.2), wt('s2_04') + 0.2, g=0.6)
+for k in range(6): put(sfx, ping(3000 - 300 * k, 0.1), wt('s2_04') + 0.3 + k * 0.1, pan=(-0.6 if k % 2 else 0.6), g=0.25)
+# keçi melemeleri
+for dt, f in [(0.4, 430), (1.3, 380), (2.0, 470), (2.8, 410)]: put(sfx, bleat(0.6, f), wt('s2_02') + dt, g=0.3)
+for dt, f in [(0.4, 400), (1.6, 360)]: put(sfx, bleat(0.7, f), wt('s2_05') + dt, g=0.3)
+# esnemeler
+for k in range(3): put(sfx, meow(1.0, 190 - 10 * k), wt('s5_07') + 0.2 + k * 1.0, g=0.28)
+# saat tik-takları
+for lid, cnt in (('s5_06', 10), ('s6_09', 14)):
+    for k in range(cnt): put(sfx, click(), wt(lid) + 0.2 + k * 0.28, g=0.5)
+# kız isteme: fincan, tuz, bardak, yudum
+clink(wt('s7_06') + 0.5); clink(wt('s7_06') + 0.75, 4186)
+for k in range(10): put(sfx, shaker(), wt('s7_07') + 0.4 + k * 0.1, pan=(-0.3 if k % 2 else 0.3), g=0.25)
+clink(wt('s7_13') + 0.8, 2637)
+for dt in (0.7, 1.0): put(sfx, thump(0.15, 220, 90), wt('s7_14') + dt, g=0.7)
+put(sfx, click(), wt('s7_18') + 1.0, g=0.9); put(sfx, thump(0.2, 200, 80), wt('s7_18') + 1.05, g=0.8); put(sfx, ping(2800, 0.4), wt('s7_18') + 1.15, g=0.3)
+for k in range(10): put(sfx, ping(1500 + 180 * (k % 5), 0.12), wt('s7_20') + 0.5 + k * 0.12, pan=(-0.5 if k % 2 else 0.5), g=0.25)
+for k, f in enumerate([233, 220, 208, 196]): put(sfx, trombone(f, 0.55 if k < 3 else 1.3), wt('s7_22') + 2.0 + k * 0.5, g=0.35)
+# bölüm sonu çıktı kartları (terminal bip)
+for lid, dt in (('s2_08', 1.4), ('s3_10', 2.2), ('s4_11', 3.2), ('s5_10', 3.2), ('s6_13', 2.2), ('s7_22', 3.6)):
+    for k in range(4): put(sfx, ping(1320 + 90 * k, 0.08), wt(lid) + dt + 0.35 + k * 0.55, g=0.22)
+# kapanış
 for i, f in enumerate([1568, 2093]): put(sfx, ping(f, 1.4), LOGO + 0.05 + i * 0.12, g=0.35)
-whoosh(wt('s1_12'), 1.8, 250, 2800, 0.45)
+whoosh(wt('s1_10'), 1.8, 250, 2800, 0.45)
 sfx = reverb(sfx, 0.12, 1.2)
 def save(name, x):
     x = np.clip(x, -1, 1); w = wave.open(name, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x.T * 32767).astype('<i2').tobytes()); w.close()
