@@ -29,7 +29,7 @@ export const BigText: React.FC<{ t: number; start: number; end?: number; y: numb
 };
 
 /* ---- Altyazı (kelime kelime vurgulu) ---- */
-const KEY = new Set(['ekmek', 'yok', 'simit', 'buğday', 'medeniyet', 'şehirlerimiz', 'savaşlarımız', 'dünyamız', 'değişirdi']);
+const KEY = new Set(['kedi', 'kediler', 'fare', 'fareler', 'kapan', 'kapanı', 'kaz', 'yok', 'evcil', 'yabani', 'gelincik', 'internet']);
 const cl = (w: string) => w.replace(/[.,!?…]/g, '').toLocaleLowerCase('tr');
 type Chunk = { start: number; end: number; words: { w: string; start: number; end: number }[] };
 const chunks: Chunk[] = [];

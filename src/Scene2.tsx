@@ -1,66 +1,86 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { L, W } from './timing';
-import { MapLayer, Pin } from './MapLayer';
-import { camAt } from './cam';
-import { FieldsCard, HuntersCard, WheatBreak } from './art';
-import { PLACES } from './geo';
-import { BigText, ease, easeOut, clamp, FONT } from './ui';
+import { L } from './timing';
+import { Village, GROUND } from './sets';
+import { Cat, Mouse, Person, Trap } from './chars';
+import { BigText, Chip, clamp, easeOut } from './ui';
 
-const P = PLACES as any;
-const CROPS: any[] = [
-  { k: 'mercimek', id: 's2_06', lon: 38.0, lat: 35.5, name: 'MERCİMEK · NOHUT', side: 'l' },
-  { k: 'pirinç', id: 's2_06', lon: 113.0, lat: 29.5, name: 'PİRİNÇ', side: 'l', ids: ['156'] },
-  { k: 'darı', id: 's2_06', lon: 111.0, lat: 36.5, name: 'DARI', side: 'r' },
-  { k: 'tahıllar', id: 's2_06', lon: -98.0, lat: 18.0, name: 'MISIR', side: 'r', ids: ['484'] },
-  { k: 'kök', id: 's2_06', lon: -70.0, lat: -14.5, name: 'PATATES', side: 'r', ids: ['604', '068'] },
-];
-export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s, e }) => {
-  const l1 = L('s2_01'), l2 = L('s2_02'), l3 = L('s2_03'), l5 = L('s2_05'), l6 = L('s2_06'), l7 = L('s2_07'), l8 = L('s2_08');
-  const cam = camAt(t, [
-    { t: s, lon: 34, lat: 30, z: 0.32 },
-    { t: l1.start + 2.6, lon: 40.5, lat: 34, z: 1.9 },
-    { t: l6.start, lon: 40.5, lat: 34, z: 2.05 },
-    { t: l6.start + 1.6, lon: 10, lat: 22, z: 0.27 },
-    { t: l7.end, lon: 10, lat: 22, z: 0.27 },
-    { t: l8.start + 2.0, lon: 106, lat: 31, z: 0.95 },
-    { t: l8.end, lon: 108, lat: 31, z: 1.2 },
-  ]);
-  const tHun = l2.start, tFarm = W('s2_02', 'bitkileri'), tWheatOut = W('s2_04', 'buğdayı'), tSlash = W('s2_04', 'çıkaralım');
-  const glow = ease((t - (l1.start + 1.0)) / 0.8) * (1 - 0.65 * ease((t - l7.start) / 1.5));
-  const crops = CROPS.map((c) => ({ ...c, at: W(c.id, c.k) }));
-  const ids2: string[] = []; let a2 = 0;
-  crops.forEach((c) => { if (c.ids && t > c.at + 0.2) { ids2.push(...c.ids); a2 = Math.max(a2, clamp((t - c.at - 0.2) / 0.8)); } });
-  const eastA = ease((t - (l8.start + 1.2)) / 1.2);
-  const cardIn = easeOut((t - tHun) / 0.6), cardOut = ease((t - (l5.end + 0.1)) / 0.5);
-  const cardY = 1950 - 940 * cardIn + 1000 * cardOut;
-  const wheatAlpha = 1 - ease((t - (tSlash + 0.4)) / 0.9);
-  const showCard = t >= tHun && t < l5.end + 0.7;
-  const slash = clamp((t - tSlash) / 0.45) + clamp((t - tSlash - 0.5) / 0.9);
-  const wb = easeOut((t - tWheatOut) / 0.5);
-  const pill = (txt: string, a: number, y: number) => a > 0 && <div style={{ position: 'absolute', top: y, left: 0, width: 1080, textAlign: 'center', opacity: a, fontFamily: FONT, fontWeight: 800, fontSize: 28, color: '#fff' }}><span style={{ background: 'rgba(8,12,24,0.78)', border: '2px solid rgba(255,255,255,0.45)', borderRadius: 30, padding: '8px 22px' }}>{txt}</span></div>;
+const K = '#0a0a0a';
+const Sack = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
+  <path transform={`translate(${x} ${y}) scale(${s})`} d="M-90 0 C-120 -90 -70 -170 -30 -180 L-50 -225 H50 L30 -180 C70 -170 120 -90 90 0 Z" fill="#c9a06a" stroke={K} strokeWidth="8" strokeLinejoin="round" />
+);
+const Barn = ({ frame, mice = 0 }: { frame: number; mice?: number }) => (
+  <g>
+    <rect width="1080" height="1920" fill="#3a281b" />
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => <path key={i} d={`M${i * 180} 0 V${GROUND}`} stroke="#2a1c12" strokeWidth="14" />)}
+    <rect y={GROUND} width="1080" height="470" fill="#5a4028" stroke={K} strokeWidth="8" />
+    {[150, 340, 760, 950].map((x) => <Sack key={x} x={x} y={GROUND} s={1.3} />)}
+    {[245, 855].map((x) => <Sack key={x} x={x} y={GROUND - 250} s={1.1} />)}
+    {Array.from({ length: mice }, (_, i) => {
+      const dir = i % 2 ? -1 : 1;
+      const x = ((i * 217 + frame * (9 + (i % 4) * 2)) % 1400) - 160;
+      return <Mouse key={i} x={dir > 0 ? x : 1080 - x} y={GROUND + 40 + (i % 5) * 55} s={1.2} frame={frame + i * 5} flip={dir < 0} />;
+    })}
+  </g>
+);
+
+export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
+  const at = (n: number) => L(`s2_${String(n).padStart(2, '0')}`).start - 0.1;
+  let n = 1;
+  for (let i = 2; i <= 15; i++) if (t >= at(i)) n = i;
+  const p = Math.max(0, t - (n === 1 ? s : at(n)));
+  const zoom = 1 + Math.min(p * 0.025, 0.12);
+  const farmers = (act: 'sow' | 'carry') => [0, 1, 2].map((i) => (
+    <Person key={i} x={act === 'carry' ? ((i * 340 + frame * 4) % 1300) - 100 : 200 + i * 340} y={GROUND + 90 + (i % 2) * 80} s={1.15} frame={frame + i * 11} act={act} hat="straw" shirt={['#b5653a', '#6f8f4e', '#8a5a8f'][i]} />
+  ));
+  const seller = (
+    <g>
+      <Person x={300} y={1500} s={1.5} frame={frame} act="wave" hat="straw" shirt="#b5653a" />
+      <rect x="120" y="1330" width="420" height="230" fill="#8a5a2e" stroke={K} strokeWidth="9" />
+      <text x="330" y="1470" textAnchor="middle" fontSize="80" fontWeight="900" fill="#ffd21f">KAPANCI</text>
+      {[190, 330, 470].map((x) => <Trap key={x} x={x} y={1330} s={0.7} />)}
+    </g>
+  );
+
   return (
     <AbsoluteFill>
-      <MapLayer cam={cam} cy={700} glow={glow} frame={frame} hl2={{ ids: eastA > 0 ? [...ids2, '156'] : ids2, a: Math.max(a2, eastA), rgb: '120,220,170' }}>
-        {(v) => (
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, transform: `scale(${zoom})`, transformOrigin: '50% 65%' }}>
+        {[1, 2, 6, 7, 8, 9, 10, 14, 15].includes(n) && <Village frame={frame} />}
+        {[3, 4, 11, 12, 13].includes(n) && <Barn frame={frame} mice={n === 3 ? 0 : n === 4 ? 12 : n === 11 ? 18 : 4} />}
+        {(n === 1 || n === 2) && farmers(n === 1 ? 'sow' : 'carry')}
+        {n === 3 && [[200, 1080], [560, 1250], [840, 960]].map(([x, y], i) => p > 0.4 + i * 0.4 && (
+          <g key={x} fill="#ff4438" opacity={(frame + i * 13) % 45 < 4 ? 0 : 1}><circle cx={x} cy={y} r="14" /><circle cx={x + 55} cy={y} r="14" /></g>
+        ))}
+        {n === 5 && (
           <g>
-            {t > l3.start && t < l6.start + 0.5 && [P.gobekli, P.catal, P.eriha].map((c, i) => { const [x, y] = v.toScreen(c.lon, c.lat); return <Pin key={i} x={x} y={y} label={c.name} t={t} at={W('s2_03', 'bereketli') + 0.2 + i * 0.35} frame={frame} size={26} side={i === 2 ? 'l' : 'r'} dy={i === 1 ? 52 : 0} />; })}
-            {crops.map((c, i) => { const [x, y] = v.toScreen(c.lon, c.lat); return t > l6.start + 1.5 || i === 0 ? <Pin key={i} x={x} y={y} label={c.name} t={t} at={c.at} frame={frame} size={i === 0 ? 24 : 30} side={c.side} color="#7be3b0" /> : null; })}
+            <rect width="1080" height="1920" fill="#1b2440" />
+            <circle cx="850" cy="380" r="100" fill="#fff3b0" />
+            <rect y={GROUND} width="1080" height="470" fill="#2c3a2c" />
+            <Mouse x={820 + p * 90} y={1520} s={1.4} frame={frame} />
+            <Cat x={120 + p * 100} y={1520} s={1.8} frame={frame} pose="walk" color="#a89068" glow />
           </g>
         )}
-      </MapLayer>
-      {pill('YAKLAŞIK 10.000 YIL ÖNCE', clamp((t - l1.start - 0.4) / 0.4) * (1 - clamp((t - (tHun - 0.1)) / 0.3)), 470)}
-      {pill('BEREKETLİ HİLAL · İLK TARIM', clamp((t - W('s2_03', 'bereketli')) / 0.4) * (1 - clamp((t - l6.start) / 0.3)), 470)}
-      {showCard && <div style={{ position: 'absolute', left: 40, top: cardY, filter: 'drop-shadow(0 18px 30px rgba(0,0,0,0.55))' }}>
-        <div style={{ opacity: 1 - ease((t - tFarm) / 0.5), position: 'absolute' }}><HuntersCard frame={frame} /></div>
-        <div style={{ opacity: ease((t - tFarm) / 0.5) }}><FieldsCard frame={frame} wheat={wheatAlpha} /></div>
-      </div>}
-      {wb > 0 && t < tSlash + 2.6 && <svg width="1080" height="1920" style={{ position: 'absolute', left: 0, top: 0 }}><WheatBreak p={wb} slash={slash} /></svg>}
-      <BigText t={t} start={tSlash - 0.05} end={tSlash + 2.2} y={380} lines={[[{ t: 'BUĞDAYI ' }, { t: 'ÇIKAR!', c: '#ffd21f' }]]} />
-      <BigText t={t} start={W('s2_05', 'tamamen') - 0.1} end={W('s2_05', 'hayır') - 0.05} y={380} lines={[[{ t: 'TARIM ' }, { t: 'BİTER Mİ?', c: '#ffd21f' }]]} />
-      <BigText t={t} start={W('s2_05', 'hayır')} end={l5.end + 0.6} y={380} lines={[[{ t: 'HAYIR!', c: '#ffd21f' }]]} base={190} />
-      <BigText t={t} start={W('s2_07', 'hangi')} end={l7.end} y={380} lines={[[{ t: 'HANGİ ' }, { t: 'BÖLGE?', c: '#ffd21f' }], [{ t: 'HANGİ ' }, { t: 'ÜRÜN?', c: '#ffd21f' }]]} base={130} />
-      <BigText t={t} start={W('s2_08', 'başka')} y={380} lines={[[{ t: 'BAŞKA ÜRÜN,' }], [{ t: 'BAŞKA ', c: '#fff' }, { t: 'COĞRAFYA', c: '#ffd21f' }]]} base={120} />
+        {n === 6 && (<g><Person x={280} y={1600} s={1.4} frame={frame} act="wave" hat="straw" shirt="#b5653a" /><Cat x={780 - Math.min(p, 4) * 40} y={1600} s={1.5} frame={frame} pose={p < 4 ? 'walk' : 'sit'} color="#a89068" flip /></g>)}
+        {n === 7 && (
+          <g opacity={frame % 8 < 5 ? 1 : 0.5}>
+            {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={Math.sin(frame * (i + 1)) * 80} y={(i * 331 + frame * 40) % 1920} width="1080" height={14 + i * 6} fill={i % 2 ? '#39f0ff' : '#ff3d9a'} opacity="0.6" />)}
+          </g>
+        )}
+        {n === 8 && (<g><path d={`M540 900 V1920`} stroke="#e0342c" strokeWidth="22" strokeDasharray="60 40" strokeDashoffset={-frame * 3} /><Cat x={850} y={1600} s={1.5} frame={frame} pose="sit" color="#a89068" flip /></g>)}
+        {n === 9 && (<g><Person x={300} y={1600} s={1.4} frame={frame} hat="straw" shirt="#b5653a" /><Cat x={780} y={1600} s={1.5} frame={frame} color="#a89068" flip /><text x="540" y="1100" textAnchor="middle" fontSize={260 * easeOut(p / 0.4)} fontWeight="900" fill="#e0342c" stroke={K} strokeWidth="10">✕</text></g>)}
+        {n === 10 && <Cat x={450 + p * 220} y={1560 - p * 30} s={Math.max(0.6, 1.8 - p * 0.35)} frame={frame} pose="walk" color="#a89068" />}
+        {n === 11 && <Person x={540 + Math.sin(frame / 12) * 240} y={1620} s={1.6} frame={frame} act="angry" hat="straw" shirt="#b5653a" flip={Math.cos(frame / 12) < 0} />}
+        {n === 12 && (<g><Person x={230} y={1640} s={1.4} frame={frame} act="sow" hat="straw" shirt="#b5653a" />{[520, 720, 920].map((x, i) => p > i * 0.6 && <Trap key={x} x={x} y={1640} s={1.1} />)}</g>)}
+        {n === 13 && (<g><Trap x={640} y={1640} s={2.4} snap={clamp((p - 1.4) / 0.12)} /><Mouse x={Math.min(520, -100 + p * 450) + Math.max(0, p - 1.4) * 600} y={1640} s={1.6} frame={frame} cheese={p > 1.4} /></g>)}
+        {n === 14 && seller}
+        {n === 15 && (<g>{seller}{[0, 1, 2].map((i) => <Person key={i} x={Math.max(660 + i * 170, 1300 + i * 300 - p * 260)} y={1580} s={1} frame={frame + i * 7} act={p < 3 ? 'walk' : 'idle'} flip shirt={['#3d7be0', '#e0524a', '#49a86a'][i]} />)}{Array.from({ length: 14 }, (_, i) => <circle key={i} cx={100 + ((i * 83) % 460)} cy={((i * 140 + frame * 14) % 750) + 550} r="26" fill="#ffd21f" stroke={K} strokeWidth="6" />)}</g>)}
+      </svg>
+      {n === 1 && <Chip txt="TARIM BAŞLIYOR" at={s + 0.4} t={t} x={540} y={380} size={56} />}
+      <BigText t={t} start={at(4)} end={at(5)} y={500} lines={[[{ t: 'FARELER!', c: '#ffd21f' }]]} base={220} />
+      <BigText t={t} start={at(7) + 0.3} end={at(8)} y={560} lines={[[{ t: 'SİMÜLASYON' }], [{ t: 'DEĞİŞTİ', c: '#ffd21f' }]]} />
+      {n === 12 && <Chip txt="İLK SONUÇ: GÜVENLİK" at={at(12) + 0.3} t={t} x={540} y={420} size={56} />}
+      <BigText t={t} start={at(13) + 0.5} end={at(14)} y={500} lines={[[{ t: 'FARE KAPANI' }], [{ t: 'SANAYİSİ', c: '#ffd21f' }]]} />
+      <BigText t={t} start={at(15) + 1} y={480} lines={[[{ t: 'İLK BÜYÜK' }], [{ t: 'GİRİŞİMCİ?', c: '#ffd21f' }]]} />
     </AbsoluteFill>
   );
 };
