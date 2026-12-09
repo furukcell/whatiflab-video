@@ -24,7 +24,7 @@ async def main():
     os.makedirs(outdir, exist_ok=True)
     for index, line in enumerate(lines, 1):
         base = line["base"]
-        text = line["text"].strip()
+        text = line.get("say", line["text"]).strip()
         mp3_path = os.path.join(outdir, base + ".mp3")
         wav_path = os.path.join(outdir, base + ".wav")
         print(f"[{index}/{len(lines)}] {base}: ses üretiliyor", flush=True)

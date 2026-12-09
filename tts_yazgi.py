@@ -12,6 +12,6 @@ out, voice = sys.argv[2], sys.argv[3]
 tts = YazgiTTS()
 for L in lines:
     t = time.time()
-    a = tts.say(L["text"], voice=voice, seed=L.get("seed", 7))
+    a = tts.say(L.get("say", L["text"]), voice=voice, seed=L.get("seed", 7))
     sf.write(os.path.join(out, L["base"] + ".wav"), a, RATE)
     print(f'{L["base"]}\t{len(a) / RATE:.2f}s\t({time.time() - t:.1f}s)', flush=True)

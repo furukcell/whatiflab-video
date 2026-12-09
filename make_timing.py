@@ -3,6 +3,8 @@
 import json, os, re, subprocess, sys
 CPS = 15.0            # tahmini belgesel hızı (karakter/sn) -- sadece WAV yokken
 GAP_LINE, GAP_SCENE, PAD_IN, TAIL, START = 0.35, 0.9, 1.0, 4.0, 3.2
+CARD_ROW, CARD_HOLD = 1.3, 1.8      # çıktı kartı: satır aralığı ve son satırdan sonra okuma süresi (src/timing.ts ile aynı CARD_ROW)
+CARDS = json.load(open('src/ciktilar.json'))
 lines = json.load(open('lines.json'))
 def dur(l):
     f = f"out/{l['base']}.wav"
@@ -17,7 +19,12 @@ for i, l in enumerate(lines):
         e = c + d * x / tot; words.append({'w': w, 'start': round(c, 3), 'end': round(e, 3)}); c = e
     out.append({'id': l['base'], 'scene': sc, 'text': l['text'], 'start': round(t, 3), 'end': round(t + d, 3), 'words': words})
     nxt = lines[i + 1]['base'].split('_')[0] if i + 1 < len(lines) else None
-    t += d + (GAP_SCENE if nxt != sc else GAP_LINE)
+    gap = GAP_SCENE if nxt != sc else GAP_LINE
+    if nxt != sc and sc in CARDS:     # kart açılır (son cümle biterken) -> satırlar yazılır -> okuma payı -> sonra sahne değişir
+        rows = len(CARDS[sc]) - 1
+        card_read_end = (t + d - 0.2) + 0.35 + rows * CARD_ROW + CARD_HOLD
+        gap = max(gap, card_read_end + 1.0 - (t + d))
+    t += d + gap
 total = out[-1]['end'] + TAIL
 ids = list(dict.fromkeys(l['scene'] for l in out)); bounds = []
 for k, s in enumerate(ids):

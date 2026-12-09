@@ -492,7 +492,8 @@
  {
   "base": "s8_15",
   "text": "WHAT IF LAB.",
-  "seed": 7
+  "seed": 7,
+  "say": "Vat İf Leb."
  },
  {
   "base": "s8_16",

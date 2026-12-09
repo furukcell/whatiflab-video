@@ -95,6 +95,24 @@ for t0 in np.arange(0, DUR, BEAT * 4):
 fade = np.clip(np.minimum(np.arange(N) / SR / 1.0, (DUR - np.arange(N) / SR) / 3.0), 0, 1).astype(np.float32)
 music *= fade
 music = reverb(music, 0.14, 1.0)
+import os
+if os.environ.get('MUSIC', 'v2') == 'v2':      # yeni sıcak lo-fi müzik (music2.py); eskisine dönmek için MUSIC=v1
+    from music2 import make_music
+    music = reverb(make_music(DUR, SC, LN, rng, calm), 0.14, 1.0)
+
+# Hazır müzik: repo köküne muzik.mp3 (veya .wav/.m4a/.ogg) koyarsan sentez yerine o kullanılır (video süresine göre döngüye alınır).
+import glob, subprocess
+_f = next(iter(sorted(glob.glob('muzik.*'))), None)
+if _f and os.environ.get('MUSIC') != 'v1':
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-stream_loop', '-1', '-i', _f, '-t', str(DUR), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'])
+    x = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).T.copy()
+    x = np.pad(x, ((0, 0), (0, max(0, N - x.shape[1]))))[:, :N]
+    rms = float(np.sqrt((x ** 2).mean())) + 1e-9
+    x *= 0.07 / rms                                   # sentez müziğin seviyesine yakın
+    t_ = np.arange(N) / SR
+    x *= np.clip(np.minimum(t_ / 1.5, (DUR - t_) / 3.5), 0, 1).astype(np.float32)   # giriş/çıkış fade
+    music = np.clip(x, -1, 1).astype(np.float32)
+    print('hazır müzik kullanıldı:', _f)
 def bleat(dur=0.7, base=430):                                            # keçi melemesi
     n = int(dur * SR); tt = np.arange(n) / SR; u = tt / dur
     f = base * (1 + 0.04 * np.sin(2 * np.pi * 28 * tt)) * (1 - 0.15 * u)
@@ -150,9 +168,11 @@ for dt in (0.7, 1.0): put(sfx, thump(0.15, 220, 90), wt('s7_14') + dt, g=0.7)
 put(sfx, click(), wt('s7_18') + 1.0, g=0.9); put(sfx, thump(0.2, 200, 80), wt('s7_18') + 1.05, g=0.8); put(sfx, ping(2800, 0.4), wt('s7_18') + 1.15, g=0.3)
 for k in range(10): put(sfx, ping(1500 + 180 * (k % 5), 0.12), wt('s7_20') + 0.5 + k * 0.12, pan=(-0.5 if k % 2 else 0.5), g=0.25)
 for k, f in enumerate([233, 220, 208, 196]): put(sfx, trombone(f, 0.55 if k < 3 else 1.3), wt('s7_22') + 2.0 + k * 0.5, g=0.35)
-# bölüm sonu çıktı kartları (terminal bip)
-for lid, dt in (('s2_08', 1.4), ('s3_10', 2.2), ('s4_11', 3.2), ('s5_10', 3.2), ('s6_13', 2.2), ('s7_22', 3.6)):
-    for k in range(4): put(sfx, ping(1320 + 90 * k, 0.08), wt(lid) + dt + 0.35 + k * 0.55, g=0.22)
+# bölüm sonu çıktı kartları (terminal bip) -- kart zamanı src/timing.ts cardAt() ile aynı: sahnenin son cümlesi biterken, satırlar CARD_ROW arayla
+CARD_ROW = 1.3; CARDS = json.load(open('src/ciktilar.json'))
+for sc, rows in CARDS.items():
+    last = [l for l in T['lines'] if l['scene'] == sc][-1]; at = last['end'] - 0.2
+    for k in range(len(rows) - 1): put(sfx, ping(1320 + 90 * k, 0.08), at + 0.35 + k * CARD_ROW, g=0.22)
 # kapanış
 for i, f in enumerate([1568, 2093]): put(sfx, ping(f, 1.4), LOGO + 0.05 + i * 0.12, g=0.35)
 whoosh(wt('s1_10'), 1.8, 250, 2800, 0.45)
