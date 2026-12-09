@@ -1,262 +1,567 @@
 [
  {
   "base": "s1_01",
-  "text": "Bir sabah uyandığını düşün. Kahvaltıya oturuyorsun.",
+  "text": "İki bin yirmi altı yılındayız.",
   "seed": 7
  },
  {
   "base": "s1_02",
-  "text": "Masada yumurta var, peynir var, zeytin var... Ama ekmek yok.",
+  "text": "Dünya nüfusu milyarlarca insan.",
   "seed": 7
  },
  {
   "base": "s1_03",
-  "text": "Simit yok. Makarna yok. Bulgur pilavı yok.",
+  "text": "Teknoloji gelişmiş. Şehirler büyümüş. İnsanlık uzaya çıkmış.",
   "seed": 7
  },
  {
   "base": "s1_04",
-  "text": "İstanbul'da bir martı, hayatında ilk kez simitsiz bir sabaha uyanmış. Muhtemelen şu an ciddi bir varoluş krizi yaşıyor.",
+  "text": "Ama bu dünyada çok önemli bir şey eksik.",
   "seed": 7
  },
  {
   "base": "s1_05",
-  "text": "Ama mesele yalnızca kahvaltı değil.",
+  "text": "Evinde kedi besleyen hiç kimse yok.",
   "seed": 7
  },
  {
   "base": "s1_06",
-  "text": "Çünkü buğday, insanlık tarihinin en önemli tarım ürünlerinden biriydi.",
+  "text": "Kedi maması sektörü yok. Kedi videoları yok. Kedi kafeleri yok.",
   "seed": 7
  },
  {
   "base": "s1_07",
-  "text": "Peki ya buğday hiç var olmasaydı?",
+  "text": "Ve en önemlisi…",
+  "seed": 7
+ },
+ {
+  "base": "s1_08",
+  "text": "Gece saat dört on yedide uykunuzun üzerine oturan bir canlı da yok.",
+  "seed": 7
+ },
+ {
+  "base": "s1_09",
+  "text": "Peki ya kediler hiçbir zaman evcilleştirilmeseydi?",
+  "seed": 7
+ },
+ {
+  "base": "s1_10",
+  "text": "İnsanlık tarihi nasıl değişirdi?",
+  "seed": 7
+ },
+ {
+  "base": "s1_11",
+  "text": "Bunu öğrenmek için simülasyonu başlatıyoruz.",
+  "seed": 7
+ },
+ {
+  "base": "s1_12",
+  "text": "Başlangıç noktası: Yaklaşık on bin yıl önce.",
   "seed": 7
  },
  {
   "base": "s2_01",
-  "text": "Yaklaşık on bin yıl önce, insanlık tarihinin büyük dönüm noktalarından biri yaşandı.",
+  "text": "İnsanlar tarıma yeni başlamıştı.",
   "seed": 7
  },
  {
   "base": "s2_02",
-  "text": "İnsanlar yalnızca avlanıp toplayarak yaşamak yerine bitkileri yetiştirmeye, hayvanları evcilleştirmeye ve kalıcı yerleşimler kurmaya başladı.",
+  "text": "Buğday ekiyor, arpa yetiştiriyor ve hasatlarını depoluyorlardı.",
   "seed": 7
  },
  {
   "base": "s2_03",
-  "text": "Bereketli Hilal olarak bilinen bölgede buğday ve arpa gibi tahılların evcilleştirilmesi bu dönüşümde önemli rol oynadı.",
+  "text": "Ancak depolarda davetsiz misafirler vardı.",
   "seed": 7
  },
  {
   "base": "s2_04",
-  "text": "Ama buğdayı denklemden çıkaralım.",
+  "text": "Fareler!",
   "seed": 7
  },
  {
   "base": "s2_05",
-  "text": "İnsanlar tarımı tamamen bırakır mıydı? Hayır.",
+  "text": "Ve farelerin peşinde de yabani kediler…",
   "seed": 7
  },
  {
   "base": "s2_06",
-  "text": "Mercimek, bezelye, nohut gibi baklagiller; pirinç, darı ve başka tahıllar; farklı coğrafyalarda yetişen kök bitkileri insanlığın beslenmesini sağlayabilirdi.",
+  "text": "Normal tarihte bu karşılaşma, insanlarla kediler arasında binlerce yıl sürecek bir yakınlaşmanın kapısını araladı.",
   "seed": 7
  },
  {
   "base": "s2_07",
-  "text": "Ancak tarımın hangi bölgelerde yoğunlaşacağı, hangi bitkilerin temel gıda olacağı ve yerleşik hayatın nasıl yayılacağı değişebilirdi.",
+  "text": "Ama simülasyonumuzda küçük bir değişiklik yapıyoruz.",
   "seed": 7
  },
  {
   "base": "s2_08",
-  "text": "Yani medeniyetin hikâyesi yine yazılırdı. Ama belki başka bir coğrafyada, başka bir ürünün etrafında.",
+  "text": "Yabani kediler insan yerleşimlerine yaklaşmıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s2_09",
+  "text": "İnsanlar da onları evcilleştirmiyor.",
+  "seed": 7
+ },
+ {
+  "base": "s2_10",
+  "text": "Kediler kendi hayatlarına devam ediyor.",
+  "seed": 7
+ },
+ {
+  "base": "s2_11",
+  "text": "İnsanlık ise fare sorunuyla baş başa kalıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s2_12",
+  "text": "İlk sonuç: Tahıl depoları için daha fazla güvenlik önlemi.",
+  "seed": 7
+ },
+ {
+  "base": "s2_13",
+  "text": "Tarihin ilk fare kapanı endüstrisinin temelleri atılıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s2_14",
+  "text": "Evet, yanlış duymadınız.",
+  "seed": 7
+ },
+ {
+  "base": "s2_15",
+  "text": "Belki de insanlık tarihinin ilk büyük girişimcisi, fare kapanı satan bir köylü olacaktı.",
   "seed": 7
  },
  {
   "base": "s3_01",
-  "text": "Bir düşün: Fazla ürün üretebiliyorsan, herkesin yiyecek bulmak için tarlada çalışması gerekmez.",
+  "text": "Şimdi binlerce yıl ileri sarıyoruz.",
   "seed": 7
  },
  {
   "base": "s3_02",
-  "text": "Birileri zanaatkâr olur. Birileri tüccar. Birileri asker, yönetici veya inşaatçı.",
+  "text": "Antik Mısır!",
   "seed": 7
  },
  {
   "base": "s3_03",
-  "text": "Ürün depolarsın, takas edersin, vergi toplarsın. Yerleşimler büyür.",
+  "text": "Normal tarihte kediler burada yalnızca hayvan değildi. Kültürün, inançların ve günlük yaşamın önemli bir parçası haline gelmişlerdi.",
   "seed": 7
  },
  {
   "base": "s3_04",
-  "text": "Buğdayın olmadığı bir dünyada da bu gelişmeler yaşanabilirdi. Fakat başka ürünler farklı depolama, yetiştirme ve taşıma koşulları gerektirecekti.",
+  "text": "Peki simülasyonumuzda?",
   "seed": 7
  },
  {
   "base": "s3_05",
-  "text": "Örneğin pirincin öne çıktığı bölgelerle darı veya mısırın öne çıktığı bölgelerin tarım düzeni aynı değil.",
+  "text": "Evcil kedi yok.",
   "seed": 7
  },
  {
   "base": "s3_06",
-  "text": "Belki de bildiğimiz bazı şehirler hiç kurulmayacak, bazılarıysa çok daha erken önem kazanacaktı.",
+  "text": "Kediler kutsal bir ev arkadaşı değil. İnsanlardan uzak yaşayan yabani avcılar.",
   "seed": 7
  },
  {
   "base": "s3_07",
-  "text": "Tarihî haritamız, bugün bildiğimizden oldukça farklı görünebilirdi.",
+  "text": "Kedi figürleri, heykeller ve kediler etrafında gelişen kültürel gelenekler bambaşka şekilleniyor.",
+  "seed": 7
+ },
+ {
+  "base": "s3_08",
+  "text": "Mısırlılar belki de başka hayvanlara sembolik anlamlar yükleyecekti.",
+  "seed": 7
+ },
+ {
+  "base": "s3_09",
+  "text": "Düşünsenize…",
+  "seed": 7
+ },
+ {
+  "base": "s3_10",
+  "text": "Bugün kedili Mısır resimleri yerine her yerde kutsal bir kaz figürü olabilirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s3_11",
+  "text": "Ve belki de bugün internette şöyle bir akım vardı:",
+  "seed": 7
+ },
+ {
+  "base": "s3_12",
+  "text": "Antik Mısır kedileri neden sevmiyordu?",
   "seed": 7
  },
  {
   "base": "s4_01",
-  "text": "Şimdi işin başka bir tarafına bakalım: Savaş.",
+  "text": "Simülasyon devam ediyor.",
   "seed": 7
  },
  {
   "base": "s4_02",
-  "text": "Bir ordu yalnızca askerlerden oluşmaz. On binlerce insanı beslemek, hayvanları doyurmak, yiyeceği depolamak ve cepheye taşımak gerekir.",
+  "text": "Orta Çağ'a geldik.",
   "seed": 7
  },
  {
   "base": "s4_03",
-  "text": "Tarih boyunca tahıllar, orduların beslenmesinde ve devletlerin vergi sistemlerinde önemli yer tuttu.",
+  "text": "Şehirler büyüyor. Limanlar gelişiyor. Ticaret artıyor.",
   "seed": 7
  },
  {
   "base": "s4_04",
-  "text": "Buğdayın olmadığı dünyada ordular başka ürünlere dayanırdı. Ama bu ürünlerin saklanması, taşınması ve yetiştirilmesi farklı lojistik düzenler gerektirebilirdi.",
+  "text": "Ama bir sorun var.",
   "seed": 7
  },
  {
   "base": "s4_05",
-  "text": "Belki bazı seferler daha zorlaşır, bazı ticaret yolları önem kazanırdı.",
+  "text": "Fareler!",
   "seed": 7
  },
  {
   "base": "s4_06",
-  "text": "Belki de bazı imparatorlukların yükselişi ve gerileyişi farklı bir hikâye yazardı.",
+  "text": "Kediler yok diye fareler dünyayı ele geçirmedi elbette.",
   "seed": 7
  },
  {
   "base": "s4_07",
-  "text": "Ama unutma: Bir imparatorluğu yalnızca bir tahıl kurmaz. Coğrafya, teknoloji, siyaset ve insan gücü de en az onun kadar önemlidir.",
+  "text": "Ancak insanların kullandığı doğal kemirgen kontrolünün önemli bir parçası eksik.",
+  "seed": 7
+ },
+ {
+  "base": "s4_08",
+  "text": "İnsanlar daha fazla kapan, daha iyi depolar ve farklı hayvanlardan yardım almak zorunda kalıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s4_09",
+  "text": "Köpekler, gelincikler ve diğer avcı hayvanlar bazı bölgelerde daha önemli hale geliyor.",
+  "seed": 7
+ },
+ {
+  "base": "s4_10",
+  "text": "Fare kapanı ustaları zenginleşiyor.",
+  "seed": 7
+ },
+ {
+  "base": "s4_11",
+  "text": "Hatta belki de tarihin en büyük ticaret imparatorluklarından biri, fare kapanı üreticilerinden çıkıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s4_12",
+  "text": "Bir düşünün…",
+  "seed": 7
+ },
+ {
+  "base": "s4_13",
+  "text": "Bugün teknoloji milyarderleri var.",
+  "seed": 7
+ },
+ {
+  "base": "s4_14",
+  "text": "Bu evrende ise dünyanın en zengin insanı, fare kapanı satıyor.",
   "seed": 7
  },
  {
   "base": "s5_01",
-  "text": "Buğdayın olmadığı bir dünyada sofralar kadar ekonomi de değişirdi.",
+  "text": "Şimdi Osmanlı dönemine geçiyoruz.",
   "seed": 7
  },
  {
   "base": "s5_02",
-  "text": "Bugün buğday; tarım, gıda sanayisi, hayvancılık, uluslararası ticaret ve lojistik zincirlerinin önemli bir parçası.",
+  "text": "İstanbul!",
   "seed": 7
  },
  {
   "base": "s5_03",
-  "text": "Buğday ortadan kalksaydı bu sektörlerin bir bölümü başka ürünlere yönelirdi.",
+  "text": "Normal dünyada kediler, şehrin sokaklarında ve insanların günlük hayatında önemli bir yer edinmişti.",
   "seed": 7
  },
  {
   "base": "s5_04",
-  "text": "Un fabrikaları başka hammaddeler işlerdi. Ekmek üreticileri farklı tarifler geliştirirdi. Hayvan yemi üretiminde başka tahıllar ve bitkiler daha fazla önem kazanabilirdi.",
+  "text": "Ama bizim simülasyonumuzda durum farklı.",
   "seed": 7
  },
  {
   "base": "s5_05",
-  "text": "Belki mısır, pirinç, patates veya başka ürünlerin küresel ticaretteki ağırlığı artardı.",
+  "text": "Kediler hâlâ var.",
   "seed": 7
  },
  {
   "base": "s5_06",
-  "text": "Yani buğdayın yokluğu, yalnızca bir gıdanın eksilmesi değil; ekonomik dengelerin yeniden şekillenmesi anlamına gelebilirdi.",
+  "text": "Fakat evcil değiller.",
+  "seed": 7
+ },
+ {
+  "base": "s5_07",
+  "text": "İnsanlardan kaçıyorlar. Çatılarda dolaşıyorlar. Limanlarda avlanıyorlar.",
+  "seed": 7
+ },
+ {
+  "base": "s5_08",
+  "text": "İstanbul'un sokaklarında insanlarla dostluk kuran kediler yerine, uzaktan izleyen yabani kediler var.",
+  "seed": 7
+ },
+ {
+  "base": "s5_09",
+  "text": "İnsanlar onlara yemek vermeye çalışıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s5_10",
+  "text": "Kediler ise insanlara bakıp şöyle düşünüyor:",
+  "seed": 7
+ },
+ {
+  "base": "s5_11",
+  "text": "Bu iki ayaklılar yine ne istiyor?",
+  "seed": 7
+ },
+ {
+  "base": "s5_12",
+  "text": "Belki de İstanbul'un en büyük turistik aktivitesi, bir yabani kediyi yakından görebilmek olacaktı.",
   "seed": 7
  },
  {
   "base": "s6_01",
-  "text": "Şimdi kendi mutfağımıza dönelim.",
+  "text": "Sanayi Devrimi başladı.",
   "seed": 7
  },
  {
   "base": "s6_02",
-  "text": "Ekmek yerine ne yiyecektik? Makarna olmayacak mıydı? Bulgur pilavı olmayacak mıydı?",
+  "text": "Fabrikalar kuruldu. Limanlar büyüdü. Depolar doldu.",
   "seed": 7
  },
  {
   "base": "s6_03",
-  "text": "Bugün bildiğimiz buğday temelli yemeklerin çoğu ya hiç ortaya çıkmayacak ya da başka malzemelerle bambaşka tariflere dönüşecekti.",
+  "text": "İnsanlık teknoloji geliştirmeye devam etti.",
   "seed": 7
  },
  {
   "base": "s6_04",
-  "text": "Mısır, pirinç, patates ve baklagiller farklı toplumların temel gıdaları hâline gelebilirdi.",
+  "text": "Ama kemirgenlerle mücadele hâlâ önemli bir sorun.",
   "seed": 7
  },
  {
   "base": "s6_05",
-  "text": "Beslenme açısından da tek bir sonuçtan söz edemeyiz. Çünkü sağlık, yalnızca buğday tüketip tüketmemeye değil; toplam beslenme düzenine, gıdaların çeşitliliğine ve yaşam koşullarına bağlı.",
+  "text": "Bu nedenle haşere kontrolü, depolama teknolojileri ve alternatif avcı hayvanların kullanımı daha da gelişmiş olabilir.",
   "seed": 7
  },
  {
   "base": "s6_06",
-  "text": "Kısacası dünya mutfağı bugün bildiğimizden çok farklı olurdu.",
+  "text": "Ve sonunda iki bin yirmi altı yılına ulaşıyoruz.",
   "seed": 7
  },
  {
   "base": "s6_07",
-  "text": "Ve evet... Kahvaltıda ekmek banacak bir şey bulmak için biraz daha yaratıcı olmamız gerekebilirdi.",
+  "text": "Şimdi simülasyonun en ilginç bölümüne geldik.",
+  "seed": 7
+ },
+ {
+  "base": "s6_08",
+  "text": "Evcil kedi olmadığı için kedi maması pazarı hiç oluşmadı.",
+  "seed": 7
+ },
+ {
+  "base": "s6_09",
+  "text": "Kedi oyuncakları yok.",
+  "seed": 7
+ },
+ {
+  "base": "s6_10",
+  "text": "Kedi otelleri yok.",
+  "seed": 7
+ },
+ {
+  "base": "s6_11",
+  "text": "Kedi kuaförleri yok.",
+  "seed": 7
+ },
+ {
+  "base": "s6_12",
+  "text": "Veterinerlerin kedi hastaları yok.",
+  "seed": 7
+ },
+ {
+  "base": "s6_13",
+  "text": "Ama boşluğu başka sektörler doldurmuş olabilir.",
+  "seed": 7
+ },
+ {
+  "base": "s6_14",
+  "text": "Belki köpekler çok daha fazla evde yaşıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s6_15",
+  "text": "Belki gelincik sahiplenmek dünyanın en popüler hobisi.",
+  "seed": 7
+ },
+ {
+  "base": "s6_16",
+  "text": "Ve internet?",
+  "seed": 7
+ },
+ {
+  "base": "s6_17",
+  "text": "İşte asıl felaket burada.",
   "seed": 7
  },
  {
   "base": "s7_01",
-  "text": "Bugün yaşadığımız dünyaya geri dönelim.",
+  "text": "İki bin yirmi altı yılında sosyal medya platformlarını inceliyoruz.",
   "seed": 7
  },
  {
   "base": "s7_02",
-  "text": "Süpermarket rafları farklı olurdu. Gıda şirketlerinin ürünleri değişirdi. Tarım teknolojileri başka bitkilere odaklanırdı.",
+  "text": "Kedi videoları yok.",
   "seed": 7
  },
  {
   "base": "s7_03",
-  "text": "Bazı bölgeler, tarih boyunca başka ürünler sayesinde zenginleşebilirdi. Bazı ülkelerin tarımsal ihracatı bugünkünden çok farklı olurdu.",
+  "text": "Kutuya giren kedi yok.",
   "seed": 7
  },
  {
   "base": "s7_04",
-  "text": "Belki bugün dünyanın en büyük tarım güçleri olarak bildiğimiz ülkelerin listesi bile değişirdi.",
+  "text": "Masadan eşya atan kedi yok.",
   "seed": 7
  },
  {
   "base": "s7_05",
-  "text": "Ama bir şey değişmezdi: İnsanlar yine üretmenin, ticaret yapmanın, daha iyi yaşamanın ve kaynaklarını korumanın yollarını arardı.",
+  "text": "Bilgisayarın klavyesine yatan kedi yok.",
+  "seed": 7
+ },
+ {
+  "base": "s7_06",
+  "text": "Milyonlarca insanın telefonunda tek bir kedi fotoğrafı bile bulunmuyor.",
+  "seed": 7
+ },
+ {
+  "base": "s7_07",
+  "text": "İnternetin en büyük eğlence kaynaklarından biri hiç doğmamış.",
+  "seed": 7
+ },
+ {
+  "base": "s7_08",
+  "text": "Bu boşluğu köpekler, kuşlar ve diğer hayvanlar dolduruyor.",
+  "seed": 7
+ },
+ {
+  "base": "s7_09",
+  "text": "Ama yine de bir şey eksik.",
+  "seed": 7
+ },
+ {
+  "base": "s7_10",
+  "text": "İnsanlık binlerce yıldır bir canlıya bakıp aynı soruyu sormuyor:",
+  "seed": 7
+ },
+ {
+  "base": "s7_11",
+  "text": "Bu hayvan neden bana böyle bakıyor?",
   "seed": 7
  },
  {
   "base": "s8_01",
-  "text": "Buğday hiç var olmasaydı insanlık yok olmazdı.",
+  "text": "Simülasyon tamamlandı.",
   "seed": 7
  },
  {
   "base": "s8_02",
-  "text": "Tarım yine gelişirdi. Şehirler yine kurulurdu. İmparatorluklar yine yükselir, savaşlar yine yaşanırdı.",
+  "text": "Sonuçlara göre…",
   "seed": 7
  },
  {
   "base": "s8_03",
-  "text": "Ama belki bugün bildiğimiz dünya, bambaşka bir hikâyenin sonucu olurdu.",
+  "text": "Kedilerin evcilleştirilmediği bir dünyada insanlık yine tarım yaptı.",
   "seed": 7
  },
  {
   "base": "s8_04",
-  "text": "Çünkü bazen medeniyetin kaderini değiştiren şey, koca bir savaş değil... Bir avuç tohumdur.",
+  "text": "Yine şehirler kurdu.",
   "seed": 7
  },
  {
   "base": "s8_05",
-  "text": "Peki sırada hangi ihtimali inceleyelim?",
+  "text": "Yine imparatorluklar kurdu.",
+  "seed": 7
+ },
+ {
+  "base": "s8_06",
+  "text": "Yine teknoloji geliştirdi.",
+  "seed": 7
+ },
+ {
+  "base": "s8_07",
+  "text": "Farelerle mücadele için farklı çözümler üretti.",
+  "seed": 7
+ },
+ {
+  "base": "s8_08",
+  "text": "Bazı hayvanların insanlarla ilişkisi değişti.",
+  "seed": 7
+ },
+ {
+  "base": "s8_09",
+  "text": "Kültür, ekonomi ve günlük yaşam bambaşka şekillendi.",
+  "seed": 7
+ },
+ {
+  "base": "s8_10",
+  "text": "Ancak bütün bu değişimlerin arasında çok önemli bir şey kayboldu.",
+  "seed": 7
+ },
+ {
+  "base": "s8_11",
+  "text": "İnsanlık, tarih boyunca milyonlarca kez aynı şeyi söyleme fırsatını hiç bulamadı:",
+  "seed": 7
+ },
+ {
+  "base": "s8_12",
+  "text": "Benim kedim çok tatlı ama biraz deli.",
+  "seed": 7
+ },
+ {
+  "base": "s8_13",
+  "text": "Ve belki de en önemlisi…",
+  "seed": 7
+ },
+ {
+  "base": "s8_14",
+  "text": "Sabah saat dört on yedide yüzünüze oturup sizi uyandıran kimse olmadı.",
+  "seed": 7
+ },
+ {
+  "base": "s8_15",
+  "text": "İnsanlık sonunda huzurlu bir uykuya kavuştu.",
+  "seed": 7
+ },
+ {
+  "base": "s8_16",
+  "text": "Ama bunun bedeli biraz ağırdı.",
+  "seed": 7
+ },
+ {
+  "base": "s8_17",
+  "text": "Çünkü internette artık kedi videosu yoktu.",
+  "seed": 7
+ },
+ {
+  "base": "s8_18",
+  "text": "What If Lab.",
+  "seed": 7
+ },
+ {
+  "base": "s8_19",
+  "text": "Bir küçük değişiklik… Bambaşka bir dünya.",
+  "seed": 7
+ },
+ {
+  "base": "s8_20",
+  "text": "Peki sıradaki simülasyonda neyi değiştirelim?",
   "seed": 7
  }
 ]
