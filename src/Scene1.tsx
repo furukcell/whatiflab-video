@@ -2,98 +2,92 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { L } from './timing';
 import { Globe } from './Globe';
-import { Bedroom, Village, Phone, GROUND } from './sets';
-import { Cat, Person } from './chars';
+import { Bedroom, CityDay, Office, GROUND } from './sets';
+import { Cup, Person, Zzz } from './chars';
 import { BigText, Chip, clamp, ease, easeOut } from './ui';
 
 const K = '#0a0a0a';
 const Stage: React.FC<{ children: React.ReactNode; zoom?: number }> = ({ children, zoom = 1 }) => (
   <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, transform: `scale(${zoom})`, transformOrigin: '50% 62%' }}>{children}</svg>
 );
-const City = ({ frame, night }: { frame: number; night?: boolean }) => (
-  <g>
-    <rect width="1080" height="1920" fill={night ? '#141a3a' : '#7cc4ee'} />
-    {[0, 1, 2, 3, 4, 5].map((i) => { const h = 450 + ((i * 337) % 500); return (
-      <g key={i}>
-        <rect x={i * 182} y={GROUND - h} width="170" height={h} fill={['#46557a', '#5d6f96', '#394566'][i % 3]} stroke={K} strokeWidth="7" />
-        {Array.from({ length: 12 }, (_, j) => <rect key={j} x={i * 182 + 28 + (j % 2) * 70} y={GROUND - h + 35 + Math.floor(j / 2) * 68} width="42" height="38" fill={(i + j + Math.floor(frame / 20)) % 4 ? '#ffd86b' : '#27304c'} />)}
-      </g>); })}
-    <rect y={GROUND} width="1080" height="470" fill="#33363f" />
-  </g>
-);
+const SHIRTS = ['#e0524a', '#3d7be0', '#49a86a', '#e8a93a', '#8a5a8f'];
 
 export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
   const at = (n: number) => L(`s1_${String(n).padStart(2, '0')}`).start - 0.1;
   let n = 0;
-  for (let i = 1; i <= 12; i++) if (t >= at(i)) n = i;
-  const from = n ? at(n) : s;
-  const p = t - from;
+  for (let i = 1; i <= 10; i++) if (t >= at(i)) n = i;
+  n = Math.max(n, 1);
+  const p = Math.max(0, t - (n === 1 ? s : at(n)));
   const zoom = 1 + Math.min(p * 0.025, 0.12);
-  const walkers = (night?: boolean) => (
-    <Stage zoom={zoom}>
-      <City frame={frame} night={night} />
-      {[0, 1, 2, 3].map((i) => <Person key={i} x={((i * 330 + frame * (3 + i)) % 1350) - 130} y={GROUND + 40 + (i % 2) * 60} s={0.8} frame={frame + i * 9} act="walk" shirt={['#e0524a', '#3d7be0', '#49a86a', '#e8a93a'][i]} />)}
-    </Stage>
-  );
+  const sleepy = (k: number) => [0, 1, 2, 3].map((i) => (
+    <g key={i}>
+      <Person x={((i * 330 + frame * 1.6) % 1350) - 130} y={GROUND + 40 + (i % 2) * 70} s={0.85} frame={Math.floor(frame / 2) + i * 9} act="walk" shirt={SHIRTS[(i + k) % 5]} />
+      <Zzz x={((i * 330 + frame * 1.6) % 1350) - 100} y={GROUND - 330 + (i % 2) * 70} frame={frame + i * 17} s={0.7} />
+    </g>
+  ));
   const crossed = (label: string, i: number) => {
-    const a = easeOut((p - i * 0.9) / 0.35);
+    const a = easeOut((p - i * 0.8) / 0.35);
     if (a <= 0) return null;
     return (
-      <g key={label} transform={`translate(540 ${480 + i * 330}) scale(${a})`}>
-        <rect x="-400" y="-120" width="800" height="240" rx="40" fill="#fff" stroke={K} strokeWidth="10" />
+      <g key={label} transform={`translate(540 ${540 + i * 330}) scale(${a})`}>
+        <rect x="-410" y="-120" width="820" height="240" rx="40" fill="#fff" stroke={K} strokeWidth="10" />
         <text textAnchor="middle" y="28" fontSize="76" fontWeight="900" fill={K}>{label}</text>
-        <path d="M-350 90 L350 -90" stroke="#e0342c" strokeWidth="34" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - clamp((p - i * 0.9 - 0.35) / 0.3)} />
+        <path d="M-360 90 L360 -90" stroke="#e0342c" strokeWidth="34" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - clamp((p - i * 0.8 - 0.35) / 0.3)} />
       </g>
     );
   };
+  const globe = (lon: number, lat: number, sc: number, extra: object = {}) => <Globe lon={lon} lat={lat} scale={sc} cy={880} frame={frame} {...extra} />;
+  const office = (asleep: boolean) => (
+    <Stage zoom={zoom}>
+      <Office frame={frame} />
+      {[190, 730].map((x, i) => (
+        <g key={x}>
+          <Person x={x + 170} y={1470} s={1.05} frame={frame + i * 20} act={asleep ? 'sleep' : 'idle'} shirt={SHIRTS[i + 1]} />
+          {asleep && <Zzz x={x + 210} y={1140} frame={frame + i * 25} />}
+        </g>
+      ))}
+    </Stage>
+  );
 
   return (
     <AbsoluteFill style={{ background: '#05070f' }}>
-      {n <= 2 && <Globe lon={-30 + (t - s) * 7} lat={22} scale={330 + (t - s) * 30} cy={880} frame={frame} />}
-      {n === 3 && (p < 2 ? walkers() : (
+      {n === 1 && <Stage zoom={zoom}><Bedroom frame={frame} time="08.45" day /><Zzz x={440} y={1140} frame={frame} s={1.2} /></Stage>}
+      {n === 2 && <Stage zoom={zoom}><CityDay frame={frame} />{sleepy(0)}</Stage>}
+      {n === 3 && (
+        <Stage zoom={zoom}>
+          <CityDay frame={frame} />
+          <Person x={420} y={1700} s={1.9} frame={frame} act="idle" shirt="#3d7be0" />
+          <g opacity={0.4 + 0.25 * Math.sin(frame / 5)}><Cup x={760} y={1500} s={1.1} frame={frame} steam={false} /><path d="M640 1380 L880 1560 M880 1380 L640 1560" stroke="#e0342c" strokeWidth="26" strokeLinecap="round" /></g>
+        </Stage>
+      )}
+      {n === 4 && <Stage><rect width="1080" height="1920" fill="#2b1d52" />{['KAHVE', 'KAHVEHANE', 'KAHVE KOKUSU'].map(crossed)}</Stage>}
+      {n === 5 && office(false)}
+      {n === 6 && office(true)}
+      {n === 7 && (
         <Stage>
-          <City frame={frame} night />
-          <g transform={`translate(540 ${1250 - ease((p - 2) / 2.5) * 1150})`}>
-            <path d={`M-40 150 L0 ${260 + Math.sin(frame) * 40} L40 150 Z`} fill="#ff9a2e" />
-            <path d="M-60 150 V-60 Q0 -220 60 -60 V150 Z" fill="#fff" stroke={K} strokeWidth="9" />
-            <circle cy="-40" r="28" fill="#5cc8f0" stroke={K} strokeWidth="8" />
-          </g>
-        </Stage>
-      ))}
-      {n === 4 && (
-        <Stage zoom={zoom}>
-          <City frame={frame} night />
-          <g transform="translate(540 1250)" opacity={0.5 + 0.4 * Math.sin(frame / 5)}>
-            <path d="M-170 180 C-200 -60 -90 -120 -90 -170 L-120 -360 L-30 -280 H50 L140 -360 L110 -170 C110 -120 210 -60 180 180 Z" fill="none" stroke="#fff" strokeWidth="14" strokeDasharray="34 26" />
-            <text y="40" textAnchor="middle" fontSize="220" fontWeight="900" fill="#ffd21f">?</text>
-          </g>
+          <rect width="1080" height="1920" fill="#14102c" />
+          <g transform={`translate(540 1150) scale(${1.4 + Math.sin(frame / 12) * 0.04})`} opacity="0.55"><Cup x={0} y={0} frame={frame} steam={false} /></g>
+          <text x="540" y={900 + Math.sin(frame / 9) * 22} textAnchor="middle" fontSize="560" fontWeight="900" fill="#ffd21f" stroke={K} strokeWidth="16">?</text>
         </Stage>
       )}
-      {n === 5 && walkers()}
-      {n === 6 && <Stage><rect width="1080" height="1920" fill="#2b1d52" />{['KEDİ MAMASI', 'KEDİ VİDEOSU', 'KEDİ KAFE'].map(crossed)}</Stage>}
-      {n === 7 && <Stage zoom={1 + p * 0.25}><Bedroom frame={frame} time="04.16" /></Stage>}
-      {n === 8 && (
-        <Stage zoom={zoom}>
-          <Bedroom frame={frame} />
-          <g opacity={0.35 + 0.2 * Math.sin(frame / 4)}><Cat x={600} y={1215} s={1.1} frame={frame} pose="loaf" color="#cfe6ff" /></g>
-        </Stage>
+      {n === 8 && globe(-20 + p * 6, 20, 520 - ease(p / 2) * 140)}
+      {n === 9 && (
+        <>
+          {globe(-10 + p * 40, 20, 380)}
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+            {[0, 1, 2].map((i) => { const k = ((p * 0.9 + i / 3) % 1); return <circle key={i} cx="540" cy="880" r={200 + k * 520} fill="none" stroke="#39f0a0" strokeWidth="8" opacity={1 - k} />; })}
+          </svg>
+        </>
       )}
-      {(n === 9 || n === 11) && (
-        <Stage zoom={zoom}>
-          <Village frame={frame} />
-          <Cat x={-150 + p * 190} y={1650} s={1.7} frame={frame} pose="walk" />
-        </Stage>
-      )}
-      {n === 10 && (p < 1 ? <Stage><Phone frame={frame} /></Stage> : walkers(true))}
-      {n === 12 && <Globe lon={36 + p * 3} lat={34} scale={500 + ease(p / 3) * 500} cy={880} frame={frame} hilal={ease((p - 0.5) / 1.2)} />}
+      {n === 10 && globe(25 + ease(p / 2.5) * 12, 8, 380 + ease(p / 3) * 700, { pin: { lon: 38.7, lat: 9.0 } })}
 
-      <BigText t={t} start={s + 0.3} end={at(2)} y={380} lines={[[{ t: '2026', c: '#ffd21f' }]]} base={260} />
-      {n === 2 && <Chip txt="NÜFUS: MİLYARLARCA" at={at(2)} t={t} x={540} y={380} size={54} />}
-      <BigText t={t} start={at(5) + 0.4} end={at(6)} y={420} lines={[[{ t: 'KEDİ BESLEYEN' }], [{ t: 'YOK!', c: '#ffd21f' }]]} />
-      <BigText t={t} start={at(8) + 1} end={at(9)} y={520} lines={[[{ t: '04.17', c: '#ff4438' }]]} base={250} />
-      <BigText t={t} start={at(9) + 0.2} end={at(10)} y={560} lines={[[{ t: 'YA KEDİLER' }], [{ t: 'HİÇ EVCİL-' }], [{ t: 'LEŞTİRİLMESEYDİ?', c: '#ffd21f' }]]} />
-      {n === 11 && <Chip txt="▶ SİMÜLASYON 002" at={at(11) + 0.3} t={t} x={540} y={420} size={62} />}
-      <BigText t={t} start={at(12) + 0.3} y={380} lines={[[{ t: '10.000 YIL' }], [{ t: 'ÖNCE', c: '#ffd21f' }]]} />
+      <BigText t={t} start={s + 0.3} end={at(2)} y={400} lines={[[{ t: 'PAZARTESİ', c: '#ffd21f' }], [{ t: '08.45', c: '#ff4438' }]]} base={190} />
+      {n === 2 && <Chip txt="NÜFUS: MİLYARLARCA" at={at(2) + 0.2} t={t} x={540} y={300} size={54} />}
+      <BigText t={t} start={at(3) + 0.4} end={at(4)} y={420} lines={[[{ t: 'ELDE FİNCAN' }], [{ t: 'YOK!', c: '#ffd21f' }]]} />
+      <BigText t={t} start={at(6) + 0.3} end={at(7)} y={360} lines={[[{ t: 'KİMSE UYANIK' }], [{ t: 'DEĞİL', c: '#ffd21f' }]]} />
+      <BigText t={t} start={at(7) + 0.2} end={at(8)} y={1420} lines={[[{ t: 'YA KAHVE HİÇ' }], [{ t: 'KEŞFEDİLMESEYDİ?', c: '#ffd21f' }]]} />
+      {n === 9 && <Chip txt="▶ SİMÜLASYON 003" at={at(9) + 0.3} t={t} x={540} y={420} size={62} />}
+      <BigText t={t} start={at(10) + 0.3} y={400} lines={[[{ t: 'ETİYOPYA' }], [{ t: '~1200 YIL ÖNCE', c: '#ffd21f' }]]} base={130} />
     </AbsoluteFill>
   );
 };
