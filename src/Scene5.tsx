@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { L } from './timing';
+import { L, cardAt } from './timing';
 import { LondonHall } from './sets';
 import { Cup, Person, Zzz } from './chars';
 import { BigText, Chip, OutputCard, clamp, easeOut } from './ui';
@@ -70,7 +70,7 @@ export const Scene5: React.FC<{ t: number; frame: number; s: number; e: number }
         {n === 6 && (<g>{crowd('idle')}<Clock x={540} y={820} k={p * 1.4} /></g>)}
         {n === 7 && (
           <g>{crowd('idle')}
-            {[0, 1, 2].map((i) => p > i * 0.9 + 0.2 && <text key={i} x={XS[i] + 40} y={1190 - i * 8} textAnchor="middle" fontSize={92 + (p - i * 0.9) * 10} fontWeight="900" fill="#fff" stroke={K} strokeWidth="6">AAAH</text>)}
+            {[0, 1, 2].map((i) => p > i * 0.9 + 0.2 && <text key={i} x={[230, 540, 850][i]} y={[1030, 900, 1030][i]} textAnchor="middle" fontSize={78 + Math.min(10, (p - i * 0.9) * 4)} fontWeight="900" fill="#fff" stroke={K} strokeWidth="6" style={{ paintOrder: 'stroke fill' }}>AAAH</text>)}
           </g>
         )}
         {n === 8 && (<g>{crowd('idle')}<Bulb x={540} y={880} s={1.5} on={clamp(0.2 + Math.sin(frame / 14) * 0.2)} /></g>)}
@@ -89,7 +89,7 @@ export const Scene5: React.FC<{ t: number; frame: number; s: number; e: number }
       <BigText t={t} start={at(5) + 0.2} end={at(6)} y={420} lines={[[{ t: 'FİKİRLER ' }, { t: 'GEÇ', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(8)} end={at(9)} y={420} lines={[[{ t: 'AYDINLANMA' }], [{ t: 'GELİYOR…', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(9) + 0.3} end={at(10)} y={420} lines={[[{ t: 'AMA ' }, { t: 'MAHMUR', c: '#ffd21f' }]]} />
-      <OutputCard t={t} at={at(10) + 3.2} rows={(CARDS as any).s5} />
+      <OutputCard t={t} at={cardAt('s5')} rows={(CARDS as any).s5} />
     </AbsoluteFill>
   );
 };

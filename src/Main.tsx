@@ -16,7 +16,7 @@ const REG: Record<string, React.FC<any>> = { s1: Scene1, s2: Scene2, s3: Scene3,
 export const Main: React.FC = () => {
   const frame = useCurrentFrame(); const t = frame / FPS;
   return (
-    <AbsoluteFill style={{ background: '#000' }}>
+    <AbsoluteFill style={{ background: '#000', fontFamily: FONT }}>
       {SCENES.map((sc: any, k: number) => {
         if (t < sc.start - 0.15 || t > sc.end + 0.15) return null;
         const inn = k > 0 ? slide(t, sc.start, 'in', 'x') : null, out = k < SCENES.length - 1 ? slide(t, sc.end, 'out', 'x') : null;

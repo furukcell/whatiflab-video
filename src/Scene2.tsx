@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { L } from './timing';
+import { L, cardAt } from './timing';
 import { Highlands, GROUND } from './sets';
 import { Goat, Person, Zzz } from './chars';
 import { BigText, Chip, OutputCard, clamp, easeOut } from './ui';
@@ -67,7 +67,7 @@ export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }
       <BigText t={t} start={at(4) + 0.3} end={at(5)} y={560} lines={[[{ t: 'SİMÜLASYON' }], [{ t: 'DEĞİŞTİ', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(5) + 0.4} end={at(6)} y={420} lines={[[{ t: 'KEÇİLER ' }, { t: 'UZAKTA', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(7) + 0.5} end={at(8)} y={420} lines={[[{ t: 'ÇOBAN ' }, { t: 'UYUYOR', c: '#ffd21f' }]]} />
-      <OutputCard t={t} at={at(8) + 1.4} rows={(CARDS as any).s2} />
+      <OutputCard t={t} at={cardAt('s2')} rows={(CARDS as any).s2} />
     </AbsoluteFill>
   );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { L } from './timing';
+import { L, cardAt } from './timing';
 import { Tekke, GROUND } from './sets';
 import { Cup, Person, Zzz } from './chars';
 import { BigText, Chip, OutputCard, clamp, ease, easeOut } from './ui';
@@ -61,10 +61,10 @@ export const Scene3: React.FC<{ t: number; frame: number; s: number; e: number }
           <g>
             <rect width="1080" height="1920" fill="#ff9a4a" opacity="0.28" />
             <Person x={420} y={1740} s={1.7} frame={frame} act="idle" hat="turban" shirt="#b5653a" />
-            <g transform={`translate(760 1130) scale(${easeOut(p / 0.35)})`}>
-              <ellipse rx="300" ry="150" fill="#fff" stroke={K} strokeWidth="10" strokeDasharray="26 14" />
-              <text textAnchor="middle" fontSize="54" fontWeight="900" fill={K}><tspan x="0" y="-12">sadece bir</tspan><tspan x="0" y="52">fincan daha…</tspan></text>
-              {p > 1.2 && <path d="M-280 -120 L280 120" stroke="#e0342c" strokeWidth="26" strokeLinecap="round" />}
+            <g transform={`translate(735 1130) scale(${easeOut(p / 0.35)})`}>
+              <ellipse rx="270" ry="150" fill="#fff" stroke={K} strokeWidth="10" strokeDasharray="26 14" />
+              <text textAnchor="middle" fontSize="50" fontWeight="900" fill={K}><tspan x="0" y="-12">sadece bir</tspan><tspan x="0" y="52">fincan daha…</tspan></text>
+              {p > 1.2 && <path d="M-250 -120 L250 120" stroke="#e0342c" strokeWidth="26" strokeLinecap="round" />}
             </g>
           </g>
         )}
@@ -75,7 +75,7 @@ export const Scene3: React.FC<{ t: number; frame: number; s: number; e: number }
       <BigText t={t} start={at(7) + 0.2} end={at(8)} y={420} lines={[[{ t: 'GECE SOHBETİ' }], [{ t: 'BİTTİ', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(8) + 0.6} end={at(9)} y={520} lines={[[{ t: '8 SAAT', c: '#ffd21f' }], [{ t: 'UYKU' }]]} />
       <BigText t={t} start={at(9) + 0.2} end={at(10)} y={560} lines={[[{ t: 'AMA BİR ' }, { t: 'BEDELİ VAR', c: '#ff4438' }]]} />
-      <OutputCard t={t} at={at(10) + 2.2} rows={(CARDS as any).s3} />
+      <OutputCard t={t} at={cardAt('s3')} rows={(CARDS as any).s3} />
     </AbsoluteFill>
   );
 };

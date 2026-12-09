@@ -1,6 +1,6 @@
 import React from 'react';
 import { spring, useVideoConfig } from 'remotion';
-import { FPS, LINES } from './timing';
+import { FPS, LINES, CARD_ROW } from './timing';
 
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const ease = (x: number) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -49,13 +49,15 @@ export const Subtitles: React.FC<{ t: number }> = ({ t }) => {
   const c = chunks.find((x) => t >= x.start && t < x.end);
   if (!c) return null;
   return (
-    <div style={{ position: 'absolute', left: 60, width: 960, top: 1450, minHeight: 170, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'flex-start', columnGap: 30, rowGap: 4 }}>
+    <div style={{ position: 'absolute', left: 0, width: 1080, top: 1440, display: 'flex', justifyContent: 'center' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'flex-start', columnGap: 30, rowGap: 4, maxWidth: 980, padding: '14px 34px 18px', borderRadius: 44, background: 'rgba(8,8,12,0.62)' }}>
       {c.words.map((w, i) => {
         const active = t >= w.start && t < w.end;
         const key = KEY.has(cl(w.w));
         const pop = active ? 1 + 0.1 * Math.sin(clamp((t - w.start) / 0.18) * Math.PI) : 1;
         return <span key={i} style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: 1.12, color: active || key ? '#ffd21f' : '#fff', transform: `scale(${pop})`, display: 'inline-block', paintOrder: 'stroke fill', WebkitTextStroke: '11px #0a0a0a', textShadow: '0 6px 18px rgba(0,0,0,0.6)' }}>{w.w}</span>;
       })}
+    </div>
     </div>
   );
 };
@@ -86,8 +88,10 @@ export const OutputCard: React.FC<{ t: number; at: number; end?: number; title?:
   if (rows[0] && rows[0].startsWith('SİMÜLASYON ÇIKTISI')) { title = rows[0]; rows = rows.slice(1); }
   const a = easeOut((t - at) / 0.3) * (end ? 1 - easeOut((t - end) / 0.25) : 1);
   if (a <= 0) return null;
-  const shown = Math.floor(Math.max(0, t - at - 0.35) / 0.55) + 1;
+  const shown = Math.floor(Math.max(0, t - at - 0.35) / CARD_ROW) + 1;
   const mono = '"DejaVu Sans Mono", "Courier New", monospace';
+  const longest = Math.max(...rows.map((r) => r.length + 3));
+  const rowSize = Math.min(40, Math.floor(790 / (longest * 0.602)));   // uzun satır alt satıra sarmasın
   return (
     <div style={{ position: 'absolute', left: 90, right: 90, top: y, opacity: a, transform: `translateY(${(1 - a) * -40}px)`, background: 'rgba(8,12,22,0.94)', border: '5px solid #39f0a0', borderRadius: 28, padding: '26px 34px 30px', boxShadow: '0 14px 40px rgba(0,0,0,0.6)', fontFamily: mono }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontWeight: 900, fontSize: 38, color: '#39f0a0', letterSpacing: 1 }}>
@@ -98,11 +102,26 @@ export const OutputCard: React.FC<{ t: number; at: number; end?: number; title?:
       {rows.slice(0, shown).map((r, i) => {
         const k = r.indexOf(':'); const label = k < 0 ? r : r.slice(0, k + 1); const val = k < 0 ? '' : r.slice(k + 1).trim();
         return (
-          <div key={i} style={{ fontSize: 40, lineHeight: 1.45, color: '#d8e4f0', fontWeight: 700 }}>
+          <div key={i} style={{ fontSize: rowSize, lineHeight: 1.45, whiteSpace: 'nowrap', color: '#d8e4f0', fontWeight: 700 }}>
             <span style={{ opacity: 0.85 }}>{'> '}{label} </span><span style={{ color: '#ffd21f', fontWeight: 900 }}>{val}</span>
           </div>
         );
       })}
     </div>
+  );
+};
+
+// Konuşma balonu: kuyruk balonun ALT kenarında (satır sayısına göre), yazının üstüne binmez.
+export const Bubble: React.FC<{ x: number; y: number; lines: string[]; p: number; crossed?: boolean; w?: number; fs?: number; showCross?: boolean }> = ({ x, y, lines, p, crossed, w = 760, fs = 60, showCross = true }) => {
+  const K = '#0a0a0a'; const bottom = -40 + lines.length * 80;           // rect: y=-110, height=70+80n  -> alt kenar
+  const sc = easeOut(p / 0.3);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${sc})`}>
+      <path d={`M-55 ${bottom - 8} L-85 ${bottom + 62} L10 ${bottom - 8} Z`} fill="#fff" stroke={K} strokeWidth="10" strokeLinejoin="round" />
+      <rect x={-w / 2} y="-110" width={w} height={70 + lines.length * 80} rx="50" fill="#fff" stroke={K} strokeWidth="10" />
+      <rect x="-50" y={bottom - 14} width="55" height="22" fill="#fff" />
+      <text textAnchor="middle" fontSize={fs} fontWeight="900" fill={K}>{lines.map((l, i) => <tspan key={i} x="0" y={i * 80 - 20}>{l}</tspan>)}</text>
+      {crossed && showCross && <path d={`M${-w / 2 + 30} -80 L${w / 2 - 30} ${lines.length * 80 - 30}`} stroke="#e0342c" strokeWidth="26" strokeLinecap="round" />}
+    </g>
   );
 };

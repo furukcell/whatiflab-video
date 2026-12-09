@@ -1,10 +1,10 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { L } from './timing';
+import { L, cardAt } from './timing';
 import { Globe } from './Globe';
 import { Bedroom, CityDay, Egypt, GelinSalon, Highlands, Office } from './sets';
 import { Cup, Person, Tray, Zzz } from './chars';
-import { BigText, Chip, OutputCard, clamp, ease, easeOut } from './ui';
+import { BigText, Chip, OutputCard, Bubble, clamp, ease, easeOut } from './ui';
 import CARDS from './ciktilar.json';
 
 const K = '#0a0a0a';
@@ -18,18 +18,10 @@ const pick = (sc: string, count: number, t: number, s: number) => {
 const Stage: React.FC<{ p: number; children: React.ReactNode }> = ({ p, children }) => (
   <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, transform: `scale(${1 + Math.min(p * 0.025, 0.12)})`, transformOrigin: '50% 65%' }}>{children}</svg>
 );
-const Bubble = ({ x, y, lines, p, w = 760, crossed }: { x: number; y: number; lines: string[]; p: number; w?: number; crossed?: boolean }) => (
-  <g transform={`translate(${x} ${y}) scale(${easeOut(p / 0.3)})`}>
-    <rect x={-w / 2} y="-110" width={w} height={70 + lines.length * 80} rx="50" fill="#fff" stroke={K} strokeWidth="10" />
-    <path d="M-40 -40 l-30 90 l90 -70 Z" fill="#fff" stroke={K} strokeWidth="10" strokeLinejoin="round" />
-    <text textAnchor="middle" fontSize="60" fontWeight="900" fill={K}>{lines.map((l, i) => <tspan key={i} x="0" y={i * 80 - 20}>{l}</tspan>)}</text>
-    {crossed && <path d={`M${-w / 2 + 30} -80 L${w / 2 - 30} ${lines.length * 80 - 30}`} stroke="#e0342c" strokeWidth="26" strokeLinecap="round" />}
-  </g>
-);
 const Stamp = ({ p, txt, y = 900 }: { p: number; txt: string; y?: number }) => (
   <g transform={`translate(540 ${y}) rotate(-10) scale(${2 - easeOut(p / 0.25)})`} opacity={clamp(p / 0.15)}>
     <rect x="-420" y="-110" width="840" height="220" rx="30" fill="#fff" stroke="#e0342c" strokeWidth="24" />
-    <text y="52" textAnchor="middle" fontSize="110" fontWeight="900" fill="#e0342c">{txt}</text>
+    <text y={Math.min(110, 760 / (txt.length * 0.7)) * 0.48} textAnchor="middle" fontSize={Math.min(110, 760 / (txt.length * 0.7))} fontWeight="900" fill="#e0342c">{txt}</text>
   </g>
 );
 const Ghost = ({ x, y, s = 1.4, frame }: { x: number; y: number; s?: number; frame: number }) => (
@@ -101,7 +93,7 @@ export const Scene7: React.FC<S> = ({ t, frame, s }) => {
                 <g transform="translate(540 760)">
                   <rect x="-400" y="-120" width="800" height="240" rx="40" fill="#fff" stroke={K} strokeWidth="10" strokeDasharray="30 20" strokeDashoffset={-frame} />
                   <text textAnchor="middle" y="30" fontSize="74" fontWeight="900" fill={K}>İNTİKAM FIRSATI</text>
-                  {p > 1 && <Stamp p={p - 1} txt="KAYIP" y={0} />}
+                  {p > 1 && <g transform="translate(-540 0)"><Stamp p={p - 1} txt="KAYIP" y={0} /></g>}
                 </g>
               )}
             </g>
@@ -114,7 +106,7 @@ export const Scene7: React.FC<S> = ({ t, frame, s }) => {
       <BigText t={t} start={at(7) + 0.2} end={at(8)} y={360} lines={[[{ t: 'TUZLU ' }, { t: 'KAHVE', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(13) + 0.2} end={at(14)} y={330} lines={[[{ t: 'TUZLU ' }, { t: 'SU', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(20) + 0.4} end={at(21)} y={330} lines={[[{ t: 'EN KOLAY' }], [{ t: 'DAMAT ADAYI', c: '#ffd21f' }]]} base={120} />
-      <OutputCard t={t} at={at(22) + 3.6} rows={(CARDS as any).s7} y={200} />
+      <OutputCard t={t} at={cardAt('s7')} rows={(CARDS as any).s7} y={200} />
     </AbsoluteFill>
   );
 };

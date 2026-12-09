@@ -85,7 +85,7 @@ export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }
       {n === 2 && <Chip txt="NÜFUS: MİLYARLARCA" at={at(2) + 0.2} t={t} x={540} y={300} size={54} />}
       <BigText t={t} start={at(3) + 0.4} end={at(4)} y={420} lines={[[{ t: 'ELDE FİNCAN' }], [{ t: 'YOK!', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(6) + 0.3} end={at(7)} y={360} lines={[[{ t: 'KİMSE UYANIK' }], [{ t: 'DEĞİL', c: '#ffd21f' }]]} />
-      <BigText t={t} start={at(7) + 0.2} end={at(8)} y={1420} lines={[[{ t: 'YA KAHVE HİÇ' }], [{ t: 'KEŞFEDİLMESEYDİ?', c: '#ffd21f' }]]} />
+      <BigText t={t} start={at(7) + 0.2} end={at(8)} y={1230} lines={[[{ t: 'YA KAHVE HİÇ' }], [{ t: 'KEŞFEDİLMESEYDİ?', c: '#ffd21f' }]]} />
       {n === 9 && <Chip txt="▶ SİMÜLASYON 003" at={at(9) + 0.3} t={t} x={540} y={420} size={62} />}
       <BigText t={t} start={at(10) + 0.3} y={400} lines={[[{ t: 'ETİYOPYA' }], [{ t: '~1200 YIL ÖNCE', c: '#ffd21f' }]]} base={130} />
     </AbsoluteFill>

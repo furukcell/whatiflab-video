@@ -99,9 +99,10 @@ export const Person: React.FC<P & { act?: Act; shirt?: string; hat?: Hat; hair?:
         <g transform={sleep ? `translate(22 ${-272 + Math.sin(f / 18) * 4}) rotate(24)` : 'translate(0 -290)'}>
           {hair && <path d="M-54 -8 Q-74 90 -46 118 H46 Q74 90 54 -8 Z" fill="#3b2a20" {...line} />}
           <circle r="50" fill={skin} {...line} />
+          {hair && <path d="M-53 -4 Q-66 -70 0 -68 Q66 -70 53 -4 Q36 -40 6 -36 Q-24 -40 -53 -4 Z" fill="#3b2a20" {...line} />}
           {sleep ? <path d="M-26 -6 q10 8 20 0 M8 -6 q10 8 20 0" fill="none" stroke={K} strokeWidth="5" strokeLinecap="round" /> : <Eyes x={6} y={-6} gap={34} f={f} r={8} />}
           {act === 'angry' && <path d="M-34 -26 L-6 -14 M42 -26 L14 -14" stroke={K} strokeWidth="7" strokeLinecap="round" />}
-          {mustache && <path d="M-26 12 q13 -12 26 0 q13 -12 26 0" fill="none" stroke="#2a1d14" strokeWidth="11" strokeLinecap="round" />}
+          {mustache && <path transform="translate(6 0)" d="M-30 14 Q-16 -6 0 6 Q16 -6 30 14 Q16 8 0 15 Q-16 8 -30 14 Z" fill="#2a1d14" stroke="#2a1d14" strokeWidth="4" strokeLinejoin="round" />}
           <path d={act === 'angry' ? 'M-10 26 q16 -14 32 0' : 'M-10 18 q16 14 32 0'} fill="none" stroke={K} strokeWidth="5" strokeLinecap="round" />
           {hat === 'straw' && <path d="M-80 -28 H80 M-40 -32 Q0 -100 40 -32 Z" fill="#e6c25a" stroke={K} strokeWidth="12" strokeLinejoin="round" />}
           {hat === 'egypt' && <path d="M-52 -10 Q-50 -72 0 -70 Q50 -72 52 -10 L70 45 L45 45 L40 -28 H-40 L-45 45 L-70 45 Z" fill="#2f6fd6" {...line} />}

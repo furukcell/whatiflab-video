@@ -1,21 +1,13 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { L } from './timing';
+import { L, cardAt } from './timing';
 import { CityDay, Office, GROUND } from './sets';
 import { Person, Zzz } from './chars';
-import { BigText, Chip, OutputCard, clamp, easeOut } from './ui';
+import { BigText, Chip, OutputCard, Bubble, clamp, easeOut } from './ui';
 import CARDS from './ciktilar.json';
 
 const K = '#0a0a0a';
 const SH = ['#3d7be0', '#e0524a', '#49a86a', '#8a5a8f'];
-const Bubble = ({ x, y, lines, p, crossed, w = 760 }: { x: number; y: number; lines: string[]; p: number; crossed?: boolean; w?: number }) => (
-  <g transform={`translate(${x} ${y}) scale(${easeOut(p / 0.3)})`}>
-    <rect x={-w / 2} y="-110" width={w} height={70 + lines.length * 80} rx="50" fill="#fff" stroke={K} strokeWidth="10" />
-    <path d="M-40 -40 l-30 90 l90 -70 Z" fill="#fff" stroke={K} strokeWidth="10" strokeLinejoin="round" />
-    <text textAnchor="middle" fontSize="58" fontWeight="900" fill={K}>{lines.map((l, i) => <tspan key={i} x="0" y={i * 80 - 20}>{l}</tspan>)}</text>
-    {crossed && p > 1.1 && <path d={`M${-w / 2 + 30} ${-80} L${w / 2 - 30} ${lines.length * 80 - 30}`} stroke="#e0342c" strokeWidth="26" strokeLinecap="round" />}
-  </g>
-);
 const Clock = ({ x, y, k }: { x: number; y: number; k: number }) => (
   <g transform={`translate(${x} ${y})`}><circle r="130" fill="#fff" stroke={K} strokeWidth="10" /><path d="M0 0 V-100" stroke={K} strokeWidth="10" strokeLinecap="round" transform={`rotate(${k * 360})`} /><path d="M0 0 V-65" stroke="#e0342c" strokeWidth="14" strokeLinecap="round" transform={`rotate(${k * 30})`} /></g>
 );
@@ -52,7 +44,7 @@ export const Scene6: React.FC<{ t: number; frame: number; s: number; e: number }
                 <text x="540" y="1330" textAnchor="middle" fontSize="150" fontWeight="900" fill="#e0342c" opacity={0.5 + 0.4 * Math.sin(frame / 6)}>?</text>
               </g>
             )}
-            {n === 4 && <g>{duo('wave', 'idle')}<Bubble x={540} y={800} lines={['Kahve içelim mi?']} p={p} crossed /></g>}
+            {n === 4 && <g>{duo('wave', 'idle')}<Bubble x={540} y={800} lines={['Kahve içelim mi?']} p={p} crossed={p > 1.1} /></g>}
             {n === 5 && <g>{duo('idle')}<text x="540" y={820 + Math.sin(frame / 8) * 20} textAnchor="middle" fontSize="360" fontWeight="900" fill="#ffd21f" stroke={K} strokeWidth="14">?</text></g>}
             {n === 6 && <g>{duo('walk', 'walk')}<Bubble x={540} y={800} lines={['Biraz yürüyelim mi?']} p={p} /></g>}
             {n === 7 && <g>{duo('idle', 'wave')}<Bubble x={540} y={800} lines={['Bir su alalım mı?']} p={p} /></g>}
@@ -73,7 +65,7 @@ export const Scene6: React.FC<{ t: number; frame: number; s: number; e: number }
               <g>
                 <Person x={540} y={1470} s={1.5} frame={frame} act="sleep" shirt={SH[2]} />
                 <Zzz x={600} y={1000} frame={frame} s={1.2} />
-                <Bubble x={540} y={640} lines={['Ben bugün hiçbir', 'şey yapmadım.']} p={p} w={820} />
+                <Bubble x={540} y={720} lines={['Ben bugün hiçbir', 'şey yapmadım.']} p={p} w={820} />
               </g>
             )}
           </g>
@@ -84,7 +76,7 @@ export const Scene6: React.FC<{ t: number; frame: number; s: number; e: number }
       <BigText t={t} start={at(3) + 0.3} end={at(4)} y={380} lines={[[{ t: 'KAHVE' }], [{ t: 'MAKİNESİ YOK', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(9) + 0.4} end={at(10)} y={380} lines={[[{ t: 'TOPLANTI:' }], [{ t: '1 SAAT', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(12)} end={at(13)} y={380} lines={[[{ t: 'ÖĞLEN OLDU', c: '#ffd21f' }]]} />
-      <OutputCard t={t} at={at(13) + 2.2} rows={(CARDS as any).s6} y={200} />
+      <OutputCard t={t} at={cardAt('s6')} rows={(CARDS as any).s6} y={200} />
     </AbsoluteFill>
   );
 };

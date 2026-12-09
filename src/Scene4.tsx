@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { L } from './timing';
+import { L, cardAt } from './timing';
 import { Istanbul, Kahvehane } from './sets';
 import { Cup, Person, Tray } from './chars';
 import { BigText, Chip, OutputCard, clamp, easeOut } from './ui';
@@ -80,9 +80,9 @@ export const Scene4: React.FC<{ t: number; frame: number; s: number; e: number }
       <BigText t={t} start={at(2) + 0.8} end={at(3)} y={420} lines={[[{ t: 'ŞEHRİN' }], [{ t: 'İKİNCİ SALONU', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(4)} end={at(5)} y={420} lines={[[{ t: 'DÜKKÂNLAR ' }, { t: 'BOŞ', c: '#ffd21f' }]]} />
       <BigText t={t} start={at(8)} end={at(9)} y={420} lines={[[{ t: 'BİR DE' }], [{ t: 'ŞU SÖZ VAR', c: '#ffd21f' }]]} />
-      <BigText t={t} start={at(9) + 0.3} end={at(10)} y={1480} lines={[[{ t: 'KIRK YIL' }], [{ t: 'HATIRI VAR', c: '#ffd21f' }]]} base={130} />
+      <BigText t={t} start={at(9) + 0.3} end={at(10)} y={1290} lines={[[{ t: 'KIRK YIL' }], [{ t: 'HATIRI VAR', c: '#ffd21f' }]]} base={130} />
       {n === 11 && <Chip txt="YEDEK PLAN: ÇAY" at={at(11) + 0.4} t={t} x={540} y={330} size={54} />}
-      <OutputCard t={t} at={at(11) + 3.2} rows={(CARDS as any).s4} />
+      <OutputCard t={t} at={cardAt('s4')} rows={(CARDS as any).s4} />
     </AbsoluteFill>
   );
 };
