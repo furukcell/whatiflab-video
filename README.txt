@@ -1,8 +1,8 @@
-WHAT IF LAB — "Ya kediler hiç evcilleştirilmeseydi?" (≈7 dk, 1080x1920, Türkçe seslendirmeli)
+WHAT IF LAB — "Ya kahve hiç keşfedilmeseydi?" (≈5,5 dk, 1080x1920, Türkçe seslendirmeli)
 
 NE YAPIYOR
 GitHub Actions bu projeyi sizin yerinize çalıştırır:
- 1) Türkçe seslendirmeyi üretir (yazgi-tts, male-01 sesi, 113 cümle)
+ 1) Türkçe seslendirmeyi üretir (yazgi-tts, male-01 sesi, 102 cümle)
  2) Gerçek ses sürelerine göre sahne zamanlarını ve altyazıyı ayarlar
  3) Videoyu 8 parçaya bölüp paralel render eder
  4) Parçaları birleştirir, müzik + efekt + sesi ekler (konuşma sırasında müzik kısılır)
