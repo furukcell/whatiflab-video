@@ -1,34 +1,38 @@
 {
  "s2": [
   "SİMÜLASYON ÇIKTISI #1",
-  "Keşfedilen kahve çekirdeği: 0",
-  "Huzurlu uyuyan çoban: 1"
+  "Gölgeyi hesaplayan insan: 0",
+  "Keçi bağlanan çubuk: 1"
  ],
  "s3": [
   "SİMÜLASYON ÇIKTISI #2",
-  "Gece sohbeti süresi: yarıya düştü",
-  "Esneme sayısı: tarihi rekor"
+  "Çanı çalan keşiş: canı isteyince",
+  "Pazarı açan kurum: horoz",
+  "Horoza itiraz eden: yok"
  ],
  "s4": [
   "SİMÜLASYON ÇIKTISI #3",
-  "Kahvehane sayısı: 0",
-  "Dedikodu hızı: yüzde kırk yavaşladı",
-  "Kahve falı: icat edilemedi"
+  "\"İki dakika\" ölçüldü mü: hayır",
+  "Yalan olma ihtimali: sıfır",
+  "Türkiye'nin uyum süresi: gerekmedi"
  ],
  "s5": [
   "SİMÜLASYON ÇIKTISI #4",
-  "Fikir üretme hızı: yüzde on beş düştü",
-  "Esneme sırasında yapılan keşif: sıfır"
+  "Tren seferi: gelince",
+  "Ortak saat: yok",
+  "Sendikanın tek talebi: \"bitti\""
  ],
  "s6": [
   "SİMÜLASYON ÇIKTISI #5",
-  "Verimlilik: bilinmiyor",
-  "Toplantıda uyuyakalan: herkes"
+  "Geç kalan: 0",
+  "Erken gelen: 0",
+  "Toplantı süresi: bilinmiyor",
+  "Bahane: tükendi"
  ],
  "s7": [
   "SİMÜLASYON ÇIKTISI #6",
-  "Tuzlu kahve içen damat adayı: 0",
-  "Damat adayının sabır testi: yapılamadı",
-  "Gelin adayının intikam fırsatı: kayıp"
+  "Geri sayım: yapılamadı",
+  "Yeni yıl: üç gün sürdü",
+  "Kaybolan ayakkabı: 0"
  ]
 }

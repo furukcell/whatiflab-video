@@ -2,145 +2,135 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { L, cardAt } from './timing';
 import { Globe } from './Globe';
-import { Bedroom, CityDay, Egypt, GelinSalon, Highlands, Office } from './sets';
-import { Cup, Person, Tray, Zzz } from './chars';
+import { GelinSalon, Office } from './sets';
+import { Person, Zzz } from './chars';
 import { BigText, Chip, OutputCard, Bubble, clamp, ease, easeOut } from './ui';
+import { cam, shake, mixHex, Dust, Ghost, Fireworks, Confetti, Stamp } from './fx';
 import CARDS from './ciktilar.json';
 
-const K = '#0a0a0a';
 type S = { t: number; frame: number; s: number; e: number };
-const pick = (sc: string, count: number, t: number, s: number) => {
-  const at = (n: number) => L(`${sc}_${String(n).padStart(2, '0')}`).start - 0.1;
-  let n = 1;
-  for (let i = 2; i <= count; i++) if (t >= at(i)) n = i;
-  return { at, n, p: Math.max(0, t - (n === 1 ? s : at(n))) };
-};
-const Stage: React.FC<{ p: number; children: React.ReactNode }> = ({ p, children }) => (
-  <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, transform: `scale(${1 + Math.min(p * 0.025, 0.12)})`, transformOrigin: '50% 65%' }}>{children}</svg>
-);
-const Stamp = ({ p, txt, y = 900 }: { p: number; txt: string; y?: number }) => (
-  <g transform={`translate(540 ${y}) rotate(-10) scale(${2 - easeOut(p / 0.25)})`} opacity={clamp(p / 0.15)}>
-    <rect x="-420" y="-110" width="840" height="220" rx="30" fill="#fff" stroke="#e0342c" strokeWidth="24" />
-    <text y={Math.min(110, 760 / (txt.length * 0.7)) * 0.48} textAnchor="middle" fontSize={Math.min(110, 760 / (txt.length * 0.7))} fontWeight="900" fill="#e0342c">{txt}</text>
+const K = '#0a0a0a';
+const SH = ['#e0524a', '#3d7be0', '#49a86a', '#e8a93a', '#8a5a8f'];
+const Night = ({ frame }: { frame: number }) => (
+  <g>
+    <defs><linearGradient id="nt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#070b24" /><stop offset="1" stopColor="#2b2260" /></linearGradient></defs>
+    <rect width="1080" height="1920" fill="url(#nt)" />
+    {Array.from({ length: 50 }, (_, i) => <circle key={i} cx={(i * 211) % 1080} cy={(i * 97) % 900} r={2 + (i % 3)} fill="#fff" opacity={0.3 + 0.7 * Math.abs(Math.sin(frame / 16 + i))} />)}
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => { const h = 300 + ((i * 251) % 380); return <rect key={i} x={i * 160 - 20} y={1500 - h} width="150" height={h} fill="#141238" stroke={K} strokeWidth="7" />; })}
+    <rect y="1500" width="1080" height="420" fill="#1c1b3a" stroke={K} strokeWidth="7" />
   </g>
 );
-const Ghost = ({ x, y, s = 1.4, frame }: { x: number; y: number; s?: number; frame: number }) => (
-  <g opacity={0.3 + 0.2 * Math.sin(frame / 5)}><Cup x={x} y={y} s={s} frame={frame} steam={false} /></g>
-);
 
-// ---------------- SAHNE 7: KIZ İSTEME ----------------
-const GX = 230, FX = 450, MX = 650, BX = 860, PY = 1575;
 export const Scene7: React.FC<S> = ({ t, frame, s }) => {
-  const { at, n, p } = pick('s7', 22, t, s);
-  const cast = (o: { g?: string; f?: string; m?: string; b?: string; bx?: number } = {}) => (
-    <g>
-      <Person x={GX} y={PY} s={1.1} frame={frame} act={(o.g || 'idle') as any} shirt="#2a2a33" tie />
-      <Person x={FX} y={PY} s={1.1} frame={frame + 11} act={(o.f || 'idle') as any} shirt="#7a4a4a" mustache flip />
-      <Person x={MX} y={PY} s={1.1} frame={frame + 23} act={(o.m || 'idle') as any} shirt="#8a5a8f" hair flip />
-      <Person x={o.bx ?? BX} y={PY} s={1.1} frame={frame + 31} act={(o.b || 'idle') as any} shirt="#c8587a" hair flip />
-    </g>
-  );
-  const glassNear = (x: number, y: number, s2: number, tilt: number) => (
-    <g transform={`translate(${x + 40 * s2} ${y - 272 * s2}) rotate(${tilt}) scale(${s2})`}>
-      <path d="M-26 -40 L-20 40 H20 L26 -40 Z" fill="#bfe8f5" stroke={K} strokeWidth="6" strokeLinejoin="round" />
-    </g>
-  );
+  const at = (n: number) => L(`s7_${String(n).padStart(2, '0')}`).start - 0.1;
+  let n = 1;
+  for (let i = 2; i <= 12; i++) if (t >= at(i)) n = i;
+  const p = Math.max(0, t - (n === 1 ? s : at(n)));
+  const sh = shake(t, at(5) + 0.4, 12, 0.5);
+  const crowd = (act: 'idle' | 'sip' | 'wave', y = 1700) => [0, 1, 2, 3, 4].map((i) => <Person key={i} x={110 + i * 215} y={y + (i % 2) * 40} s={1.0} frame={frame + i * 9} act={act} shirt={SH[i]} flip={i % 2 === 1} />);
+  const fwA = [{ x: 300, y: 600, f0: Math.round((at(5) + 1.2) * 30), c: '#ffd21f' }, { x: 700, y: 480, f0: Math.round((at(5) + 1.6) * 30), c: '#ff5a8a' }];
+  const fwB = [{ x: 540, y: 560, f0: Math.round((at(6) + 3.2) * 30), c: '#39f0ff' }, { x: 250, y: 760, f0: Math.round((at(6) + 3.6) * 30), c: '#9bff6a' }];
+  const fwC = [0, 1, 2].map((i) => ({ x: 200 + i * 340, y: 560 + (i % 2) * 220, f0: Math.round((at(7) + 0.5 + i * 2.2) * 30), c: ['#ffd21f', '#ff5a8a', '#39f0ff'][i] }));
+  const day = Math.min(3, 1 + Math.floor(p / 1.5));
+
   return (
-    <AbsoluteFill style={{ background: '#05070f' }}>
-      {n === 1 && <Globe lon={25 + p * 3} lat={39} scale={420 + ease(p / 2.5) * 700} cy={880} frame={frame} pin={{ lon: 35, lat: 39 }} />}
-      {n >= 2 && (
-        <Stage p={p}>
-          <GelinSalon frame={frame} />
-          {n === 2 && cast()}
-          {n === 3 && cast({ g: 'wave', f: 'wave', m: 'wave', b: 'wave' })}
-          {n === 4 && cast()}
-          {n === 5 && <g>{cast()}<g transform={`translate(540 1000) scale(${1.2 + easeOut(p / 0.4) * 1.4})`}><Cup x={0} y={0} frame={frame} /></g></g>}
-          {n === 6 && <g>{cast({ b: 'tray', bx: 700, g: 'sip' })}<g transform="translate(790 1370)"><Cup x={0} y={0} s={0.4} frame={frame} /></g></g>}
-          {n === 7 && <g><rect width="1080" height="1920" fill="#14102c" opacity="0.7" /><g transform="translate(540 1050) scale(2.4)"><Cup x={0} y={0} frame={frame} salt /></g></g>}
-          {n === 8 && (
-            <g>{cast({ g: 'idle' })}
-              <rect x="140" y="560" width="800" height="50" rx="25" fill="#33363f" stroke={K} strokeWidth="8" />
-              <rect x="140" y="560" width={800 * clamp(p / 3)} height="50" rx="25" fill="#ffd21f" stroke={K} strokeWidth="8" />
-              <text x="540" y="520" textAnchor="middle" fontSize="60" fontWeight="900" fill="#fff" stroke={K} strokeWidth="6">DAMADIN SABRI</text>
-            </g>
-          )}
-          {n === 9 && <g>{cast()}<Ghost x={540} y={1000} s={2} frame={frame} />{p > 0.7 && <Stamp p={p - 0.7} txt="KAHVE YOK" y={760} />}</g>}
-          {n === 10 && <g>{cast()}{[GX, FX, MX, BX].map((x, i) => <text key={x} x={x} y={1130 - Math.abs(Math.sin(frame / 9 + i * 2)) * 20} textAnchor="middle" fontSize="150" fontWeight="900" fill="#ffd21f" stroke={K} strokeWidth="7">?</text>)}</g>}
-          {n === 11 && (
-            <g>{cast({ f: 'angry' })}
-              <g transform="translate(540 1000) scale(2)"><Tray x={0} y={0} glass salt frame={frame} /></g>
-              {p > 1.5 && <path d="M300 680 L780 1060 M780 680 L300 1060" stroke="#e0342c" strokeWidth="30" strokeLinecap="round" />}
-            </g>
-          )}
-          {n === 12 && cast({ b: 'tray', bx: Math.max(780, 1400 - p * 280) })}
-          {n === 13 && <g><rect width="1080" height="1920" fill="#14102c" opacity="0.6" /><g transform="translate(540 1050) scale(3)"><Tray x={0} y={0} glass salt frame={frame} /></g></g>}
-          {n === 14 && <g>{cast({ g: 'idle', b: 'idle' })}{glassNear(GX, PY, 1.1, -25 - Math.sin(frame / 6) * 10)}</g>}
-          {(n === 15 || n === 16) && <Person x={540} y={1800} s={2.1} frame={frame} act="idle" shirt="#7a4a4a" mustache />}
-          {n === 16 && <Bubble x={540} y={640} lines={['Evladım, nasıl?']} p={p} />}
-          {n === 17 && <Person x={540} y={1800 - Math.abs(Math.sin(p * 7)) * 30 * (p < 1 ? 1 : 0)} s={2.1} frame={frame} act="idle" shirt="#2a2a33" tie />}
-          {n === 18 && <g><Person x={540} y={1800} s={2.1} frame={frame} act="idle" shirt="#2a2a33" tie /><Bubble x={540} y={640} lines={['Su gibi.']} p={p} w={520} /></g>}
-          {n === 19 && <g>{cast()}<Stamp p={p - 0.2} txt="SABIR TESTİ: YOK" y={760} /></g>}
-          {n === 20 && (
-            <g>{cast({ g: 'wave', b: 'idle' })}
-              {Array.from({ length: 24 }, (_, i) => <rect key={i} x={(i * 97) % 1060} y={((i * 211 + frame * (6 + (i % 4))) % 1500) + 100} width="22" height="22" fill={['#ffd21f', '#e0342c', '#3d7be0', '#49a86a'][i % 4]} stroke={K} strokeWidth="3" transform={`rotate(${frame * 5 + i * 20})`} />)}
-            </g>
-          )}
-          {(n === 21 || n === 22) && (
-            <g>
-              <rect width="1080" height="1920" fill="#2a2030" opacity="0.45" />
-              <Person x={540} y={1800} s={2.1} frame={frame} act="angry" shirt="#c8587a" hair />
-              {n === 22 && (
-                <g transform="translate(540 760)">
-                  <rect x="-400" y="-120" width="800" height="240" rx="40" fill="#fff" stroke={K} strokeWidth="10" strokeDasharray="30 20" strokeDashoffset={-frame} />
-                  <text textAnchor="middle" y="30" fontSize="74" fontWeight="900" fill={K}>İNTİKAM FIRSATI</text>
-                  {p > 1 && <g transform="translate(-540 0)"><Stamp p={p - 1} txt="KAYIP" y={0} /></g>}
-                </g>
-              )}
-            </g>
-          )}
-        </Stage>
-      )}
-      {n === 1 && <Chip txt="TÜRKİYE" at={s + 0.3} t={t} x={540} y={330} size={62} />}
-      <BigText t={t} start={at(3)} end={at(4)} y={380} lines={[[{ t: 'KIZ ' }, { t: 'İSTEME', c: '#ffd21f' }]]} />
-      <BigText t={t} start={at(5)} end={at(6)} y={360} lines={[[{ t: 'KAHVE!', c: '#ffd21f' }]]} base={230} />
-      <BigText t={t} start={at(7) + 0.2} end={at(8)} y={360} lines={[[{ t: 'TUZLU ' }, { t: 'KAHVE', c: '#ffd21f' }]]} />
-      <BigText t={t} start={at(13) + 0.2} end={at(14)} y={330} lines={[[{ t: 'TUZLU ' }, { t: 'SU', c: '#ffd21f' }]]} />
-      <BigText t={t} start={at(20) + 0.4} end={at(21)} y={330} lines={[[{ t: 'EN KOLAY' }], [{ t: 'DAMAT ADAYI', c: '#ffd21f' }]]} base={120} />
-      <OutputCard t={t} at={cardAt('s7')} rows={(CARDS as any).s7} y={200} />
+    <AbsoluteFill>
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={cam(p, frame, { push: 0.025, max: 0.13, extra: `translate(${sh.x}px, ${sh.y}px)` })}>
+        {n <= 8 && <Night frame={frame} />}
+        {n <= 2 && crowd(n === 1 ? 'idle' : 'sip')}
+        {n === 3 && <g>{crowd('wave')}{[5, 4, 3, 2, 1].map((d, i) => <text key={d} x="540" y="900" textAnchor="middle" fontSize="560" fontWeight="900" fill="#ffd21f" stroke={K} strokeWidth="18" opacity={Math.abs(p - 0.4 - i * 0.9) < 0.45 ? 1 : 0} transform={`scale(${1 + 0.15 * Math.sin((p - i * 0.9) * 8)})`} style={{ transformOrigin: '540px 700px' }}>{d}</text>)}</g>}
+        {n === 4 && <g>{crowd('idle')}{[0, 1, 2, 3].map((i) => <text key={i} x={180 + i * 240} y={820 + Math.sin(frame / 7 + i) * 30} textAnchor="middle" fontSize="220" fontWeight="900" fill="#ffd21f" stroke={K} strokeWidth="10" opacity={0.85}>{['?', '☐', '?', '..'][i]}</text>)}</g>}
+        {n === 5 && <g>{crowd('wave')}<Fireworks frame={frame} bursts={fwA} /><Bubble x={540} y={900} lines={['ŞİMDİ!']} p={p} w={620} fs={130} /></g>}
+        {n === 6 && <g>{crowd('idle')}<Fireworks frame={frame} bursts={fwA} /><Fireworks frame={frame} bursts={fwB} /></g>}
+        {n === 7 && <g>{[0, 1, 2].map((i) => <g key={i}><rect x={80 + i * 340} y={1450} width="280" height="180" fill="#3a2a5a" stroke={K} strokeWidth="8" /><path d={`M${60 + i * 340} 1450 L${220 + i * 340} 1330 L${380 + i * 340} 1450 Z`} fill="#8a3f33" stroke={K} strokeWidth="8" /></g>)}<Fireworks frame={frame} bursts={fwC} /></g>}
+        {n === 8 && <g>{crowd('wave')}<Confetti frame={frame} n={50} /></g>}
+        {n === 9 && <g><rect width="1080" height="1920" fill="#2b1d52" /><Dust frame={frame} n={30} col="#ffd21f" op={0.5} up /></g>}
+        {n >= 10 && (
+          <g>
+            <GelinSalon frame={frame} />
+            <Ghost x={540} y={330} r={110} frame={frame} p={n === 10 ? clamp(p / 0.6) : 1} />
+            <Person x={540} y={1700} s={1.3} frame={frame} act={n === 12 ? 'wave' : 'idle'} shirt="#7ec8ff" />
+            <path d="M370 1790 Q540 1560 710 1790 Z" fill="#7ec8ff" stroke={K} strokeWidth="8" strokeLinejoin="round" /><path d="M450 1700 Q540 1600 630 1700" fill="none" stroke="#fff" strokeWidth="8" opacity="0.7" />
+            <Person x={900} y={1720} s={1.2} frame={frame + 5} act="idle" hat="top" shirt="#1d3a6e" tie flip />
+            {n === 11 && <g><Person x={170} y={1720} s={1.2} frame={frame} act="wave" shirt="#c77dff" /><Bubble x={420} y={640} lines={['BİR ARA', 'DÖNMEN LAZIM.']} p={p} w={720} fs={80} /></g>}
+            {n === 12 && <g>
+              <path d="M600 1760 q40 -70 90 -40 l30 40 Z" fill="#cfeeff" stroke={K} strokeWidth="6" opacity="0.9" />
+              <Confetti frame={frame} n={24} />
+              {p > 2 && <Stamp p={p - 2} txt="KAYBOLMADI" y={880} col="#2fa84a" rot={-8} />}
+            </g>}
+          </g>
+        )}
+      </svg>
+      {n === 2 && <Chip txt="YILBAŞI GECESİ" at={at(2) + 0.2} t={t} x={540} y={330} size={64} />}
+      {n === 3 && <Chip txt="GERÇEK DÜNYA" at={at(3) + 0.2} t={t} x={540} y={330} size={54} col="#fff" />}
+      <BigText t={t} start={at(4) + 0.5} end={at(5)} y={470} lines={[[{ t: 'KİMSE NEYİ' }], [{ t: 'SAYACAĞINI BİLMİYOR', c: '#ffd21f' }]]} base={90} />
+      {n === 7 && <Chip txt={`YILBAŞI · GÜN ${day}`} at={at(7)} t={t} x={540} y={330} size={68} />}
+      <BigText t={t} start={at(9) + 0.2} end={at(10)} y={800} lines={[[{ t: 'KÜLKEDİSİ', c: '#ffd21f' }]]} base={180} />
+      <BigText t={t} start={at(10) + 1.2} end={at(11)} y={460} lines={[[{ t: 'GECE YARISI' }], [{ t: 'YOK', c: '#ffd21f' }]]} />
+      <OutputCard t={t} at={cardAt('s7')} rows={(CARDS as any).s7} />
     </AbsoluteFill>
   );
 };
 
-// ---------------- SAHNE 8: FİNAL ----------------
 export const Scene8: React.FC<S> = ({ t, frame, s }) => {
-  const { at, n, p } = pick('s8', 18, t, s);
-  const slow = Math.floor(frame / 2);
+  const at = (n: number) => L(`s8_${String(n).padStart(2, '0')}`).start - 0.1;
+  let n = 1;
+  for (let i = 2; i <= 15; i++) if (t >= at(i)) n = i;
+  const p = Math.max(0, t - (n === 1 ? s : at(n)));
+  const check = (x: number, y: number, a: number, label: string) => (
+    <g transform={`translate(${x} ${y}) scale(${easeOut(a)})`}>
+      <rect x="-210" y="-170" width="420" height="340" rx="40" fill="#fff" stroke={K} strokeWidth="9" />
+      <text y="30" textAnchor="middle" fontSize="60" fontWeight="900" fill={K}>{label}</text>
+      <circle cx="150" cy="-130" r="48" fill="#2fa84a" stroke={K} strokeWidth="7" /><path d="M126 -130 L144 -110 L176 -150" fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  );
+  const inf = (sc: number, col = '#ffd21f') => <path transform={`translate(540 960) scale(${sc})`} d="M0 0 C60 -100 200 -100 200 0 C200 100 60 100 0 0 C-60 -100 -200 -100 -200 0 C-200 100 -60 100 0 0 Z" fill="none" stroke={col} strokeWidth="26" strokeLinejoin="round" />;
+  const days = Math.floor(3 * Math.pow(10, clamp(p / 4) * 2));
+
   return (
-    <AbsoluteFill style={{ background: '#05070f' }}>
-      {(n <= 2 || n >= 15) && <Globe lon={30 + (t - s) * 5} lat={25} scale={n >= 15 ? 380 : 700 - Math.min(t - s, 6) * 55} cy={900} frame={frame} />}
-      {n >= 3 && n <= 14 && (
-        <Stage p={p}>
-          {n === 3 && <g><Highlands frame={frame} /><Person x={540} y={1650} s={1.3} frame={slow} act="sow" hat="turban" shirt="#b5653a" /></g>}
-          {n === 4 && <CityDay frame={frame} />}
-          {n === 5 && <g><Egypt frame={frame} /><path d={`M300 ${900 + Math.sin(frame / 8) * 15} l60 -120 l90 100 l90 -140 l90 140 l90 -100 l60 120 Z`} fill="#ffd21f" stroke={K} strokeWidth="10" strokeLinejoin="round" /></g>}
-          {n === 6 && <g><CityDay frame={frame} /><g transform={`translate(540 ${1100 - p * 250})`}><path d="M-60 150 V-60 Q0 -220 60 -60 V150 Z" fill="#fff" stroke={K} strokeWidth="9" /><circle cy="-40" r="28" fill="#5cc8f0" stroke={K} strokeWidth="8" /></g></g>}
-          {n === 7 && <g><CityDay frame={frame} />{[0, 1, 2].map((i) => <g key={i}><Person x={((i * 420 + frame * 1.2) % 1350) - 130} y={1700} s={1.05} frame={slow + i * 7} act="walk" shirt={['#e0524a', '#3d7be0', '#49a86a'][i]} /><Zzz x={((i * 420 + frame * 1.2) % 1350) - 100} y={1330} frame={frame + i * 20} s={0.8} /></g>)}</g>}
-          {n === 8 && <g><Office frame={frame} /><Person x={540} y={1470} s={1.5} frame={frame} act="idle" shirt="#3d7be0" /></g>}
-          {n === 9 && <g><Office frame={frame} /><Person x={540} y={1470} s={1.5} frame={frame} act="idle" shirt="#3d7be0" /><Bubble x={540} y={640} lines={['Kahve olmadan', 'ben kendime', 'gelemem.']} p={p} w={800} /><Ghost x={820} y={1400} frame={frame} s={0.9} /></g>}
-          {n === 10 && <rect width="1080" height="1920" fill="#0b0d1c" />}
-          {n === 11 && <g><Bedroom frame={frame} time="08.45" day /><Zzz x={440} y={1140} frame={frame} s={1.2} /></g>}
-          {n === 12 && <g><Bedroom frame={frame} time="21.00" /><Zzz x={440} y={1140} frame={frame} s={1.2} /></g>}
-          {n === 13 && <g><rect width="1080" height="1920" fill="#14102c" /><g transform={`translate(540 ${1000 + Math.sin(frame / 10) * 14})`}><path d="M-150 120 L-90 -40 H90 L150 120 Z" fill="#3a3f4a" stroke={K} strokeWidth="12" /><circle cy="-120" r="100" fill="none" stroke="#3a3f4a" strokeWidth="40" /><text y="85" textAnchor="middle" fontSize="80" fontWeight="900" fill="#fff">BEDEL</text></g></g>}
-          {n === 14 && <g><CityDay frame={frame} />{[0, 1, 2, 3, 4, 5].map((i) => <Zzz key={i} x={80 + i * 180} y={900 + (i % 2) * 120} frame={frame + i * 11} s={0.9} />)}</g>}
-        </Stage>
+    <AbsoluteFill>
+      {n <= 5 && (
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={cam(p, frame, { push: 0.02 })}>
+          <rect width="1080" height="1920" fill="#0d1b2a" />
+          <Dust frame={frame} n={22} col="#39f0a0" op={0.35} />
+          {n === 1 && <g><rect x="140" y="900" width="800" height="70" rx="35" fill="#1b2d44" stroke={K} strokeWidth="8" /><rect x="146" y="906" width={788 * clamp(p / 1.4)} height="58" rx="29" fill="#39f0a0" /><text x="540" y="1080" textAnchor="middle" fontSize="80" fontWeight="900" fill="#fff">%{Math.round(100 * clamp(p / 1.4))}</text></g>}
+          {n === 2 && <text x="540" y="1000" textAnchor="middle" fontSize="260" fontWeight="900" fill="#ffd21f" stroke={K} strokeWidth="12">{'.'.repeat(1 + (Math.floor(p * 3) % 3))}</text>}
+          {n === 3 && <g>{check(300, 780, p / 0.4, 'TARIM')}{check(780, 780, (p - 1.3) / 0.4, 'ŞEHİR')}{check(540, 1220, (p - 2.6) / 0.4, 'İMPARATORLUK')}</g>}
+          {n === 4 && <g><rect x="140" y="900" width="800" height="50" rx="25" fill="#1b2d44" stroke={K} strokeWidth="8" /><circle cx={200 + ease(p / 3) * 150} cy="925" r="46" fill="#ffd21f" stroke={K} strokeWidth="8" /><text x="540" y="780" textAnchor="middle" fontSize="90" fontWeight="900" fill="#fff">HIZ</text><text x="540" y="1100" textAnchor="middle" fontSize="70" fontWeight="900" fill="#39f0a0">BİRAZ DAHA RAHAT</text></g>}
+          {n === 5 && [0, 1, 2, 3].map((i) => <Person key={i} x={((i * 330 + frame * 0.7) % 1400) - 150} y={1700 + (i % 2) * 40} s={1.1} frame={Math.floor(frame / 2) + i * 9} act="walk" shirt={SH[i]} />)}
+        </svg>
       )}
-      <BigText t={t} start={s + 0.3} end={at(3)} y={420} lines={[[{ t: 'SİMÜLASYON' }], [{ t: 'TAMAMLANDI', c: '#ffd21f' }]]} />
-      {n >= 3 && n <= 6 && <Chip txt={`✓ ${['TARIM', 'ŞEHİRLER', 'İMPARATORLUKLAR', 'TEKNOLOJİ'][n - 3]}`} at={at(n)} t={t} x={540} y={330} size={62} />}
-      <BigText t={t} start={at(7) + 0.4} end={at(8)} y={330} lines={[[{ t: 'BİRAZ DAHA' }], [{ t: 'UYKULU', c: '#ffd21f' }]]} />
-      <BigText t={t} start={at(11) + 0.8} end={at(12)} y={500} lines={[[{ t: '08.45', c: '#ff4438' }]]} base={250} />
-      <BigText t={t} start={at(14)} end={at(15)} y={330} lines={[[{ t: 'SABAHLAR' }], [{ t: 'KİMSENİN DEĞİL', c: '#ffd21f' }]]} />
-      <BigText t={t} start={at(15)} end={at(18)} y={420} lines={[[{ t: 'WHAT IF ' }, { t: 'LAB', c: '#ffd21f' }]]} base={190} />
-      <BigText t={t} start={at(18) + 0.2} y={480} lines={[[{ t: 'SIRADA NEYİ' }], [{ t: 'DEĞİŞTİRELİM?', c: '#ffd21f' }]]} />
+      {n >= 6 && n <= 9 && (
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={cam(p, frame, { push: 0.02 })}>
+          <rect width="1080" height="1920" fill="#0a0a14" />
+          {n === 6 && <text x="540" y="1100" textAnchor="middle" fontSize="700" fontWeight="900" fill="#ffd21f" opacity="0.18">"</text>}
+          {n === 7 && <g><text x="540" y="1000" textAnchor="middle" fontSize="150" fontWeight="900" fill="#fff">ZAMANIM YOK</text><path d="M110 960 H970" stroke="#e0342c" strokeWidth="30" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - clamp((p - 0.8) / 0.5)} /></g>}
+          {n === 8 && <g><Ghost x={540} y={960} r={300} frame={frame} q={false} p={1} />{inf(0.55 + Math.sin(frame / 14) * 0.03, '#39f0ff')}</g>}
+          {n === 9 && <g>{inf(1.3 + Math.sin(frame / 10) * 0.04)}</g>}
+          <Dust frame={frame} n={20} col="#ffd21f" op={0.35} up />
+        </svg>
+      )}
+      {n >= 10 && n <= 11 && (
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={cam(p, frame, { push: 0.03 })}>
+          <Office frame={frame} clock={false} />
+          <Ghost x={540} y={210} r={92} frame={frame} p={1} />
+          {[0, 1, 2, 3, 4].map((i) => <g key={i}><Person x={150 + i * 195} y={1540 + (i % 2) * 40} s={1.0} frame={frame + i * 7} act="sleep" shirt={SH[i]} mustache />{n === 11 && <Zzz x={190 + i * 195} y={1220} frame={frame + i * 9} s={0.8} />}</g>)}
+          {n === 11 && <rect width="1080" height="1920" fill="#0a0a14" opacity={clamp(p / 5) * 0.45} />}
+        </svg>
+      )}
+      {n >= 12 && (
+        <>
+          <Globe lon={frame * 0.5} lat={20} scale={420} cy={1000} frame={frame} />
+          {n === 14 && <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}><Confetti frame={frame} n={40} /></svg>}
+        </>
+      )}
+      {n === 1 && <BigText t={t} start={at(1) + 0.3} end={at(2)} y={500} lines={[[{ t: 'SİMÜLASYON' }], [{ t: 'TAMAMLANDI', c: '#39f0a0' }]]} />}
+      {n === 6 && <BigText t={t} start={at(6) + 0.5} end={at(7)} y={560} lines={[[{ t: 'TARİHTE İLK KEZ', c: '#ffd21f' }]]} base={110} />}
+      {n === 9 && <BigText t={t} start={at(9) + 0.3} end={at(10)} y={500} lines={[[{ t: 'BİTMİYOR', c: '#ffd21f' }], [{ t: 'DA' }]]} base={190} />}
+      {n === 10 && <BigText t={t} start={at(10) + 0.2} end={at(11)} y={420} lines={[[{ t: 'PAZARTESİ' }], [{ t: 'TOPLANTISI', c: '#ffd21f' }]]} />}
+      {n === 11 && <Chip txt={`TOPLANTI: GÜN ${days}`} at={at(11)} t={t} x={540} y={400} size={72} col="#ff6a5a" />}
+      <BigText t={t} start={at(12)} end={at(15)} y={420} lines={[[{ t: 'WHAT IF ' }, { t: 'LAB', c: '#ffd21f' }]]} base={190} />
+      {n >= 15 && <BigText t={t} start={at(15) + 0.2} y={1180} lines={[[{ t: 'SIRADAKİ' }], [{ t: 'SİMÜLASYON?', c: '#ffd21f' }]]} base={120} />}
     </AbsoluteFill>
   );
 };

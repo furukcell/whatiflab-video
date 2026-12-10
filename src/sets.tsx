@@ -43,10 +43,10 @@ export const Village = ({ frame }: F) => (
   </g>
 );
 
-export const Egypt = ({ frame }: F) => (
+export const Egypt = ({ frame, sun = true }: F & { sun?: boolean }) => (
   <g>
     <Sky top="#f09a4a" low="#ffe6a6" />
-    <circle cx="830" cy="360" r={110 + Math.sin(frame / 20) * 6} fill="#fff1a0" />
+    {sun && <circle cx="830" cy="360" r={110 + Math.sin(frame / 20) * 6} fill="#fff1a0" />}
     {[[40, 560, 520], [480, 400, 380], [800, 300, 280]].map(([x, w, h]) => (<g key={x}><path d={`M${x} 1250 l${w / 2} ${-h} l${w / 2} ${h} Z`} fill="#e0b25e" {...L} /><path d={`M${x + w / 2} ${1250 - h} l${w / 6} ${h} h${w / 3} Z`} fill="#b98a3e" {...L} /></g>))}
     <rect x="-10" y="1250" width="1100" height="200" fill="#3f9fc4" {...L} />
     {[1300, 1360, 1410].map((y, i) => <path key={y} d={`M${-200 + ((frame * (2 + i)) % 200)} ${y} ${'q50 -22 100 0 t100 0 '.repeat(7)}`} stroke="#bfe8f5" strokeWidth="7" fill="none" />)}
@@ -142,12 +142,12 @@ export const LondonHall = ({ frame }: F) => (
     <path d="M110 1330 V1470 M970 1330 V1470" stroke={K} strokeWidth="26" />
   </g>
 );
-export const Office = ({ frame, time = '08.45' }: F & { time?: string }) => (
+export const Office = ({ frame, time = '08.45', clock = true }: F & { time?: string; clock?: boolean }) => (
   <g>
     <rect width="1080" height="1920" fill="#e6ecf2" />
     <rect x="40" y="280" width="1000" height="780" fill="#bfe8f5" stroke={K} strokeWidth="9" />
     {[0, 1, 2, 3, 4].map((i) => { const h = 180 + ((i * 97) % 280); return <rect key={i} x={70 + i * 190} y={1060 - h} width="150" height={h} fill="#7c93b8" stroke={K} strokeWidth="6" />; })}
-    <g transform="translate(540 160)"><circle r="90" fill="#fff" stroke={K} strokeWidth="9" /><text y="14" textAnchor="middle" fontSize="42" fontWeight="900" fill={K}>{time}</text></g>
+    {clock && <g transform="translate(540 160)"><circle r="90" fill="#fff" stroke={K} strokeWidth="9" /><text y="14" textAnchor="middle" fontSize="42" fontWeight="900" fill={K}>{time}</text></g>}
     <rect y="1450" width="1080" height="470" fill="#9aa3b0" {...L} />
     {[100, 640].map((x) => <g key={x}><Box x={x} y={1260} w={340} h={30} c="#c9a06a" /><path d={`M${x + 40} 1290 V1450 M${x + 300} 1290 V1450`} stroke={K} strokeWidth="14" /><Box x={x + 90} y={1140} w={150} h={110} c="#2a2f3a" /><rect x={x + 100} y="1150" width="130" height="85" fill={Math.floor(frame / 40) % 2 ? '#7fd0ff' : '#5fa8d8'} /></g>)}
   </g>
