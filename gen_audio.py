@@ -165,7 +165,7 @@ put(sfx, ping(440, 1.2), wt('s5_08') + 0.2, g=0.3); put(sfx, ping(554, 1.2), wt(
 put(sfx, ping(3400, 0.5), wt('s6_07') + 1.8, g=0.3)
 put(sfx, ping(1568, 0.3), wt('s6_04') + 0.4, g=0.3)
 # yılbaşı: havai fişek patlamaları
-for lid, dt in (('s7_05', 1.2), ('s7_05', 1.6), ('s7_06', 3.2), ('s7_06', 3.6), ('s7_07', 0.5), ('s7_07', 2.7), ('s7_07', 4.9)): put(sfx, thump(0.25, 160, 60), wt(lid) + dt, g=0.6); put(sfx, sweep_noise(0.7, 5000, 600, 1.0), wt(lid) + dt, g=0.3)
+for lid, dt in (('s7_05', 1.2), ('s7_05', 1.6), ('s7_06', 3.2), ('s7_06', 3.6), ('s7_07', 0.5), ('s7_07', 2.7), ('s7_07', 4.9)): put(sfx, thump(0.25, 160, 60), wt(lid) + dt, g=0.6); put(sfx, sweep_noise(0.7, 5000, 600, 1.4), wt(lid) + dt, g=0.3)
 for k in range(5): put(sfx, ping(900 + 80 * k, 0.12), wt('s7_03') + 0.3 + k * 0.9, g=0.3)
 for k in range(10): put(sfx, ping(1500 + 180 * (k % 5), 0.12), wt('s7_08') + 0.5 + k * 0.12, pan=(-0.5 if k % 2 else 0.5), g=0.25)
 # gün sayacı/toplantı uykusu ve final: kötü trombon
