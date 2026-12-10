@@ -1,7 +1,7 @@
 [
  {
   "base": "s1_01",
-  "text": "Pazartesi sabahı. Saat sekiz kırk beş.",
+  "text": "Pazartesi sabahı. Güneş yeni doğuyor.",
   "seed": 7
  },
  {
@@ -11,27 +11,27 @@
  },
  {
   "base": "s1_03",
-  "text": "Ve hiçbirinin elinde bir fincan yok.",
+  "text": "Ve hiçbirinin bileğinde, duvarında, cebinde bir saat yok.",
   "seed": 7
  },
  {
   "base": "s1_04",
-  "text": "Kahve yok. Kahvehane yok. Kahve kokusu yok.",
+  "text": "Saat yok. Alarm yok. \"Saat kaç?\" diye bir soru bile yok.",
   "seed": 7
  },
  {
   "base": "s1_05",
-  "text": "Ofislerde toplantılar başlıyor.",
+  "text": "Ofislerde toplantı dokuzda başlayacak. Ama dokuz diye bir şey yok.",
   "seed": 7
  },
  {
   "base": "s1_06",
-  "text": "Ama kimse toplantıda değil. Çünkü kimse uyanık değil.",
+  "text": "Kimse geç kalmıyor. Çünkü kimse zamanında da değil.",
   "seed": 7
  },
  {
   "base": "s1_07",
-  "text": "Peki ya kahve hiçbir zaman keşfedilmeseydi?",
+  "text": "Peki ya saat hiçbir zaman icat edilmeseydi?",
   "seed": 7
  },
  {
@@ -46,22 +46,22 @@
  },
  {
   "base": "s1_10",
-  "text": "Başlangıç noktası: Yaklaşık bin iki yüz yıl önce. Etiyopya.",
+  "text": "Başlangıç noktası: Binlerce yıl önce. Nil kıyısı.",
   "seed": 7
  },
  {
   "base": "s2_01",
-  "text": "Efsaneye göre kahveyi bir çoban buldu.",
+  "text": "Gerçek tarihte Mısırlılar bir çubuk dikti ve gölgesine baktı.",
   "seed": 7
  },
  {
   "base": "s2_02",
-  "text": "Keçileri kırmızı meyvelerden yedi ve bütün gece zıpladı.",
+  "text": "Gölge kısaldıkça öğle yaklaşıyordu. Uzadıkça akşam.",
   "seed": 7
  },
  {
   "base": "s2_03",
-  "text": "Çoban da meyveleri denedi. Ve gözüne uyku girmedi.",
+  "text": "İlk saat, bir çubuk ve biraz can sıkıntısıydı.",
   "seed": 7
  },
  {
@@ -71,177 +71,187 @@
  },
  {
   "base": "s2_05",
-  "text": "Keçiler o çalılara hiç yaklaşmıyor.",
+  "text": "Çubuğu dikiyorlar. Gölgesine hiç bakmıyorlar.",
   "seed": 7
  },
  {
   "base": "s2_06",
-  "text": "Meyveler olgunlaşıyor. Düşüyor. Toprağa karışıyor.",
+  "text": "Çubuk bahçenin köşesinde duruyor. Sonra bir keçi bağlanıyor ona.",
   "seed": 7
  },
  {
   "base": "s2_07",
-  "text": "Çoban akşam olunca uyuyor. Gayet de huzurlu.",
+  "text": "Evet, yine bir keçi. Bu serinin keçisi hiç işsiz kalmıyor.",
   "seed": 7
  },
  {
   "base": "s2_08",
-  "text": "Tarihin en büyük uyanışı, bir keçinin dikkatsizliğine bağlıymış.",
+  "text": "İnsanlar yine güneşe bakıyor. Ama hesap yapmıyor.",
+  "seed": 7
+ },
+ {
+  "base": "s2_09",
+  "text": "Öğle olunca yemek yiyor, akşam olunca eve dönüyor. Gayet de huzurlu.",
+  "seed": 7
+ },
+ {
+  "base": "s2_10",
+  "text": "Tarihin en büyük buluşu, bir keçi bağlama aparatı olarak kalıyor.",
   "seed": 7
  },
  {
   "base": "s3_01",
-  "text": "Gerçek tarihte kahve, Yemen'de bir gece arkadaşı oldu.",
+  "text": "Gerçek tarihte ilk mekanik saatler, Avrupa'da manastır ve kilise kulelerinde yapıldı.",
   "seed": 7
  },
  {
   "base": "s3_02",
-  "text": "Uzun gece sohbetleri ve ibadetler için uyanık kalmak gerekiyordu.",
+  "text": "Amaç basitti: ibadet vakitlerini duyurmak.",
   "seed": 7
  },
  {
   "base": "s3_03",
-  "text": "Peki simülasyonumuzda?",
+  "text": "Sonra saatler şehir meydanlarına çıktı. Pazar o saatte açıldı. İşçi o saatte başladı.",
   "seed": 7
  },
  {
   "base": "s3_04",
-  "text": "Kimse uyanık kalamıyor.",
+  "text": "Simülasyonumuzda ise kule var. Çan var. Ama saat yok.",
   "seed": 7
  },
  {
   "base": "s3_05",
-  "text": "Geceler kısalıyor. Akşam sohbetleri erkenden bitiyor.",
+  "text": "Çanı çalacak keşiş ne zaman çalacağını bilmiyor. Canı ne zaman isterse çalıyor.",
   "seed": 7
  },
  {
   "base": "s3_06",
-  "text": "İnsanlar güneşle yatıp güneşle kalkıyor.",
+  "text": "Pazar ne zaman açılacak? Kimse bilmiyor. Sadece bir cevap var: bir ara.",
   "seed": 7
  },
  {
   "base": "s3_07",
-  "text": "Uzun gece sohbetleri tarihe karışıyor.",
+  "text": "Sonunda toplum bir çözüm buluyor. Horoz.",
   "seed": 7
  },
  {
   "base": "s3_08",
-  "text": "Ve belki de ilk kez bir toplum, tam sekiz saat uyuyor.",
+  "text": "Horoz öttüğünde pazar açılıyor, sustuğunda kapanıyor.",
   "seed": 7
  },
  {
   "base": "s3_09",
-  "text": "Ama bunun bir bedeli var.",
+  "text": "Tarihin ilk zaman otoritesi, bir horoz oluyor.",
   "seed": 7
  },
  {
   "base": "s3_10",
-  "text": "Çünkü sabaha karşı hiç kimse sadece bir fincan daha demiyor.",
+  "text": "Ve horoz yanlış ötse bile, kimse ona \"saatin yanlış\" diyemiyor.",
   "seed": 7
  },
  {
   "base": "s4_01",
-  "text": "Şimdi İstanbul'dayız.",
+  "text": "Şimdi Türkiye'deyiz.",
   "seed": 7
  },
  {
   "base": "s4_02",
-  "text": "Gerçek tarihte kahvehaneler, şehrin ikinci salonu oldu.",
+  "text": "Gerçek tarihte Osmanlı'da ezani saat vardı. Gün batımı, günün on ikisi sayılırdı.",
   "seed": 7
  },
  {
   "base": "s4_03",
-  "text": "Sohbet edilen, satranç oynanan, haberlerin yayıldığı yerlerdi.",
+  "text": "Yani bu topraklar zaten uzun süre güneşe göre yaşadı.",
   "seed": 7
  },
  {
   "base": "s4_04",
-  "text": "Burada ise dükkânlar boş.",
+  "text": "Bu yüzden simülasyonda en az şaşıran ülke biz oluyoruz.",
   "seed": 7
  },
  {
   "base": "s4_05",
-  "text": "İnsanlar nerede buluşacağını bilmiyor.",
+  "text": "Çünkü \"bir ara\" bize hiç yabancı değil.",
   "seed": 7
  },
  {
   "base": "s4_06",
-  "text": "Çaycı yok. Kahveci yok. Falcı da yok.",
+  "text": "\"Akşama doğru gelirim.\" \"Bir ara uğrarım.\" \"Şimdi geliyorum.\"",
   "seed": 7
  },
  {
   "base": "s4_07",
-  "text": "Çünkü \"kahve falı\" diye bir şey hiç icat edilmiyor.",
+  "text": "Ve tabii ki: \"İki dakika.\"",
   "seed": 7
  },
  {
   "base": "s4_08",
-  "text": "Bir de şu söz var:",
+  "text": "Gerçek dünyada iki dakika, genelde yirmi dakika demek.",
   "seed": 7
  },
  {
   "base": "s4_09",
-  "text": "Bir fincan kahvenin kırk yıl hatırı var.",
+  "text": "Bizim simülasyonda ise iki dakika hiç yalan olmuyor. Çünkü ölçecek bir şey yok.",
   "seed": 7
  },
  {
   "base": "s4_10",
-  "text": "Bu evrende o söz hiç söylenmiyor.",
+  "text": "Tarihte ilk kez \"iki dakika\" diyen insan, yalan söylemiş sayılmıyor.",
   "seed": 7
  },
  {
   "base": "s4_11",
-  "text": "Yani insanlar hatır konusunda bir fincan çayla yetinmek zorunda.",
+  "text": "Kısacası biz, saatsiz yaşamaya zaten hazırdık.",
   "seed": 7
  },
  {
   "base": "s5_01",
-  "text": "Avrupa'da kahvehaneler, fikirlerin buluştuğu yerler oldu.",
+  "text": "Aynı yıllarda dünyanın başka yerinde demiryolları kuruluyor.",
   "seed": 7
  },
  {
   "base": "s5_02",
-  "text": "Tüccarlar, yazarlar ve bilim insanları aynı masada oturdu.",
+  "text": "Gerçek tarihte tren çıkınca bir sorun doğdu: her şehrin kendi yerel saati vardı.",
   "seed": 7
  },
  {
   "base": "s5_03",
-  "text": "Hatta dünyanın en ünlü sigorta şirketlerinden biri, bir kahvehanede doğdu.",
+  "text": "Bir şehirde öğle olduğunda, diğer şehirde henüz öğle olmuyordu.",
   "seed": 7
  },
  {
   "base": "s5_04",
-  "text": "Bizim simülasyonumuzda ise?",
+  "text": "Çözüm olarak şehirler ortak bir saatte anlaştı.",
   "seed": 7
  },
  {
   "base": "s5_05",
-  "text": "Fikirler daha geç geliyor.",
+  "text": "Simülasyonumuzda ise anlaşılacak bir saat yok.",
   "seed": 7
  },
  {
   "base": "s5_06",
-  "text": "Toplantılar daha uzun sürüyor.",
+  "text": "İstasyonda yolcular bekliyor: \"Tren ne zaman gelir?\"",
   "seed": 7
  },
  {
   "base": "s5_07",
-  "text": "Ve kimse bir şey söylemeden önce üç kez esniyor.",
+  "text": "Görevli omuz silkiyor: \"Gelince.\"",
   "seed": 7
  },
  {
   "base": "s5_08",
-  "text": "Aydınlanma çağı yine geliyor.",
+  "text": "Makinist de aynı fikirde: \"Yola çıkarsak çıkarız.\"",
   "seed": 7
  },
  {
   "base": "s5_09",
-  "text": "Ama bu sefer biraz mahmur, biraz isteksiz.",
+  "text": "Fabrikalarda da vardiya yok. Patron \"bitti\" demeden iş bitmiyor. İşçi \"bitti\" demeden de bitmiyor.",
   "seed": 7
  },
  {
   "base": "s5_10",
-  "text": "Belki de tarihin en büyük bilimsel buluşları, bir fincan kahve eksikliğinden yüzünü ekşitti.",
+  "text": "Tarihin ilk sendikası, tek bir kelime için kuruluyor: bitti.",
   "seed": 7
  },
  {
@@ -251,172 +261,127 @@
  },
  {
   "base": "s6_02",
-  "text": "Ofisler var. Toplantılar var. Teslim tarihleri var.",
+  "text": "Ofisler var. Toplantılar var. Teslim tarihleri de var.",
   "seed": 7
  },
  {
   "base": "s6_03",
-  "text": "Ama mutfaktaki o makine yok.",
+  "text": "Ama duvarda o yuvarlak şey yok.",
   "seed": 7
  },
  {
   "base": "s6_04",
-  "text": "İş arkadaşları birbirine \"kahve içelim mi?\" demiyor.",
+  "text": "Toplantı daveti geliyor: \"Bugün bir ara.\"",
   "seed": 7
  },
  {
   "base": "s6_05",
-  "text": "Peki ne diyorlar?",
+  "text": "Herkes geliyor. Ama herkes farklı bir arada geliyor.",
   "seed": 7
  },
  {
   "base": "s6_06",
-  "text": "Biraz yürüyelim mi?",
+  "text": "Toplantı, son kişi geldiğinde başlıyor. Ve üç gün sürüyor. Çünkü kimse \"yeter\" diyemiyor.",
   "seed": 7
  },
  {
   "base": "s6_07",
-  "text": "Bir su alalım mı?",
+  "text": "Futbol maçı bile bitmiyor. Hakem canı isteyince düdüğü çalıyor.",
   "seed": 7
  },
  {
   "base": "s6_08",
-  "text": "Ya sen hâlâ uyanık mısın?",
+  "text": "Taraftar soruyor: \"Kaç dakika kaldı?\" Cevap: \"Yeterince kaldı.\"",
   "seed": 7
  },
  {
   "base": "s6_09",
-  "text": "Toplantılar bir saat sürüyor.",
+  "text": "Uzatma dakikaları yok. Onun yerine uzatma kavgası var.",
   "seed": 7
  },
  {
   "base": "s6_10",
-  "text": "Çünkü kimse bir şeyi ilk seferde anlamıyor.",
+  "text": "Doktor randevusu mu? \"Sabah gelin.\" Sabah yüzlerce kişi geliyor.",
   "seed": 7
  },
  {
   "base": "s6_11",
-  "text": "E-postalar \"Sayın ilgili, bir de bakar mısınız\" diye başlıyor.",
+  "text": "Ve en büyük kayıp: bahane.",
   "seed": 7
  },
  {
   "base": "s6_12",
-  "text": "Ve öğlen olduğunda hepsi aynı cümleyi kuruyor:",
+  "text": "\"Geç kaldım\" artık bir bahane değil. Çünkü neyden geç?",
   "seed": 7
  },
  {
   "base": "s6_13",
-  "text": "Ben bugün hiçbir şey yapmadım.",
+  "text": "İnsanlar yine de bir şey buluyor: \"Yoldayım.\"",
+  "seed": 7
+ },
+ {
+  "base": "s6_14",
+  "text": "Bu cümle, saat olsa da olmasa da hiçbir zaman doğru değil.",
   "seed": 7
  },
  {
   "base": "s7_01",
-  "text": "Şimdi Türkiye'ye geliyoruz.",
+  "text": "Şimdi dünyanın en ünlü anlarından birine bakıyoruz.",
   "seed": 7
  },
  {
   "base": "s7_02",
-  "text": "Bir akşam. Güzel bir salon. Çiçekler, lokumlar, gergin bir sessizlik.",
+  "text": "Yılbaşı gecesi. Meydan dolu. Herkesin elinde bir bardak.",
   "seed": 7
  },
  {
   "base": "s7_03",
-  "text": "Kız isteme töreni.",
+  "text": "Gerçek dünyada milyonlarca insan aynı anda geri sayar: beş, dört, üç, iki, bir.",
   "seed": 7
  },
  {
   "base": "s7_04",
-  "text": "Normal dünyada bu gecenin en önemli anı bellidir.",
+  "text": "Simülasyonda ise bu mümkün değil. Çünkü kimse neyi saydığını bilmiyor.",
   "seed": 7
  },
  {
   "base": "s7_05",
-  "text": "Kahve!",
+  "text": "Biri \"şimdi!\" diye bağırıyor. Bir grup havai fişek atıyor.",
   "seed": 7
  },
  {
   "base": "s7_06",
-  "text": "Gelin adayı fincanı getirir. Damat adayı içer.",
+  "text": "Diğer grup hâlâ bekliyor. Bir saat sonra onlar da atıyor.",
   "seed": 7
  },
  {
   "base": "s7_07",
-  "text": "Ve fincanda tuz vardır.",
+  "text": "Yeni yıl, kasaba kasaba, üç gün boyunca kutlanıyor.",
   "seed": 7
  },
  {
   "base": "s7_08",
-  "text": "Çünkü kahvenin tuzu, damadın sabrını ölçer.",
+  "text": "Kimse ne zaman olduğunu bilmiyor. Ama herkes çok eğleniyor.",
   "seed": 7
  },
  {
   "base": "s7_09",
-  "text": "Ama bizim simülasyonumuzda kahve yok.",
+  "text": "Bu arada bir kayıp daha var: Külkedisi.",
   "seed": 7
  },
  {
   "base": "s7_10",
-  "text": "Aile bir an duraksıyor.",
+  "text": "Gerçek masalda peri, \"gece yarısı\" der. Burada gece yarısı diye bir şey yok.",
   "seed": 7
  },
  {
   "base": "s7_11",
-  "text": "Çay denendi. Ama çaya tuz koymak kimsenin içine sinmedi.",
+  "text": "Peri sadece \"bir ara dönmen lazım\" diyor.",
   "seed": 7
  },
  {
   "base": "s7_12",
-  "text": "Sonunda gelin adayı, elinde tepsiyle giriyor.",
-  "seed": 7
- },
- {
-  "base": "s7_13",
-  "text": "Tepsinin üstünde tuzlu bir bardak su.",
-  "seed": 7
- },
- {
-  "base": "s7_14",
-  "text": "Damat adayı içiyor.",
-  "seed": 7
- },
- {
-  "base": "s7_15",
-  "text": "Ve kız babası ağır ağır soruyor:",
-  "seed": 7
- },
- {
-  "base": "s7_16",
-  "text": "Evladım, nasıl?",
-  "seed": 7
- },
- {
-  "base": "s7_17",
-  "text": "Damat adayı omuz silkiyor:",
-  "seed": 7
- },
- {
-  "base": "s7_18",
-  "text": "Su gibi.",
-  "seed": 7
- },
- {
-  "base": "s7_19",
-  "text": "Sabır testi başarısız. Çünkü bu bir test değil, su.",
-  "seed": 7
- },
- {
-  "base": "s7_20",
-  "text": "Böylece tarihin en kolay damat adayı, hiç çaba harcamadan sınavı geçiyor.",
-  "seed": 7
- },
- {
-  "base": "s7_21",
-  "text": "Gelin adayı ise ilk kez ciddi bir hayal kırıklığı yaşıyor.",
-  "seed": 7
- },
- {
-  "base": "s7_22",
-  "text": "Çünkü bunca yıldır beklediği intikam fırsatı, hiçbir zaman doğmadı.",
+  "text": "Külkedisi balodan hiç çıkmıyor. Prens ayakkabıyı hiç bulamıyor. Çünkü ayakkabı hiç kaybolmuyor.",
   "seed": 7
  },
  {
@@ -431,82 +396,67 @@
  },
  {
   "base": "s8_03",
-  "text": "Kahvenin keşfedilmediği bir dünyada insanlık yine tarım yaptı.",
+  "text": "Saatin icat edilmediği bir dünyada insanlık yine tarım yaptı. Yine şehirler kurdu. Yine imparatorluklar kurdu.",
   "seed": 7
  },
  {
   "base": "s8_04",
-  "text": "Yine şehirler kurdu.",
+  "text": "Ama her şey biraz daha yavaş, biraz daha rahat ilerledi.",
   "seed": 7
  },
  {
   "base": "s8_05",
-  "text": "Yine imparatorluklar kurdu.",
+  "text": "Kimse acele etmedi. Çünkü kimse neye yetişeceğini bilmiyordu.",
   "seed": 7
  },
  {
   "base": "s8_06",
-  "text": "Yine teknoloji geliştirdi.",
+  "text": "Ve tarihte ilk kez, hiç kimse şu cümleyi kuramadı:",
   "seed": 7
  },
  {
   "base": "s8_07",
-  "text": "Ama her şey biraz daha yavaş, biraz daha uykulu ilerledi.",
+  "text": "\"Zamanım yok.\"",
   "seed": 7
  },
  {
   "base": "s8_08",
-  "text": "İnsanlık, tarih boyunca milyarlarca kez aynı şeyi söyleme fırsatını hiç bulamadı:",
+  "text": "Çünkü ölçülmeyen zaman, tükenmiyor.",
   "seed": 7
  },
  {
   "base": "s8_09",
-  "text": "Kahve olmadan ben kendime gelemem.",
+  "text": "Ama bitmiyor da.",
   "seed": 7
  },
  {
   "base": "s8_10",
-  "text": "Ve belki de en önemlisi…",
+  "text": "Bir de şu var.",
   "seed": 7
  },
  {
   "base": "s8_11",
-  "text": "Pazartesi sabahı sekiz kırk beşte, kimse bir fincan kahveyle hayata başlamadı.",
+  "text": "Pazartesi sabahı başlayan o toplantı, hâlâ devam ediyor.",
   "seed": 7
  },
  {
   "base": "s8_12",
-  "text": "İnsanlık sonunda erken yattı.",
-  "seed": 7
- },
- {
-  "base": "s8_13",
-  "text": "Ama bunun bedeli biraz ağırdı.",
-  "seed": 7
- },
- {
-  "base": "s8_14",
-  "text": "Çünkü artık sabahlar da kimseye ait değildi.",
-  "seed": 7
- },
- {
-  "base": "s8_15",
   "text": "WHAT IF LAB.",
   "seed": 7,
   "say": "Vat İf Leb."
  },
  {
-  "base": "s8_16",
+  "base": "s8_13",
   "text": "Bir küçük değişiklik…",
   "seed": 7
  },
  {
-  "base": "s8_17",
+  "base": "s8_14",
   "text": "Bambaşka bir dünya.",
   "seed": 7
  },
  {
-  "base": "s8_18",
+  "base": "s8_15",
   "text": "Peki sıradaki simülasyonda neyi değiştirelim?",
   "seed": 7
  }

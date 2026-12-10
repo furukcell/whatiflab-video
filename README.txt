@@ -1,32 +1,14 @@
-WHAT IF LAB — "Ya kahve hiç keşfedilmeseydi?" (≈5,5 dk, 1080x1920, Türkçe seslendirmeli)
+WHAT IF LAB - Video 4: "Ya saat hiç icat edilmeseydi?"
+(whatiflab-video altyapısından türetildi; kahve videosunun ayrı kopyasıdır, onu bozmaz)
 
-NE YAPIYOR
-GitHub Actions bu projeyi sizin yerinize çalıştırır:
- 1) Türkçe seslendirmeyi üretir (yazgi-tts, male-01 sesi, 102 cümle)
- 2) Gerçek ses sürelerine göre sahne zamanlarını ve altyazıyı ayarlar
- 3) Videoyu 8 parçaya bölüp paralel render eder
- 4) Parçaları birleştirir, müzik + efekt + sesi ekler (konuşma sırasında müzik kısılır)
- 5) Çıktı: final.mp4
+NE DEĞİŞTİ
+- lines.json: yeni senaryo (92 cümle, 8 sahne). src/ciktilar.json: 6 adet SİMÜLASYON ÇIKTISI kartı.
+- src/Scene1..Scene78.tsx: tüm sahneler yeniden yazıldı (kamera yaklaşması + el titremesi, sarsıntı, kayan güneş,
+  dönen saat yüzleri, kesik çizgili "kayıp saat" motifi, horoz, çan kulesi, tren, havai fişek, futbol sahası, konfeti).
+- src/fx.tsx: yeni hareketli parçalar (cam, shake, Sun, Dust, Glitch, Ghost, ClockFace, Stick, Rooster, Tower, Train, Fireworks, Confetti, Pitch, Stamp).
+- src/sets.tsx: Office(clock=false) ve Egypt(sun=false) seçenekleri eklendi.
+- src/ui.tsx: altyazıda sarı vurgulanan kelimeler (KEY) saat videosuna göre değişti.
+- gen_audio.py: SFX cue'ları yeni cümle numaralarına uyarlandı (çan, horoz, tren, havai fişek, trombon).
 
-SİZİN YAPACAĞINIZ (hepsi tarayıcıdan)
- 1. github.com -> New repository (public ya da private). Boş kalsın.
- 2. "uploading an existing file" -> bu klasörün İÇİNDEKİ her şeyi sürükleyip bırakın
-    (src klasörü, .github klasörü dahil) -> Commit changes.
-    * .github klasörü görünmediyse: Add file -> Create new file -> dosya adına
-      .github/workflows/uret.yml yazın, bu klasördeki uret.yml içeriğini yapıştırın -> Commit.
- 3. Üstte Actions sekmesi -> soldan "Üret" -> Run workflow.
- 4. Bitince çalışmanın sayfasında en altta Artifacts -> WhatIfLab-video -> indir (zip içinde final.mp4).
-
-SÜRE / KOTA (tahmin, test edilmedi)
- - Public repo: sınırsız dakika. Private repo: ayda 2.000 dakika bedava; bir üretim yaklaşık 450-600 dakika harcayabilir.
- - Parçalar paralel çalıştığı için toplam bekleme yaklaşık 1-1,5 saat olmalı.
-
-HATA ÇIKARSA
- Başarısız adımın log'unu açıp son 30 satırı bana yapıştırın.
-
-BİLİNEN SINIRLAR
- - Küre uydu fotoğrafı değil; stilize vektör çizim.
- - Çizimler kodla yapılmış vektör çizimler.
- - Altyazı kelime zamanları cümle süresine göre oranlanır (kelime düzeyinde hizalama modeli yok).
- - Sahneler izlenerek kontrol edilmedi; ilk üretimde yerleşim düzeltmesi gerekebilir.
- - Tek bir cümleyi beğenmezseniz lines.json'da o cümlenin "seed" değerini değiştirip yeniden çalıştırın.
+AKIŞ (kahve ile aynı): 1) lines.json -> 2) gen_audio / build_voice -> 3) make_timing.py (src/timing.json) -> 4) remotion render -> 5) mux.sh
+NOT: src/timing.json şu an TAHMİNİ süredir (≈7 dk). Gerçek ses üretilince make_timing.py ölçülen süreyle günceller, video kısalır.
