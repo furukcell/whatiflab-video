@@ -26,9 +26,9 @@ PROFILE = {   # level: genel ses, drums: 0 yok / 1 hafif / 2 tam, mel: ezgi yoğ
     's2': dict(level=0.85, drums=1, mel=0.8),
     's3': dict(level=0.8, drums=1, mel=0.6),
     's4': dict(level=1.0, drums=2, mel=1.0),
-    's5': dict(level=0.8, drums=1, mel=0.7),
+    's5': dict(level=0.7, drums=0, mel=0.5),
     's6': dict(level=1.0, drums=2, mel=1.0),
-    's7': dict(level=1.0, drums=2, mel=1.0),
+    's7': dict(level=0.95, drums=2, mel=1.0),
     's8': dict(level=0.75, drums=0, mel=0.7),
 }
 
