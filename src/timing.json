@@ -1,2504 +1,3657 @@
 {
  "fps": 30,
- "total": 419.933,
+ "total": 591.15,
  "measured": false,
  "lines": [
   {
    "id": "s1_01",
    "scene": "s1",
-   "text": "Pazartesi sabahı. Güneş yeni doğuyor.",
+   "text": "Ayın biri. Sabah dokuz.",
    "start": 3.2,
-   "end": 6.033,
+   "end": 5.1,
    "words": [
     {
-     "w": "Pazartesi",
+     "w": "Ayın",
      "start": 3.2,
-     "end": 3.987
+     "end": 3.632
     },
     {
-     "w": "sabahı.",
-     "start": 3.987,
-     "end": 4.538
+     "w": "biri.",
+     "start": 3.632,
+     "end": 4.064
     },
     {
-     "w": "Güneş",
-     "start": 4.538,
-     "end": 5.01
+     "w": "Sabah",
+     "start": 4.064,
+     "end": 4.582
     },
     {
-     "w": "yeni",
-     "start": 5.01,
-     "end": 5.404
-    },
-    {
-     "w": "doğuyor.",
-     "start": 5.404,
-     "end": 6.033
+     "w": "dokuz.",
+     "start": 4.582,
+     "end": 5.1
     }
    ]
   },
   {
    "id": "s1_02",
    "scene": "s1",
-   "text": "Milyarlarca insan uyanıyor.",
-   "start": 6.383,
-   "end": 8.367,
+   "text": "Milyarlarca insan telefonuna bakıyor.",
+   "start": 5.45,
+   "end": 8.1,
    "words": [
     {
      "w": "Milyarlarca",
-     "start": 6.383,
-     "end": 7.265
+     "start": 5.45,
+     "end": 6.309
     },
     {
      "w": "insan",
-     "start": 7.265,
-     "end": 7.706
+     "start": 6.309,
+     "end": 6.739
     },
     {
-     "w": "uyanıyor.",
-     "start": 7.706,
-     "end": 8.367
+     "w": "telefonuna",
+     "start": 6.739,
+     "end": 7.527
+    },
+    {
+     "w": "bakıyor.",
+     "start": 7.527,
+     "end": 8.1
     }
    ]
   },
   {
    "id": "s1_03",
    "scene": "s1",
-   "text": "Ve hiçbirinin bileğinde, duvarında, cebinde bir saat yok.",
-   "start": 8.717,
-   "end": 12.567,
+   "text": "Hepsi aynı bildirimi bekliyor: \"Maaşınız yatmıştır.\"",
+   "start": 8.45,
+   "end": 12.033,
    "words": [
     {
-     "w": "Ve",
-     "start": 8.717,
-     "end": 8.927
+     "w": "Hepsi",
+     "start": 8.45,
+     "end": 8.872
     },
     {
-     "w": "hiçbirinin",
-     "start": 8.927,
-     "end": 9.697
+     "w": "aynı",
+     "start": 8.872,
+     "end": 9.223
     },
     {
-     "w": "bileğinde,",
-     "start": 9.697,
-     "end": 10.397
+     "w": "bildirimi",
+     "start": 9.223,
+     "end": 9.925
     },
     {
-     "w": "duvarında,",
-     "start": 10.397,
-     "end": 11.097
+     "w": "bekliyor:",
+     "start": 9.925,
+     "end": 10.558
     },
     {
-     "w": "cebinde",
-     "start": 11.097,
-     "end": 11.657
+     "w": "\"Maaşınız",
+     "start": 10.558,
+     "end": 11.26
     },
     {
-     "w": "bir",
-     "start": 11.657,
-     "end": 11.937
-    },
-    {
-     "w": "saat",
-     "start": 11.937,
-     "end": 12.287
-    },
-    {
-     "w": "yok.",
-     "start": 12.287,
-     "end": 12.567
+     "w": "yatmıştır.\"",
+     "start": 11.26,
+     "end": 12.033
     }
    ]
   },
   {
    "id": "s1_04",
    "scene": "s1",
-   "text": "Saat yok. Alarm yok. \"Saat kaç?\" diye bir soru bile yok.",
-   "start": 12.917,
-   "end": 17.383,
+   "text": "Gelmiyor. Gelemez de.",
+   "start": 12.383,
+   "end": 14.15,
    "words": [
     {
-     "w": "Saat",
-     "start": 12.917,
-     "end": 13.338
+     "w": "Gelmiyor.",
+     "start": 12.383,
+     "end": 13.178
     },
     {
-     "w": "yok.",
-     "start": 13.338,
-     "end": 13.675
+     "w": "Gelemez",
+     "start": 13.178,
+     "end": 13.885
     },
     {
-     "w": "Alarm",
-     "start": 13.675,
-     "end": 14.181
-    },
-    {
-     "w": "yok.",
-     "start": 14.181,
-     "end": 14.518
-    },
-    {
-     "w": "\"Saat",
-     "start": 14.518,
-     "end": 15.024
-    },
-    {
-     "w": "kaç?\"",
-     "start": 15.024,
-     "end": 15.445
-    },
-    {
-     "w": "diye",
-     "start": 15.445,
-     "end": 15.866
-    },
-    {
-     "w": "bir",
-     "start": 15.866,
-     "end": 16.203
-    },
-    {
-     "w": "soru",
-     "start": 16.203,
-     "end": 16.625
-    },
-    {
-     "w": "bile",
-     "start": 16.625,
-     "end": 17.046
-    },
-    {
-     "w": "yok.",
-     "start": 17.046,
-     "end": 17.383
+     "w": "de.",
+     "start": 13.885,
+     "end": 14.15
     }
    ]
   },
   {
    "id": "s1_05",
    "scene": "s1",
-   "text": "Ofislerde toplantı dokuzda başlayacak. Ama dokuz diye bir şey yok.",
-   "start": 17.733,
-   "end": 22.5,
+   "text": "Çünkü maaş yok. Banka yok. Kredi kartı yok. Ay sonunu getirememe derdi bile yok.",
+   "start": 14.5,
+   "end": 20.567,
    "words": [
     {
-     "w": "Ofislerde",
-     "start": 17.733,
-     "end": 18.467
+     "w": "Çünkü",
+     "start": 14.5,
+     "end": 14.973
     },
     {
-     "w": "toplantı",
-     "start": 18.467,
-     "end": 19.127
-    },
-    {
-     "w": "dokuzda",
-     "start": 19.127,
-     "end": 19.713
-    },
-    {
-     "w": "başlayacak.",
-     "start": 19.713,
-     "end": 20.52
-    },
-    {
-     "w": "Ama",
-     "start": 20.52,
-     "end": 20.813
-    },
-    {
-     "w": "dokuz",
-     "start": 20.813,
-     "end": 21.253
-    },
-    {
-     "w": "diye",
-     "start": 21.253,
-     "end": 21.62
-    },
-    {
-     "w": "bir",
-     "start": 21.62,
-     "end": 21.913
-    },
-    {
-     "w": "şey",
-     "start": 21.913,
-     "end": 22.207
+     "w": "maaş",
+     "start": 14.973,
+     "end": 15.367
     },
     {
      "w": "yok.",
-     "start": 22.207,
-     "end": 22.5
+     "start": 15.367,
+     "end": 15.682
+    },
+    {
+     "w": "Banka",
+     "start": 15.682,
+     "end": 16.155
+    },
+    {
+     "w": "yok.",
+     "start": 16.155,
+     "end": 16.47
+    },
+    {
+     "w": "Kredi",
+     "start": 16.47,
+     "end": 16.942
+    },
+    {
+     "w": "kartı",
+     "start": 16.942,
+     "end": 17.415
+    },
+    {
+     "w": "yok.",
+     "start": 17.415,
+     "end": 17.73
+    },
+    {
+     "w": "Ay",
+     "start": 17.73,
+     "end": 17.967
+    },
+    {
+     "w": "sonunu",
+     "start": 17.967,
+     "end": 18.518
+    },
+    {
+     "w": "getirememe",
+     "start": 18.518,
+     "end": 19.385
+    },
+    {
+     "w": "derdi",
+     "start": 19.385,
+     "end": 19.858
+    },
+    {
+     "w": "bile",
+     "start": 19.858,
+     "end": 20.252
+    },
+    {
+     "w": "yok.",
+     "start": 20.252,
+     "end": 20.567
     }
    ]
   },
   {
    "id": "s1_06",
    "scene": "s1",
-   "text": "Kimse geç kalmıyor. Çünkü kimse zamanında da değil.",
-   "start": 22.85,
-   "end": 26.617,
+   "text": "Bir dakika. Bu aslında iyi bir şey mi?",
+   "start": 20.917,
+   "end": 23.817,
    "words": [
     {
-     "w": "Kimse",
-     "start": 22.85,
-     "end": 23.302
+     "w": "Bir",
+     "start": 20.917,
+     "end": 21.23
     },
     {
-     "w": "geç",
-     "start": 23.302,
-     "end": 23.603
+     "w": "dakika.",
+     "start": 21.23,
+     "end": 21.779
     },
     {
-     "w": "kalmıyor.",
-     "start": 23.603,
-     "end": 24.281
+     "w": "Bu",
+     "start": 21.779,
+     "end": 22.014
     },
     {
-     "w": "Çünkü",
-     "start": 24.281,
-     "end": 24.733
+     "w": "aslında",
+     "start": 22.014,
+     "end": 22.641
     },
     {
-     "w": "kimse",
-     "start": 24.733,
-     "end": 25.185
+     "w": "iyi",
+     "start": 22.641,
+     "end": 22.955
     },
     {
-     "w": "zamanında",
-     "start": 25.185,
-     "end": 25.939
+     "w": "bir",
+     "start": 22.955,
+     "end": 23.268
     },
     {
-     "w": "da",
-     "start": 25.939,
-     "end": 26.165
+     "w": "şey",
+     "start": 23.268,
+     "end": 23.582
     },
     {
-     "w": "değil.",
-     "start": 26.165,
-     "end": 26.617
+     "w": "mi?",
+     "start": 23.582,
+     "end": 23.817
     }
    ]
   },
   {
    "id": "s1_07",
    "scene": "s1",
-   "text": "Peki ya saat hiçbir zaman icat edilmeseydi?",
-   "start": 26.967,
-   "end": 30.017,
+   "text": "Bu videonun sonunda cevabı vereceğim. Bir de, neden herkesin birine bir tavuk borçlu olduğunu açıklayacağım.",
+   "start": 24.167,
+   "end": 31.667,
    "words": [
     {
-     "w": "Peki",
-     "start": 26.967,
-     "end": 27.321
+     "w": "Bu",
+     "start": 24.167,
+     "end": 24.379
     },
     {
-     "w": "ya",
-     "start": 27.321,
-     "end": 27.534
+     "w": "videonun",
+     "start": 24.379,
+     "end": 25.016
     },
     {
-     "w": "saat",
-     "start": 27.534,
-     "end": 27.889
+     "w": "sonunda",
+     "start": 25.016,
+     "end": 25.582
     },
     {
-     "w": "hiçbir",
-     "start": 27.889,
-     "end": 28.385
+     "w": "cevabı",
+     "start": 25.582,
+     "end": 26.077
     },
     {
-     "w": "zaman",
-     "start": 28.385,
-     "end": 28.811
+     "w": "vereceğim.",
+     "start": 26.077,
+     "end": 26.785
     },
     {
-     "w": "icat",
-     "start": 28.811,
-     "end": 29.166
+     "w": "Bir",
+     "start": 26.785,
+     "end": 27.068
     },
     {
-     "w": "edilmeseydi?",
-     "start": 29.166,
-     "end": 30.017
+     "w": "de,",
+     "start": 27.068,
+     "end": 27.28
+    },
+    {
+     "w": "neden",
+     "start": 27.28,
+     "end": 27.704
+    },
+    {
+     "w": "herkesin",
+     "start": 27.704,
+     "end": 28.341
+    },
+    {
+     "w": "birine",
+     "start": 28.341,
+     "end": 28.836
+    },
+    {
+     "w": "bir",
+     "start": 28.836,
+     "end": 29.119
+    },
+    {
+     "w": "tavuk",
+     "start": 29.119,
+     "end": 29.544
+    },
+    {
+     "w": "borçlu",
+     "start": 29.544,
+     "end": 30.039
+    },
+    {
+     "w": "olduğunu",
+     "start": 30.039,
+     "end": 30.676
+    },
+    {
+     "w": "açıklayacağım.",
+     "start": 30.676,
+     "end": 31.667
     }
    ]
   },
   {
    "id": "s1_08",
    "scene": "s1",
-   "text": "Dünya nasıl işlerdi?",
-   "start": 30.367,
-   "end": 31.883,
+   "text": "Peki ya para hiçbir zaman icat edilmeseydi?",
+   "start": 32.017,
+   "end": 35.067,
    "words": [
     {
-     "w": "Dünya",
-     "start": 30.367,
-     "end": 30.822
+     "w": "Peki",
+     "start": 32.017,
+     "end": 32.371
     },
     {
-     "w": "nasıl",
-     "start": 30.822,
-     "end": 31.277
+     "w": "ya",
+     "start": 32.371,
+     "end": 32.584
     },
     {
-     "w": "işlerdi?",
-     "start": 31.277,
-     "end": 31.883
+     "w": "para",
+     "start": 32.584,
+     "end": 32.939
+    },
+    {
+     "w": "hiçbir",
+     "start": 32.939,
+     "end": 33.435
+    },
+    {
+     "w": "zaman",
+     "start": 33.435,
+     "end": 33.861
+    },
+    {
+     "w": "icat",
+     "start": 33.861,
+     "end": 34.216
+    },
+    {
+     "w": "edilmeseydi?",
+     "start": 34.216,
+     "end": 35.067
     }
    ]
   },
   {
    "id": "s1_09",
    "scene": "s1",
-   "text": "Simülasyonu başlatıyoruz.",
-   "start": 32.233,
-   "end": 34.083,
+   "text": "Dünya nasıl işlerdi?",
+   "start": 35.417,
+   "end": 36.933,
    "words": [
     {
-     "w": "Simülasyonu",
-     "start": 32.233,
-     "end": 33.121
+     "w": "Dünya",
+     "start": 35.417,
+     "end": 35.872
     },
     {
-     "w": "başlatıyoruz.",
-     "start": 33.121,
-     "end": 34.083
+     "w": "nasıl",
+     "start": 35.872,
+     "end": 36.327
+    },
+    {
+     "w": "işlerdi?",
+     "start": 36.327,
+     "end": 36.933
     }
    ]
   },
   {
    "id": "s1_10",
    "scene": "s1",
-   "text": "Başlangıç noktası: Binlerce yıl önce. Nil kıyısı.",
-   "start": 34.433,
-   "end": 38.0,
+   "text": "Simülasyonu başlatıyoruz.",
+   "start": 37.283,
+   "end": 39.133,
+   "words": [
+    {
+     "w": "Simülasyonu",
+     "start": 37.283,
+     "end": 38.171
+    },
+    {
+     "w": "başlatıyoruz.",
+     "start": 38.171,
+     "end": 39.133
+    }
+   ]
+  },
+  {
+   "id": "s1_11",
+   "scene": "s1",
+   "text": "Başlangıç noktası: yaklaşık beş bin yıl önce. Mezopotamya.",
+   "start": 39.483,
+   "end": 43.65,
    "words": [
     {
      "w": "Başlangıç",
-     "start": 34.433,
-     "end": 35.192
+     "start": 39.483,
+     "end": 40.227
     },
     {
      "w": "noktası:",
-     "start": 35.192,
-     "end": 35.799
+     "start": 40.227,
+     "end": 40.823
     },
     {
-     "w": "Binlerce",
-     "start": 35.799,
-     "end": 36.482
+     "w": "yaklaşık",
+     "start": 40.823,
+     "end": 41.492
+    },
+    {
+     "w": "beş",
+     "start": 41.492,
+     "end": 41.79
+    },
+    {
+     "w": "bin",
+     "start": 41.79,
+     "end": 42.088
     },
     {
      "w": "yıl",
-     "start": 36.482,
-     "end": 36.786
+     "start": 42.088,
+     "end": 42.385
     },
     {
      "w": "önce.",
-     "start": 36.786,
-     "end": 37.165
+     "start": 42.385,
+     "end": 42.757
     },
     {
-     "w": "Nil",
-     "start": 37.165,
-     "end": 37.469
-    },
-    {
-     "w": "kıyısı.",
-     "start": 37.469,
-     "end": 38.0
+     "w": "Mezopotamya.",
+     "start": 42.757,
+     "end": 43.65
     }
    ]
   },
   {
    "id": "s2_01",
    "scene": "s2",
-   "text": "Gerçek tarihte Mısırlılar bir çubuk dikti ve gölgesine baktı.",
-   "start": 38.9,
-   "end": 43.15,
+   "text": "Paradan önce insanlar takas yapıyordu.",
+   "start": 44.55,
+   "end": 47.267,
    "words": [
     {
-     "w": "Gerçek",
-     "start": 38.9,
-     "end": 39.388
+     "w": "Paradan",
+     "start": 44.55,
+     "end": 45.122
     },
     {
-     "w": "tarihte",
-     "start": 39.388,
-     "end": 39.945
+     "w": "önce",
+     "start": 45.122,
+     "end": 45.479
     },
     {
-     "w": "Mısırlılar",
-     "start": 39.945,
-     "end": 40.711
+     "w": "insanlar",
+     "start": 45.479,
+     "end": 46.123
     },
     {
-     "w": "bir",
-     "start": 40.711,
-     "end": 40.99
+     "w": "takas",
+     "start": 46.123,
+     "end": 46.552
     },
     {
-     "w": "çubuk",
-     "start": 40.99,
-     "end": 41.408
-    },
-    {
-     "w": "dikti",
-     "start": 41.408,
-     "end": 41.826
-    },
-    {
-     "w": "ve",
-     "start": 41.826,
-     "end": 42.035
-    },
-    {
-     "w": "gölgesine",
-     "start": 42.035,
-     "end": 42.732
-    },
-    {
-     "w": "baktı.",
-     "start": 42.732,
-     "end": 43.15
+     "w": "yapıyordu.",
+     "start": 46.552,
+     "end": 47.267
     }
    ]
   },
   {
    "id": "s2_02",
    "scene": "s2",
-   "text": "Gölge kısaldıkça öğle yaklaşıyordu. Uzadıkça akşam.",
-   "start": 43.5,
-   "end": 47.267,
+   "text": "Sen bana arpa ver, ben sana testi vereyim.",
+   "start": 47.617,
+   "end": 50.533,
    "words": [
     {
-     "w": "Gölge",
-     "start": 43.5,
-     "end": 43.952
+     "w": "Sen",
+     "start": 47.617,
+     "end": 47.901
     },
     {
-     "w": "kısaldıkça",
-     "start": 43.952,
-     "end": 44.781
+     "w": "bana",
+     "start": 47.901,
+     "end": 48.257
     },
     {
-     "w": "öğle",
-     "start": 44.781,
-     "end": 45.157
+     "w": "arpa",
+     "start": 48.257,
+     "end": 48.613
     },
     {
-     "w": "yaklaşıyordu.",
-     "start": 45.157,
-     "end": 46.137
+     "w": "ver,",
+     "start": 48.613,
+     "end": 48.897
     },
     {
-     "w": "Uzadıkça",
-     "start": 46.137,
-     "end": 46.815
+     "w": "ben",
+     "start": 48.897,
+     "end": 49.182
     },
     {
-     "w": "akşam.",
-     "start": 46.815,
-     "end": 47.267
+     "w": "sana",
+     "start": 49.182,
+     "end": 49.537
+    },
+    {
+     "w": "testi",
+     "start": 49.537,
+     "end": 49.964
+    },
+    {
+     "w": "vereyim.",
+     "start": 49.964,
+     "end": 50.533
     }
    ]
   },
   {
    "id": "s2_03",
    "scene": "s2",
-   "text": "İlk saat, bir çubuk ve biraz can sıkıntısıydı.",
-   "start": 47.617,
-   "end": 50.8,
+   "text": "Kulağa güzel geliyor. Ama bir sorun var.",
+   "start": 50.883,
+   "end": 53.917,
    "words": [
     {
-     "w": "İlk",
-     "start": 47.617,
-     "end": 47.9
+     "w": "Kulağa",
+     "start": 50.883,
+     "end": 51.428
     },
     {
-     "w": "saat,",
-     "start": 47.9,
-     "end": 48.253
+     "w": "güzel",
+     "start": 51.428,
+     "end": 51.894
+    },
+    {
+     "w": "geliyor.",
+     "start": 51.894,
+     "end": 52.517
+    },
+    {
+     "w": "Ama",
+     "start": 52.517,
+     "end": 52.828
     },
     {
      "w": "bir",
-     "start": 48.253,
-     "end": 48.536
+     "start": 52.828,
+     "end": 53.139
     },
     {
-     "w": "çubuk",
-     "start": 48.536,
-     "end": 48.961
+     "w": "sorun",
+     "start": 53.139,
+     "end": 53.606
     },
     {
-     "w": "ve",
-     "start": 48.961,
-     "end": 49.173
-    },
-    {
-     "w": "biraz",
-     "start": 49.173,
-     "end": 49.597
-    },
-    {
-     "w": "can",
-     "start": 49.597,
-     "end": 49.88
-    },
-    {
-     "w": "sıkıntısıydı.",
-     "start": 49.88,
-     "end": 50.8
+     "w": "var.",
+     "start": 53.606,
+     "end": 53.917
     }
    ]
   },
   {
    "id": "s2_04",
    "scene": "s2",
-   "text": "Ama simülasyonumuzda küçük bir değişiklik yapıyoruz.",
-   "start": 51.15,
-   "end": 54.8,
+   "text": "Testiyi yapan adam arpa istemiyorsa?",
+   "start": 54.267,
+   "end": 56.85,
    "words": [
     {
-     "w": "Ama",
-     "start": 51.15,
-     "end": 51.431
+     "w": "Testiyi",
+     "start": 54.267,
+     "end": 54.841
     },
     {
-     "w": "simülasyonumuzda",
-     "start": 51.431,
-     "end": 52.624
+     "w": "yapan",
+     "start": 54.841,
+     "end": 55.271
     },
     {
-     "w": "küçük",
-     "start": 52.624,
-     "end": 53.045
+     "w": "adam",
+     "start": 55.271,
+     "end": 55.63
     },
     {
-     "w": "bir",
-     "start": 53.045,
-     "end": 53.326
+     "w": "arpa",
+     "start": 55.63,
+     "end": 55.989
     },
     {
-     "w": "değişiklik",
-     "start": 53.326,
-     "end": 54.098
-    },
-    {
-     "w": "yapıyoruz.",
-     "start": 54.098,
-     "end": 54.8
+     "w": "istemiyorsa?",
+     "start": 55.989,
+     "end": 56.85
     }
    ]
   },
   {
    "id": "s2_05",
    "scene": "s2",
-   "text": "Çubuğu dikiyorlar. Gölgesine hiç bakmıyorlar.",
-   "start": 55.15,
-   "end": 58.517,
+   "text": "Mesela bir koyun istiyorsa? Koyunun sahibi de testiye ihtiyaç duymuyorsa?",
+   "start": 57.2,
+   "end": 62.433,
    "words": [
     {
-     "w": "Çubuğu",
-     "start": 55.15,
-     "end": 55.686
+     "w": "Mesela",
+     "start": 57.2,
+     "end": 57.709
     },
     {
-     "w": "dikiyorlar.",
-     "start": 55.686,
-     "end": 56.527
+     "w": "bir",
+     "start": 57.709,
+     "end": 58.0
     },
     {
-     "w": "Gölgesine",
-     "start": 56.527,
-     "end": 57.292
+     "w": "koyun",
+     "start": 58.0,
+     "end": 58.436
     },
     {
-     "w": "hiç",
-     "start": 57.292,
-     "end": 57.598
+     "w": "istiyorsa?",
+     "start": 58.436,
+     "end": 59.163
     },
     {
-     "w": "bakmıyorlar.",
-     "start": 57.598,
-     "end": 58.517
+     "w": "Koyunun",
+     "start": 59.163,
+     "end": 59.744
+    },
+    {
+     "w": "sahibi",
+     "start": 59.744,
+     "end": 60.253
+    },
+    {
+     "w": "de",
+     "start": 60.253,
+     "end": 60.471
+    },
+    {
+     "w": "testiye",
+     "start": 60.471,
+     "end": 61.052
+    },
+    {
+     "w": "ihtiyaç",
+     "start": 61.052,
+     "end": 61.634
+    },
+    {
+     "w": "duymuyorsa?",
+     "start": 61.634,
+     "end": 62.433
     }
    ]
   },
   {
    "id": "s2_06",
    "scene": "s2",
-   "text": "Çubuk bahçenin köşesinde duruyor. Sonra bir keçi bağlanıyor ona.",
-   "start": 58.867,
-   "end": 63.5,
+   "text": "Ekonomistler buna ihtiyaçların çakışması sorunu diyor.",
+   "start": 62.783,
+   "end": 66.567,
    "words": [
     {
-     "w": "Çubuk",
-     "start": 58.867,
-     "end": 59.308
+     "w": "Ekonomistler",
+     "start": 62.783,
+     "end": 63.694
     },
     {
-     "w": "bahçenin",
-     "start": 59.308,
-     "end": 59.97
+     "w": "buna",
+     "start": 63.694,
+     "end": 64.044
     },
     {
-     "w": "köşesinde",
-     "start": 59.97,
-     "end": 60.705
+     "w": "ihtiyaçların",
+     "start": 64.044,
+     "end": 64.955
     },
     {
-     "w": "duruyor.",
-     "start": 60.705,
-     "end": 61.294
+     "w": "çakışması",
+     "start": 64.955,
+     "end": 65.656
     },
     {
-     "w": "Sonra",
-     "start": 61.294,
-     "end": 61.735
+     "w": "sorunu",
+     "start": 65.656,
+     "end": 66.146
     },
     {
-     "w": "bir",
-     "start": 61.735,
-     "end": 62.029
-    },
-    {
-     "w": "keçi",
-     "start": 62.029,
-     "end": 62.397
-    },
-    {
-     "w": "bağlanıyor",
-     "start": 62.397,
-     "end": 63.206
-    },
-    {
-     "w": "ona.",
-     "start": 63.206,
-     "end": 63.5
+     "w": "diyor.",
+     "start": 66.146,
+     "end": 66.567
     }
    ]
   },
   {
    "id": "s2_07",
    "scene": "s2",
-   "text": "Evet, yine bir keçi. Bu serinin keçisi hiç işsiz kalmıyor.",
-   "start": 63.85,
-   "end": 68.017,
+   "text": "Gerçek tarihte insanlar herkesin kabul ettiği bir ölçü buldu. Arpa, gümüş, deniz kabuğu. Hatta bir adada, arabadan büyük taş diskler.",
+   "start": 66.917,
+   "end": 76.133,
    "words": [
     {
-     "w": "Evet,",
-     "start": 63.85,
-     "end": 64.222
+     "w": "Gerçek",
+     "start": 66.917,
+     "end": 67.421
     },
     {
-     "w": "yine",
-     "start": 64.222,
-     "end": 64.594
+     "w": "tarihte",
+     "start": 67.421,
+     "end": 67.997
+    },
+    {
+     "w": "insanlar",
+     "start": 67.997,
+     "end": 68.645
+    },
+    {
+     "w": "herkesin",
+     "start": 68.645,
+     "end": 69.293
+    },
+    {
+     "w": "kabul",
+     "start": 69.293,
+     "end": 69.725
+    },
+    {
+     "w": "ettiği",
+     "start": 69.725,
+     "end": 70.229
     },
     {
      "w": "bir",
-     "start": 64.594,
-     "end": 64.892
+     "start": 70.229,
+     "end": 70.517
     },
     {
-     "w": "keçi.",
-     "start": 64.892,
-     "end": 65.264
+     "w": "ölçü",
+     "start": 70.517,
+     "end": 70.877
     },
     {
-     "w": "Bu",
-     "start": 65.264,
-     "end": 65.487
+     "w": "buldu.",
+     "start": 70.877,
+     "end": 71.309
     },
     {
-     "w": "serinin",
-     "start": 65.487,
-     "end": 66.082
+     "w": "Arpa,",
+     "start": 71.309,
+     "end": 71.669
     },
     {
-     "w": "keçisi",
-     "start": 66.082,
-     "end": 66.603
+     "w": "gümüş,",
+     "start": 71.669,
+     "end": 72.101
     },
     {
-     "w": "hiç",
-     "start": 66.603,
-     "end": 66.901
+     "w": "deniz",
+     "start": 72.101,
+     "end": 72.533
     },
     {
-     "w": "işsiz",
-     "start": 66.901,
-     "end": 67.347
+     "w": "kabuğu.",
+     "start": 72.533,
+     "end": 73.037
     },
     {
-     "w": "kalmıyor.",
-     "start": 67.347,
-     "end": 68.017
+     "w": "Hatta",
+     "start": 73.037,
+     "end": 73.469
+    },
+    {
+     "w": "bir",
+     "start": 73.469,
+     "end": 73.757
+    },
+    {
+     "w": "adada,",
+     "start": 73.757,
+     "end": 74.189
+    },
+    {
+     "w": "arabadan",
+     "start": 74.189,
+     "end": 74.837
+    },
+    {
+     "w": "büyük",
+     "start": 74.837,
+     "end": 75.269
+    },
+    {
+     "w": "taş",
+     "start": 75.269,
+     "end": 75.557
+    },
+    {
+     "w": "diskler.",
+     "start": 75.557,
+     "end": 76.133
     }
    ]
   },
   {
    "id": "s2_08",
    "scene": "s2",
-   "text": "İnsanlar yine güneşe bakıyor. Ama hesap yapmıyor.",
-   "start": 68.367,
-   "end": 72.0,
+   "text": "Ama simülasyonumuzda küçük bir değişiklik yapıyoruz.",
+   "start": 76.483,
+   "end": 80.133,
    "words": [
     {
-     "w": "İnsanlar",
-     "start": 68.367,
-     "end": 69.048
-    },
-    {
-     "w": "yine",
-     "start": 69.048,
-     "end": 69.426
-    },
-    {
-     "w": "güneşe",
-     "start": 69.426,
-     "end": 69.956
-    },
-    {
-     "w": "bakıyor.",
-     "start": 69.956,
-     "end": 70.562
-    },
-    {
      "w": "Ama",
-     "start": 70.562,
-     "end": 70.865
+     "start": 76.483,
+     "end": 76.764
     },
     {
-     "w": "hesap",
-     "start": 70.865,
-     "end": 71.319
+     "w": "simülasyonumuzda",
+     "start": 76.764,
+     "end": 77.957
     },
     {
-     "w": "yapmıyor.",
-     "start": 71.319,
-     "end": 72.0
+     "w": "küçük",
+     "start": 77.957,
+     "end": 78.379
+    },
+    {
+     "w": "bir",
+     "start": 78.379,
+     "end": 78.659
+    },
+    {
+     "w": "değişiklik",
+     "start": 78.659,
+     "end": 79.431
+    },
+    {
+     "w": "yapıyoruz.",
+     "start": 79.431,
+     "end": 80.133
     }
    ]
   },
   {
    "id": "s2_09",
    "scene": "s2",
-   "text": "Öğle olunca yemek yiyor, akşam olunca eve dönüyor. Gayet de huzurlu.",
-   "start": 72.35,
-   "end": 77.183,
+   "text": "Kimse \"herkesin kabul ettiği bir şey\" fikrine yanaşmıyor.",
+   "start": 80.483,
+   "end": 84.467,
    "words": [
     {
-     "w": "Öğle",
-     "start": 72.35,
-     "end": 72.716
+     "w": "Kimse",
+     "start": 80.483,
+     "end": 80.903
     },
     {
-     "w": "olunca",
-     "start": 72.716,
-     "end": 73.229
+     "w": "\"herkesin",
+     "start": 80.903,
+     "end": 81.601
     },
     {
-     "w": "yemek",
-     "start": 73.229,
-     "end": 73.668
+     "w": "kabul",
+     "start": 81.601,
+     "end": 82.021
     },
     {
-     "w": "yiyor,",
-     "start": 73.668,
-     "end": 74.108
+     "w": "ettiği",
+     "start": 82.021,
+     "end": 82.51
     },
     {
-     "w": "akşam",
-     "start": 74.108,
-     "end": 74.547
+     "w": "bir",
+     "start": 82.51,
+     "end": 82.789
     },
     {
-     "w": "olunca",
-     "start": 74.547,
-     "end": 75.06
+     "w": "şey\"",
+     "start": 82.789,
+     "end": 83.139
     },
     {
-     "w": "eve",
-     "start": 75.06,
-     "end": 75.353
+     "w": "fikrine",
+     "start": 83.139,
+     "end": 83.698
     },
     {
-     "w": "dönüyor.",
-     "start": 75.353,
-     "end": 75.938
-    },
-    {
-     "w": "Gayet",
-     "start": 75.938,
-     "end": 76.378
-    },
-    {
-     "w": "de",
-     "start": 76.378,
-     "end": 76.597
-    },
-    {
-     "w": "huzurlu.",
-     "start": 76.597,
-     "end": 77.183
+     "w": "yanaşmıyor.",
+     "start": 83.698,
+     "end": 84.467
     }
    ]
   },
   {
    "id": "s2_10",
    "scene": "s2",
-   "text": "Tarihin en büyük buluşu, bir keçi bağlama aparatı olarak kalıyor.",
-   "start": 77.533,
-   "end": 81.983,
+   "text": "Pazarda bir çömlekçi sabahtan akşama dolaşıyor. Elinde yirmi testi. Aklında tek bir soru: \"Koyunun var mı?\"",
+   "start": 84.817,
+   "end": 92.433,
    "words": [
     {
-     "w": "Tarihin",
-     "start": 77.533,
-     "end": 78.09
-    },
-    {
-     "w": "en",
-     "start": 78.09,
-     "end": 78.298
-    },
-    {
-     "w": "büyük",
-     "start": 78.298,
-     "end": 78.715
-    },
-    {
-     "w": "buluşu,",
-     "start": 78.715,
-     "end": 79.202
+     "w": "Pazarda",
+     "start": 84.817,
+     "end": 85.403
     },
     {
      "w": "bir",
-     "start": 79.202,
-     "end": 79.48
+     "start": 85.403,
+     "end": 85.696
     },
     {
-     "w": "keçi",
-     "start": 79.48,
-     "end": 79.828
+     "w": "çömlekçi",
+     "start": 85.696,
+     "end": 86.355
     },
     {
-     "w": "bağlama",
-     "start": 79.828,
-     "end": 80.384
+     "w": "sabahtan",
+     "start": 86.355,
+     "end": 87.014
     },
     {
-     "w": "aparatı",
-     "start": 80.384,
-     "end": 80.94
+     "w": "akşama",
+     "start": 87.014,
+     "end": 87.526
     },
     {
-     "w": "olarak",
-     "start": 80.94,
-     "end": 81.427
+     "w": "dolaşıyor.",
+     "start": 87.526,
+     "end": 88.259
     },
     {
-     "w": "kalıyor.",
-     "start": 81.427,
-     "end": 81.983
+     "w": "Elinde",
+     "start": 88.259,
+     "end": 88.771
+    },
+    {
+     "w": "yirmi",
+     "start": 88.771,
+     "end": 89.211
+    },
+    {
+     "w": "testi.",
+     "start": 89.211,
+     "end": 89.65
+    },
+    {
+     "w": "Aklında",
+     "start": 89.65,
+     "end": 90.236
+    },
+    {
+     "w": "tek",
+     "start": 90.236,
+     "end": 90.529
+    },
+    {
+     "w": "bir",
+     "start": 90.529,
+     "end": 90.822
+    },
+    {
+     "w": "soru:",
+     "start": 90.822,
+     "end": 91.188
+    },
+    {
+     "w": "\"Koyunun",
+     "start": 91.188,
+     "end": 91.847
+    },
+    {
+     "w": "var",
+     "start": 91.847,
+     "end": 92.14
+    },
+    {
+     "w": "mı?\"",
+     "start": 92.14,
+     "end": 92.433
+    }
+   ]
+  },
+  {
+   "id": "s2_11",
+   "scene": "s2",
+   "text": "Kimsenin koyunu yok. Ya da var ama testi istemiyor.",
+   "start": 92.783,
+   "end": 96.55,
+   "words": [
+    {
+     "w": "Kimsenin",
+     "start": 92.783,
+     "end": 93.461
+    },
+    {
+     "w": "koyunu",
+     "start": 93.461,
+     "end": 93.989
+    },
+    {
+     "w": "yok.",
+     "start": 93.989,
+     "end": 94.29
+    },
+    {
+     "w": "Ya",
+     "start": 94.29,
+     "end": 94.516
+    },
+    {
+     "w": "da",
+     "start": 94.516,
+     "end": 94.742
+    },
+    {
+     "w": "var",
+     "start": 94.742,
+     "end": 95.043
+    },
+    {
+     "w": "ama",
+     "start": 95.043,
+     "end": 95.345
+    },
+    {
+     "w": "testi",
+     "start": 95.345,
+     "end": 95.797
+    },
+    {
+     "w": "istemiyor.",
+     "start": 95.797,
+     "end": 96.55
+    }
+   ]
+  },
+  {
+   "id": "s2_12",
+   "scene": "s2",
+   "text": "Akşam oluyor. Çömlekçi tek bir takas yapabilmiş: bir testiye karşılık bir tavuk.",
+   "start": 96.9,
+   "end": 102.533,
+   "words": [
+    {
+     "w": "Akşam",
+     "start": 96.9,
+     "end": 97.333
+    },
+    {
+     "w": "oluyor.",
+     "start": 97.333,
+     "end": 97.839
+    },
+    {
+     "w": "Çömlekçi",
+     "start": 97.839,
+     "end": 98.489
+    },
+    {
+     "w": "tek",
+     "start": 98.489,
+     "end": 98.778
+    },
+    {
+     "w": "bir",
+     "start": 98.778,
+     "end": 99.067
+    },
+    {
+     "w": "takas",
+     "start": 99.067,
+     "end": 99.5
+    },
+    {
+     "w": "yapabilmiş:",
+     "start": 99.5,
+     "end": 100.294
+    },
+    {
+     "w": "bir",
+     "start": 100.294,
+     "end": 100.583
+    },
+    {
+     "w": "testiye",
+     "start": 100.583,
+     "end": 101.161
+    },
+    {
+     "w": "karşılık",
+     "start": 101.161,
+     "end": 101.811
+    },
+    {
+     "w": "bir",
+     "start": 101.811,
+     "end": 102.1
+    },
+    {
+     "w": "tavuk.",
+     "start": 102.1,
+     "end": 102.533
+    }
+   ]
+  },
+  {
+   "id": "s2_13",
+   "scene": "s2",
+   "text": "Tavuğun ne işe yaradığını bilmiyor. Ama eve götürüyor.",
+   "start": 102.883,
+   "end": 106.85,
+   "words": [
+    {
+     "w": "Tavuğun",
+     "start": 102.883,
+     "end": 103.482
+    },
+    {
+     "w": "ne",
+     "start": 103.482,
+     "end": 103.707
+    },
+    {
+     "w": "işe",
+     "start": 103.707,
+     "end": 104.006
+    },
+    {
+     "w": "yaradığını",
+     "start": 104.006,
+     "end": 104.829
+    },
+    {
+     "w": "bilmiyor.",
+     "start": 104.829,
+     "end": 105.503
+    },
+    {
+     "w": "Ama",
+     "start": 105.503,
+     "end": 105.802
+    },
+    {
+     "w": "eve",
+     "start": 105.802,
+     "end": 106.102
+    },
+    {
+     "w": "götürüyor.",
+     "start": 106.102,
+     "end": 106.85
+    }
+   ]
+  },
+  {
+   "id": "s2_14",
+   "scene": "s2",
+   "text": "Tarihin ilk ekonomik krizi: bir adam, on dokuz testi ve bir tavuk.",
+   "start": 107.2,
+   "end": 111.65,
+   "words": [
+    {
+     "w": "Tarihin",
+     "start": 107.2,
+     "end": 107.756
+    },
+    {
+     "w": "ilk",
+     "start": 107.756,
+     "end": 108.034
+    },
+    {
+     "w": "ekonomik",
+     "start": 108.034,
+     "end": 108.66
+    },
+    {
+     "w": "krizi:",
+     "start": 108.66,
+     "end": 109.077
+    },
+    {
+     "w": "bir",
+     "start": 109.077,
+     "end": 109.355
+    },
+    {
+     "w": "adam,",
+     "start": 109.355,
+     "end": 109.703
+    },
+    {
+     "w": "on",
+     "start": 109.703,
+     "end": 109.912
+    },
+    {
+     "w": "dokuz",
+     "start": 109.912,
+     "end": 110.329
+    },
+    {
+     "w": "testi",
+     "start": 110.329,
+     "end": 110.746
+    },
+    {
+     "w": "ve",
+     "start": 110.746,
+     "end": 110.955
+    },
+    {
+     "w": "bir",
+     "start": 110.955,
+     "end": 111.233
+    },
+    {
+     "w": "tavuk.",
+     "start": 111.233,
+     "end": 111.65
     }
    ]
   },
   {
    "id": "s3_01",
    "scene": "s3",
-   "text": "Gerçek tarihte ilk mekanik saatler, Avrupa'da manastır ve kilise kulelerinde yapıldı.",
-   "start": 87.533,
-   "end": 93.317,
+   "text": "Şimdi yaklaşık iki bin altı yüz yıl önce, Anadolu'dayız. Lidya Krallığı. Başkent Sard.",
+   "start": 118.5,
+   "end": 124.717,
    "words": [
     {
-     "w": "Gerçek",
-     "start": 87.533,
-     "end": 88.015
+     "w": "Şimdi",
+     "start": 118.5,
+     "end": 118.949
     },
     {
-     "w": "tarihte",
-     "start": 88.015,
-     "end": 88.566
+     "w": "yaklaşık",
+     "start": 118.949,
+     "end": 119.623
     },
     {
-     "w": "ilk",
-     "start": 88.566,
-     "end": 88.841
+     "w": "iki",
+     "start": 119.623,
+     "end": 119.923
     },
     {
-     "w": "mekanik",
-     "start": 88.841,
-     "end": 89.392
+     "w": "bin",
+     "start": 119.923,
+     "end": 120.223
     },
     {
-     "w": "saatler,",
-     "start": 89.392,
-     "end": 89.943
+     "w": "altı",
+     "start": 120.223,
+     "end": 120.597
     },
     {
-     "w": "Avrupa'da",
-     "start": 89.943,
-     "end": 90.632
+     "w": "yüz",
+     "start": 120.597,
+     "end": 120.897
     },
     {
-     "w": "manastır",
-     "start": 90.632,
-     "end": 91.251
+     "w": "yıl",
+     "start": 120.897,
+     "end": 121.196
     },
     {
-     "w": "ve",
-     "start": 91.251,
-     "end": 91.458
+     "w": "önce,",
+     "start": 121.196,
+     "end": 121.571
     },
     {
-     "w": "kilise",
-     "start": 91.458,
-     "end": 91.94
+     "w": "Anadolu'dayız.",
+     "start": 121.571,
+     "end": 122.619
     },
     {
-     "w": "kulelerinde",
-     "start": 91.94,
-     "end": 92.766
+     "w": "Lidya",
+     "start": 122.619,
+     "end": 123.069
     },
     {
-     "w": "yapıldı.",
-     "start": 92.766,
-     "end": 93.317
+     "w": "Krallığı.",
+     "start": 123.069,
+     "end": 123.743
+    },
+    {
+     "w": "Başkent",
+     "start": 123.743,
+     "end": 124.342
+    },
+    {
+     "w": "Sard.",
+     "start": 124.342,
+     "end": 124.717
     }
    ]
   },
   {
    "id": "s3_02",
    "scene": "s3",
-   "text": "Amaç basitti: ibadet vakitlerini duyurmak.",
-   "start": 93.667,
-   "end": 96.583,
+   "text": "Gerçek tarihte burada bir şey oldu. Bir kral, altın ve gümüş karışımı küçük parçaların üzerine kendi mührünü bastı.",
+   "start": 125.067,
+   "end": 133.033,
    "words": [
     {
-     "w": "Amaç",
-     "start": 93.667,
-     "end": 94.022
+     "w": "Gerçek",
+     "start": 125.067,
+     "end": 125.56
     },
     {
-     "w": "basitti:",
-     "start": 94.022,
-     "end": 94.591
+     "w": "tarihte",
+     "start": 125.56,
+     "end": 126.124
     },
     {
-     "w": "ibadet",
-     "start": 94.591,
-     "end": 95.089
+     "w": "burada",
+     "start": 126.124,
+     "end": 126.618
     },
     {
-     "w": "vakitlerini",
-     "start": 95.089,
-     "end": 95.943
+     "w": "bir",
+     "start": 126.618,
+     "end": 126.9
     },
     {
-     "w": "duyurmak.",
-     "start": 95.943,
-     "end": 96.583
+     "w": "şey",
+     "start": 126.9,
+     "end": 127.182
+    },
+    {
+     "w": "oldu.",
+     "start": 127.182,
+     "end": 127.534
+    },
+    {
+     "w": "Bir",
+     "start": 127.534,
+     "end": 127.816
+    },
+    {
+     "w": "kral,",
+     "start": 127.816,
+     "end": 128.169
+    },
+    {
+     "w": "altın",
+     "start": 128.169,
+     "end": 128.592
+    },
+    {
+     "w": "ve",
+     "start": 128.592,
+     "end": 128.803
+    },
+    {
+     "w": "gümüş",
+     "start": 128.803,
+     "end": 129.226
+    },
+    {
+     "w": "karışımı",
+     "start": 129.226,
+     "end": 129.861
+    },
+    {
+     "w": "küçük",
+     "start": 129.861,
+     "end": 130.284
+    },
+    {
+     "w": "parçaların",
+     "start": 130.284,
+     "end": 131.059
+    },
+    {
+     "w": "üzerine",
+     "start": 131.059,
+     "end": 131.623
+    },
+    {
+     "w": "kendi",
+     "start": 131.623,
+     "end": 132.046
+    },
+    {
+     "w": "mührünü",
+     "start": 132.046,
+     "end": 132.61
+    },
+    {
+     "w": "bastı.",
+     "start": 132.61,
+     "end": 133.033
     }
    ]
   },
   {
    "id": "s3_03",
    "scene": "s3",
-   "text": "Sonra saatler şehir meydanlarına çıktı. Pazar o saatte açıldı. İşçi o saatte başladı.",
-   "start": 96.933,
-   "end": 103.15,
+   "text": "Mesaj basitti: bu parçanın değeri bellidir. Kralın sözü.",
+   "start": 133.383,
+   "end": 137.417,
    "words": [
     {
-     "w": "Sonra",
-     "start": 96.933,
-     "end": 97.372
+     "w": "Mesaj",
+     "start": 133.383,
+     "end": 133.831
     },
     {
-     "w": "saatler",
-     "start": 97.372,
-     "end": 97.957
+     "w": "basitti:",
+     "start": 133.831,
+     "end": 134.429
     },
     {
-     "w": "şehir",
-     "start": 97.957,
-     "end": 98.396
+     "w": "bu",
+     "start": 134.429,
+     "end": 134.653
     },
     {
-     "w": "meydanlarına",
-     "start": 98.396,
-     "end": 99.347
+     "w": "parçanın",
+     "start": 134.653,
+     "end": 135.325
     },
     {
-     "w": "çıktı.",
-     "start": 99.347,
-     "end": 99.786
+     "w": "değeri",
+     "start": 135.325,
+     "end": 135.848
     },
     {
-     "w": "Pazar",
-     "start": 99.786,
-     "end": 100.225
+     "w": "bellidir.",
+     "start": 135.848,
+     "end": 136.52
     },
     {
-     "w": "o",
-     "start": 100.225,
-     "end": 100.444
+     "w": "Kralın",
+     "start": 136.52,
+     "end": 137.043
     },
     {
-     "w": "saatte",
-     "start": 100.444,
-     "end": 100.956
-    },
-    {
-     "w": "açıldı.",
-     "start": 100.956,
-     "end": 101.468
-    },
-    {
-     "w": "İşçi",
-     "start": 101.468,
-     "end": 101.834
-    },
-    {
-     "w": "o",
-     "start": 101.834,
-     "end": 102.053
-    },
-    {
-     "w": "saatte",
-     "start": 102.053,
-     "end": 102.565
-    },
-    {
-     "w": "başladı.",
-     "start": 102.565,
-     "end": 103.15
+     "w": "sözü.",
+     "start": 137.043,
+     "end": 137.417
     }
    ]
   },
   {
    "id": "s3_04",
    "scene": "s3",
-   "text": "Simülasyonumuzda ise kule var. Çan var. Ama saat yok.",
-   "start": 103.5,
-   "end": 107.583,
+   "text": "İşte ilk sikkeler böyle doğdu. Ve ticaret bir anda hızlandı.",
+   "start": 137.767,
+   "end": 142.133,
    "words": [
     {
-     "w": "Simülasyonumuzda",
-     "start": 103.5,
-     "end": 104.861
+     "w": "İşte",
+     "start": 137.767,
+     "end": 138.137
     },
     {
-     "w": "ise",
-     "start": 104.861,
-     "end": 105.181
+     "w": "ilk",
+     "start": 138.137,
+     "end": 138.433
     },
     {
-     "w": "kule",
-     "start": 105.181,
-     "end": 105.582
+     "w": "sikkeler",
+     "start": 138.433,
+     "end": 139.099
     },
     {
-     "w": "var.",
-     "start": 105.582,
-     "end": 105.902
+     "w": "böyle",
+     "start": 139.099,
+     "end": 139.543
     },
     {
-     "w": "Çan",
-     "start": 105.902,
-     "end": 106.222
+     "w": "doğdu.",
+     "start": 139.543,
+     "end": 139.987
     },
     {
-     "w": "var.",
-     "start": 106.222,
-     "end": 106.542
+     "w": "Ve",
+     "start": 139.987,
+     "end": 140.209
     },
     {
-     "w": "Ama",
-     "start": 106.542,
-     "end": 106.863
+     "w": "ticaret",
+     "start": 140.209,
+     "end": 140.801
     },
     {
-     "w": "saat",
-     "start": 106.863,
-     "end": 107.263
+     "w": "bir",
+     "start": 140.801,
+     "end": 141.097
     },
     {
-     "w": "yok.",
-     "start": 107.263,
-     "end": 107.583
+     "w": "anda",
+     "start": 141.097,
+     "end": 141.467
+    },
+    {
+     "w": "hızlandı.",
+     "start": 141.467,
+     "end": 142.133
     }
    ]
   },
   {
    "id": "s3_05",
    "scene": "s3",
-   "text": "Çanı çalacak keşiş ne zaman çalacağını bilmiyor. Canı ne zaman isterse çalıyor.",
-   "start": 107.933,
-   "end": 113.567,
+   "text": "Sonra Kral Krezüs geldi. Altını ve gümüşü ayrı ayrı bastırdı. Batıda bugün hâlâ \"Krezüs kadar zengin\" derler. Bizde ise \"Karun kadar zengin\".",
+   "start": 142.483,
+   "end": 152.617,
    "words": [
     {
-     "w": "Çanı",
-     "start": 107.933,
-     "end": 108.294
+     "w": "Sonra",
+     "start": 142.483,
+     "end": 142.924
     },
     {
-     "w": "çalacak",
-     "start": 108.294,
-     "end": 108.872
+     "w": "Kral",
+     "start": 142.924,
+     "end": 143.291
     },
     {
-     "w": "keşiş",
-     "start": 108.872,
-     "end": 109.306
+     "w": "Krezüs",
+     "start": 143.291,
+     "end": 143.805
     },
     {
-     "w": "ne",
-     "start": 109.306,
-     "end": 109.522
+     "w": "geldi.",
+     "start": 143.805,
+     "end": 144.246
     },
     {
-     "w": "zaman",
-     "start": 109.522,
-     "end": 109.956
+     "w": "Altını",
+     "start": 144.246,
+     "end": 144.76
     },
     {
-     "w": "çalacağını",
-     "start": 109.956,
-     "end": 110.75
+     "w": "ve",
+     "start": 144.76,
+     "end": 144.98
     },
     {
-     "w": "bilmiyor.",
-     "start": 110.75,
-     "end": 111.4
+     "w": "gümüşü",
+     "start": 144.98,
+     "end": 145.494
     },
     {
-     "w": "Canı",
-     "start": 111.4,
-     "end": 111.761
+     "w": "ayrı",
+     "start": 145.494,
+     "end": 145.861
     },
     {
-     "w": "ne",
-     "start": 111.761,
-     "end": 111.978
+     "w": "ayrı",
+     "start": 145.861,
+     "end": 146.228
     },
     {
-     "w": "zaman",
-     "start": 111.978,
-     "end": 112.411
+     "w": "bastırdı.",
+     "start": 146.228,
+     "end": 146.889
     },
     {
-     "w": "isterse",
-     "start": 112.411,
-     "end": 112.989
+     "w": "Batıda",
+     "start": 146.889,
+     "end": 147.403
     },
     {
-     "w": "çalıyor.",
-     "start": 112.989,
-     "end": 113.567
+     "w": "bugün",
+     "start": 147.403,
+     "end": 147.844
+    },
+    {
+     "w": "hâlâ",
+     "start": 147.844,
+     "end": 148.211
+    },
+    {
+     "w": "\"Krezüs",
+     "start": 148.211,
+     "end": 148.798
+    },
+    {
+     "w": "kadar",
+     "start": 148.798,
+     "end": 149.239
+    },
+    {
+     "w": "zengin\"",
+     "start": 149.239,
+     "end": 149.826
+    },
+    {
+     "w": "derler.",
+     "start": 149.826,
+     "end": 150.34
+    },
+    {
+     "w": "Bizde",
+     "start": 150.34,
+     "end": 150.781
+    },
+    {
+     "w": "ise",
+     "start": 150.781,
+     "end": 151.075
+    },
+    {
+     "w": "\"Karun",
+     "start": 151.075,
+     "end": 151.589
+    },
+    {
+     "w": "kadar",
+     "start": 151.589,
+     "end": 152.029
+    },
+    {
+     "w": "zengin\".",
+     "start": 152.029,
+     "end": 152.617
     }
    ]
   },
   {
    "id": "s3_06",
    "scene": "s3",
-   "text": "Pazar ne zaman açılacak? Kimse bilmiyor. Sadece bir cevap var: bir ara.",
-   "start": 113.917,
-   "end": 119.133,
+   "text": "Simülasyonumuzda ise Sard'da sıradan bir gün yaşanıyor.",
+   "start": 152.967,
+   "end": 156.817,
    "words": [
     {
-     "w": "Pazar",
-     "start": 113.917,
-     "end": 114.377
+     "w": "Simülasyonumuzda",
+     "start": 152.967,
+     "end": 154.157
     },
     {
-     "w": "ne",
-     "start": 114.377,
-     "end": 114.607
+     "w": "ise",
+     "start": 154.157,
+     "end": 154.437
     },
     {
-     "w": "zaman",
-     "start": 114.607,
-     "end": 115.067
+     "w": "Sard'da",
+     "start": 154.437,
+     "end": 154.997
     },
     {
-     "w": "açılacak?",
-     "start": 115.067,
-     "end": 115.758
-    },
-    {
-     "w": "Kimse",
-     "start": 115.758,
-     "end": 116.218
-    },
-    {
-     "w": "bilmiyor.",
-     "start": 116.218,
-     "end": 116.909
-    },
-    {
-     "w": "Sadece",
-     "start": 116.909,
-     "end": 117.446
+     "w": "sıradan",
+     "start": 154.997,
+     "end": 155.557
     },
     {
      "w": "bir",
-     "start": 117.446,
-     "end": 117.752
+     "start": 155.557,
+     "end": 155.837
     },
     {
-     "w": "cevap",
-     "start": 117.752,
-     "end": 118.213
+     "w": "gün",
+     "start": 155.837,
+     "end": 156.117
     },
     {
-     "w": "var:",
-     "start": 118.213,
-     "end": 118.52
-    },
-    {
-     "w": "bir",
-     "start": 118.52,
-     "end": 118.826
-    },
-    {
-     "w": "ara.",
-     "start": 118.826,
-     "end": 119.133
+     "w": "yaşanıyor.",
+     "start": 156.117,
+     "end": 156.817
     }
    ]
   },
   {
    "id": "s3_07",
    "scene": "s3",
-   "text": "Sonunda toplum bir çözüm buluyor. Horoz.",
-   "start": 119.483,
-   "end": 122.517,
+   "text": "Altın hazır. Ateş hazır. Kralın mührü hazır.",
+   "start": 157.167,
+   "end": 160.65,
    "words": [
     {
-     "w": "Sonunda",
-     "start": 119.483,
-     "end": 120.106
+     "w": "Altın",
+     "start": 157.167,
+     "end": 157.664
     },
     {
-     "w": "toplum",
-     "start": 120.106,
-     "end": 120.65
+     "w": "hazır.",
+     "start": 157.664,
+     "end": 158.162
     },
     {
-     "w": "bir",
-     "start": 120.65,
-     "end": 120.961
+     "w": "Ateş",
+     "start": 158.162,
+     "end": 158.577
     },
     {
-     "w": "çözüm",
-     "start": 120.961,
-     "end": 121.428
+     "w": "hazır.",
+     "start": 158.577,
+     "end": 159.074
     },
     {
-     "w": "buluyor.",
-     "start": 121.428,
-     "end": 122.05
+     "w": "Kralın",
+     "start": 159.074,
+     "end": 159.655
     },
     {
-     "w": "Horoz.",
-     "start": 122.05,
-     "end": 122.517
+     "w": "mührü",
+     "start": 159.655,
+     "end": 160.152
+    },
+    {
+     "w": "hazır.",
+     "start": 160.152,
+     "end": 160.65
     }
    ]
   },
   {
    "id": "s3_08",
    "scene": "s3",
-   "text": "Horoz öttüğünde pazar açılıyor, sustuğunda kapanıyor.",
-   "start": 122.867,
-   "end": 126.517,
+   "text": "Danışman diyor ki: \"Efendim, şunları küçük parçalara bölüp üstüne resminizi basalım.\"",
+   "start": 161.0,
+   "end": 166.717,
    "words": [
     {
-     "w": "Horoz",
-     "start": 122.867,
-     "end": 123.288
+     "w": "Danışman",
+     "start": 161.0,
+     "end": 161.62
     },
     {
-     "w": "öttüğünde",
-     "start": 123.288,
-     "end": 123.99
+     "w": "diyor",
+     "start": 161.62,
+     "end": 162.033
     },
     {
-     "w": "pazar",
-     "start": 123.99,
-     "end": 124.411
+     "w": "ki:",
+     "start": 162.033,
+     "end": 162.24
     },
     {
-     "w": "açılıyor,",
-     "start": 124.411,
-     "end": 125.043
+     "w": "\"Efendim,",
+     "start": 162.24,
+     "end": 162.86
     },
     {
-     "w": "sustuğunda",
-     "start": 125.043,
-     "end": 125.815
+     "w": "şunları",
+     "start": 162.86,
+     "end": 163.411
     },
     {
-     "w": "kapanıyor.",
-     "start": 125.815,
-     "end": 126.517
+     "w": "küçük",
+     "start": 163.411,
+     "end": 163.824
+    },
+    {
+     "w": "parçalara",
+     "start": 163.824,
+     "end": 164.513
+    },
+    {
+     "w": "bölüp",
+     "start": 164.513,
+     "end": 164.926
+    },
+    {
+     "w": "üstüne",
+     "start": 164.926,
+     "end": 165.408
+    },
+    {
+     "w": "resminizi",
+     "start": 165.408,
+     "end": 166.097
+    },
+    {
+     "w": "basalım.\"",
+     "start": 166.097,
+     "end": 166.717
     }
    ]
   },
   {
    "id": "s3_09",
    "scene": "s3",
-   "text": "Tarihin ilk zaman otoritesi, bir horoz oluyor.",
-   "start": 126.867,
-   "end": 130.05,
+   "text": "Kral soruyor: \"Ne işe yarayacak?\"",
+   "start": 167.067,
+   "end": 169.383,
    "words": [
     {
-     "w": "Tarihin",
-     "start": 126.867,
-     "end": 127.433
+     "w": "Kral",
+     "start": 167.067,
+     "end": 167.429
     },
     {
-     "w": "ilk",
-     "start": 127.433,
-     "end": 127.716
+     "w": "soruyor:",
+     "start": 167.429,
+     "end": 168.008
     },
     {
-     "w": "zaman",
-     "start": 127.716,
-     "end": 128.14
+     "w": "\"Ne",
+     "start": 168.008,
+     "end": 168.297
     },
     {
-     "w": "otoritesi,",
-     "start": 128.14,
-     "end": 128.847
+     "w": "işe",
+     "start": 168.297,
+     "end": 168.587
     },
     {
-     "w": "bir",
-     "start": 128.847,
-     "end": 129.13
-    },
-    {
-     "w": "horoz",
-     "start": 129.13,
-     "end": 129.555
-    },
-    {
-     "w": "oluyor.",
-     "start": 129.555,
-     "end": 130.05
+     "w": "yarayacak?\"",
+     "start": 168.587,
+     "end": 169.383
     }
    ]
   },
   {
    "id": "s3_10",
    "scene": "s3",
-   "text": "Ve horoz yanlış ötse bile, kimse ona \"saatin yanlış\" diyemiyor.",
-   "start": 130.4,
-   "end": 134.717,
+   "text": "Danışman bir fikri ilk kez açıklayamıyor. Çünkü ortada \"para\" diye bir kelime bile yok.",
+   "start": 169.733,
+   "end": 175.9,
    "words": [
     {
-     "w": "Ve",
-     "start": 130.4,
-     "end": 130.609
+     "w": "Danışman",
+     "start": 169.733,
+     "end": 170.379
     },
     {
-     "w": "horoz",
-     "start": 130.609,
-     "end": 131.027
+     "w": "bir",
+     "start": 170.379,
+     "end": 170.666
     },
     {
-     "w": "yanlış",
-     "start": 131.027,
-     "end": 131.514
+     "w": "fikri",
+     "start": 170.666,
+     "end": 171.096
     },
     {
-     "w": "ötse",
-     "start": 131.514,
-     "end": 131.862
+     "w": "ilk",
+     "start": 171.096,
+     "end": 171.383
     },
     {
-     "w": "bile,",
-     "start": 131.862,
-     "end": 132.21
+     "w": "kez",
+     "start": 171.383,
+     "end": 171.669
+    },
+    {
+     "w": "açıklayamıyor.",
+     "start": 171.669,
+     "end": 172.673
+    },
+    {
+     "w": "Çünkü",
+     "start": 172.673,
+     "end": 173.103
+    },
+    {
+     "w": "ortada",
+     "start": 173.103,
+     "end": 173.605
+    },
+    {
+     "w": "\"para\"",
+     "start": 173.605,
+     "end": 174.107
+    },
+    {
+     "w": "diye",
+     "start": 174.107,
+     "end": 174.466
+    },
+    {
+     "w": "bir",
+     "start": 174.466,
+     "end": 174.753
+    },
+    {
+     "w": "kelime",
+     "start": 174.753,
+     "end": 175.255
+    },
+    {
+     "w": "bile",
+     "start": 175.255,
+     "end": 175.613
+    },
+    {
+     "w": "yok.",
+     "start": 175.613,
+     "end": 175.9
+    }
+   ]
+  },
+  {
+   "id": "s3_11",
+   "scene": "s3",
+   "text": "Kral omuz silkiyor. Mührünü bir somunun üstüne basıyor. Altınlarla da kendine bir taht yaptırıyor.",
+   "start": 176.25,
+   "end": 183.333,
+   "words": [
+    {
+     "w": "Kral",
+     "start": 176.25,
+     "end": 176.619
+    },
+    {
+     "w": "omuz",
+     "start": 176.619,
+     "end": 176.988
+    },
+    {
+     "w": "silkiyor.",
+     "start": 176.988,
+     "end": 177.652
+    },
+    {
+     "w": "Mührünü",
+     "start": 177.652,
+     "end": 178.242
+    },
+    {
+     "w": "bir",
+     "start": 178.242,
+     "end": 178.537
+    },
+    {
+     "w": "somunun",
+     "start": 178.537,
+     "end": 179.128
+    },
+    {
+     "w": "üstüne",
+     "start": 179.128,
+     "end": 179.644
+    },
+    {
+     "w": "basıyor.",
+     "start": 179.644,
+     "end": 180.234
+    },
+    {
+     "w": "Altınlarla",
+     "start": 180.234,
+     "end": 181.046
+    },
+    {
+     "w": "da",
+     "start": 181.046,
+     "end": 181.267
+    },
+    {
+     "w": "kendine",
+     "start": 181.267,
+     "end": 181.858
+    },
+    {
+     "w": "bir",
+     "start": 181.858,
+     "end": 182.153
+    },
+    {
+     "w": "taht",
+     "start": 182.153,
+     "end": 182.522
+    },
+    {
+     "w": "yaptırıyor.",
+     "start": 182.522,
+     "end": 183.333
+    }
+   ]
+  },
+  {
+   "id": "s3_12",
+   "scene": "s3",
+   "text": "Paktolos Nehri altın taşımaya devam ediyor. Ama kimse bunu ölçmüyor.",
+   "start": 183.683,
+   "end": 188.583,
+   "words": [
+    {
+     "w": "Paktolos",
+     "start": 183.683,
+     "end": 184.342
+    },
+    {
+     "w": "Nehri",
+     "start": 184.342,
+     "end": 184.78
+    },
+    {
+     "w": "altın",
+     "start": 184.78,
+     "end": 185.219
+    },
+    {
+     "w": "taşımaya",
+     "start": 185.219,
+     "end": 185.877
+    },
+    {
+     "w": "devam",
+     "start": 185.877,
+     "end": 186.316
+    },
+    {
+     "w": "ediyor.",
+     "start": 186.316,
+     "end": 186.828
+    },
+    {
+     "w": "Ama",
+     "start": 186.828,
+     "end": 187.121
     },
     {
      "w": "kimse",
-     "start": 132.21,
-     "end": 132.628
+     "start": 187.121,
+     "end": 187.559
     },
     {
-     "w": "ona",
-     "start": 132.628,
-     "end": 132.906
+     "w": "bunu",
+     "start": 187.559,
+     "end": 187.925
     },
     {
-     "w": "\"saatin",
-     "start": 132.906,
-     "end": 133.463
+     "w": "ölçmüyor.",
+     "start": 187.925,
+     "end": 188.583
+    }
+   ]
+  },
+  {
+   "id": "s3_13",
+   "scene": "s3",
+   "text": "Krezüs hiçbir zaman ünlü bir zengin olamıyor. Batıda \"Krezüs kadar zengin\" diye bir deyim hiç doğmuyor.",
+   "start": 188.933,
+   "end": 196.167,
+   "words": [
+    {
+     "w": "Krezüs",
+     "start": 188.933,
+     "end": 189.43
     },
     {
-     "w": "yanlış\"",
-     "start": 133.463,
-     "end": 134.02
+     "w": "hiçbir",
+     "start": 189.43,
+     "end": 189.926
     },
     {
-     "w": "diyemiyor.",
-     "start": 134.02,
-     "end": 134.717
+     "w": "zaman",
+     "start": 189.926,
+     "end": 190.352
+    },
+    {
+     "w": "ünlü",
+     "start": 190.352,
+     "end": 190.706
+    },
+    {
+     "w": "bir",
+     "start": 190.706,
+     "end": 190.99
+    },
+    {
+     "w": "zengin",
+     "start": 190.99,
+     "end": 191.486
+    },
+    {
+     "w": "olamıyor.",
+     "start": 191.486,
+     "end": 192.125
+    },
+    {
+     "w": "Batıda",
+     "start": 192.125,
+     "end": 192.621
+    },
+    {
+     "w": "\"Krezüs",
+     "start": 192.621,
+     "end": 193.188
+    },
+    {
+     "w": "kadar",
+     "start": 193.188,
+     "end": 193.614
+    },
+    {
+     "w": "zengin\"",
+     "start": 193.614,
+     "end": 194.181
+    },
+    {
+     "w": "diye",
+     "start": 194.181,
+     "end": 194.536
+    },
+    {
+     "w": "bir",
+     "start": 194.536,
+     "end": 194.819
+    },
+    {
+     "w": "deyim",
+     "start": 194.819,
+     "end": 195.245
+    },
+    {
+     "w": "hiç",
+     "start": 195.245,
+     "end": 195.528
+    },
+    {
+     "w": "doğmuyor.",
+     "start": 195.528,
+     "end": 196.167
+    }
+   ]
+  },
+  {
+   "id": "s3_14",
+   "scene": "s3",
+   "text": "Onun yerine yeni bir deyim doğuyor: \"Kral kadar tavuklu.\"",
+   "start": 196.517,
+   "end": 200.433,
+   "words": [
+    {
+     "w": "Onun",
+     "start": 196.517,
+     "end": 196.866
+    },
+    {
+     "w": "yerine",
+     "start": 196.866,
+     "end": 197.356
+    },
+    {
+     "w": "yeni",
+     "start": 197.356,
+     "end": 197.706
+    },
+    {
+     "w": "bir",
+     "start": 197.706,
+     "end": 197.985
+    },
+    {
+     "w": "deyim",
+     "start": 197.985,
+     "end": 198.405
+    },
+    {
+     "w": "doğuyor:",
+     "start": 198.405,
+     "end": 198.965
+    },
+    {
+     "w": "\"Kral",
+     "start": 198.965,
+     "end": 199.384
+    },
+    {
+     "w": "kadar",
+     "start": 199.384,
+     "end": 199.804
+    },
+    {
+     "w": "tavuklu.\"",
+     "start": 199.804,
+     "end": 200.433
     }
    ]
   },
   {
    "id": "s4_01",
    "scene": "s4",
-   "text": "Şimdi Türkiye'deyiz.",
-   "start": 141.567,
-   "end": 143.083,
+   "text": "Para bir kez doğunca dünya hızla küçüldü.",
+   "start": 207.283,
+   "end": 210.2,
    "words": [
     {
-     "w": "Şimdi",
-     "start": 141.567,
-     "end": 142.022
+     "w": "Para",
+     "start": 207.283,
+     "end": 207.639
     },
     {
-     "w": "Türkiye'deyiz.",
-     "start": 142.022,
-     "end": 143.083
+     "w": "bir",
+     "start": 207.639,
+     "end": 207.924
+    },
+    {
+     "w": "kez",
+     "start": 207.924,
+     "end": 208.208
+    },
+    {
+     "w": "doğunca",
+     "start": 208.208,
+     "end": 208.777
+    },
+    {
+     "w": "dünya",
+     "start": 208.777,
+     "end": 209.204
+    },
+    {
+     "w": "hızla",
+     "start": 209.204,
+     "end": 209.631
+    },
+    {
+     "w": "küçüldü.",
+     "start": 209.631,
+     "end": 210.2
     }
    ]
   },
   {
    "id": "s4_02",
    "scene": "s4",
-   "text": "Gerçek tarihte Osmanlı'da ezani saat vardı. Gün batımı, günün on ikisi sayılırdı.",
-   "start": 143.433,
-   "end": 149.133,
+   "text": "Gerçek tarihte sikkeler Akdeniz'den Asya'ya yayıldı. Tüccarlar yüklerini kervanlarla taşıdı.",
+   "start": 210.55,
+   "end": 217.05,
    "words": [
     {
      "w": "Gerçek",
-     "start": 143.433,
-     "end": 143.938
+     "start": 210.55,
+     "end": 211.05
     },
     {
      "w": "tarihte",
-     "start": 143.938,
-     "end": 144.516
+     "start": 211.05,
+     "end": 211.621
     },
     {
-     "w": "Osmanlı'da",
-     "start": 144.516,
-     "end": 145.309
+     "w": "sikkeler",
+     "start": 211.621,
+     "end": 212.264
     },
     {
-     "w": "ezani",
-     "start": 145.309,
-     "end": 145.742
+     "w": "Akdeniz'den",
+     "start": 212.264,
+     "end": 213.121
     },
     {
-     "w": "saat",
-     "start": 145.742,
-     "end": 146.103
+     "w": "Asya'ya",
+     "start": 213.121,
+     "end": 213.693
     },
     {
-     "w": "vardı.",
-     "start": 146.103,
-     "end": 146.536
+     "w": "yayıldı.",
+     "start": 213.693,
+     "end": 214.264
     },
     {
-     "w": "Gün",
-     "start": 146.536,
-     "end": 146.824
+     "w": "Tüccarlar",
+     "start": 214.264,
+     "end": 214.979
     },
     {
-     "w": "batımı,",
-     "start": 146.824,
-     "end": 147.33
+     "w": "yüklerini",
+     "start": 214.979,
+     "end": 215.693
     },
     {
-     "w": "günün",
-     "start": 147.33,
-     "end": 147.762
+     "w": "kervanlarla",
+     "start": 215.693,
+     "end": 216.55
     },
     {
-     "w": "on",
-     "start": 147.762,
-     "end": 147.979
-    },
-    {
-     "w": "ikisi",
-     "start": 147.979,
-     "end": 148.412
-    },
-    {
-     "w": "sayılırdı.",
-     "start": 148.412,
-     "end": 149.133
+     "w": "taşıdı.",
+     "start": 216.55,
+     "end": 217.05
     }
    ]
   },
   {
    "id": "s4_03",
    "scene": "s4",
-   "text": "Yani bu topraklar zaten uzun süre güneşe göre yaşadı.",
-   "start": 149.483,
-   "end": 153.2,
+   "text": "Çin'de ise yaklaşık bin yıl önce, insanlar ağır sikkeleri taşımaktan bıktı ve kâğıt para çıkardı.",
+   "start": 217.4,
+   "end": 223.983,
    "words": [
     {
-     "w": "Yani",
-     "start": 149.483,
-     "end": 149.834
+     "w": "Çin'de",
+     "start": 217.4,
+     "end": 217.88
     },
     {
-     "w": "bu",
-     "start": 149.834,
-     "end": 150.044
+     "w": "ise",
+     "start": 217.88,
+     "end": 218.154
     },
     {
-     "w": "topraklar",
-     "start": 150.044,
-     "end": 150.746
+     "w": "yaklaşık",
+     "start": 218.154,
+     "end": 218.772
     },
     {
-     "w": "zaten",
-     "start": 150.746,
-     "end": 151.166
+     "w": "bin",
+     "start": 218.772,
+     "end": 219.046
     },
     {
-     "w": "uzun",
-     "start": 151.166,
-     "end": 151.517
+     "w": "yıl",
+     "start": 219.046,
+     "end": 219.32
     },
     {
-     "w": "süre",
-     "start": 151.517,
-     "end": 151.868
+     "w": "önce,",
+     "start": 219.32,
+     "end": 219.663
     },
     {
-     "w": "güneşe",
-     "start": 151.868,
-     "end": 152.358
+     "w": "insanlar",
+     "start": 219.663,
+     "end": 220.28
     },
     {
-     "w": "göre",
-     "start": 152.358,
-     "end": 152.709
+     "w": "ağır",
+     "start": 220.28,
+     "end": 220.623
     },
     {
-     "w": "yaşadı.",
-     "start": 152.709,
-     "end": 153.2
+     "w": "sikkeleri",
+     "start": 220.623,
+     "end": 221.309
+    },
+    {
+     "w": "taşımaktan",
+     "start": 221.309,
+     "end": 222.063
+    },
+    {
+     "w": "bıktı",
+     "start": 222.063,
+     "end": 222.475
+    },
+    {
+     "w": "ve",
+     "start": 222.475,
+     "end": 222.68
+    },
+    {
+     "w": "kâğıt",
+     "start": 222.68,
+     "end": 223.092
+    },
+    {
+     "w": "para",
+     "start": 223.092,
+     "end": 223.435
+    },
+    {
+     "w": "çıkardı.",
+     "start": 223.435,
+     "end": 223.983
     }
    ]
   },
   {
    "id": "s4_04",
    "scene": "s4",
-   "text": "Bu yüzden simülasyonda en az şaşıran ülke biz oluyoruz.",
-   "start": 153.55,
-   "end": 157.4,
+   "text": "Avrupalılar bunu duyunca anlatılanlara inanmakta zorlandı.",
+   "start": 224.333,
+   "end": 228.383,
    "words": [
     {
-     "w": "Bu",
-     "start": 153.55,
-     "end": 153.76
+     "w": "Avrupalılar",
+     "start": 224.333,
+     "end": 225.171
     },
     {
-     "w": "yüzden",
-     "start": 153.76,
-     "end": 154.25
+     "w": "bunu",
+     "start": 225.171,
+     "end": 225.52
     },
     {
-     "w": "simülasyonda",
-     "start": 154.25,
-     "end": 155.16
+     "w": "duyunca",
+     "start": 225.52,
+     "end": 226.079
     },
     {
-     "w": "en",
-     "start": 155.16,
-     "end": 155.37
+     "w": "anlatılanlara",
+     "start": 226.079,
+     "end": 227.057
     },
     {
-     "w": "az",
-     "start": 155.37,
-     "end": 155.58
+     "w": "inanmakta",
+     "start": 227.057,
+     "end": 227.755
     },
     {
-     "w": "şaşıran",
-     "start": 155.58,
-     "end": 156.14
-    },
-    {
-     "w": "ülke",
-     "start": 156.14,
-     "end": 156.49
-    },
-    {
-     "w": "biz",
-     "start": 156.49,
-     "end": 156.77
-    },
-    {
-     "w": "oluyoruz.",
-     "start": 156.77,
-     "end": 157.4
+     "w": "zorlandı.",
+     "start": 227.755,
+     "end": 228.383
     }
    ]
   },
   {
    "id": "s4_05",
    "scene": "s4",
-   "text": "Çünkü \"bir ara\" bize hiç yabancı değil.",
-   "start": 157.75,
-   "end": 160.533,
+   "text": "Bizim simülasyonumuzda ise İpek Yolu'ndayız.",
+   "start": 228.733,
+   "end": 231.85,
    "words": [
     {
-     "w": "Çünkü",
-     "start": 157.75,
-     "end": 158.178
+     "w": "Bizim",
+     "start": 228.733,
+     "end": 229.158
     },
     {
-     "w": "\"bir",
-     "start": 158.178,
-     "end": 158.535
+     "w": "simülasyonumuzda",
+     "start": 229.158,
+     "end": 230.363
     },
     {
-     "w": "ara\"",
-     "start": 158.535,
-     "end": 158.892
+     "w": "ise",
+     "start": 230.363,
+     "end": 230.646
     },
     {
-     "w": "bize",
-     "start": 158.892,
-     "end": 159.249
+     "w": "İpek",
+     "start": 230.646,
+     "end": 231.0
     },
     {
-     "w": "hiç",
-     "start": 159.249,
-     "end": 159.534
-    },
-    {
-     "w": "yabancı",
-     "start": 159.534,
-     "end": 160.105
-    },
-    {
-     "w": "değil.",
-     "start": 160.105,
-     "end": 160.533
+     "w": "Yolu'ndayız.",
+     "start": 231.0,
+     "end": 231.85
     }
    ]
   },
   {
    "id": "s4_06",
    "scene": "s4",
-   "text": "\"Akşama doğru gelirim.\" \"Bir ara uğrarım.\" \"Şimdi geliyorum.\"",
-   "start": 160.883,
-   "end": 165.5,
+   "text": "Bir tüccar yirmi deveyle Çin'den yola çıkıyor. Develerin üstünde ipek var.",
+   "start": 232.2,
+   "end": 237.5,
    "words": [
     {
-     "w": "\"Akşama",
-     "start": 160.883,
-     "end": 161.509
+     "w": "Bir",
+     "start": 232.2,
+     "end": 232.49
     },
     {
-     "w": "doğru",
-     "start": 161.509,
-     "end": 161.979
+     "w": "tüccar",
+     "start": 232.49,
+     "end": 232.999
     },
     {
-     "w": "gelirim.\"",
-     "start": 161.979,
-     "end": 162.683
+     "w": "yirmi",
+     "start": 232.999,
+     "end": 233.434
     },
     {
-     "w": "\"Bir",
-     "start": 162.683,
-     "end": 163.074
+     "w": "deveyle",
+     "start": 233.434,
+     "end": 234.015
     },
     {
-     "w": "ara",
-     "start": 163.074,
-     "end": 163.387
+     "w": "Çin'den",
+     "start": 234.015,
+     "end": 234.596
     },
     {
-     "w": "uğrarım.\"",
-     "start": 163.387,
-     "end": 164.092
+     "w": "yola",
+     "start": 234.596,
+     "end": 234.959
     },
     {
-     "w": "\"Şimdi",
-     "start": 164.092,
-     "end": 164.639
+     "w": "çıkıyor.",
+     "start": 234.959,
+     "end": 235.54
     },
     {
-     "w": "geliyorum.\"",
-     "start": 164.639,
-     "end": 165.5
+     "w": "Develerin",
+     "start": 235.54,
+     "end": 236.266
+    },
+    {
+     "w": "üstünde",
+     "start": 236.266,
+     "end": 236.847
+    },
+    {
+     "w": "ipek",
+     "start": 236.847,
+     "end": 237.21
+    },
+    {
+     "w": "var.",
+     "start": 237.21,
+     "end": 237.5
     }
    ]
   },
   {
    "id": "s4_07",
    "scene": "s4",
-   "text": "Ve tabii ki: \"İki dakika.\"",
-   "start": 165.85,
-   "end": 167.7,
+   "text": "Karşıdaki tüccarın elinde baharat var. Ama o ipek istemiyor. Halı istiyor.",
+   "start": 237.85,
+   "end": 243.333,
    "words": [
     {
-     "w": "Ve",
-     "start": 165.85,
-     "end": 166.072
+     "w": "Karşıdaki",
+     "start": 237.85,
+     "end": 238.601
     },
     {
-     "w": "tabii",
-     "start": 166.072,
-     "end": 166.516
+     "w": "tüccarın",
+     "start": 238.601,
+     "end": 239.277
     },
     {
-     "w": "ki:",
-     "start": 166.516,
-     "end": 166.738
+     "w": "elinde",
+     "start": 239.277,
+     "end": 239.803
     },
     {
-     "w": "\"İki",
-     "start": 166.738,
-     "end": 167.108
+     "w": "baharat",
+     "start": 239.803,
+     "end": 240.404
     },
     {
-     "w": "dakika.\"",
-     "start": 167.108,
-     "end": 167.7
+     "w": "var.",
+     "start": 240.404,
+     "end": 240.704
+    },
+    {
+     "w": "Ama",
+     "start": 240.704,
+     "end": 241.005
+    },
+    {
+     "w": "o",
+     "start": 241.005,
+     "end": 241.23
+    },
+    {
+     "w": "ipek",
+     "start": 241.23,
+     "end": 241.606
+    },
+    {
+     "w": "istemiyor.",
+     "start": 241.606,
+     "end": 242.357
+    },
+    {
+     "w": "Halı",
+     "start": 242.357,
+     "end": 242.732
+    },
+    {
+     "w": "istiyor.",
+     "start": 242.732,
+     "end": 243.333
     }
    ]
   },
   {
    "id": "s4_08",
    "scene": "s4",
-   "text": "Gerçek dünyada iki dakika, genelde yirmi dakika demek.",
-   "start": 168.05,
-   "end": 171.767,
+   "text": "Halıcı ise ne ipek istiyor, ne baharat. Sadece kayısı istiyor.",
+   "start": 243.683,
+   "end": 248.117,
    "words": [
     {
-     "w": "Gerçek",
-     "start": 168.05,
-     "end": 168.541
+     "w": "Halıcı",
+     "start": 243.683,
+     "end": 244.201
     },
     {
-     "w": "dünyada",
-     "start": 168.541,
-     "end": 169.102
+     "w": "ise",
+     "start": 244.201,
+     "end": 244.496
     },
     {
-     "w": "iki",
-     "start": 169.102,
-     "end": 169.382
+     "w": "ne",
+     "start": 244.496,
+     "end": 244.718
     },
     {
-     "w": "dakika,",
-     "start": 169.382,
-     "end": 169.873
+     "w": "ipek",
+     "start": 244.718,
+     "end": 245.087
     },
     {
-     "w": "genelde",
-     "start": 169.873,
-     "end": 170.434
+     "w": "istiyor,",
+     "start": 245.087,
+     "end": 245.678
     },
     {
-     "w": "yirmi",
-     "start": 170.434,
-     "end": 170.855
+     "w": "ne",
+     "start": 245.678,
+     "end": 245.9
     },
     {
-     "w": "dakika",
-     "start": 170.855,
-     "end": 171.346
+     "w": "baharat.",
+     "start": 245.9,
+     "end": 246.491
     },
     {
-     "w": "demek.",
-     "start": 171.346,
-     "end": 171.767
+     "w": "Sadece",
+     "start": 246.491,
+     "end": 247.008
+    },
+    {
+     "w": "kayısı",
+     "start": 247.008,
+     "end": 247.526
+    },
+    {
+     "w": "istiyor.",
+     "start": 247.526,
+     "end": 248.117
     }
    ]
   },
   {
    "id": "s4_09",
    "scene": "s4",
-   "text": "Bizim simülasyonda ise iki dakika hiç yalan olmuyor. Çünkü ölçecek bir şey yok.",
-   "start": 172.117,
-   "end": 177.75,
+   "text": "Yani halı için kayısı lazım. Kayısı için ipek lazım. İpek için de halı lazım.",
+   "start": 248.467,
+   "end": 254.15,
    "words": [
     {
-     "w": "Bizim",
-     "start": 172.117,
-     "end": 172.55
+     "w": "Yani",
+     "start": 248.467,
+     "end": 248.846
     },
     {
-     "w": "simülasyonda",
-     "start": 172.55,
-     "end": 173.489
+     "w": "halı",
+     "start": 248.846,
+     "end": 249.224
     },
     {
-     "w": "ise",
-     "start": 173.489,
-     "end": 173.778
+     "w": "için",
+     "start": 249.224,
+     "end": 249.603
     },
     {
-     "w": "iki",
-     "start": 173.778,
-     "end": 174.067
+     "w": "kayısı",
+     "start": 249.603,
+     "end": 250.134
     },
     {
-     "w": "dakika",
-     "start": 174.067,
-     "end": 174.572
+     "w": "lazım.",
+     "start": 250.134,
+     "end": 250.588
     },
     {
-     "w": "hiç",
-     "start": 174.572,
-     "end": 174.861
+     "w": "Kayısı",
+     "start": 250.588,
+     "end": 251.119
     },
     {
-     "w": "yalan",
-     "start": 174.861,
-     "end": 175.294
+     "w": "için",
+     "start": 251.119,
+     "end": 251.498
     },
     {
-     "w": "olmuyor.",
-     "start": 175.294,
-     "end": 175.872
+     "w": "ipek",
+     "start": 251.498,
+     "end": 251.877
     },
     {
-     "w": "Çünkü",
-     "start": 175.872,
-     "end": 176.306
+     "w": "lazım.",
+     "start": 251.877,
+     "end": 252.331
     },
     {
-     "w": "ölçecek",
-     "start": 176.306,
-     "end": 176.883
+     "w": "İpek",
+     "start": 252.331,
+     "end": 252.71
     },
     {
-     "w": "bir",
-     "start": 176.883,
-     "end": 177.172
+     "w": "için",
+     "start": 252.71,
+     "end": 253.089
     },
     {
-     "w": "şey",
-     "start": 177.172,
-     "end": 177.461
+     "w": "de",
+     "start": 253.089,
+     "end": 253.316
     },
     {
-     "w": "yok.",
-     "start": 177.461,
-     "end": 177.75
+     "w": "halı",
+     "start": 253.316,
+     "end": 253.695
+    },
+    {
+     "w": "lazım.",
+     "start": 253.695,
+     "end": 254.15
     }
    ]
   },
   {
    "id": "s4_10",
    "scene": "s4",
-   "text": "Tarihte ilk kez \"iki dakika\" diyen insan, yalan söylemiş sayılmıyor.",
-   "start": 178.1,
-   "end": 182.75,
+   "text": "Üç aylık yolculuk, altı aylık bir takas zincirine dönüşüyor.",
+   "start": 254.5,
+   "end": 258.617,
    "words": [
     {
-     "w": "Tarihte",
-     "start": 178.1,
-     "end": 178.655
+     "w": "Üç",
+     "start": 254.5,
+     "end": 254.709
     },
     {
-     "w": "ilk",
-     "start": 178.655,
-     "end": 178.933
+     "w": "aylık",
+     "start": 254.709,
+     "end": 255.128
     },
     {
-     "w": "kez",
-     "start": 178.933,
-     "end": 179.21
+     "w": "yolculuk,",
+     "start": 255.128,
+     "end": 255.756
     },
     {
-     "w": "\"iki",
-     "start": 179.21,
-     "end": 179.557
+     "w": "altı",
+     "start": 255.756,
+     "end": 256.105
     },
     {
-     "w": "dakika\"",
-     "start": 179.557,
-     "end": 180.113
+     "w": "aylık",
+     "start": 256.105,
+     "end": 256.523
     },
     {
-     "w": "diyen",
-     "start": 180.113,
-     "end": 180.529
+     "w": "bir",
+     "start": 256.523,
+     "end": 256.803
     },
     {
-     "w": "insan,",
-     "start": 180.529,
-     "end": 180.946
+     "w": "takas",
+     "start": 256.803,
+     "end": 257.221
     },
     {
-     "w": "yalan",
-     "start": 180.946,
-     "end": 181.362
+     "w": "zincirine",
+     "start": 257.221,
+     "end": 257.919
     },
     {
-     "w": "söylemiş",
-     "start": 181.362,
-     "end": 181.987
-    },
-    {
-     "w": "sayılmıyor.",
-     "start": 181.987,
-     "end": 182.75
+     "w": "dönüşüyor.",
+     "start": 257.919,
+     "end": 258.617
     }
    ]
   },
   {
    "id": "s4_11",
    "scene": "s4",
-   "text": "Kısacası biz, saatsiz yaşamaya zaten hazırdık.",
-   "start": 183.1,
-   "end": 186.283,
+   "text": "Develer yoruluyor. Tüccar yoruluyor. Bir tek kayısı mutlu.",
+   "start": 258.967,
+   "end": 263.383,
    "words": [
     {
-     "w": "Kısacası",
-     "start": 183.1,
-     "end": 183.737
+     "w": "Develer",
+     "start": 258.967,
+     "end": 259.598
     },
     {
-     "w": "biz,",
-     "start": 183.737,
-     "end": 184.02
+     "w": "yoruluyor.",
+     "start": 259.598,
+     "end": 260.386
     },
     {
-     "w": "saatsiz",
-     "start": 184.02,
-     "end": 184.586
+     "w": "Tüccar",
+     "start": 260.386,
+     "end": 260.938
     },
     {
-     "w": "yaşamaya",
-     "start": 184.586,
-     "end": 185.222
+     "w": "yoruluyor.",
+     "start": 260.938,
+     "end": 261.727
     },
     {
-     "w": "zaten",
-     "start": 185.222,
-     "end": 185.647
+     "w": "Bir",
+     "start": 261.727,
+     "end": 262.043
     },
     {
-     "w": "hazırdık.",
-     "start": 185.647,
-     "end": 186.283
+     "w": "tek",
+     "start": 262.043,
+     "end": 262.358
+    },
+    {
+     "w": "kayısı",
+     "start": 262.358,
+     "end": 262.91
+    },
+    {
+     "w": "mutlu.",
+     "start": 262.91,
+     "end": 263.383
+    }
+   ]
+  },
+  {
+   "id": "s4_12",
+   "scene": "s4",
+   "text": "İpek Yolu bu evrende \"İpek ve Kayısı Yolu\" adıyla anılıyor.",
+   "start": 263.733,
+   "end": 267.85,
+   "words": [
+    {
+     "w": "İpek",
+     "start": 263.733,
+     "end": 264.082
+    },
+    {
+     "w": "Yolu",
+     "start": 264.082,
+     "end": 264.431
+    },
+    {
+     "w": "bu",
+     "start": 264.431,
+     "end": 264.64
+    },
+    {
+     "w": "evrende",
+     "start": 264.64,
+     "end": 265.199
+    },
+    {
+     "w": "\"İpek",
+     "start": 265.199,
+     "end": 265.617
+    },
+    {
+     "w": "ve",
+     "start": 265.617,
+     "end": 265.827
+    },
+    {
+     "w": "Kayısı",
+     "start": 265.827,
+     "end": 266.315
+    },
+    {
+     "w": "Yolu\"",
+     "start": 266.315,
+     "end": 266.734
+    },
+    {
+     "w": "adıyla",
+     "start": 266.734,
+     "end": 267.222
+    },
+    {
+     "w": "anılıyor.",
+     "start": 267.222,
+     "end": 267.85
     }
    ]
   },
   {
    "id": "s5_01",
    "scene": "s5",
-   "text": "Aynı yıllarda dünyanın başka yerinde demiryolları kuruluyor.",
-   "start": 193.133,
-   "end": 197.317,
+   "text": "Para sadece alışveriş aracı olmadı. Devletin kasası, ordunun maaşı, şehrin kalbi oldu.",
+   "start": 276.0,
+   "end": 281.967,
    "words": [
     {
-     "w": "Aynı",
-     "start": 193.133,
-     "end": 193.482
+     "w": "Para",
+     "start": 276.0,
+     "end": 276.359
     },
     {
-     "w": "yıllarda",
-     "start": 193.482,
-     "end": 194.109
+     "w": "sadece",
+     "start": 276.359,
+     "end": 276.863
     },
     {
-     "w": "dünyanın",
-     "start": 194.109,
-     "end": 194.737
+     "w": "alışveriş",
+     "start": 276.863,
+     "end": 277.582
     },
     {
-     "w": "başka",
-     "start": 194.737,
-     "end": 195.155
+     "w": "aracı",
+     "start": 277.582,
+     "end": 278.013
     },
     {
-     "w": "yerinde",
-     "start": 195.155,
-     "end": 195.713
+     "w": "olmadı.",
+     "start": 278.013,
+     "end": 278.516
     },
     {
-     "w": "demiryolları",
-     "start": 195.713,
-     "end": 196.619
+     "w": "Devletin",
+     "start": 278.516,
+     "end": 279.163
     },
     {
-     "w": "kuruluyor.",
-     "start": 196.619,
-     "end": 197.317
+     "w": "kasası,",
+     "start": 279.163,
+     "end": 279.666
+    },
+    {
+     "w": "ordunun",
+     "start": 279.666,
+     "end": 280.241
+    },
+    {
+     "w": "maaşı,",
+     "start": 280.241,
+     "end": 280.673
+    },
+    {
+     "w": "şehrin",
+     "start": 280.673,
+     "end": 281.176
+    },
+    {
+     "w": "kalbi",
+     "start": 281.176,
+     "end": 281.607
+    },
+    {
+     "w": "oldu.",
+     "start": 281.607,
+     "end": 281.967
     }
    ]
   },
   {
    "id": "s5_02",
    "scene": "s5",
-   "text": "Gerçek tarihte tren çıkınca bir sorun doğdu: her şehrin kendi yerel saati vardı.",
-   "start": 197.667,
-   "end": 203.117,
+   "text": "Gerçek tarihte İtalya'da bankalar doğdu. Medici ailesi, parayı bir imparatorluk gibi yönetti.",
+   "start": 282.317,
+   "end": 288.817,
    "words": [
     {
      "w": "Gerçek",
-     "start": 197.667,
-     "end": 198.15
+     "start": 282.317,
+     "end": 282.817
     },
     {
      "w": "tarihte",
-     "start": 198.15,
-     "end": 198.701
+     "start": 282.817,
+     "end": 283.388
     },
     {
-     "w": "tren",
-     "start": 198.701,
-     "end": 199.046
+     "w": "İtalya'da",
+     "start": 283.388,
+     "end": 284.102
     },
     {
-     "w": "çıkınca",
-     "start": 199.046,
-     "end": 199.598
+     "w": "bankalar",
+     "start": 284.102,
+     "end": 284.745
+    },
+    {
+     "w": "doğdu.",
+     "start": 284.745,
+     "end": 285.174
+    },
+    {
+     "w": "Medici",
+     "start": 285.174,
+     "end": 285.674
+    },
+    {
+     "w": "ailesi,",
+     "start": 285.674,
+     "end": 286.174
+    },
+    {
+     "w": "parayı",
+     "start": 286.174,
+     "end": 286.674
     },
     {
      "w": "bir",
-     "start": 199.598,
-     "end": 199.874
+     "start": 286.674,
+     "end": 286.96
     },
     {
-     "w": "sorun",
-     "start": 199.874,
-     "end": 200.288
+     "w": "imparatorluk",
+     "start": 286.96,
+     "end": 287.888
     },
     {
-     "w": "doğdu:",
-     "start": 200.288,
-     "end": 200.702
+     "w": "gibi",
+     "start": 287.888,
+     "end": 288.245
     },
     {
-     "w": "her",
-     "start": 200.702,
-     "end": 200.978
-    },
-    {
-     "w": "şehrin",
-     "start": 200.978,
-     "end": 201.461
-    },
-    {
-     "w": "kendi",
-     "start": 201.461,
-     "end": 201.875
-    },
-    {
-     "w": "yerel",
-     "start": 201.875,
-     "end": 202.289
-    },
-    {
-     "w": "saati",
-     "start": 202.289,
-     "end": 202.703
-    },
-    {
-     "w": "vardı.",
-     "start": 202.703,
-     "end": 203.117
+     "w": "yönetti.",
+     "start": 288.245,
+     "end": 288.817
     }
    ]
   },
   {
    "id": "s5_03",
    "scene": "s5",
-   "text": "Bir şehirde öğle olduğunda, diğer şehirde henüz öğle olmuyordu.",
-   "start": 203.467,
-   "end": 207.783,
+   "text": "Hollanda'da dört yüz yıldan fazla önce büyük bir şirket hisse sattı. Böylece borsa doğdu.",
+   "start": 289.167,
+   "end": 295.467,
    "words": [
     {
-     "w": "Bir",
-     "start": 203.467,
-     "end": 203.745
+     "w": "Hollanda'da",
+     "start": 289.167,
+     "end": 290.026
     },
     {
-     "w": "şehirde",
-     "start": 203.745,
-     "end": 204.302
+     "w": "dört",
+     "start": 290.026,
+     "end": 290.384
     },
     {
-     "w": "öğle",
-     "start": 204.302,
-     "end": 204.65
+     "w": "yüz",
+     "start": 290.384,
+     "end": 290.67
     },
     {
-     "w": "olduğunda,",
-     "start": 204.65,
-     "end": 205.347
+     "w": "yıldan",
+     "start": 290.67,
+     "end": 291.171
     },
     {
-     "w": "diğer",
-     "start": 205.347,
-     "end": 205.764
+     "w": "fazla",
+     "start": 291.171,
+     "end": 291.601
     },
     {
-     "w": "şehirde",
-     "start": 205.764,
-     "end": 206.321
+     "w": "önce",
+     "start": 291.601,
+     "end": 291.959
     },
     {
-     "w": "henüz",
-     "start": 206.321,
-     "end": 206.739
+     "w": "büyük",
+     "start": 291.959,
+     "end": 292.388
     },
     {
-     "w": "öğle",
-     "start": 206.739,
-     "end": 207.087
+     "w": "bir",
+     "start": 292.388,
+     "end": 292.675
     },
     {
-     "w": "olmuyordu.",
-     "start": 207.087,
-     "end": 207.783
+     "w": "şirket",
+     "start": 292.675,
+     "end": 293.176
+    },
+    {
+     "w": "hisse",
+     "start": 293.176,
+     "end": 293.605
+    },
+    {
+     "w": "sattı.",
+     "start": 293.605,
+     "end": 294.035
+    },
+    {
+     "w": "Böylece",
+     "start": 294.035,
+     "end": 294.608
+    },
+    {
+     "w": "borsa",
+     "start": 294.608,
+     "end": 295.037
+    },
+    {
+     "w": "doğdu.",
+     "start": 295.037,
+     "end": 295.467
     }
    ]
   },
   {
    "id": "s5_04",
    "scene": "s5",
-   "text": "Çözüm olarak şehirler ortak bir saatte anlaştı.",
-   "start": 208.133,
-   "end": 211.45,
+   "text": "Simülasyonumuzda ise Orta Çağ'dayız. Vergi günü.",
+   "start": 295.817,
+   "end": 299.383,
    "words": [
     {
-     "w": "Çözüm",
-     "start": 208.133,
-     "end": 208.557
+     "w": "Simülasyonumuzda",
+     "start": 295.817,
+     "end": 297.107
     },
     {
-     "w": "olarak",
-     "start": 208.557,
-     "end": 209.051
+     "w": "ise",
+     "start": 297.107,
+     "end": 297.41
     },
     {
-     "w": "şehirler",
-     "start": 209.051,
-     "end": 209.686
+     "w": "Orta",
+     "start": 297.41,
+     "end": 297.79
     },
     {
-     "w": "ortak",
-     "start": 209.686,
-     "end": 210.109
+     "w": "Çağ'dayız.",
+     "start": 297.79,
+     "end": 298.549
     },
     {
-     "w": "bir",
-     "start": 210.109,
-     "end": 210.391
+     "w": "Vergi",
+     "start": 298.549,
+     "end": 299.004
     },
     {
-     "w": "saatte",
-     "start": 210.391,
-     "end": 210.885
-    },
-    {
-     "w": "anlaştı.",
-     "start": 210.885,
-     "end": 211.45
+     "w": "günü.",
+     "start": 299.004,
+     "end": 299.383
     }
    ]
   },
   {
    "id": "s5_05",
    "scene": "s5",
-   "text": "Simülasyonumuzda ise anlaşılacak bir saat yok.",
-   "start": 211.8,
-   "end": 215.05,
+   "text": "Vergi memuru köye geliyor. Yanında bir çanta yok. Bir kamyon yok. Bir çiftlik ekibi var.",
+   "start": 299.733,
+   "end": 306.333,
    "words": [
     {
-     "w": "Simülasyonumuzda",
-     "start": 211.8,
-     "end": 213.001
+     "w": "Vergi",
+     "start": 299.733,
+     "end": 300.199
     },
     {
-     "w": "ise",
-     "start": 213.001,
-     "end": 213.284
+     "w": "memuru",
+     "start": 300.199,
+     "end": 300.743
     },
     {
-     "w": "anlaşılacak",
-     "start": 213.284,
-     "end": 214.132
+     "w": "köye",
+     "start": 300.743,
+     "end": 301.131
+    },
+    {
+     "w": "geliyor.",
+     "start": 301.131,
+     "end": 301.752
+    },
+    {
+     "w": "Yanında",
+     "start": 301.752,
+     "end": 302.373
     },
     {
      "w": "bir",
-     "start": 214.132,
-     "end": 214.414
+     "start": 302.373,
+     "end": 302.684
     },
     {
-     "w": "saat",
-     "start": 214.414,
-     "end": 214.767
+     "w": "çanta",
+     "start": 302.684,
+     "end": 303.15
     },
     {
      "w": "yok.",
-     "start": 214.767,
-     "end": 215.05
+     "start": 303.15,
+     "end": 303.46
+    },
+    {
+     "w": "Bir",
+     "start": 303.46,
+     "end": 303.771
+    },
+    {
+     "w": "kamyon",
+     "start": 303.771,
+     "end": 304.315
+    },
+    {
+     "w": "yok.",
+     "start": 304.315,
+     "end": 304.625
+    },
+    {
+     "w": "Bir",
+     "start": 304.625,
+     "end": 304.936
+    },
+    {
+     "w": "çiftlik",
+     "start": 304.936,
+     "end": 305.557
+    },
+    {
+     "w": "ekibi",
+     "start": 305.557,
+     "end": 306.023
+    },
+    {
+     "w": "var.",
+     "start": 306.023,
+     "end": 306.333
     }
    ]
   },
   {
    "id": "s5_06",
    "scene": "s5",
-   "text": "İstasyonda yolcular bekliyor: \"Tren ne zaman gelir?\"",
-   "start": 215.4,
-   "end": 218.983,
+   "text": "Köylü vergisini ödüyor: bir inek, üç çuval buğday ve yedi tavuk.",
+   "start": 306.683,
+   "end": 311.0,
    "words": [
     {
-     "w": "İstasyonda",
-     "start": 215.4,
-     "end": 216.173
+     "w": "Köylü",
+     "start": 306.683,
+     "end": 307.101
     },
     {
-     "w": "yolcular",
-     "start": 216.173,
-     "end": 216.805
+     "w": "vergisini",
+     "start": 307.101,
+     "end": 307.797
     },
     {
-     "w": "bekliyor:",
-     "start": 216.805,
-     "end": 217.438
+     "w": "ödüyor:",
+     "start": 307.797,
+     "end": 308.285
     },
     {
-     "w": "\"Tren",
-     "start": 217.438,
-     "end": 217.859
+     "w": "bir",
+     "start": 308.285,
+     "end": 308.563
     },
     {
-     "w": "ne",
-     "start": 217.859,
-     "end": 218.07
+     "w": "inek,",
+     "start": 308.563,
+     "end": 308.911
     },
     {
-     "w": "zaman",
-     "start": 218.07,
-     "end": 218.492
+     "w": "üç",
+     "start": 308.911,
+     "end": 309.12
     },
     {
-     "w": "gelir?\"",
-     "start": 218.492,
-     "end": 218.983
+     "w": "çuval",
+     "start": 309.12,
+     "end": 309.538
+    },
+    {
+     "w": "buğday",
+     "start": 309.538,
+     "end": 310.025
+    },
+    {
+     "w": "ve",
+     "start": 310.025,
+     "end": 310.234
+    },
+    {
+     "w": "yedi",
+     "start": 310.234,
+     "end": 310.582
+    },
+    {
+     "w": "tavuk.",
+     "start": 310.582,
+     "end": 311.0
     }
    ]
   },
   {
    "id": "s5_07",
    "scene": "s5",
-   "text": "Görevli omuz silkiyor: \"Gelince.\"",
-   "start": 219.333,
-   "end": 221.65,
+   "text": "Memur sayıyor, yazıyor, tavukları tartıyor. Bir tanesi kaçıyor.",
+   "start": 311.35,
+   "end": 315.783,
    "words": [
     {
-     "w": "Görevli",
-     "start": 219.333,
-     "end": 219.913
+     "w": "Memur",
+     "start": 311.35,
+     "end": 311.793
     },
     {
-     "w": "omuz",
-     "start": 219.913,
-     "end": 220.274
+     "w": "sayıyor,",
+     "start": 311.793,
+     "end": 312.384
     },
     {
-     "w": "silkiyor:",
-     "start": 220.274,
-     "end": 220.926
+     "w": "yazıyor,",
+     "start": 312.384,
+     "end": 312.976
     },
     {
-     "w": "\"Gelince.\"",
-     "start": 220.926,
-     "end": 221.65
+     "w": "tavukları",
+     "start": 312.976,
+     "end": 313.714
+    },
+    {
+     "w": "tartıyor.",
+     "start": 313.714,
+     "end": 314.379
+    },
+    {
+     "w": "Bir",
+     "start": 314.379,
+     "end": 314.675
+    },
+    {
+     "w": "tanesi",
+     "start": 314.675,
+     "end": 315.192
+    },
+    {
+     "w": "kaçıyor.",
+     "start": 315.192,
+     "end": 315.783
     }
    ]
   },
   {
    "id": "s5_08",
    "scene": "s5",
-   "text": "Makinist de aynı fikirde: \"Yola çıkarsak çıkarız.\"",
-   "start": 222.0,
-   "end": 225.45,
+   "text": "Memur sakin bir sesle: \"Eksik var.\"",
+   "start": 316.133,
+   "end": 318.583,
    "words": [
     {
-     "w": "Makinist",
-     "start": 222.0,
-     "end": 222.634
+     "w": "Memur",
+     "start": 316.133,
+     "end": 316.566
     },
     {
-     "w": "de",
-     "start": 222.634,
-     "end": 222.845
+     "w": "sakin",
+     "start": 316.566,
+     "end": 316.998
     },
     {
-     "w": "aynı",
-     "start": 222.845,
-     "end": 223.197
+     "w": "bir",
+     "start": 316.998,
+     "end": 317.286
     },
     {
-     "w": "fikirde:",
-     "start": 223.197,
-     "end": 223.76
+     "w": "sesle:",
+     "start": 317.286,
+     "end": 317.719
     },
     {
-     "w": "\"Yola",
-     "start": 223.76,
-     "end": 224.183
+     "w": "\"Eksik",
+     "start": 317.719,
+     "end": 318.223
     },
     {
-     "w": "çıkarsak",
-     "start": 224.183,
-     "end": 224.816
-    },
-    {
-     "w": "çıkarız.\"",
-     "start": 224.816,
-     "end": 225.45
+     "w": "var.\"",
+     "start": 318.223,
+     "end": 318.583
     }
    ]
   },
   {
    "id": "s5_09",
    "scene": "s5",
-   "text": "Fabrikalarda da vardiya yok. Patron \"bitti\" demeden iş bitmiyor. İşçi \"bitti\" demeden de bitmiyor.",
-   "start": 225.8,
-   "end": 232.883,
+   "text": "Köylü: \"Tavuk kendi kendine kaçtı.\"",
+   "start": 318.933,
+   "end": 321.383,
    "words": [
     {
-     "w": "Fabrikalarda",
-     "start": 225.8,
-     "end": 226.759
+     "w": "Köylü:",
+     "start": 318.933,
+     "end": 319.366
     },
     {
-     "w": "da",
-     "start": 226.759,
-     "end": 226.981
+     "w": "\"Tavuk",
+     "start": 319.366,
+     "end": 319.87
     },
     {
-     "w": "vardiya",
-     "start": 226.981,
-     "end": 227.571
+     "w": "kendi",
+     "start": 319.87,
+     "end": 320.302
     },
     {
-     "w": "yok.",
-     "start": 227.571,
-     "end": 227.866
+     "w": "kendine",
+     "start": 320.302,
+     "end": 320.879
     },
     {
-     "w": "Patron",
-     "start": 227.866,
-     "end": 228.382
-    },
-    {
-     "w": "\"bitti\"",
-     "start": 228.382,
-     "end": 228.973
-    },
-    {
-     "w": "demeden",
-     "start": 228.973,
-     "end": 229.563
-    },
-    {
-     "w": "iş",
-     "start": 229.563,
-     "end": 229.784
-    },
-    {
-     "w": "bitmiyor.",
-     "start": 229.784,
-     "end": 230.448
-    },
-    {
-     "w": "İşçi",
-     "start": 230.448,
-     "end": 230.817
-    },
-    {
-     "w": "\"bitti\"",
-     "start": 230.817,
-     "end": 231.408
-    },
-    {
-     "w": "demeden",
-     "start": 231.408,
-     "end": 231.998
-    },
-    {
-     "w": "de",
-     "start": 231.998,
-     "end": 232.219
-    },
-    {
-     "w": "bitmiyor.",
-     "start": 232.219,
-     "end": 232.883
+     "w": "kaçtı.\"",
+     "start": 320.879,
+     "end": 321.383
     }
    ]
   },
   {
    "id": "s5_10",
    "scene": "s5",
-   "text": "Tarihin ilk sendikası, tek bir kelime için kuruluyor: bitti.",
-   "start": 233.233,
-   "end": 237.283,
+   "text": "Memur ilk kez \"borç\" kavramıyla tanışıyor. Ama ne yazacağını bilmiyor. Çünkü yazılacak bir sayı yok.",
+   "start": 321.733,
+   "end": 328.95,
    "words": [
     {
-     "w": "Tarihin",
-     "start": 233.233,
-     "end": 233.792
+     "w": "Memur",
+     "start": 321.733,
+     "end": 322.175
     },
     {
      "w": "ilk",
-     "start": 233.792,
-     "end": 234.071
+     "start": 322.175,
+     "end": 322.47
     },
     {
-     "w": "sendikası,",
-     "start": 234.071,
-     "end": 234.77
+     "w": "kez",
+     "start": 322.47,
+     "end": 322.764
     },
     {
-     "w": "tek",
-     "start": 234.77,
-     "end": 235.049
+     "w": "\"borç\"",
+     "start": 322.764,
+     "end": 323.28
+    },
+    {
+     "w": "kavramıyla",
+     "start": 323.28,
+     "end": 324.09
+    },
+    {
+     "w": "tanışıyor.",
+     "start": 324.09,
+     "end": 324.826
+    },
+    {
+     "w": "Ama",
+     "start": 324.826,
+     "end": 325.121
+    },
+    {
+     "w": "ne",
+     "start": 325.121,
+     "end": 325.342
+    },
+    {
+     "w": "yazacağını",
+     "start": 325.342,
+     "end": 326.152
+    },
+    {
+     "w": "bilmiyor.",
+     "start": 326.152,
+     "end": 326.814
+    },
+    {
+     "w": "Çünkü",
+     "start": 326.814,
+     "end": 327.256
+    },
+    {
+     "w": "yazılacak",
+     "start": 327.256,
+     "end": 327.993
     },
     {
      "w": "bir",
-     "start": 235.049,
-     "end": 235.328
+     "start": 327.993,
+     "end": 328.287
     },
     {
-     "w": "kelime",
-     "start": 235.328,
-     "end": 235.817
+     "w": "sayı",
+     "start": 328.287,
+     "end": 328.655
     },
     {
-     "w": "için",
-     "start": 235.817,
-     "end": 236.166
+     "w": "yok.",
+     "start": 328.655,
+     "end": 328.95
+    }
+   ]
+  },
+  {
+   "id": "s5_11",
+   "scene": "s5",
+   "text": "Bankalar da kurulamıyor. Kasada saklanacak şey tavuk. Banka müdürü her sabah yem veriyor.",
+   "start": 329.3,
+   "end": 335.783,
+   "words": [
+    {
+     "w": "Bankalar",
+     "start": 329.3,
+     "end": 329.971
     },
     {
-     "w": "kuruluyor:",
-     "start": 236.166,
-     "end": 236.864
+     "w": "da",
+     "start": 329.971,
+     "end": 330.194
     },
     {
-     "w": "bitti.",
-     "start": 236.864,
-     "end": 237.283
+     "w": "kurulamıyor.",
+     "start": 330.194,
+     "end": 331.089
+    },
+    {
+     "w": "Kasada",
+     "start": 331.089,
+     "end": 331.61
+    },
+    {
+     "w": "saklanacak",
+     "start": 331.61,
+     "end": 332.43
+    },
+    {
+     "w": "şey",
+     "start": 332.43,
+     "end": 332.728
+    },
+    {
+     "w": "tavuk.",
+     "start": 332.728,
+     "end": 333.175
+    },
+    {
+     "w": "Banka",
+     "start": 333.175,
+     "end": 333.622
+    },
+    {
+     "w": "müdürü",
+     "start": 333.622,
+     "end": 334.144
+    },
+    {
+     "w": "her",
+     "start": 334.144,
+     "end": 334.442
+    },
+    {
+     "w": "sabah",
+     "start": 334.442,
+     "end": 334.889
+    },
+    {
+     "w": "yem",
+     "start": 334.889,
+     "end": 335.187
+    },
+    {
+     "w": "veriyor.",
+     "start": 335.187,
+     "end": 335.783
+    }
+   ]
+  },
+  {
+   "id": "s5_12",
+   "scene": "s5",
+   "text": "Borsa fikri ise hisseyi tavuk tüyüyle göstermeye çalışınca başarısız oluyor. İlk rüzgârda borsa dağılıyor.",
+   "start": 336.133,
+   "end": 343.567,
+   "words": [
+    {
+     "w": "Borsa",
+     "start": 336.133,
+     "end": 336.558
+    },
+    {
+     "w": "fikri",
+     "start": 336.558,
+     "end": 336.983
+    },
+    {
+     "w": "ise",
+     "start": 336.983,
+     "end": 337.266
+    },
+    {
+     "w": "hisseyi",
+     "start": 337.266,
+     "end": 337.832
+    },
+    {
+     "w": "tavuk",
+     "start": 337.832,
+     "end": 338.257
+    },
+    {
+     "w": "tüyüyle",
+     "start": 338.257,
+     "end": 338.823
+    },
+    {
+     "w": "göstermeye",
+     "start": 338.823,
+     "end": 339.602
+    },
+    {
+     "w": "çalışınca",
+     "start": 339.602,
+     "end": 340.31
+    },
+    {
+     "w": "başarısız",
+     "start": 340.31,
+     "end": 341.018
+    },
+    {
+     "w": "oluyor.",
+     "start": 341.018,
+     "end": 341.514
+    },
+    {
+     "w": "İlk",
+     "start": 341.514,
+     "end": 341.797
+    },
+    {
+     "w": "rüzgârda",
+     "start": 341.797,
+     "end": 342.434
+    },
+    {
+     "w": "borsa",
+     "start": 342.434,
+     "end": 342.859
+    },
+    {
+     "w": "dağılıyor.",
+     "start": 342.859,
+     "end": 343.567
     }
    ]
   },
@@ -2506,1363 +3659,1748 @@
    "id": "s6_01",
    "scene": "s6",
    "text": "Şimdi yeniden iki bin yirmi altı.",
-   "start": 244.133,
-   "end": 246.517,
+   "start": 350.417,
+   "end": 352.8,
    "words": [
     {
      "w": "Şimdi",
-     "start": 244.133,
-     "end": 244.567
+     "start": 350.417,
+     "end": 350.85
     },
     {
      "w": "yeniden",
-     "start": 244.567,
-     "end": 245.144
+     "start": 350.85,
+     "end": 351.428
     },
     {
      "w": "iki",
-     "start": 245.144,
-     "end": 245.433
+     "start": 351.428,
+     "end": 351.717
     },
     {
      "w": "bin",
-     "start": 245.433,
-     "end": 245.722
+     "start": 351.717,
+     "end": 352.006
     },
     {
      "w": "yirmi",
-     "start": 245.722,
-     "end": 246.156
+     "start": 352.006,
+     "end": 352.439
     },
     {
      "w": "altı.",
-     "start": 246.156,
-     "end": 246.517
+     "start": 352.439,
+     "end": 352.8
     }
    ]
   },
   {
    "id": "s6_02",
    "scene": "s6",
-   "text": "Ofisler var. Toplantılar var. Teslim tarihleri de var.",
-   "start": 246.867,
-   "end": 251.017,
+   "text": "Ayın biri. Kira günü.",
+   "start": 353.15,
+   "end": 354.917,
    "words": [
     {
-     "w": "Ofisler",
-     "start": 246.867,
-     "end": 247.505
+     "w": "Ayın",
+     "start": 353.15,
+     "end": 353.592
     },
     {
-     "w": "var.",
-     "start": 247.505,
-     "end": 247.824
+     "w": "biri.",
+     "start": 353.592,
+     "end": 354.033
     },
     {
-     "w": "Toplantılar",
-     "start": 247.824,
-     "end": 248.782
+     "w": "Kira",
+     "start": 354.033,
+     "end": 354.475
     },
     {
-     "w": "var.",
-     "start": 248.782,
-     "end": 249.101
-    },
-    {
-     "w": "Teslim",
-     "start": 249.101,
-     "end": 249.66
-    },
-    {
-     "w": "tarihleri",
-     "start": 249.66,
-     "end": 250.458
-    },
-    {
-     "w": "de",
-     "start": 250.458,
-     "end": 250.697
-    },
-    {
-     "w": "var.",
-     "start": 250.697,
-     "end": 251.017
+     "w": "günü.",
+     "start": 354.475,
+     "end": 354.917
     }
    ]
   },
   {
    "id": "s6_03",
    "scene": "s6",
-   "text": "Ama duvarda o yuvarlak şey yok.",
-   "start": 251.367,
-   "end": 253.617,
+   "text": "Normal dünyada kira bir telefon ekranıdır. Banka uygulamasını açarsın, havale edersin, bitti.",
+   "start": 355.267,
+   "end": 361.7,
    "words": [
     {
-     "w": "Ama",
-     "start": 251.367,
-     "end": 251.648
+     "w": "Normal",
+     "start": 355.267,
+     "end": 355.767
     },
     {
-     "w": "duvarda",
-     "start": 251.648,
-     "end": 252.21
+     "w": "dünyada",
+     "start": 355.767,
+     "end": 356.339
     },
     {
-     "w": "o",
-     "start": 252.21,
-     "end": 252.421
+     "w": "kira",
+     "start": 356.339,
+     "end": 356.696
     },
     {
-     "w": "yuvarlak",
-     "start": 252.421,
-     "end": 253.054
+     "w": "bir",
+     "start": 356.696,
+     "end": 356.982
     },
     {
-     "w": "şey",
-     "start": 253.054,
-     "end": 253.335
+     "w": "telefon",
+     "start": 356.982,
+     "end": 357.554
     },
     {
-     "w": "yok.",
-     "start": 253.335,
-     "end": 253.617
+     "w": "ekranıdır.",
+     "start": 357.554,
+     "end": 358.269
+    },
+    {
+     "w": "Banka",
+     "start": 358.269,
+     "end": 358.698
+    },
+    {
+     "w": "uygulamasını",
+     "start": 358.698,
+     "end": 359.627
+    },
+    {
+     "w": "açarsın,",
+     "start": 359.627,
+     "end": 360.199
+    },
+    {
+     "w": "havale",
+     "start": 360.199,
+     "end": 360.699
+    },
+    {
+     "w": "edersin,",
+     "start": 360.699,
+     "end": 361.271
+    },
+    {
+     "w": "bitti.",
+     "start": 361.271,
+     "end": 361.7
     }
    ]
   },
   {
    "id": "s6_04",
    "scene": "s6",
-   "text": "Toplantı daveti geliyor: \"Bugün bir ara.\"",
-   "start": 253.967,
-   "end": 256.817,
+   "text": "Bizim simülasyonda ise ev sahibi kapıda. Sen de kapıdasın. Elinde altı tavuk.",
+   "start": 362.05,
+   "end": 367.733,
    "words": [
     {
-     "w": "Toplantı",
-     "start": 253.967,
-     "end": 254.608
+     "w": "Bizim",
+     "start": 362.05,
+     "end": 362.505
     },
     {
-     "w": "daveti",
-     "start": 254.608,
-     "end": 255.107
+     "w": "simülasyonda",
+     "start": 362.505,
+     "end": 363.49
     },
     {
-     "w": "geliyor:",
-     "start": 255.107,
-     "end": 255.677
+     "w": "ise",
+     "start": 363.49,
+     "end": 363.793
     },
     {
-     "w": "\"Bugün",
-     "start": 255.677,
-     "end": 256.175
+     "w": "ev",
+     "start": 363.793,
+     "end": 364.02
     },
     {
-     "w": "bir",
-     "start": 256.175,
-     "end": 256.46
+     "w": "sahibi",
+     "start": 364.02,
+     "end": 364.551
     },
     {
-     "w": "ara.\"",
-     "start": 256.46,
-     "end": 256.817
+     "w": "kapıda.",
+     "start": 364.551,
+     "end": 365.081
+    },
+    {
+     "w": "Sen",
+     "start": 365.081,
+     "end": 365.384
+    },
+    {
+     "w": "de",
+     "start": 365.384,
+     "end": 365.612
+    },
+    {
+     "w": "kapıdasın.",
+     "start": 365.612,
+     "end": 366.369
+    },
+    {
+     "w": "Elinde",
+     "start": 366.369,
+     "end": 366.9
+    },
+    {
+     "w": "altı",
+     "start": 366.9,
+     "end": 367.279
+    },
+    {
+     "w": "tavuk.",
+     "start": 367.279,
+     "end": 367.733
     }
    ]
   },
   {
    "id": "s6_05",
    "scene": "s6",
-   "text": "Herkes geliyor. Ama herkes farklı bir arada geliyor.",
-   "start": 257.167,
-   "end": 261.0,
+   "text": "Ev sahibi: \"Bu ne?\" Sen: \"Kira.\"",
+   "start": 368.083,
+   "end": 370.45,
    "words": [
     {
-     "w": "Herkes",
-     "start": 257.167,
-     "end": 257.693
+     "w": "Ev",
+     "start": 368.083,
+     "end": 368.328
     },
     {
-     "w": "geliyor.",
-     "start": 257.693,
-     "end": 258.294
+     "w": "sahibi:",
+     "start": 368.328,
+     "end": 368.899
     },
     {
-     "w": "Ama",
-     "start": 258.294,
-     "end": 258.595
+     "w": "\"Bu",
+     "start": 368.899,
+     "end": 369.226
     },
     {
-     "w": "herkes",
-     "start": 258.595,
-     "end": 259.121
+     "w": "ne?\"",
+     "start": 369.226,
+     "end": 369.552
     },
     {
-     "w": "farklı",
-     "start": 259.121,
-     "end": 259.647
+     "w": "Sen:",
+     "start": 369.552,
+     "end": 369.879
     },
     {
-     "w": "bir",
-     "start": 259.647,
-     "end": 259.948
-    },
-    {
-     "w": "arada",
-     "start": 259.948,
-     "end": 260.399
-    },
-    {
-     "w": "geliyor.",
-     "start": 260.399,
-     "end": 261.0
+     "w": "\"Kira.\"",
+     "start": 369.879,
+     "end": 370.45
     }
    ]
   },
   {
    "id": "s6_06",
    "scene": "s6",
-   "text": "Toplantı, son kişi geldiğinde başlıyor. Ve üç gün sürüyor. Çünkü kimse \"yeter\" diyemiyor.",
-   "start": 261.35,
-   "end": 267.767,
+   "text": "Ev sahibi: \"Anlaşma on iki tavuktu.\"",
+   "start": 370.8,
+   "end": 373.317,
    "words": [
     {
-     "w": "Toplantı,",
-     "start": 261.35,
-     "end": 262.022
+     "w": "Ev",
+     "start": 370.8,
+     "end": 371.016
     },
     {
-     "w": "son",
-     "start": 262.022,
-     "end": 262.32
+     "w": "sahibi:",
+     "start": 371.016,
+     "end": 371.519
     },
     {
-     "w": "kişi",
-     "start": 262.32,
-     "end": 262.693
+     "w": "\"Anlaşma",
+     "start": 371.519,
+     "end": 372.166
     },
     {
-     "w": "geldiğinde",
-     "start": 262.693,
-     "end": 263.514
+     "w": "on",
+     "start": 372.166,
+     "end": 372.382
     },
     {
-     "w": "başlıyor.",
-     "start": 263.514,
-     "end": 264.185
+     "w": "iki",
+     "start": 372.382,
+     "end": 372.67
     },
     {
-     "w": "Ve",
-     "start": 264.185,
-     "end": 264.409
-    },
-    {
-     "w": "üç",
-     "start": 264.409,
-     "end": 264.633
-    },
-    {
-     "w": "gün",
-     "start": 264.633,
-     "end": 264.931
-    },
-    {
-     "w": "sürüyor.",
-     "start": 264.931,
-     "end": 265.528
-    },
-    {
-     "w": "Çünkü",
-     "start": 265.528,
-     "end": 265.976
-    },
-    {
-     "w": "kimse",
-     "start": 265.976,
-     "end": 266.424
-    },
-    {
-     "w": "\"yeter\"",
-     "start": 266.424,
-     "end": 267.021
-    },
-    {
-     "w": "diyemiyor.",
-     "start": 267.021,
-     "end": 267.767
+     "w": "tavuktu.\"",
+     "start": 372.67,
+     "end": 373.317
     }
    ]
   },
   {
    "id": "s6_07",
    "scene": "s6",
-   "text": "Futbol maçı bile bitmiyor. Hakem canı isteyince düdüğü çalıyor.",
-   "start": 268.117,
-   "end": 272.683,
+   "text": "Sen: \"Altısı yumurtlayan tavuk. Yumurtayı da sayarsan on iki eder.\"",
+   "start": 373.667,
+   "end": 378.433,
    "words": [
     {
-     "w": "Futbol",
-     "start": 268.117,
-     "end": 268.632
+     "w": "Sen:",
+     "start": 373.667,
+     "end": 373.96
     },
     {
-     "w": "maçı",
-     "start": 268.632,
-     "end": 269.001
+     "w": "\"Altısı",
+     "start": 373.96,
+     "end": 374.547
     },
     {
-     "w": "bile",
-     "start": 269.001,
-     "end": 269.369
+     "w": "yumurtlayan",
+     "start": 374.547,
+     "end": 375.427
     },
     {
-     "w": "bitmiyor.",
-     "start": 269.369,
-     "end": 270.032
+     "w": "tavuk.",
+     "start": 375.427,
+     "end": 375.867
     },
     {
-     "w": "Hakem",
-     "start": 270.032,
-     "end": 270.474
+     "w": "Yumurtayı",
+     "start": 375.867,
+     "end": 376.6
     },
     {
-     "w": "canı",
-     "start": 270.474,
-     "end": 270.842
+     "w": "da",
+     "start": 376.6,
+     "end": 376.82
     },
     {
-     "w": "isteyince",
-     "start": 270.842,
-     "end": 271.578
+     "w": "sayarsan",
+     "start": 376.82,
+     "end": 377.48
     },
     {
-     "w": "düdüğü",
-     "start": 271.578,
-     "end": 272.094
+     "w": "on",
+     "start": 377.48,
+     "end": 377.7
     },
     {
-     "w": "çalıyor.",
-     "start": 272.094,
-     "end": 272.683
+     "w": "iki",
+     "start": 377.7,
+     "end": 377.993
+    },
+    {
+     "w": "eder.\"",
+     "start": 377.993,
+     "end": 378.433
     }
    ]
   },
   {
    "id": "s6_08",
    "scene": "s6",
-   "text": "Taraftar soruyor: \"Kaç dakika kaldı?\" Cevap: \"Yeterince kaldı.\"",
-   "start": 273.033,
-   "end": 277.467,
+   "text": "Ev sahibi bir süre düşünüyor. Sonra kabul ediyor. Çünkü ne yapacağını bilmiyor.",
+   "start": 378.783,
+   "end": 384.6,
    "words": [
     {
-     "w": "Taraftar",
-     "start": 273.033,
-     "end": 273.698
+     "w": "Ev",
+     "start": 378.783,
+     "end": 379.01
     },
     {
-     "w": "soruyor:",
-     "start": 273.698,
-     "end": 274.289
+     "w": "sahibi",
+     "start": 379.01,
+     "end": 379.539
     },
     {
-     "w": "\"Kaç",
-     "start": 274.289,
-     "end": 274.659
+     "w": "bir",
+     "start": 379.539,
+     "end": 379.841
     },
     {
-     "w": "dakika",
-     "start": 274.659,
-     "end": 275.176
+     "w": "süre",
+     "start": 379.841,
+     "end": 380.219
     },
     {
-     "w": "kaldı?\"",
-     "start": 275.176,
-     "end": 275.693
+     "w": "düşünüyor.",
+     "start": 380.219,
+     "end": 380.974
     },
     {
-     "w": "Cevap:",
-     "start": 275.693,
-     "end": 276.137
+     "w": "Sonra",
+     "start": 380.974,
+     "end": 381.427
     },
     {
-     "w": "\"Yeterince",
-     "start": 276.137,
-     "end": 276.949
+     "w": "kabul",
+     "start": 381.427,
+     "end": 381.881
     },
     {
-     "w": "kaldı.\"",
-     "start": 276.949,
-     "end": 277.467
+     "w": "ediyor.",
+     "start": 381.881,
+     "end": 382.409
+    },
+    {
+     "w": "Çünkü",
+     "start": 382.409,
+     "end": 382.863
+    },
+    {
+     "w": "ne",
+     "start": 382.863,
+     "end": 383.089
+    },
+    {
+     "w": "yapacağını",
+     "start": 383.089,
+     "end": 383.92
+    },
+    {
+     "w": "bilmiyor.",
+     "start": 383.92,
+     "end": 384.6
     }
    ]
   },
   {
    "id": "s6_09",
    "scene": "s6",
-   "text": "Uzatma dakikaları yok. Onun yerine uzatma kavgası var.",
-   "start": 277.817,
-   "end": 281.783,
+   "text": "Ertesi gün bina yönetimi acil toplantı yapıyor. Gündem: ikinci kattan gelen tavuk sesi.",
+   "start": 384.95,
+   "end": 391.05,
    "words": [
     {
-     "w": "Uzatma",
-     "start": 277.817,
-     "end": 278.341
+     "w": "Ertesi",
+     "start": 384.95,
+     "end": 385.452
     },
     {
-     "w": "dakikaları",
-     "start": 278.341,
-     "end": 279.164
+     "w": "gün",
+     "start": 385.452,
+     "end": 385.739
     },
     {
-     "w": "yok.",
-     "start": 279.164,
-     "end": 279.463
+     "w": "bina",
+     "start": 385.739,
+     "end": 386.098
     },
     {
-     "w": "Onun",
-     "start": 279.463,
-     "end": 279.837
+     "w": "yönetimi",
+     "start": 386.098,
+     "end": 386.744
     },
     {
-     "w": "yerine",
-     "start": 279.837,
-     "end": 280.361
+     "w": "acil",
+     "start": 386.744,
+     "end": 387.103
     },
     {
-     "w": "uzatma",
-     "start": 280.361,
-     "end": 280.885
+     "w": "toplantı",
+     "start": 387.103,
+     "end": 387.749
     },
     {
-     "w": "kavgası",
-     "start": 280.885,
-     "end": 281.484
+     "w": "yapıyor.",
+     "start": 387.749,
+     "end": 388.323
     },
     {
-     "w": "var.",
-     "start": 281.484,
-     "end": 281.783
+     "w": "Gündem:",
+     "start": 388.323,
+     "end": 388.825
+    },
+    {
+     "w": "ikinci",
+     "start": 388.825,
+     "end": 389.328
+    },
+    {
+     "w": "kattan",
+     "start": 389.328,
+     "end": 389.83
+    },
+    {
+     "w": "gelen",
+     "start": 389.83,
+     "end": 390.261
+    },
+    {
+     "w": "tavuk",
+     "start": 390.261,
+     "end": 390.691
+    },
+    {
+     "w": "sesi.",
+     "start": 390.691,
+     "end": 391.05
     }
    ]
   },
   {
    "id": "s6_10",
    "scene": "s6",
-   "text": "Doktor randevusu mu? \"Sabah gelin.\" Sabah yüzlerce kişi geliyor.",
-   "start": 282.133,
-   "end": 286.95,
+   "text": "Aynı gün komşu kapıyı çalıyor: \"Borç verir misin?\"",
+   "start": 391.4,
+   "end": 394.85,
    "words": [
     {
-     "w": "Doktor",
-     "start": 282.133,
-     "end": 282.677
+     "w": "Aynı",
+     "start": 391.4,
+     "end": 391.752
     },
     {
-     "w": "randevusu",
-     "start": 282.677,
-     "end": 283.454
+     "w": "gün",
+     "start": 391.752,
+     "end": 392.034
     },
     {
-     "w": "mu?",
-     "start": 283.454,
-     "end": 283.687
+     "w": "komşu",
+     "start": 392.034,
+     "end": 392.456
     },
     {
-     "w": "\"Sabah",
-     "start": 283.687,
-     "end": 284.231
+     "w": "kapıyı",
+     "start": 392.456,
+     "end": 392.949
     },
     {
-     "w": "gelin.\"",
-     "start": 284.231,
-     "end": 284.775
+     "w": "çalıyor:",
+     "start": 392.949,
+     "end": 393.512
     },
     {
-     "w": "Sabah",
-     "start": 284.775,
-     "end": 285.241
+     "w": "\"Borç",
+     "start": 393.512,
+     "end": 393.935
     },
     {
-     "w": "yüzlerce",
-     "start": 285.241,
-     "end": 285.94
+     "w": "verir",
+     "start": 393.935,
+     "end": 394.357
     },
     {
-     "w": "kişi",
-     "start": 285.94,
-     "end": 286.328
-    },
-    {
-     "w": "geliyor.",
-     "start": 286.328,
-     "end": 286.95
+     "w": "misin?\"",
+     "start": 394.357,
+     "end": 394.85
     }
    ]
   },
   {
    "id": "s6_11",
    "scene": "s6",
-   "text": "Ve en büyük kayıp: bahane.",
-   "start": 287.3,
-   "end": 289.15,
+   "text": "Kimse artık \"param yok\" diyemiyor.",
+   "start": 395.2,
+   "end": 397.65,
    "words": [
     {
-     "w": "Ve",
-     "start": 287.3,
-     "end": 287.522
+     "w": "Kimse",
+     "start": 395.2,
+     "end": 395.632
     },
     {
-     "w": "en",
-     "start": 287.522,
-     "end": 287.744
+     "w": "artık",
+     "start": 395.632,
+     "end": 396.065
     },
     {
-     "w": "büyük",
-     "start": 287.744,
-     "end": 288.188
+     "w": "\"param",
+     "start": 396.065,
+     "end": 396.569
     },
     {
-     "w": "kayıp:",
-     "start": 288.188,
-     "end": 288.632
+     "w": "yok\"",
+     "start": 396.569,
+     "end": 396.929
     },
     {
-     "w": "bahane.",
-     "start": 288.632,
-     "end": 289.15
+     "w": "diyemiyor.",
+     "start": 396.929,
+     "end": 397.65
     }
    ]
   },
   {
    "id": "s6_12",
    "scene": "s6",
-   "text": "\"Geç kaldım\" artık bir bahane değil. Çünkü neyden geç?",
-   "start": 289.5,
-   "end": 293.467,
+   "text": "Bunun yerine \"bugün verebileceğim hiçbir şey bulamadım\" diyor.",
+   "start": 398.0,
+   "end": 402.317,
    "words": [
     {
-     "w": "\"Geç",
-     "start": 289.5,
-     "end": 289.874
+     "w": "Bunun",
+     "start": 398.0,
+     "end": 398.418
     },
     {
-     "w": "kaldım\"",
-     "start": 289.874,
-     "end": 290.473
+     "w": "yerine",
+     "start": 398.418,
+     "end": 398.905
     },
     {
-     "w": "artık",
-     "start": 290.473,
-     "end": 290.922
+     "w": "\"bugün",
+     "start": 398.905,
+     "end": 399.392
     },
     {
-     "w": "bir",
-     "start": 290.922,
-     "end": 291.221
+     "w": "verebileceğim",
+     "start": 399.392,
+     "end": 400.367
     },
     {
-     "w": "bahane",
-     "start": 291.221,
-     "end": 291.745
+     "w": "hiçbir",
+     "start": 400.367,
+     "end": 400.855
     },
     {
-     "w": "değil.",
-     "start": 291.745,
-     "end": 292.194
+     "w": "şey",
+     "start": 400.855,
+     "end": 401.133
     },
     {
-     "w": "Çünkü",
-     "start": 292.194,
-     "end": 292.643
+     "w": "bulamadım\"",
+     "start": 401.133,
+     "end": 401.899
     },
     {
-     "w": "neyden",
-     "start": 292.643,
-     "end": 293.167
-    },
-    {
-     "w": "geç?",
-     "start": 293.167,
-     "end": 293.467
+     "w": "diyor.",
+     "start": 401.899,
+     "end": 402.317
     }
    ]
   },
   {
    "id": "s6_13",
    "scene": "s6",
-   "text": "İnsanlar yine de bir şey buluyor: \"Yoldayım.\"",
-   "start": 293.817,
-   "end": 296.933,
+   "text": "Bu cümle yüksek sesle söylenince daha acı.",
+   "start": 402.667,
+   "end": 405.65,
    "words": [
     {
-     "w": "İnsanlar",
-     "start": 293.817,
-     "end": 294.454
+     "w": "Bu",
+     "start": 402.667,
+     "end": 402.88
     },
     {
-     "w": "yine",
-     "start": 294.454,
-     "end": 294.808
+     "w": "cümle",
+     "start": 402.88,
+     "end": 403.306
     },
     {
-     "w": "de",
-     "start": 294.808,
-     "end": 295.021
+     "w": "yüksek",
+     "start": 403.306,
+     "end": 403.803
     },
     {
-     "w": "bir",
-     "start": 295.021,
-     "end": 295.304
+     "w": "sesle",
+     "start": 403.803,
+     "end": 404.229
     },
     {
-     "w": "şey",
-     "start": 295.304,
-     "end": 295.588
+     "w": "söylenince",
+     "start": 404.229,
+     "end": 405.011
     },
     {
-     "w": "buluyor:",
-     "start": 295.588,
-     "end": 296.154
+     "w": "daha",
+     "start": 405.011,
+     "end": 405.366
     },
     {
-     "w": "\"Yoldayım.\"",
-     "start": 296.154,
-     "end": 296.933
+     "w": "acı.",
+     "start": 405.366,
+     "end": 405.65
     }
    ]
   },
   {
    "id": "s6_14",
    "scene": "s6",
-   "text": "Bu cümle, saat olsa da olmasa da hiçbir zaman doğru değil.",
-   "start": 297.283,
-   "end": 301.267,
+   "text": "Kredi kartı yok. Taksit yok. Ay sonu yok. Ama kümes sezonu var.",
+   "start": 406.0,
+   "end": 410.933,
    "words": [
     {
-     "w": "Bu",
-     "start": 297.283,
-     "end": 297.493
+     "w": "Kredi",
+     "start": 406.0,
+     "end": 406.493
     },
     {
-     "w": "cümle,",
-     "start": 297.493,
-     "end": 297.912
+     "w": "kartı",
+     "start": 406.493,
+     "end": 406.987
     },
     {
-     "w": "saat",
-     "start": 297.912,
-     "end": 298.262
+     "w": "yok.",
+     "start": 406.987,
+     "end": 407.316
     },
     {
-     "w": "olsa",
-     "start": 298.262,
-     "end": 298.611
+     "w": "Taksit",
+     "start": 407.316,
+     "end": 407.891
     },
     {
-     "w": "da",
-     "start": 298.611,
-     "end": 298.821
+     "w": "yok.",
+     "start": 407.891,
+     "end": 408.22
     },
     {
-     "w": "olmasa",
-     "start": 298.821,
-     "end": 299.31
+     "w": "Ay",
+     "start": 408.22,
+     "end": 408.467
     },
     {
-     "w": "da",
-     "start": 299.31,
-     "end": 299.52
+     "w": "sonu",
+     "start": 408.467,
+     "end": 408.878
     },
     {
-     "w": "hiçbir",
-     "start": 299.52,
-     "end": 300.009
+     "w": "yok.",
+     "start": 408.878,
+     "end": 409.207
     },
     {
-     "w": "zaman",
-     "start": 300.009,
-     "end": 300.428
+     "w": "Ama",
+     "start": 409.207,
+     "end": 409.536
     },
     {
-     "w": "doğru",
-     "start": 300.428,
-     "end": 300.847
+     "w": "kümes",
+     "start": 409.536,
+     "end": 410.029
     },
     {
-     "w": "değil.",
-     "start": 300.847,
-     "end": 301.267
+     "w": "sezonu",
+     "start": 410.029,
+     "end": 410.604
+    },
+    {
+     "w": "var.",
+     "start": 410.604,
+     "end": 410.933
     }
    ]
   },
   {
    "id": "s7_01",
    "scene": "s7",
-   "text": "Şimdi dünyanın en ünlü anlarından birine bakıyoruz.",
-   "start": 309.417,
-   "end": 313.0,
+   "text": "Şimdi yine Türkiye'ye geliyoruz.",
+   "start": 419.083,
+   "end": 421.4,
    "words": [
     {
      "w": "Şimdi",
-     "start": 309.417,
-     "end": 309.838
+     "start": 419.083,
+     "end": 419.518
     },
     {
-     "w": "dünyanın",
-     "start": 309.838,
-     "end": 310.471
+     "w": "yine",
+     "start": 419.518,
+     "end": 419.88
     },
     {
-     "w": "en",
-     "start": 310.471,
-     "end": 310.681
+     "w": "Türkiye'ye",
+     "start": 419.88,
+     "end": 420.676
     },
     {
-     "w": "ünlü",
-     "start": 310.681,
-     "end": 311.033
-    },
-    {
-     "w": "anlarından",
-     "start": 311.033,
-     "end": 311.806
-    },
-    {
-     "w": "birine",
-     "start": 311.806,
-     "end": 312.297
-    },
-    {
-     "w": "bakıyoruz.",
-     "start": 312.297,
-     "end": 313.0
+     "w": "geliyoruz.",
+     "start": 420.676,
+     "end": 421.4
     }
    ]
   },
   {
    "id": "s7_02",
    "scene": "s7",
-   "text": "Yılbaşı gecesi. Meydan dolu. Herkesin elinde bir bardak.",
-   "start": 313.35,
-   "end": 317.633,
+   "text": "Bir düğün salonu. Davul zurna. Gelin ve damat sahnede.",
+   "start": 421.75,
+   "end": 425.9,
    "words": [
     {
-     "w": "Yılbaşı",
-     "start": 313.35,
-     "end": 313.985
+     "w": "Bir",
+     "start": 421.75,
+     "end": 422.069
     },
     {
-     "w": "gecesi.",
-     "start": 313.985,
-     "end": 314.54
+     "w": "düğün",
+     "start": 422.069,
+     "end": 422.548
     },
     {
-     "w": "Meydan",
-     "start": 314.54,
-     "end": 315.095
+     "w": "salonu.",
+     "start": 422.548,
+     "end": 423.107
     },
     {
-     "w": "dolu.",
-     "start": 315.095,
-     "end": 315.492
+     "w": "Davul",
+     "start": 423.107,
+     "end": 423.586
     },
     {
-     "w": "Herkesin",
-     "start": 315.492,
-     "end": 316.206
+     "w": "zurna.",
+     "start": 423.586,
+     "end": 424.064
     },
     {
-     "w": "elinde",
-     "start": 316.206,
-     "end": 316.761
+     "w": "Gelin",
+     "start": 424.064,
+     "end": 424.543
     },
     {
-     "w": "bir",
-     "start": 316.761,
-     "end": 317.078
+     "w": "ve",
+     "start": 424.543,
+     "end": 424.783
     },
     {
-     "w": "bardak.",
-     "start": 317.078,
-     "end": 317.633
+     "w": "damat",
+     "start": 424.783,
+     "end": 425.262
+    },
+    {
+     "w": "sahnede.",
+     "start": 425.262,
+     "end": 425.9
     }
    ]
   },
   {
    "id": "s7_03",
    "scene": "s7",
-   "text": "Gerçek dünyada milyonlarca insan aynı anda geri sayar: beş, dört, üç, iki, bir.",
-   "start": 317.983,
-   "end": 323.1,
+   "text": "Normal dünyada bu gecenin en güzel anı bellidir. Takı merasimi.",
+   "start": 426.25,
+   "end": 430.817,
    "words": [
     {
-     "w": "Gerçek",
-     "start": 317.983,
-     "end": 318.467
+     "w": "Normal",
+     "start": 426.25,
+     "end": 426.766
     },
     {
      "w": "dünyada",
-     "start": 318.467,
-     "end": 319.02
+     "start": 426.766,
+     "end": 427.355
     },
     {
-     "w": "milyonlarca",
-     "start": 319.02,
-     "end": 319.85
+     "w": "bu",
+     "start": 427.355,
+     "end": 427.576
     },
     {
-     "w": "insan",
-     "start": 319.85,
-     "end": 320.265
+     "w": "gecenin",
+     "start": 427.576,
+     "end": 428.165
     },
     {
-     "w": "aynı",
-     "start": 320.265,
-     "end": 320.611
+     "w": "en",
+     "start": 428.165,
+     "end": 428.386
     },
     {
-     "w": "anda",
-     "start": 320.611,
-     "end": 320.957
+     "w": "güzel",
+     "start": 428.386,
+     "end": 428.828
     },
     {
-     "w": "geri",
-     "start": 320.957,
-     "end": 321.302
+     "w": "anı",
+     "start": 428.828,
+     "end": 429.123
     },
     {
-     "w": "sayar:",
-     "start": 321.302,
-     "end": 321.717
+     "w": "bellidir.",
+     "start": 429.123,
+     "end": 429.785
     },
     {
-     "w": "beş,",
-     "start": 321.717,
-     "end": 321.994
+     "w": "Takı",
+     "start": 429.785,
+     "end": 430.154
     },
     {
-     "w": "dört,",
-     "start": 321.994,
-     "end": 322.339
-    },
-    {
-     "w": "üç,",
-     "start": 322.339,
-     "end": 322.547
-    },
-    {
-     "w": "iki,",
-     "start": 322.547,
-     "end": 322.823
-    },
-    {
-     "w": "bir.",
-     "start": 322.823,
-     "end": 323.1
+     "w": "merasimi.",
+     "start": 430.154,
+     "end": 430.817
     }
    ]
   },
   {
    "id": "s7_04",
    "scene": "s7",
-   "text": "Simülasyonda ise bu mümkün değil. Çünkü kimse neyi saydığını bilmiyor.",
-   "start": 323.45,
-   "end": 328.483,
+   "text": "Sıra olur. Herkes gelinin yakasına bir altın ya da para iliştirir.",
+   "start": 431.167,
+   "end": 435.933,
    "words": [
     {
-     "w": "Simülasyonda",
-     "start": 323.45,
-     "end": 324.398
+     "w": "Sıra",
+     "start": 431.167,
+     "end": 431.533
     },
     {
-     "w": "ise",
-     "start": 324.398,
-     "end": 324.69
+     "w": "olur.",
+     "start": 431.533,
+     "end": 431.9
     },
     {
-     "w": "bu",
-     "start": 324.69,
-     "end": 324.909
+     "w": "Herkes",
+     "start": 431.9,
+     "end": 432.413
     },
     {
-     "w": "mümkün",
-     "start": 324.909,
-     "end": 325.42
+     "w": "gelinin",
+     "start": 432.413,
+     "end": 433.0
     },
     {
-     "w": "değil.",
-     "start": 325.42,
-     "end": 325.857
+     "w": "yakasına",
+     "start": 433.0,
+     "end": 433.66
     },
     {
-     "w": "Çünkü",
-     "start": 325.857,
-     "end": 326.295
+     "w": "bir",
+     "start": 433.66,
+     "end": 433.953
     },
     {
-     "w": "kimse",
-     "start": 326.295,
-     "end": 326.733
+     "w": "altın",
+     "start": 433.953,
+     "end": 434.393
     },
     {
-     "w": "neyi",
-     "start": 326.733,
-     "end": 327.097
+     "w": "ya",
+     "start": 434.393,
+     "end": 434.613
     },
     {
-     "w": "saydığını",
-     "start": 327.097,
-     "end": 327.827
+     "w": "da",
+     "start": 434.613,
+     "end": 434.833
     },
     {
-     "w": "bilmiyor.",
-     "start": 327.827,
-     "end": 328.483
+     "w": "para",
+     "start": 434.833,
+     "end": 435.2
+    },
+    {
+     "w": "iliştirir.",
+     "start": 435.2,
+     "end": 435.933
     }
    ]
   },
   {
    "id": "s7_05",
    "scene": "s7",
-   "text": "Biri \"şimdi!\" diye bağırıyor. Bir grup havai fişek atıyor.",
-   "start": 328.833,
-   "end": 333.25,
+   "text": "Anons başlar: \"Dayısı, çeyrek altın taktı!\" Salon alkışlar.",
+   "start": 436.283,
+   "end": 440.45,
    "words": [
     {
-     "w": "Biri",
-     "start": 328.833,
-     "end": 329.228
+     "w": "Anons",
+     "start": 436.283,
+     "end": 436.73
     },
     {
-     "w": "\"şimdi!\"",
-     "start": 329.228,
-     "end": 329.859
+     "w": "başlar:",
+     "start": 436.73,
+     "end": 437.251
     },
     {
-     "w": "diye",
-     "start": 329.859,
-     "end": 330.253
+     "w": "\"Dayısı,",
+     "start": 437.251,
+     "end": 437.846
     },
     {
-     "w": "bağırıyor.",
-     "start": 330.253,
-     "end": 331.042
+     "w": "çeyrek",
+     "start": 437.846,
+     "end": 438.367
     },
     {
-     "w": "Bir",
-     "start": 331.042,
-     "end": 331.357
+     "w": "altın",
+     "start": 438.367,
+     "end": 438.813
     },
     {
-     "w": "grup",
-     "start": 331.357,
-     "end": 331.751
+     "w": "taktı!\"",
+     "start": 438.813,
+     "end": 439.334
     },
     {
-     "w": "havai",
-     "start": 331.751,
-     "end": 332.225
+     "w": "Salon",
+     "start": 439.334,
+     "end": 439.78
     },
     {
-     "w": "fişek",
-     "start": 332.225,
-     "end": 332.698
-    },
-    {
-     "w": "atıyor.",
-     "start": 332.698,
-     "end": 333.25
+     "w": "alkışlar.",
+     "start": 439.78,
+     "end": 440.45
     }
    ]
   },
   {
    "id": "s7_06",
    "scene": "s7",
-   "text": "Diğer grup hâlâ bekliyor. Bir saat sonra onlar da atıyor.",
-   "start": 333.6,
-   "end": 337.767,
+   "text": "Ama bizim simülasyonumuzda ne altın var ne para.",
+   "start": 440.8,
+   "end": 444.183,
    "words": [
     {
-     "w": "Diğer",
-     "start": 333.6,
-     "end": 334.046
+     "w": "Ama",
+     "start": 440.8,
+     "end": 441.082
     },
     {
-     "w": "grup",
-     "start": 334.046,
-     "end": 334.418
+     "w": "bizim",
+     "start": 441.082,
+     "end": 441.505
     },
     {
-     "w": "hâlâ",
-     "start": 334.418,
-     "end": 334.79
+     "w": "simülasyonumuzda",
+     "start": 441.505,
+     "end": 442.703
     },
     {
-     "w": "bekliyor.",
-     "start": 334.79,
-     "end": 335.46
+     "w": "ne",
+     "start": 442.703,
+     "end": 442.915
     },
     {
-     "w": "Bir",
-     "start": 335.46,
-     "end": 335.758
+     "w": "altın",
+     "start": 442.915,
+     "end": 443.338
     },
     {
-     "w": "saat",
-     "start": 335.758,
-     "end": 336.13
+     "w": "var",
+     "start": 443.338,
+     "end": 443.619
     },
     {
-     "w": "sonra",
-     "start": 336.13,
-     "end": 336.576
+     "w": "ne",
+     "start": 443.619,
+     "end": 443.831
     },
     {
-     "w": "onlar",
-     "start": 336.576,
-     "end": 337.023
-    },
-    {
-     "w": "da",
-     "start": 337.023,
-     "end": 337.246
-    },
-    {
-     "w": "atıyor.",
-     "start": 337.246,
-     "end": 337.767
+     "w": "para.",
+     "start": 443.831,
+     "end": 444.183
     }
    ]
   },
   {
    "id": "s7_07",
    "scene": "s7",
-   "text": "Yeni yıl, kasaba kasaba, üç gün boyunca kutlanıyor.",
-   "start": 338.117,
-   "end": 341.567,
+   "text": "İlk misafir geliyor. Elinde bir civciv.",
+   "start": 444.533,
+   "end": 447.5,
    "words": [
     {
-     "w": "Yeni",
-     "start": 338.117,
-     "end": 338.469
+     "w": "İlk",
+     "start": 444.533,
+     "end": 444.846
     },
     {
-     "w": "yıl,",
-     "start": 338.469,
-     "end": 338.75
+     "w": "misafir",
+     "start": 444.846,
+     "end": 445.47
     },
     {
-     "w": "kasaba",
-     "start": 338.75,
-     "end": 339.243
+     "w": "geliyor.",
+     "start": 445.47,
+     "end": 446.095
     },
     {
-     "w": "kasaba,",
-     "start": 339.243,
-     "end": 339.736
+     "w": "Elinde",
+     "start": 446.095,
+     "end": 446.641
     },
     {
-     "w": "üç",
-     "start": 339.736,
-     "end": 339.947
+     "w": "bir",
+     "start": 446.641,
+     "end": 446.954
     },
     {
-     "w": "gün",
-     "start": 339.947,
-     "end": 340.229
-    },
-    {
-     "w": "boyunca",
-     "start": 340.229,
-     "end": 340.792
-    },
-    {
-     "w": "kutlanıyor.",
-     "start": 340.792,
-     "end": 341.567
+     "w": "civciv.",
+     "start": 446.954,
+     "end": 447.5
     }
    ]
   },
   {
    "id": "s7_08",
    "scene": "s7",
-   "text": "Kimse ne zaman olduğunu bilmiyor. Ama herkes çok eğleniyor.",
-   "start": 341.917,
-   "end": 346.217,
+   "text": "Anons: \"Teyzesi, bir civciv taktı!\" Salon alkışlıyor. Civciv alkıştan korkup gelinin saçına saklanıyor.",
+   "start": 447.85,
+   "end": 455.133,
    "words": [
     {
-     "w": "Kimse",
-     "start": 341.917,
-     "end": 342.361
+     "w": "Anons:",
+     "start": 447.85,
+     "end": 448.291
     },
     {
-     "w": "ne",
-     "start": 342.361,
-     "end": 342.584
+     "w": "\"Teyzesi,",
+     "start": 448.291,
+     "end": 448.954
     },
     {
-     "w": "zaman",
-     "start": 342.584,
-     "end": 343.029
+     "w": "bir",
+     "start": 448.954,
+     "end": 449.248
     },
     {
-     "w": "olduğunu",
-     "start": 343.029,
-     "end": 343.696
+     "w": "civciv",
+     "start": 449.248,
+     "end": 449.763
     },
     {
-     "w": "bilmiyor.",
-     "start": 343.696,
-     "end": 344.363
+     "w": "taktı!\"",
+     "start": 449.763,
+     "end": 450.278
     },
     {
-     "w": "Ama",
-     "start": 344.363,
-     "end": 344.66
+     "w": "Salon",
+     "start": 450.278,
+     "end": 450.719
     },
     {
-     "w": "herkes",
-     "start": 344.66,
-     "end": 345.179
+     "w": "alkışlıyor.",
+     "start": 450.719,
+     "end": 451.528
     },
     {
-     "w": "çok",
-     "start": 345.179,
-     "end": 345.475
+     "w": "Civciv",
+     "start": 451.528,
+     "end": 452.043
     },
     {
-     "w": "eğleniyor.",
-     "start": 345.475,
-     "end": 346.217
+     "w": "alkıştan",
+     "start": 452.043,
+     "end": 452.706
+    },
+    {
+     "w": "korkup",
+     "start": 452.706,
+     "end": 453.221
+    },
+    {
+     "w": "gelinin",
+     "start": 453.221,
+     "end": 453.809
+    },
+    {
+     "w": "saçına",
+     "start": 453.809,
+     "end": 454.324
+    },
+    {
+     "w": "saklanıyor.",
+     "start": 454.324,
+     "end": 455.133
     }
    ]
   },
   {
    "id": "s7_09",
    "scene": "s7",
-   "text": "Bu arada bir kayıp daha var: Külkedisi.",
-   "start": 346.567,
-   "end": 349.283,
+   "text": "İkinci misafir bir çuval patates getiriyor. Gelinin omzuna koyuyor. Gelin yere yığılıyor.",
+   "start": 455.483,
+   "end": 461.967,
    "words": [
     {
-     "w": "Bu",
-     "start": 346.567,
-     "end": 346.781
+     "w": "İkinci",
+     "start": 455.483,
+     "end": 456.005
     },
     {
-     "w": "arada",
-     "start": 346.781,
-     "end": 347.21
+     "w": "misafir",
+     "start": 456.005,
+     "end": 456.601
     },
     {
      "w": "bir",
-     "start": 347.21,
-     "end": 347.496
+     "start": 456.601,
+     "end": 456.899
     },
     {
-     "w": "kayıp",
-     "start": 347.496,
-     "end": 347.925
+     "w": "çuval",
+     "start": 456.899,
+     "end": 457.346
     },
     {
-     "w": "daha",
-     "start": 347.925,
-     "end": 348.282
+     "w": "patates",
+     "start": 457.346,
+     "end": 457.943
     },
     {
-     "w": "var:",
-     "start": 348.282,
-     "end": 348.568
+     "w": "getiriyor.",
+     "start": 457.943,
+     "end": 458.688
     },
     {
-     "w": "Külkedisi.",
-     "start": 348.568,
-     "end": 349.283
+     "w": "Gelinin",
+     "start": 458.688,
+     "end": 459.284
+    },
+    {
+     "w": "omzuna",
+     "start": 459.284,
+     "end": 459.806
+    },
+    {
+     "w": "koyuyor.",
+     "start": 459.806,
+     "end": 460.402
+    },
+    {
+     "w": "Gelin",
+     "start": 460.402,
+     "end": 460.849
+    },
+    {
+     "w": "yere",
+     "start": 460.849,
+     "end": 461.221
+    },
+    {
+     "w": "yığılıyor.",
+     "start": 461.221,
+     "end": 461.967
     }
    ]
   },
   {
    "id": "s7_10",
    "scene": "s7",
-   "text": "Gerçek masalda peri, \"gece yarısı\" der. Burada gece yarısı diye bir şey yok.",
-   "start": 349.633,
-   "end": 355.0,
+   "text": "Üçüncü misafir elleri boş geliyor. Sadece söz veriyor: \"İki hafta bahçe işlerinde yardım.\"",
+   "start": 462.317,
+   "end": 468.617,
    "words": [
     {
-     "w": "Gerçek",
-     "start": 349.633,
-     "end": 350.141
+     "w": "Üçüncü",
+     "start": 462.317,
+     "end": 462.818
     },
     {
-     "w": "masalda",
-     "start": 350.141,
-     "end": 350.721
+     "w": "misafir",
+     "start": 462.818,
+     "end": 463.391
     },
     {
-     "w": "peri,",
-     "start": 350.721,
-     "end": 351.084
+     "w": "elleri",
+     "start": 463.391,
+     "end": 463.892
     },
     {
-     "w": "\"gece",
-     "start": 351.084,
-     "end": 351.519
+     "w": "boş",
+     "start": 463.892,
+     "end": 464.178
     },
     {
-     "w": "yarısı\"",
-     "start": 351.519,
-     "end": 352.099
+     "w": "geliyor.",
+     "start": 464.178,
+     "end": 464.751
     },
     {
-     "w": "der.",
-     "start": 352.099,
-     "end": 352.389
+     "w": "Sadece",
+     "start": 464.751,
+     "end": 465.252
     },
     {
-     "w": "Burada",
-     "start": 352.389,
-     "end": 352.897
+     "w": "söz",
+     "start": 465.252,
+     "end": 465.538
     },
     {
-     "w": "gece",
-     "start": 352.897,
-     "end": 353.259
+     "w": "veriyor:",
+     "start": 465.538,
+     "end": 466.111
     },
     {
-     "w": "yarısı",
-     "start": 353.259,
-     "end": 353.767
+     "w": "\"İki",
+     "start": 466.111,
+     "end": 466.469
     },
     {
-     "w": "diye",
-     "start": 353.767,
-     "end": 354.13
+     "w": "hafta",
+     "start": 466.469,
+     "end": 466.898
     },
     {
-     "w": "bir",
-     "start": 354.13,
-     "end": 354.42
+     "w": "bahçe",
+     "start": 466.898,
+     "end": 467.328
     },
     {
-     "w": "şey",
-     "start": 354.42,
-     "end": 354.71
+     "w": "işlerinde",
+     "start": 467.328,
+     "end": 468.044
     },
     {
-     "w": "yok.",
-     "start": 354.71,
-     "end": 355.0
+     "w": "yardım.\"",
+     "start": 468.044,
+     "end": 468.617
     }
    ]
   },
   {
    "id": "s7_11",
    "scene": "s7",
-   "text": "Peri sadece \"bir ara dönmen lazım\" diyor.",
-   "start": 355.35,
-   "end": 358.267,
+   "text": "Anons yapılıyor. Salonda sessizlik. Çünkü bu sözün kaç alkış ettiğini kimse bilmiyor.",
+   "start": 468.967,
+   "end": 475.183,
    "words": [
     {
-     "w": "Peri",
-     "start": 355.35,
-     "end": 355.706
+     "w": "Anons",
+     "start": 468.967,
+     "end": 469.416
     },
     {
-     "w": "sadece",
-     "start": 355.706,
-     "end": 356.204
+     "w": "yapılıyor.",
+     "start": 469.416,
+     "end": 470.165
     },
     {
-     "w": "\"bir",
-     "start": 356.204,
-     "end": 356.559
+     "w": "Salonda",
+     "start": 470.165,
+     "end": 470.764
     },
     {
-     "w": "ara",
-     "start": 356.559,
-     "end": 356.844
+     "w": "sessizlik.",
+     "start": 470.764,
+     "end": 471.513
     },
     {
-     "w": "dönmen",
-     "start": 356.844,
-     "end": 357.342
+     "w": "Çünkü",
+     "start": 471.513,
+     "end": 471.963
     },
     {
-     "w": "lazım\"",
-     "start": 357.342,
-     "end": 357.84
+     "w": "bu",
+     "start": 471.963,
+     "end": 472.187
     },
     {
-     "w": "diyor.",
-     "start": 357.84,
-     "end": 358.267
+     "w": "sözün",
+     "start": 472.187,
+     "end": 472.637
+    },
+    {
+     "w": "kaç",
+     "start": 472.637,
+     "end": 472.936
+    },
+    {
+     "w": "alkış",
+     "start": 472.936,
+     "end": 473.386
+    },
+    {
+     "w": "ettiğini",
+     "start": 473.386,
+     "end": 474.06
+    },
+    {
+     "w": "kimse",
+     "start": 474.06,
+     "end": 474.509
+    },
+    {
+     "w": "bilmiyor.",
+     "start": 474.509,
+     "end": 475.183
     }
    ]
   },
   {
    "id": "s7_12",
    "scene": "s7",
-   "text": "Külkedisi balodan hiç çıkmıyor. Prens ayakkabıyı hiç bulamıyor. Çünkü ayakkabı hiç kaybolmuyor.",
-   "start": 358.617,
-   "end": 365.5,
+   "text": "Damat sessizce yanındakine soruyor: \"Bu iyi mi, kötü mü?\"",
+   "start": 475.533,
+   "end": 479.383,
    "words": [
     {
-     "w": "Külkedisi",
-     "start": 358.617,
-     "end": 359.357
+     "w": "Damat",
+     "start": 475.533,
+     "end": 475.953
     },
     {
-     "w": "balodan",
-     "start": 359.357,
-     "end": 359.949
+     "w": "sessizce",
+     "start": 475.953,
+     "end": 476.583
     },
     {
-     "w": "hiç",
-     "start": 359.949,
-     "end": 360.245
+     "w": "yanındakine",
+     "start": 476.583,
+     "end": 477.423
     },
     {
-     "w": "çıkmıyor.",
-     "start": 360.245,
-     "end": 360.911
+     "w": "soruyor:",
+     "start": 477.423,
+     "end": 477.983
     },
     {
-     "w": "Prens",
-     "start": 360.911,
-     "end": 361.355
+     "w": "\"Bu",
+     "start": 477.983,
+     "end": 478.263
     },
     {
-     "w": "ayakkabıyı",
-     "start": 361.355,
-     "end": 362.169
+     "w": "iyi",
+     "start": 478.263,
+     "end": 478.543
     },
     {
-     "w": "hiç",
-     "start": 362.169,
-     "end": 362.465
+     "w": "mi,",
+     "start": 478.543,
+     "end": 478.753
     },
     {
-     "w": "bulamıyor.",
-     "start": 362.465,
-     "end": 363.206
+     "w": "kötü",
+     "start": 478.753,
+     "end": 479.103
+    },
+    {
+     "w": "mü?\"",
+     "start": 479.103,
+     "end": 479.383
+    }
+   ]
+  },
+  {
+   "id": "s7_13",
+   "scene": "s7",
+   "text": "Kuzen hesap yapmaya çalışıyor. Parmaklarını katlıyor, açıyor, iç çekiyor.",
+   "start": 479.733,
+   "end": 484.833,
+   "words": [
+    {
+     "w": "Kuzen",
+     "start": 479.733,
+     "end": 480.17
+    },
+    {
+     "w": "hesap",
+     "start": 480.17,
+     "end": 480.608
+    },
+    {
+     "w": "yapmaya",
+     "start": 480.608,
+     "end": 481.19
+    },
+    {
+     "w": "çalışıyor.",
+     "start": 481.19,
+     "end": 481.919
+    },
+    {
+     "w": "Parmaklarını",
+     "start": 481.919,
+     "end": 482.866
+    },
+    {
+     "w": "katlıyor,",
+     "start": 482.866,
+     "end": 483.522
+    },
+    {
+     "w": "açıyor,",
+     "start": 483.522,
+     "end": 484.032
+    },
+    {
+     "w": "iç",
+     "start": 484.032,
+     "end": 484.25
+    },
+    {
+     "w": "çekiyor.",
+     "start": 484.25,
+     "end": 484.833
+    }
+   ]
+  },
+  {
+   "id": "s7_14",
+   "scene": "s7",
+   "text": "Nikâh memuru hediyeleri deftere yazıyor. İlk sayfa civciv. İkinci sayfa patates. Üçüncü sayfa sözler.",
+   "start": 485.183,
+   "end": 492.65,
+   "words": [
+    {
+     "w": "Nikâh",
+     "start": 485.183,
+     "end": 485.64
+    },
+    {
+     "w": "memuru",
+     "start": 485.64,
+     "end": 486.174
+    },
+    {
+     "w": "hediyeleri",
+     "start": 486.174,
+     "end": 487.012
+    },
+    {
+     "w": "deftere",
+     "start": 487.012,
+     "end": 487.621
+    },
+    {
+     "w": "yazıyor.",
+     "start": 487.621,
+     "end": 488.231
+    },
+    {
+     "w": "İlk",
+     "start": 488.231,
+     "end": 488.536
+    },
+    {
+     "w": "sayfa",
+     "start": 488.536,
+     "end": 488.993
+    },
+    {
+     "w": "civciv.",
+     "start": 488.993,
+     "end": 489.526
+    },
+    {
+     "w": "İkinci",
+     "start": 489.526,
+     "end": 490.06
+    },
+    {
+     "w": "sayfa",
+     "start": 490.06,
+     "end": 490.517
+    },
+    {
+     "w": "patates.",
+     "start": 490.517,
+     "end": 491.126
+    },
+    {
+     "w": "Üçüncü",
+     "start": 491.126,
+     "end": 491.66
+    },
+    {
+     "w": "sayfa",
+     "start": 491.66,
+     "end": 492.117
+    },
+    {
+     "w": "sözler.",
+     "start": 492.117,
+     "end": 492.65
+    }
+   ]
+  },
+  {
+   "id": "s7_15",
+   "scene": "s7",
+   "text": "Dördüncü sayfada civciv deftere kaçıyor.",
+   "start": 493.0,
+   "end": 495.85,
+   "words": [
+    {
+     "w": "Dördüncü",
+     "start": 493.0,
+     "end": 493.641
+    },
+    {
+     "w": "sayfada",
+     "start": 493.641,
+     "end": 494.211
+    },
+    {
+     "w": "civciv",
+     "start": 494.211,
+     "end": 494.71
+    },
+    {
+     "w": "deftere",
+     "start": 494.71,
+     "end": 495.28
+    },
+    {
+     "w": "kaçıyor.",
+     "start": 495.28,
+     "end": 495.85
+    }
+   ]
+  },
+  {
+   "id": "s7_16",
+   "scene": "s7",
+   "text": "Gece sonunda çift eve dönüyor. Ellerinde bir civciv, bir çuval patates ve on dört söz.",
+   "start": 496.2,
+   "end": 502.233,
+   "words": [
+    {
+     "w": "Gece",
+     "start": 496.2,
+     "end": 496.559
+    },
+    {
+     "w": "sonunda",
+     "start": 496.559,
+     "end": 497.134
+    },
+    {
+     "w": "çift",
+     "start": 497.134,
+     "end": 497.493
+    },
+    {
+     "w": "eve",
+     "start": 497.493,
+     "end": 497.78
+    },
+    {
+     "w": "dönüyor.",
+     "start": 497.78,
+     "end": 498.355
+    },
+    {
+     "w": "Ellerinde",
+     "start": 498.355,
+     "end": 499.073
+    },
+    {
+     "w": "bir",
+     "start": 499.073,
+     "end": 499.36
+    },
+    {
+     "w": "civciv,",
+     "start": 499.36,
+     "end": 499.863
+    },
+    {
+     "w": "bir",
+     "start": 499.863,
+     "end": 500.15
+    },
+    {
+     "w": "çuval",
+     "start": 500.15,
+     "end": 500.581
+    },
+    {
+     "w": "patates",
+     "start": 500.581,
+     "end": 501.156
+    },
+    {
+     "w": "ve",
+     "start": 501.156,
+     "end": 501.371
+    },
+    {
+     "w": "on",
+     "start": 501.371,
+     "end": 501.587
+    },
+    {
+     "w": "dört",
+     "start": 501.587,
+     "end": 501.946
+    },
+    {
+     "w": "söz.",
+     "start": 501.946,
+     "end": 502.233
+    }
+   ]
+  },
+  {
+   "id": "s7_17",
+   "scene": "s7",
+   "text": "Gelin ilk kez evlilik kararından biraz şüphe ediyor. Çünkü sözlerin hepsi sulama gününe denk geliyor.",
+   "start": 502.583,
+   "end": 509.683,
+   "words": [
+    {
+     "w": "Gelin",
+     "start": 502.583,
+     "end": 503.009
+    },
+    {
+     "w": "ilk",
+     "start": 503.009,
+     "end": 503.293
+    },
+    {
+     "w": "kez",
+     "start": 503.293,
+     "end": 503.577
+    },
+    {
+     "w": "evlilik",
+     "start": 503.577,
+     "end": 504.145
+    },
+    {
+     "w": "kararından",
+     "start": 504.145,
+     "end": 504.926
+    },
+    {
+     "w": "biraz",
+     "start": 504.926,
+     "end": 505.352
+    },
+    {
+     "w": "şüphe",
+     "start": 505.352,
+     "end": 505.778
+    },
+    {
+     "w": "ediyor.",
+     "start": 505.778,
+     "end": 506.275
     },
     {
      "w": "Çünkü",
-     "start": 363.206,
-     "end": 363.65
+     "start": 506.275,
+     "end": 506.701
     },
     {
-     "w": "ayakkabı",
-     "start": 363.65,
-     "end": 364.316
+     "w": "sözlerin",
+     "start": 506.701,
+     "end": 507.34
     },
     {
-     "w": "hiç",
-     "start": 364.316,
-     "end": 364.612
+     "w": "hepsi",
+     "start": 507.34,
+     "end": 507.766
     },
     {
-     "w": "kaybolmuyor.",
-     "start": 364.612,
-     "end": 365.5
+     "w": "sulama",
+     "start": 507.766,
+     "end": 508.263
+    },
+    {
+     "w": "gününe",
+     "start": 508.263,
+     "end": 508.76
+    },
+    {
+     "w": "denk",
+     "start": 508.76,
+     "end": 509.115
+    },
+    {
+     "w": "geliyor.",
+     "start": 509.115,
+     "end": 509.683
     }
    ]
   },
@@ -3870,18 +5408,18 @@
    "id": "s8_01",
    "scene": "s8",
    "text": "Simülasyon tamamlandı.",
-   "start": 372.35,
-   "end": 374.0,
+   "start": 516.533,
+   "end": 518.183,
    "words": [
     {
      "w": "Simülasyon",
-     "start": 372.35,
-     "end": 373.175
+     "start": 516.533,
+     "end": 517.358
     },
     {
      "w": "tamamlandı.",
-     "start": 373.175,
-     "end": 374.0
+     "start": 517.358,
+     "end": 518.183
     }
    ]
   },
@@ -3889,520 +5427,811 @@
    "id": "s8_02",
    "scene": "s8",
    "text": "Sonuçlara göre…",
-   "start": 374.35,
-   "end": 375.283,
+   "start": 518.533,
+   "end": 519.467,
    "words": [
     {
      "w": "Sonuçlara",
-     "start": 374.35,
-     "end": 374.972
+     "start": 518.533,
+     "end": 519.156
     },
     {
      "w": "göre…",
-     "start": 374.972,
-     "end": 375.283
+     "start": 519.156,
+     "end": 519.467
     }
    ]
   },
   {
    "id": "s8_03",
    "scene": "s8",
-   "text": "Saatin icat edilmediği bir dünyada insanlık yine tarım yaptı. Yine şehirler kurdu. Yine imparatorluklar kurdu.",
-   "start": 375.633,
-   "end": 383.517,
+   "text": "Paranın icat edilmediği bir dünyada insanlık yine tarım yaptı.",
+   "start": 519.817,
+   "end": 524.133,
    "words": [
     {
-     "w": "Saatin",
-     "start": 375.633,
-     "end": 376.144
+     "w": "Paranın",
+     "start": 519.817,
+     "end": 520.374
     },
     {
      "w": "icat",
-     "start": 376.144,
-     "end": 376.509
+     "start": 520.374,
+     "end": 520.722
     },
     {
      "w": "edilmediği",
-     "start": 376.509,
-     "end": 377.312
+     "start": 520.722,
+     "end": 521.488
     },
     {
      "w": "bir",
-     "start": 377.312,
-     "end": 377.604
+     "start": 521.488,
+     "end": 521.766
     },
     {
      "w": "dünyada",
-     "start": 377.604,
-     "end": 378.188
+     "start": 521.766,
+     "end": 522.323
     },
     {
      "w": "insanlık",
-     "start": 378.188,
-     "end": 378.845
+     "start": 522.323,
+     "end": 522.95
     },
     {
      "w": "yine",
-     "start": 378.845,
-     "end": 379.21
+     "start": 522.95,
+     "end": 523.298
     },
     {
      "w": "tarım",
-     "start": 379.21,
-     "end": 379.648
+     "start": 523.298,
+     "end": 523.716
     },
     {
      "w": "yaptı.",
-     "start": 379.648,
-     "end": 380.086
-    },
-    {
-     "w": "Yine",
-     "start": 380.086,
-     "end": 380.451
-    },
-    {
-     "w": "şehirler",
-     "start": 380.451,
-     "end": 381.108
-    },
-    {
-     "w": "kurdu.",
-     "start": 381.108,
-     "end": 381.546
-    },
-    {
-     "w": "Yine",
-     "start": 381.546,
-     "end": 381.911
-    },
-    {
-     "w": "imparatorluklar",
-     "start": 381.911,
-     "end": 383.079
-    },
-    {
-     "w": "kurdu.",
-     "start": 383.079,
-     "end": 383.517
+     "start": 523.716,
+     "end": 524.133
     }
    ]
   },
   {
    "id": "s8_04",
    "scene": "s8",
-   "text": "Ama her şey biraz daha yavaş, biraz daha rahat ilerledi.",
-   "start": 383.867,
-   "end": 387.717,
+   "text": "Yine şehirler kurdu.",
+   "start": 524.483,
+   "end": 526.0,
    "words": [
     {
-     "w": "Ama",
-     "start": 383.867,
-     "end": 384.147
+     "w": "Yine",
+     "start": 524.483,
+     "end": 524.863
     },
     {
-     "w": "her",
-     "start": 384.147,
-     "end": 384.427
+     "w": "şehirler",
+     "start": 524.863,
+     "end": 525.545
     },
     {
-     "w": "şey",
-     "start": 384.427,
-     "end": 384.707
-    },
-    {
-     "w": "biraz",
-     "start": 384.707,
-     "end": 385.127
-    },
-    {
-     "w": "daha",
-     "start": 385.127,
-     "end": 385.477
-    },
-    {
-     "w": "yavaş,",
-     "start": 385.477,
-     "end": 385.897
-    },
-    {
-     "w": "biraz",
-     "start": 385.897,
-     "end": 386.317
-    },
-    {
-     "w": "daha",
-     "start": 386.317,
-     "end": 386.667
-    },
-    {
-     "w": "rahat",
-     "start": 386.667,
-     "end": 387.087
-    },
-    {
-     "w": "ilerledi.",
-     "start": 387.087,
-     "end": 387.717
+     "w": "kurdu.",
+     "start": 525.545,
+     "end": 526.0
     }
    ]
   },
   {
    "id": "s8_05",
    "scene": "s8",
-   "text": "Kimse acele etmedi. Çünkü kimse neye yetişeceğini bilmiyordu.",
-   "start": 388.067,
-   "end": 392.5,
+   "text": "Yine imparatorluklar kurdu. Hatta vergileri tavukla topladı.",
+   "start": 526.35,
+   "end": 530.717,
    "words": [
     {
-     "w": "Kimse",
-     "start": 388.067,
-     "end": 388.51
+     "w": "Yine",
+     "start": 526.35,
+     "end": 526.72
     },
     {
-     "w": "acele",
-     "start": 388.51,
-     "end": 388.953
+     "w": "imparatorluklar",
+     "start": 526.72,
+     "end": 527.904
     },
     {
-     "w": "etmedi.",
-     "start": 388.953,
-     "end": 389.471
+     "w": "kurdu.",
+     "start": 527.904,
+     "end": 528.348
     },
     {
-     "w": "Çünkü",
-     "start": 389.471,
-     "end": 389.914
+     "w": "Hatta",
+     "start": 528.348,
+     "end": 528.792
     },
     {
-     "w": "kimse",
-     "start": 389.914,
-     "end": 390.357
+     "w": "vergileri",
+     "start": 528.792,
+     "end": 529.532
     },
     {
-     "w": "neye",
-     "start": 390.357,
-     "end": 390.727
+     "w": "tavukla",
+     "start": 529.532,
+     "end": 530.125
     },
     {
-     "w": "yetişeceğini",
-     "start": 390.727,
-     "end": 391.687
-    },
-    {
-     "w": "bilmiyordu.",
-     "start": 391.687,
-     "end": 392.5
+     "w": "topladı.",
+     "start": 530.125,
+     "end": 530.717
     }
    ]
   },
   {
    "id": "s8_06",
    "scene": "s8",
-   "text": "Ve tarihte ilk kez, hiç kimse şu cümleyi kuramadı:",
-   "start": 392.85,
-   "end": 396.05,
+   "text": "Yine teknoloji geliştirdi. Ama her şey çok daha yavaş, çok daha ağır, çok daha tüylü ilerledi.",
+   "start": 531.067,
+   "end": 537.567,
    "words": [
     {
-     "w": "Ve",
-     "start": 392.85,
-     "end": 393.046
+     "w": "Yine",
+     "start": 531.067,
+     "end": 531.424
     },
     {
-     "w": "tarihte",
-     "start": 393.046,
-     "end": 393.568
+     "w": "teknoloji",
+     "start": 531.424,
+     "end": 532.138
     },
     {
-     "w": "ilk",
-     "start": 393.568,
-     "end": 393.83
+     "w": "geliştirdi.",
+     "start": 532.138,
+     "end": 532.924
     },
     {
-     "w": "kez,",
-     "start": 393.83,
-     "end": 394.091
+     "w": "Ama",
+     "start": 532.924,
+     "end": 533.21
     },
     {
-     "w": "hiç",
-     "start": 394.091,
-     "end": 394.352
+     "w": "her",
+     "start": 533.21,
+     "end": 533.495
     },
     {
-     "w": "kimse",
-     "start": 394.352,
-     "end": 394.744
+     "w": "şey",
+     "start": 533.495,
+     "end": 533.781
     },
     {
-     "w": "şu",
-     "start": 394.744,
-     "end": 394.94
+     "w": "çok",
+     "start": 533.781,
+     "end": 534.067
     },
     {
-     "w": "cümleyi",
-     "start": 394.94,
-     "end": 395.462
+     "w": "daha",
+     "start": 534.067,
+     "end": 534.424
     },
     {
-     "w": "kuramadı:",
-     "start": 395.462,
-     "end": 396.05
+     "w": "yavaş,",
+     "start": 534.424,
+     "end": 534.852
+    },
+    {
+     "w": "çok",
+     "start": 534.852,
+     "end": 535.138
+    },
+    {
+     "w": "daha",
+     "start": 535.138,
+     "end": 535.495
+    },
+    {
+     "w": "ağır,",
+     "start": 535.495,
+     "end": 535.852
+    },
+    {
+     "w": "çok",
+     "start": 535.852,
+     "end": 536.138
+    },
+    {
+     "w": "daha",
+     "start": 536.138,
+     "end": 536.495
+    },
+    {
+     "w": "tüylü",
+     "start": 536.495,
+     "end": 536.924
+    },
+    {
+     "w": "ilerledi.",
+     "start": 536.924,
+     "end": 537.567
     }
    ]
   },
   {
    "id": "s8_07",
    "scene": "s8",
-   "text": "\"Zamanım yok.\"",
-   "start": 396.4,
-   "end": 397.517,
+   "text": "Çünkü para sadece bir araç değildi.",
+   "start": 537.917,
+   "end": 540.433,
    "words": [
     {
-     "w": "\"Zamanım",
-     "start": 396.4,
-     "end": 397.118
+     "w": "Çünkü",
+     "start": 537.917,
+     "end": 538.348
     },
     {
-     "w": "yok.\"",
-     "start": 397.118,
-     "end": 397.517
+     "w": "para",
+     "start": 538.348,
+     "end": 538.708
+    },
+    {
+     "w": "sadece",
+     "start": 538.708,
+     "end": 539.211
+    },
+    {
+     "w": "bir",
+     "start": 539.211,
+     "end": 539.499
+    },
+    {
+     "w": "araç",
+     "start": 539.499,
+     "end": 539.858
+    },
+    {
+     "w": "değildi.",
+     "start": 539.858,
+     "end": 540.433
     }
    ]
   },
   {
    "id": "s8_08",
    "scene": "s8",
-   "text": "Çünkü ölçülmeyen zaman, tükenmiyor.",
-   "start": 397.867,
-   "end": 400.317,
+   "text": "Para, birbirini hiç tanımayan milyonlarca insanın birbirine güvenmesini sağlayan ortak bir hikâyeydi.",
+   "start": 540.783,
+   "end": 547.633,
    "words": [
     {
-     "w": "Çünkü",
-     "start": 397.867,
-     "end": 398.299
+     "w": "Para,",
+     "start": 540.783,
+     "end": 541.126
     },
     {
-     "w": "ölçülmeyen",
-     "start": 398.299,
-     "end": 399.092
+     "w": "birbirini",
+     "start": 541.126,
+     "end": 541.811
     },
     {
-     "w": "zaman,",
-     "start": 399.092,
-     "end": 399.524
+     "w": "hiç",
+     "start": 541.811,
+     "end": 542.085
     },
     {
-     "w": "tükenmiyor.",
-     "start": 399.524,
-     "end": 400.317
+     "w": "tanımayan",
+     "start": 542.085,
+     "end": 542.77
+    },
+    {
+     "w": "milyonlarca",
+     "start": 542.77,
+     "end": 543.592
+    },
+    {
+     "w": "insanın",
+     "start": 543.592,
+     "end": 544.14
+    },
+    {
+     "w": "birbirine",
+     "start": 544.14,
+     "end": 544.825
+    },
+    {
+     "w": "güvenmesini",
+     "start": 544.825,
+     "end": 545.647
+    },
+    {
+     "w": "sağlayan",
+     "start": 545.647,
+     "end": 546.263
+    },
+    {
+     "w": "ortak",
+     "start": 546.263,
+     "end": 546.674
+    },
+    {
+     "w": "bir",
+     "start": 546.674,
+     "end": 546.948
+    },
+    {
+     "w": "hikâyeydi.",
+     "start": 546.948,
+     "end": 547.633
     }
    ]
   },
   {
    "id": "s8_09",
    "scene": "s8",
-   "text": "Ama bitmiyor da.",
-   "start": 400.667,
-   "end": 401.917,
+   "text": "Bir kâğıt parçasına değer atfediyoruz. Çünkü herkes atfediyor.",
+   "start": 547.983,
+   "end": 552.483,
    "words": [
     {
-     "w": "Ama",
-     "start": 400.667,
-     "end": 400.979
+     "w": "Bir",
+     "start": 547.983,
+     "end": 548.278
     },
     {
-     "w": "bitmiyor",
-     "start": 400.979,
-     "end": 401.682
+     "w": "kâğıt",
+     "start": 548.278,
+     "end": 548.721
     },
     {
-     "w": "da.",
-     "start": 401.682,
-     "end": 401.917
+     "w": "parçasına",
+     "start": 548.721,
+     "end": 549.459
+    },
+    {
+     "w": "değer",
+     "start": 549.459,
+     "end": 549.901
+    },
+    {
+     "w": "atfediyoruz.",
+     "start": 549.901,
+     "end": 550.787
+    },
+    {
+     "w": "Çünkü",
+     "start": 550.787,
+     "end": 551.229
+    },
+    {
+     "w": "herkes",
+     "start": 551.229,
+     "end": 551.746
+    },
+    {
+     "w": "atfediyor.",
+     "start": 551.746,
+     "end": 552.483
     }
    ]
   },
   {
    "id": "s8_10",
    "scene": "s8",
-   "text": "Bir de şu var.",
-   "start": 402.267,
-   "end": 403.383,
+   "text": "Bu evrende o hikâye hiç yazılmadı. Ama herkes herkese bir şey borçlu kaldı.",
+   "start": 552.833,
+   "end": 558.2,
    "words": [
     {
-     "w": "Bir",
-     "start": 402.267,
-     "end": 402.586
+     "w": "Bu",
+     "start": 552.833,
+     "end": 553.048
     },
     {
-     "w": "de",
-     "start": 402.586,
-     "end": 402.825
+     "w": "evrende",
+     "start": 553.048,
+     "end": 553.62
     },
     {
-     "w": "şu",
-     "start": 402.825,
-     "end": 403.064
+     "w": "o",
+     "start": 553.62,
+     "end": 553.835
     },
     {
-     "w": "var.",
-     "start": 403.064,
-     "end": 403.383
+     "w": "hikâye",
+     "start": 553.835,
+     "end": 554.336
+    },
+    {
+     "w": "hiç",
+     "start": 554.336,
+     "end": 554.622
+    },
+    {
+     "w": "yazılmadı.",
+     "start": 554.622,
+     "end": 555.338
+    },
+    {
+     "w": "Ama",
+     "start": 555.338,
+     "end": 555.624
+    },
+    {
+     "w": "herkes",
+     "start": 555.624,
+     "end": 556.125
+    },
+    {
+     "w": "herkese",
+     "start": 556.125,
+     "end": 556.697
+    },
+    {
+     "w": "bir",
+     "start": 556.697,
+     "end": 556.984
+    },
+    {
+     "w": "şey",
+     "start": 556.984,
+     "end": 557.27
+    },
+    {
+     "w": "borçlu",
+     "start": 557.27,
+     "end": 557.771
+    },
+    {
+     "w": "kaldı.",
+     "start": 557.771,
+     "end": 558.2
     }
    ]
   },
   {
    "id": "s8_11",
    "scene": "s8",
-   "text": "Pazartesi sabahı başlayan o toplantı, hâlâ devam ediyor.",
-   "start": 403.733,
-   "end": 407.583,
+   "text": "Ve belki de en önemlisi…",
+   "start": 558.55,
+   "end": 560.083,
    "words": [
     {
-     "w": "Pazartesi",
-     "start": 403.733,
-     "end": 404.421
+     "w": "Ve",
+     "start": 558.55,
+     "end": 558.742
     },
     {
-     "w": "sabahı",
-     "start": 404.421,
-     "end": 404.902
+     "w": "belki",
+     "start": 558.742,
+     "end": 559.125
     },
     {
-     "w": "başlayan",
-     "start": 404.902,
-     "end": 405.521
+     "w": "de",
+     "start": 559.125,
+     "end": 559.317
     },
     {
-     "w": "o",
-     "start": 405.521,
-     "end": 405.727
+     "w": "en",
+     "start": 559.317,
+     "end": 559.508
     },
     {
-     "w": "toplantı,",
-     "start": 405.727,
-     "end": 406.346
-    },
-    {
-     "w": "hâlâ",
-     "start": 406.346,
-     "end": 406.69
-    },
-    {
-     "w": "devam",
-     "start": 406.69,
-     "end": 407.102
-    },
-    {
-     "w": "ediyor.",
-     "start": 407.102,
-     "end": 407.583
+     "w": "önemlisi…",
+     "start": 559.508,
+     "end": 560.083
     }
    ]
   },
   {
    "id": "s8_12",
    "scene": "s8",
-   "text": "WHAT IF LAB.",
-   "start": 407.933,
-   "end": 408.917,
+   "text": "Ayın biri, sabah dokuzda, kimse maaş bildirimi beklemedi.",
+   "start": 560.433,
+   "end": 564.283,
    "words": [
     {
-     "w": "WHAT",
-     "start": 407.933,
-     "end": 408.343
+     "w": "Ayın",
+     "start": 560.433,
+     "end": 560.783
     },
     {
-     "w": "IF",
-     "start": 408.343,
-     "end": 408.589
+     "w": "biri,",
+     "start": 560.783,
+     "end": 561.133
     },
     {
-     "w": "LAB.",
-     "start": 408.589,
-     "end": 408.917
+     "w": "sabah",
+     "start": 561.133,
+     "end": 561.553
+    },
+    {
+     "w": "dokuzda,",
+     "start": 561.553,
+     "end": 562.113
+    },
+    {
+     "w": "kimse",
+     "start": 562.113,
+     "end": 562.533
+    },
+    {
+     "w": "maaş",
+     "start": 562.533,
+     "end": 562.883
+    },
+    {
+     "w": "bildirimi",
+     "start": 562.883,
+     "end": 563.583
+    },
+    {
+     "w": "beklemedi.",
+     "start": 563.583,
+     "end": 564.283
     }
    ]
   },
   {
    "id": "s8_13",
    "scene": "s8",
-   "text": "Bir küçük değişiklik…",
-   "start": 409.267,
-   "end": 410.6,
+   "text": "Herkes bir komşusuna bir tavuk borçluydu.",
+   "start": 564.633,
+   "end": 567.55,
    "words": [
     {
-     "w": "Bir",
-     "start": 409.267,
-     "end": 409.521
+     "w": "Herkes",
+     "start": 564.633,
+     "end": 565.131
     },
     {
-     "w": "küçük",
-     "start": 409.521,
-     "end": 409.902
+     "w": "bir",
+     "start": 565.131,
+     "end": 565.416
     },
     {
-     "w": "değişiklik…",
-     "start": 409.902,
-     "end": 410.6
+     "w": "komşusuna",
+     "start": 565.416,
+     "end": 566.127
+    },
+    {
+     "w": "bir",
+     "start": 566.127,
+     "end": 566.412
+    },
+    {
+     "w": "tavuk",
+     "start": 566.412,
+     "end": 566.839
+    },
+    {
+     "w": "borçluydu.",
+     "start": 566.839,
+     "end": 567.55
     }
    ]
   },
   {
    "id": "s8_14",
    "scene": "s8",
-   "text": "Bambaşka bir dünya.",
-   "start": 410.95,
-   "end": 412.4,
+   "text": "İnsanlık ay sonunu getirememe derdinden kurtuldu.",
+   "start": 567.9,
+   "end": 571.35,
    "words": [
     {
-     "w": "Bambaşka",
-     "start": 410.95,
-     "end": 411.637
+     "w": "İnsanlık",
+     "start": 567.9,
+     "end": 568.534
     },
     {
-     "w": "bir",
-     "start": 411.637,
-     "end": 411.942
+     "w": "ay",
+     "start": 568.534,
+     "end": 568.745
     },
     {
-     "w": "dünya.",
-     "start": 411.942,
-     "end": 412.4
+     "w": "sonunu",
+     "start": 568.745,
+     "end": 569.238
+    },
+    {
+     "w": "getirememe",
+     "start": 569.238,
+     "end": 570.012
+    },
+    {
+     "w": "derdinden",
+     "start": 570.012,
+     "end": 570.716
+    },
+    {
+     "w": "kurtuldu.",
+     "start": 570.716,
+     "end": 571.35
     }
    ]
   },
   {
    "id": "s8_15",
    "scene": "s8",
+   "text": "Ama bunun bedeli ağırdı. Artık insanlar ay sonunda değil, kümes kapısı açık kaldığında iflas ediyordu.",
+   "start": 571.7,
+   "end": 578.8,
+   "words": [
+    {
+     "w": "Ama",
+     "start": 571.7,
+     "end": 571.984
+    },
+    {
+     "w": "bunun",
+     "start": 571.984,
+     "end": 572.41
+    },
+    {
+     "w": "bedeli",
+     "start": 572.41,
+     "end": 572.907
+    },
+    {
+     "w": "ağırdı.",
+     "start": 572.907,
+     "end": 573.404
+    },
+    {
+     "w": "Artık",
+     "start": 573.404,
+     "end": 573.83
+    },
+    {
+     "w": "insanlar",
+     "start": 573.83,
+     "end": 574.469
+    },
+    {
+     "w": "ay",
+     "start": 574.469,
+     "end": 574.682
+    },
+    {
+     "w": "sonunda",
+     "start": 574.682,
+     "end": 575.25
+    },
+    {
+     "w": "değil,",
+     "start": 575.25,
+     "end": 575.676
+    },
+    {
+     "w": "kümes",
+     "start": 575.676,
+     "end": 576.102
+    },
+    {
+     "w": "kapısı",
+     "start": 576.102,
+     "end": 576.599
+    },
+    {
+     "w": "açık",
+     "start": 576.599,
+     "end": 576.954
+    },
+    {
+     "w": "kaldığında",
+     "start": 576.954,
+     "end": 577.735
+    },
+    {
+     "w": "iflas",
+     "start": 577.735,
+     "end": 578.161
+    },
+    {
+     "w": "ediyordu.",
+     "start": 578.161,
+     "end": 578.8
+    }
+   ]
+  },
+  {
+   "id": "s8_16",
+   "scene": "s8",
+   "text": "WHAT IF LAB.",
+   "start": 579.15,
+   "end": 580.133,
+   "words": [
+    {
+     "w": "WHAT",
+     "start": 579.15,
+     "end": 579.56
+    },
+    {
+     "w": "IF",
+     "start": 579.56,
+     "end": 579.806
+    },
+    {
+     "w": "LAB.",
+     "start": 579.806,
+     "end": 580.133
+    }
+   ]
+  },
+  {
+   "id": "s8_17",
+   "scene": "s8",
+   "text": "Bir küçük değişiklik…",
+   "start": 580.483,
+   "end": 581.817,
+   "words": [
+    {
+     "w": "Bir",
+     "start": 580.483,
+     "end": 580.737
+    },
+    {
+     "w": "küçük",
+     "start": 580.737,
+     "end": 581.118
+    },
+    {
+     "w": "değişiklik…",
+     "start": 581.118,
+     "end": 581.817
+    }
+   ]
+  },
+  {
+   "id": "s8_18",
+   "scene": "s8",
+   "text": "Bambaşka bir dünya.",
+   "start": 582.167,
+   "end": 583.617,
+   "words": [
+    {
+     "w": "Bambaşka",
+     "start": 582.167,
+     "end": 582.854
+    },
+    {
+     "w": "bir",
+     "start": 582.854,
+     "end": 583.159
+    },
+    {
+     "w": "dünya.",
+     "start": 583.159,
+     "end": 583.617
+    }
+   ]
+  },
+  {
+   "id": "s8_19",
+   "scene": "s8",
    "text": "Peki sıradaki simülasyonda neyi değiştirelim?",
-   "start": 412.75,
-   "end": 415.933,
+   "start": 583.967,
+   "end": 587.15,
    "words": [
     {
      "w": "Peki",
-     "start": 412.75,
-     "end": 413.104
+     "start": 583.967,
+     "end": 584.32
     },
     {
      "w": "sıradaki",
-     "start": 413.104,
-     "end": 413.74
+     "start": 584.32,
+     "end": 584.957
     },
     {
      "w": "simülasyonda",
-     "start": 413.74,
-     "end": 414.66
+     "start": 584.957,
+     "end": 585.877
     },
     {
      "w": "neyi",
-     "start": 414.66,
-     "end": 415.014
+     "start": 585.877,
+     "end": 586.23
     },
     {
      "w": "değiştirelim?",
-     "start": 415.014,
-     "end": 415.933
+     "start": 586.23,
+     "end": 587.15
     }
    ]
   }
@@ -4411,42 +6240,42 @@
   {
    "id": "s1",
    "start": 0.0,
-   "end": 38.4
+   "end": 44.05
   },
   {
    "id": "s2",
-   "start": 38.4,
-   "end": 87.033
+   "start": 44.05,
+   "end": 118.0
   },
   {
    "id": "s3",
-   "start": 87.033,
-   "end": 141.067
+   "start": 118.0,
+   "end": 206.783
   },
   {
    "id": "s4",
-   "start": 141.067,
-   "end": 192.633
+   "start": 206.783,
+   "end": 275.5
   },
   {
    "id": "s5",
-   "start": 192.633,
-   "end": 243.633
+   "start": 275.5,
+   "end": 349.917
   },
   {
    "id": "s6",
-   "start": 243.633,
-   "end": 308.917
+   "start": 349.917,
+   "end": 418.583
   },
   {
    "id": "s7",
-   "start": 308.917,
-   "end": 371.85
+   "start": 418.583,
+   "end": 516.033
   },
   {
    "id": "s8",
-   "start": 371.85,
-   "end": 419.933
+   "start": 516.033,
+   "end": 591.15
   }
  ]
 }

@@ -1,120 +1,177 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { L } from './timing';
-import { Globe } from './Globe';
-import { Office, GROUND } from './sets';
-import { Person, Zzz } from './chars';
-import { BigText, Chip, clamp, ease, easeOut } from './ui';
-import { cam, mixHex, Sun, Dust, Ghost, Glitch } from './fx';
+import { L, W } from './timing';
+import { beats, GROUND, lerp } from './scene';
+import { Stage } from './Stage';
+import { Street, SimGrid } from './sets2';
+import { Person } from './chars';
+import { Hen, PhoneBig, CoinBig, Earth, Typed, Emote, Burst, Zigzag, rnd } from './para';
+import { BigText, Chip, clamp, easeOut } from './ui';
 
 const K = '#0a0a0a';
-const SHIRTS = ['#e0524a', '#3d7be0', '#49a86a', '#e8a93a', '#8a5a8f'];
-const Stage: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
-  <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, ...style }}>{children}</svg>
-);
-
-// Gün doğumu: gökyüzü rengi ve güneşin yüksekliği q (0..1) ile değişir
-const Dawn = ({ q, frame }: { q: number; frame: number }) => {
-  const top = mixHex('#1b1e4a', '#62b6e8', q), low = mixHex('#d9705a', '#ffe9b8', q);
+const MiniPhone: React.FC<{ x: number; y: number; frame: number; k: number; i: number }> = ({ x, y, frame, k, i }) => {
+  const a = easeOut(k); if (a <= 0) return null;
+  const skin = ['#f0b98a', '#d9a076', '#b9825a', '#f6cba5'][i % 4];
+  const glow = 0.6 + 0.4 * Math.sin(frame / 6 + i);
   return (
-    <g>
-      <defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={top} /><stop offset="0.8" stopColor={low} /></linearGradient></defs>
-      <rect width="1080" height="1920" fill="url(#dawn)" />
-      {q < 0.7 && <g fill="#fff" opacity={1 - q * 1.4}>{Array.from({ length: 40 }, (_, i) => <circle key={i} cx={(i * 263) % 1080} cy={(i * 149) % 800} r={3 + (i % 3)} opacity={0.4 + 0.6 * Math.abs(Math.sin(frame / 18 + i))} />)}</g>}
-      <Sun x={540} y={1250 - ease(q) * 700} r={120} frame={frame} col={mixHex('#ff8a4a', '#fff1a0', q)} />
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => { const h = 380 + ((i * 337) % 520); return (
-        <g key={i}><rect x={i * 160 - 20} y={1450 - h} width="150" height={h} fill={mixHex('#1a1a3a', '#7a8fb8', q)} stroke={K} strokeWidth="7" />
-          {Array.from({ length: 10 }, (_, j) => <rect key={j} x={i * 160 + 14 + (j % 2) * 58} y={1450 - h + 30 + Math.floor(j / 2) * 70} width="36" height="40" fill={Math.sin(i * 7 + j * 3) + q * 3 > 1.2 ? '#cfeeff' : '#ffd36b'} opacity={0.5 + 0.5 * Math.abs(Math.sin(frame / 30 + i + j))} />)}</g>); })}
-      <rect y="1450" width="1080" height="470" fill={mixHex('#22222e', '#4a4d56', q)} stroke={K} strokeWidth="7" />
+    <g transform={`translate(${x} ${y}) scale(${a})`}>
+      <circle cy="-92" r="34" fill={skin} stroke={K} strokeWidth="6" /><circle cx="-12" cy="-98" r="5" fill={K} /><circle cx="12" cy="-98" r="5" fill={K} />
+      <path d="M-14 -78 q14 10 28 0" stroke={K} strokeWidth="5" fill="none" strokeLinecap="round" />
+      <path d="M-58 0 Q-58 -52 0 -56 Q58 -52 58 0 Z" fill={['#3d7be0', '#e0623d', '#3da86b', '#a23de0'][i % 4]} stroke={K} strokeWidth="6" />
+      <rect x="-24" y="-64" width="48" height="76" rx="9" fill="#1d1f27" stroke={K} strokeWidth="5" /><rect x="-19" y="-58" width="38" height="64" rx="5" fill="#9fe8ff" opacity={glow} />
     </g>
   );
 };
 
 export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
-  const at = (n: number) => L(`s1_${String(n).padStart(2, '0')}`).start - 0.1;
-  let n = 1;
-  for (let i = 2; i <= 10; i++) if (t >= at(i)) n = i;
-  const p = Math.max(0, t - (n === 1 ? s : at(n)));
-  const q = clamp((t - s) / Math.max(1, at(3) - s));      // gün doğumu ilerlemesi
-  const walkers = [0, 1, 2, 3, 4].map((i) => {
-    const x = ((i * 290 + frame * 2.2) % 1500) - 200;
-    return (
-      <g key={i}>
-        <Person x={x} y={GROUND + 60 + (i % 2) * 90} s={0.9} frame={Math.floor(frame / 2) + i * 9} act="walk" shirt={SHIRTS[i % 5]} flip={i % 2 === 1} />
-        <Zzz x={x + 30} y={GROUND - 300 + (i % 2) * 90} frame={frame + i * 17} s={0.7} />
-      </g>
-    );
-  });
-  const cross = (label: string, i: number) => {
-    const a = easeOut((p - i * 0.75) / 0.35); if (a <= 0) return null;
-    return (
-      <g key={label} transform={`translate(540 ${560 + i * 330}) scale(${a})`}>
-        <rect x="-410" y="-120" width="820" height="240" rx="40" fill="#fff" stroke={K} strokeWidth="10" />
-        <text textAnchor="middle" y="28" fontSize="76" fontWeight="900" fill={K}>{label}</text>
-        <path d="M-360 90 L360 -90" stroke="#e0342c" strokeWidth="34" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - clamp((p - i * 0.75 - 0.35) / 0.3)} />
-      </g>
-    );
-  };
-  const arrive = (i: number) => {                                  // ofise herkes ayrı zamanda gelir
-    const k = clamp((t - at(6) - i * 0.9) / 1.4);
-    return <Person key={i} x={-120 + k * (260 + i * 210)} y={1560 + (i % 2) * 40} s={1.05} frame={frame + i * 7} act={k < 1 ? 'walk' : 'idle'} shirt={SHIRTS[i % 5]} />;
-  };
-
+  const { n, p, at } = beats('s1', t, s);
+  const sim = n >= 10;
+  const zoom = n === 6 ? 1 + Math.min(p * 0.12, 0.28) : n === 2 ? 1.12 - Math.min(p * 0.05, 0.12) : 1 + Math.min(p * 0.012, 0.05);
+  const shake = n === 4 ? 6 : n === 6 ? 3 : 0;
+  const pop = (k: number) => easeOut(k);
+  const cy = 1450;
   return (
-    <AbsoluteFill style={{ background: '#05070f' }}>
-      {(n === 1 || n === 2) && (
-        <Stage style={cam(p, frame, { push: 0.02, max: 0.1 })}>
-          <Dawn q={n === 1 ? q * 0.8 : 0.8 + 0.2 * clamp(p / 2)} frame={frame} />
-          {n === 2 && walkers}
-          <Dust frame={frame} n={14} col="#fff" op={0.35} />
-        </Stage>
-      )}
-      {n === 3 && (
-        <Stage style={cam(p, frame, { push: 0.03 })}>
-          <Dawn q={1} frame={frame} />
-          <Person x={420} y={1700} s={1.9} frame={frame} act="idle" shirt="#3d7be0" />
-          <Ghost x={640} y={1290} r={80} frame={frame} p={p / 0.5} />
-          <Ghost x={230} y={900} r={90} frame={frame} p={(p - 0.9) / 0.5} />
-          <Ghost x={860} y={900} r={90} frame={frame} p={(p - 1.8) / 0.5} />
-        </Stage>
-      )}
-      {n === 4 && <Stage><rect width="1080" height="1920" fill="#2b1d52" />{['SAAT', 'ALARM', '"SAAT KAÇ?"'].map(cross)}<Dust frame={frame} n={20} col="#8f7fe8" op={0.4} /></Stage>}
-      {(n === 5 || n === 6) && (
-        <Stage style={cam(p, frame, { push: 0.02, max: 0.1 })}>
-          <Office frame={frame} clock={false} />
-          <Ghost x={540} y={210} r={92} frame={frame} p={n === 5 ? p / 0.6 : 1} />
-          {n === 5 && [0, 1].map((i) => <Person key={i} x={360 + i * 540} y={1470} s={1.05} frame={frame + i * 20} act="idle" shirt={SHIRTS[i + 1]} />)}
-          {n === 6 && [0, 1, 2, 3].map(arrive)}
-        </Stage>
-      )}
-      {n === 7 && (
-        <Stage>
-          <rect width="1080" height="1920" fill="#14102c" />
-          <g transform={`translate(540 1100) scale(${1.4 + Math.sin(frame / 12) * 0.04})`} opacity={0.7}><Ghost x={0} y={0} r={230} frame={frame} q={false} /></g>
-          <text x="540" y={930 + Math.sin(frame / 9) * 22} textAnchor="middle" fontSize="560" fontWeight="900" fill="#ffd21f" stroke={K} strokeWidth="16">?</text>
-          <Dust frame={frame} n={26} col="#ffd21f" op={0.4} up />
-        </Stage>
-      )}
-      {n === 8 && <Globe lon={-20 + p * 8} lat={20} scale={520 - ease(p / 2) * 140} cy={880} frame={frame} />}
-      {n === 9 && (
-        <>
-          <Globe lon={-10 + p * 40} lat={20} scale={380} cy={880} frame={frame} />
-          <Stage>
-            {[0, 1, 2].map((i) => { const k = (p * 0.9 + i / 3) % 1; return <circle key={i} cx="540" cy="880" r={200 + k * 520} fill="none" stroke="#39f0a0" strokeWidth="8" opacity={1 - k} />; })}
-            {p < 1.2 && <Glitch frame={frame} />}
-          </Stage>
-        </>
-      )}
-      {n === 10 && <Globe lon={25 + ease(p / 2.5) * 7} lat={14 + ease(p / 2.5) * 10} scale={380 + ease(p / 3) * 700} cy={880} frame={frame} pin={{ lon: 32.6, lat: 25.7 }} />}
+    <AbsoluteFill>
+      <Stage frame={frame} zoom={zoom} cx={540} cy={n === 6 ? 1000 : 1100} shake={shake}>
+        {!sim ? <Street frame={frame} /> : <SimGrid frame={frame} />}
+        <rect width="1080" height="1920" fill="#ffb34a" opacity={n === 1 ? 0.18 : 0} />
 
-      <BigText t={t} start={s + 0.3} end={at(2)} y={400} lines={[[{ t: 'PAZARTESİ', c: '#ffd21f' }], [{ t: 'SABAHI', c: '#fff' }]]} base={190} />
-      {n === 2 && <Chip txt="NÜFUS: MİLYARLARCA" at={at(2) + 0.2} t={t} x={540} y={300} size={54} />}
-      <BigText t={t} start={at(3) + 0.4} end={at(4)} y={420} lines={[[{ t: 'ELDE SAAT' }], [{ t: 'YOK!', c: '#ffd21f' }]]} />
-      <BigText t={t} start={at(5) + 1.6} end={at(6)} y={420} lines={[[{ t: 'DOKUZ DİYE' }], [{ t: 'BİR ŞEY YOK', c: '#ffd21f' }]]} base={130} />
-      <BigText t={t} start={at(6) + 0.3} end={at(7)} y={380} lines={[[{ t: 'GEÇ KALAN: 0' }], [{ t: 'ERKEN GELEN: 0', c: '#ffd21f' }]]} base={110} />
-      <BigText t={t} start={at(7) + 0.2} end={at(8)} y={1230} lines={[[{ t: 'YA SAAT HİÇ' }], [{ t: 'İCAT EDİLMESEYDİ?', c: '#ffd21f' }]]} />
-      {n === 9 && <Chip txt="▶ SİMÜLASYON 004" at={at(9) + 0.3} t={t} x={540} y={420} size={62} />}
-      <BigText t={t} start={at(10) + 0.3} y={400} lines={[[{ t: 'NİL KIYISI' }], [{ t: 'BİNLERCE YIL ÖNCE', c: '#ffd21f' }]]} base={130} />
+        {/* 1: Ayın biri, sabah dokuz */}
+        {n === 1 && (
+          <g>
+            <g transform={`translate(540 760) rotate(${Math.sin(frame / 2) * 5 * (p > 0.4 && p < 2 ? 1 : 0)})`}>
+              <circle r="260" fill="#fff" stroke={K} strokeWidth="14" />
+              {Array.from({ length: 12 }, (_, i) => <path key={i} transform={`rotate(${i * 30})`} d="M0 -230 V-205" stroke={K} strokeWidth={i % 3 ? 7 : 13} strokeLinecap="round" />)}
+              <path d={`M0 0 L0 -170`} stroke={K} strokeWidth="14" strokeLinecap="round" transform={`rotate(${lerp(-40, 0, p / 1.2)})`} />
+              <path d={`M0 0 L0 -120`} stroke="#e0342c" strokeWidth="18" strokeLinecap="round" transform={`rotate(${270 + lerp(0, 0, p)})`} />
+              <circle r="18" fill={K} />
+              {[-1, 1].map((d) => <g key={d} transform={`translate(${d * 190} -210) rotate(${d * (30 + Math.sin(frame / 2) * 8)})`}><circle r="62" fill="#ffd21f" stroke={K} strokeWidth="10" /><rect x="-12" y="-96" width="24" height="40" fill="#ffd21f" stroke={K} strokeWidth="8" /></g>)}
+            </g>
+            <g transform="translate(300 1190)"><rect width="480" height="170" rx="26" fill="#fff" stroke={K} strokeWidth="10" /><rect width="480" height="62" rx="26" fill="#e0342c" stroke={K} strokeWidth="10" /><text x="240" y="46" textAnchor="middle" fontSize="44" fontWeight="900" fill="#fff">AYIN</text><text x="240" y="148" textAnchor="middle" fontSize="108" fontWeight="900" fill={K}>1</text></g>
+          </g>
+        )}
+
+        {/* 2: Milyarlarca insan */}
+        {n === 2 && (
+          <g>
+            {Array.from({ length: 24 }, (_, i) => <MiniPhone key={i} x={120 + (i % 4) * 280 + ((Math.floor(i / 4) % 2) * 60)} y={520 + Math.floor(i / 4) * 175 + (i % 2) * 20} frame={frame + i} k={(p - i * 0.06) / 0.35} i={i} />)}
+          </g>
+        )}
+
+        {/* 3-4: tek telefon, bildirim */}
+        {(n === 3 || n === 4 || n === 5) && (
+          <g>
+            <Person x={540} y={1540} s={1.9} frame={frame} act="hold" shirt="#3d7be0" hair mustache={false} />
+            {n === 3 && <Emote x={760} y={900} t0={s} t={t} kind="?" s={0} />}
+          </g>
+        )}
+        {(n === 3 || n === 4) && (
+          <PhoneBig x={540} y={820 - (n === 4 ? Math.min(p, 0.3) * 0 : 0)} s={0.92} rot={n === 4 ? Math.sin(frame * 1.4) * 1.5 : 0} glow={n === 3 ? '#39f0a0' : '#e0342c'}>
+            <text y="-300" textAnchor="middle" fontSize="130" fontWeight="900" fill="#fff" fontFamily="Inter,'DejaVu Sans',sans-serif">09:00</text>
+            <g transform={`translate(0 ${lerp(-420, -140, pop(p / 0.5))})`} opacity={n === 3 ? 1 : 0}>
+              <rect x="-176" y="-62" width="352" height="124" rx="26" fill="#f4fff8" stroke="#39f0a0" strokeWidth="8" />
+              <text x="-142" y="-12" fontSize="30" fontWeight="900" fill="#1f7a4d" fontFamily="Inter,'DejaVu Sans',sans-serif">BANKA • şimdi</text>
+              <text x="-142" y="34" fontSize="38" fontWeight="900" fill="#0a0a0a" fontFamily="Inter,'DejaVu Sans',sans-serif">Maaşınız yatmıştır ✓</text>
+            </g>
+            {n === 4 && <g>
+              <circle r="90" cy="40" fill="none" stroke="#e0342c" strokeWidth="18" strokeDasharray="60 40" transform={`rotate(${frame * 9} 0 40)`} />
+              <text y="70" textAnchor="middle" fontSize="150" fontWeight="900" fill="#e0342c">✕</text>
+              <text y="210" textAnchor="middle" fontSize="40" fontWeight="900" fill="#9fb4c8" fontFamily="Inter,'DejaVu Sans',sans-serif">bekleniyor...</text>
+            </g>}
+          </PhoneBig>
+        )}
+        {n === 4 && <Emote x={760} y={1000} t0={at(4) + 0.5} t={t} kind="💧" />}
+
+        {/* 5: yok yok yok */}
+        {n === 5 && (
+          <g>
+            {[
+              { k: 'maaş', x: 270, y: 560, d: <g><rect x="-110" y="-60" width="220" height="120" rx="12" fill="#6fd08a" stroke={K} strokeWidth="8" /><circle r="38" fill="#e8ffe8" stroke={K} strokeWidth="6" /><text y="16" textAnchor="middle" fontSize="48" fontWeight="900" fill={K}>₺</text></g>, l: 'MAAŞ' },
+              { k: 'banka', x: 810, y: 560, d: <g><path d="M-120 -40 L0 -110 L120 -40 Z" fill="#c9bfa0" stroke={K} strokeWidth="8" strokeLinejoin="round" />{[-80, -27, 27, 80].map((cx) => <rect key={cx} x={cx - 14} y="-34" width="28" height="86" fill="#f3ecd8" stroke={K} strokeWidth="6" />)}<rect x="-130" y="52" width="260" height="22" fill="#c9bfa0" stroke={K} strokeWidth="7" /></g>, l: 'BANKA' },
+              { k: 'kredi', x: 270, y: 1010, d: <g><rect x="-120" y="-76" width="240" height="152" rx="20" fill="#3d7be0" stroke={K} strokeWidth="8" /><rect x="-120" y="-34" width="240" height="34" fill="#1d1f27" /><rect x="-88" y="26" width="60" height="38" rx="6" fill="#ffd21f" stroke={K} strokeWidth="5" /></g>, l: 'KREDİ KARTI' },
+              { k: 'ay', x: 810, y: 1010, d: <g><rect x="-110" y="-100" width="220" height="200" rx="22" fill="#fff" stroke={K} strokeWidth="8" /><rect x="-110" y="-100" width="220" height="56" rx="22" fill="#e0342c" stroke={K} strokeWidth="8" /><text y="64" textAnchor="middle" fontSize="110" fontWeight="900" fill={K}>30</text></g>, l: 'AY SONU' },
+            ].map((it, i) => {
+              const k = clamp((t - W('s1_05', it.k) + 0.15) / 0.35); if (k <= 0) return null;
+              const x = clamp((t - W('s1_05', it.k) - 0.6) / 0.2);
+              return <g key={i} transform={`translate(${it.x} ${it.y}) scale(${0.5 + 0.5 * easeOut(k)})`} opacity={easeOut(k)}>
+                <circle r="190" fill="#fff" opacity="0.93" stroke={K} strokeWidth="10" /><g transform="scale(0.9)">{it.d}</g>
+                <text y="260" textAnchor="middle" fontSize="48" fontWeight="900" fill="#fff" stroke={K} strokeWidth="10" paintOrder="stroke fill" fontFamily="Inter,'DejaVu Sans',sans-serif">{it.l}</text>
+                {x > 0 && <path d={`M-160 -160 L${-160 + 320 * x} ${-160 + 320 * x} M160 -160 L${160 - 320 * clamp(x * 1.4 - 0.4)} ${-160 + 320 * clamp(x * 1.4 - 0.4)}`} stroke="#e0342c" strokeWidth="34" strokeLinecap="round" />}
+              </g>;
+            })}
+          </g>
+        )}
+
+        {/* 6: iyi bir şey mi? */}
+        {n === 6 && (
+          <g>
+            <Person x={540} y={1540} s={2.1} frame={frame} act="think" shirt="#3d7be0" hair />
+            <Emote x={760} y={900} t0={at(6) + 0.6} t={t} kind="?" s={2.2} dur={3} />
+            <Emote x={330} y={960} t0={at(6) + 1.1} t={t} kind="?" s={1.5} dur={3} />
+            <Emote x={820} y={1210} t0={at(6) + 1.6} t={t} kind="!?" s={1.4} dur={3} />
+          </g>
+        )}
+
+        {/* 7: tavuk sözü */}
+        {n === 7 && (
+          <g>
+            <Person x={300} y={1530} s={1.7} frame={frame} act="idle" shirt="#3d7be0" hair />
+            <Hen x={Math.min(780, lerp(1250, 780, p / 1.2))} y={1500} s={2.5} frame={frame} pose={p < 1.2 ? 'walk' : 'idle'} crown />
+            <g transform="translate(540 720)" opacity={easeOut((p - 1.6) / 0.4)}>
+              <rect x="-330" y="-110" width="660" height="220" rx="30" fill="#fff" stroke={K} strokeWidth="10" /><text y="-10" textAnchor="middle" fontSize="70" fontWeight="900" fill="#e0342c" fontFamily="Inter,'DejaVu Sans',sans-serif">BORÇ DURUMU</text>
+              <text y="72" textAnchor="middle" fontSize="76" fontWeight="900" fill={K} fontFamily="Inter,'DejaVu Sans',sans-serif">1 TAVUK 🐔</text>
+            </g>
+            <Burst x={780} y={1150} t0={at(7) + 1.2} t={t} />
+          </g>
+        )}
+
+        {/* 8: para hiç icat edilmeseydi */}
+        {n === 8 && (() => { const g = clamp((p - 1.3) / 0.8); return (
+          <g>
+            <rect width="1080" height="1920" fill="#0a0f1c" opacity={0.55 + 0.25 * g} />
+            <CoinBig x={540} y={820} r={250} spin={frame / 6} glitch={g} />
+            {g > 0 && Array.from({ length: 12 }, (_, i) => <rect key={i} x={140 + rnd(i + Math.floor(frame / 2)) * 800} y={540 + rnd(i + 20 + Math.floor(frame / 2)) * 560} width={80 + rnd(i) * 220} height="14" fill={i % 2 ? '#39f0ff' : '#ff3d9a'} opacity={g * 0.8} />)}
+            {g >= 1 && <Burst x={540} y={820} t0={at(8) + 2.1} t={t} c="#39f0ff" r={340} />}
+          </g>
+        ); })()}
+
+        {/* 9: dünya nasıl işlerdi */}
+        {n === 9 && (
+          <g>
+            <rect width="1080" height="1920" fill="#0a0f1c" opacity="0.8" />
+            <Earth x={540} y={800} r={240 + Math.sin(frame / 12) * 8} frame={frame} />
+            <Emote x={800} y={520} t0={at(9) + 0.4} t={t} kind="?" s={2} dur={3} />
+          </g>
+        )}
+
+        {/* 10-11: simülasyon başlıyor */}
+        {sim && (
+          <g>
+            <g transform="translate(90 560)"><rect width="900" height="620" rx="30" fill="#04101c" stroke="#39f0a0" strokeWidth="6" opacity="0.92" />
+              <Typed x={40} y={90} t={t} at={at(10) + 0.1} cps={n === 10 ? 22 : 80} size={38} lines={['> SİMÜLASYON BAŞLATILIYOR...', '> evren.yükle()  [TAMAM]', '> para = null', '> insanlar = 8.000.000.000', '> tavuk = çok']} />
+              <rect x="40" y="440" width="820" height="34" rx="17" fill="none" stroke="#39f0a0" strokeWidth="5" />
+              <rect x="46" y="446" width={808 * clamp((t - at(10) - 0.2) / (n === 10 ? 3.4 : 0.6))} height="22" rx="11" fill="#39f0a0" />
+              <text x="450" y="540" textAnchor="middle" fontSize="44" fontWeight="900" fill="#39f0a0" fontFamily="'DejaVu Sans Mono',monospace">{Math.round(100 * clamp((t - at(10) - 0.2) / (n === 10 ? 3.4 : 0.6)))}%</text>
+            </g>
+          </g>
+        )}
+        {n === 11 && (
+          <g>
+            <rect width="1080" height="1920" fill="#050a18" opacity={clamp(p / 0.3) * 0.7} />
+            <g transform="translate(540 1000)">
+              <circle r="300" fill="none" stroke="#39f0a0" strokeWidth="5" strokeDasharray="14 18" transform={`rotate(${frame * 3})`} /><circle r="220" fill="none" stroke="#39f0ff" strokeWidth="4" strokeDasharray="8 14" transform={`rotate(${-frame * 5})`} />
+              <text textAnchor="middle" y="40" fontSize="120" fontWeight="900" fill="#ffd21f" stroke={K} strokeWidth="9" paintOrder="stroke fill" fontFamily="'DejaVu Sans Mono',monospace">{(() => { const k = clamp(p / 2.4); const yr = Math.round(lerp(2026, -3000, k * k)); return yr < 0 ? `M.Ö. ${-yr}` : String(yr); })()}</text>
+            </g>
+          </g>
+        )}
+      </Stage>
+      {n === 1 && <BigText t={t} start={at(1) + 0.9} end={at(2)} y={330} lines={[[{ t: 'SABAH ' }, { t: '09:00', c: '#ffd21f' }]]} />}
+      {n === 3 && <BigText t={t} start={at(3) + 0.9} end={at(4)} y={330} lines={[[{ t: 'MAAŞ ' }, { t: 'GÜNÜ', c: '#ffd21f' }]]} />}
+      {n === 4 && <BigText t={t} start={at(4) + 0.2} end={at(5)} y={330} lines={[[{ t: 'GELMİYOR', c: '#ff5a4a' }]]} />}
+      {n === 6 && <BigText t={t} start={at(6) + 0.2} end={at(7)} y={330} lines={[[{ t: 'İYİ BİR ' }, { t: 'ŞEY MİYDİ?', c: '#ffd21f' }]]} />}
+      {n === 8 && <BigText t={t} start={at(8) + 1.4} end={at(9)} y={330} lines={[[{ t: 'PARA ' }, { t: 'YOK', c: '#ffd21f' }]]} />}
+      {n === 10 && <BigText t={t} start={at(10) + 0.1} end={at(11)} y={330} lines={[[{ t: 'SİMÜLASYON' }], [{ t: 'BAŞLIYOR', c: '#39f0a0' }]]} />}
+      {n === 11 && <Chip txt="MEZOPOTAMYA" at={at(11) + 1.6} t={t} x={540} y={420} size={64} />}
     </AbsoluteFill>
   );
 };

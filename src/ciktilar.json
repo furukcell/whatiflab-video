@@ -1,38 +1,40 @@
 {
  "s2": [
   "SİMÜLASYON ÇIKTISI #1",
-  "Gölgeyi hesaplayan insan: 0",
-  "Keçi bağlanan çubuk: 1"
+  "Pazarda geçirilen süre: bütün gün",
+  "Satılan testi: 1",
+  "Evde kalan testi: 19"
  ],
  "s3": [
   "SİMÜLASYON ÇIKTISI #2",
-  "Çanı çalan keşiş: canı isteyince",
-  "Pazarı açan kurum: horoz",
-  "Horoza itiraz eden: yok"
+  "Basılan sikke: 0",
+  "Batıdaki \"Krezüs kadar zengin\" deyimi: icat edilemedi",
+  "Altının kullanım amacı: taht"
  ],
  "s4": [
   "SİMÜLASYON ÇIKTISI #3",
-  "\"İki dakika\" ölçüldü mü: hayır",
-  "Yalan olma ihtimali: sıfır",
-  "Türkiye'nin uyum süresi: gerekmedi"
+  "Yolculuk süresi: üç kat arttı",
+  "Takas zinciri: on bir tüccar",
+  "En değerli mal: kayısı",
+  "Develerin görüşü: sorulmadı"
  ],
  "s5": [
   "SİMÜLASYON ÇIKTISI #4",
-  "Tren seferi: gelince",
-  "Ortak saat: yok",
-  "Sendikanın tek talebi: \"bitti\""
+  "Banka sayısı: 0. Kümes sayısı: çok",
+  "Mevduat faizi: günde bir yumurta",
+  "Borsa: ilk rüzgârda dağıldı"
  ],
  "s6": [
   "SİMÜLASYON ÇIKTISI #5",
-  "Geç kalan: 0",
-  "Erken gelen: 0",
-  "Toplantı süresi: bilinmiyor",
-  "Bahane: tükendi"
+  "Kira: on iki tavuk",
+  "Apartman toplantısı: tavuk sesi gündemiyle üç saat sürdü",
+  "Taksit: icat edilemedi",
+  "\"Param yok\" bahanesi: yok oldu"
  ],
  "s7": [
   "SİMÜLASYON ÇIKTISI #6",
-  "Geri sayım: yapılamadı",
-  "Yeni yıl: üç gün sürdü",
-  "Kaybolan ayakkabı: 0"
+  "Düğün hediyesi: 1 civciv, 1 çuval patates, 14 söz",
+  "Anonsçunun morali: tarihi düşük",
+  "Gelinin omzu: ağır yaralı"
  ]
 }

@@ -1,21 +1,21 @@
 import React from 'react';
 
 // Tüm karakterler <svg> içinde kullanılır. (x, y) = ayakların bastığı orta nokta. flip = sola bakar.
-type P = { x: number; y: number; s?: number; frame: number; flip?: boolean };
-const K = '#0a0a0a';
-const line = { stroke: K, strokeWidth: 7, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
-const G: React.FC<P & { children: React.ReactNode }> = ({ x, y, s = 1, flip, children }) => (
+export type P = { x: number; y: number; s?: number; frame: number; flip?: boolean };
+export const K = '#0a0a0a';
+export const line = { stroke: K, strokeWidth: 7, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
+export const G: React.FC<P & { children: React.ReactNode }> = ({ x, y, s = 1, flip, children }) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>{children}</g>
 );
-const blink = (f: number) => (f % 80 < 4 ? 0.12 : 1);
-const swing = (f: number, on: boolean, ph = 0, amp = 22) => (on ? Math.sin(f / 3.5 + ph) * amp : 0);
-const Leg: React.FC<{ x: number; y: number; h: number; a: number; c: string; w?: number }> = ({ x, y, h, a, c, w = 18 }) => (
+export const blink = (f: number) => (f % 80 < 4 ? 0.12 : 1);
+export const swing = (f: number, on: boolean, ph = 0, amp = 22) => (on ? Math.sin(f / 3.5 + ph) * amp : 0);
+export const Leg: React.FC<{ x: number; y: number; h: number; a: number; c: string; w?: number }> = ({ x, y, h, a, c, w = 18 }) => (
   <g transform={`rotate(${a} ${x} ${y})`}>
     <path d={`M${x} ${y} v${h}`} stroke={K} strokeWidth={w + 12} strokeLinecap="round" />
     <path d={`M${x} ${y} v${h}`} stroke={c} strokeWidth={w} strokeLinecap="round" />
   </g>
 );
-const Eyes: React.FC<{ x: number; y: number; gap: number; f: number; r?: number; iris?: string }> = ({ x, y, gap, f, r = 11, iris = '#fff' }) => (
+export const Eyes: React.FC<{ x: number; y: number; gap: number; f: number; r?: number; iris?: string }> = ({ x, y, gap, f, r = 11, iris = '#fff' }) => (
   <g>{[-1, 1].map((d) => (
     <g key={d} transform={`translate(${x + (d * gap) / 2} ${y}) scale(1 ${blink(f)})`}>
       <circle r={r} fill={iris} stroke={K} strokeWidth="4" />
@@ -73,14 +73,14 @@ export const Mouse: React.FC<P & { run?: boolean; cheese?: boolean }> = (p) => {
   );
 };
 
-export type Act = 'idle' | 'walk' | 'sow' | 'carry' | 'wave' | 'angry' | 'sleep' | 'tray' | 'sip';
-export type Hat = 'none' | 'straw' | 'egypt' | 'hood' | 'fez' | 'top' | 'turban';
+export type Act = 'idle' | 'walk' | 'sow' | 'carry' | 'wave' | 'angry' | 'sleep' | 'tray' | 'sip' | 'cheer' | 'shrug' | 'hold' | 'think';
+export type Hat = 'none' | 'straw' | 'egypt' | 'hood' | 'fez' | 'top' | 'turban' | 'crown' | 'cap' | 'veil' | 'scarf';
 export const Person: React.FC<P & { act?: Act; shirt?: string; hat?: Hat; hair?: boolean; mustache?: boolean; tie?: boolean }> = (p) => {
   const { frame: f, act = 'idle', shirt = '#3d7be0', hat = 'none', hair, mustache, tie } = p;
   const walk = act === 'walk' || act === 'carry';
   const arm = act === 'sow' ? -60 + Math.sin(f / 6) * 55 : act === 'wave' ? -140 + Math.sin(f / 4) * 25
-    : act === 'angry' ? -150 + Math.sin(f / 2) * 18 : act === 'carry' ? -150 : act === 'tray' ? -90 : act === 'sip' ? -150 + Math.sin(f / 25) * 12 : act === 'sleep' ? 6 : swing(f, walk, 0, 28);
-  const arm2 = act === 'angry' ? 150 - Math.sin(f / 2) * 18 : act === 'carry' ? 150 : act === 'tray' ? -90 : act === 'sleep' ? -6 : -swing(f, walk, 0, 28);
+    : act === 'angry' ? -150 + Math.sin(f / 2) * 18 : act === 'carry' ? -150 : act === 'tray' ? -90 : act === 'sip' ? -150 + Math.sin(f / 25) * 12 : act === 'sleep' ? 6 : act === 'cheer' ? -150 + Math.sin(f / 3) * 22 : act === 'shrug' ? -70 + Math.sin(f / 9) * 8 : act === 'hold' ? -95 : act === 'think' ? -140 : swing(f, walk, 0, 28);
+  const arm2 = act === 'angry' ? 150 - Math.sin(f / 2) * 18 : act === 'carry' ? 150 : act === 'tray' ? -90 : act === 'sleep' ? -6 : act === 'cheer' ? 150 - Math.sin(f / 3 + 1) * 22 : act === 'shrug' ? 70 - Math.sin(f / 9) * 8 : act === 'hold' ? -95 : act === 'think' ? 8 : -swing(f, walk, 0, 28);
   const bob = walk ? Math.abs(Math.sin(f / 3.5)) * 7 : Math.sin(f / 14) * 2;
   const sleep = act === 'sleep';
   const skin = '#f0b98a';
@@ -109,6 +109,10 @@ export const Person: React.FC<P & { act?: Act; shirt?: string; hat?: Hat; hair?:
           {hat === 'hood' && <path d="M-60 35 Q-75 -75 0 -72 Q75 -75 60 35 Q55 -45 0 -42 Q-55 -45 -60 35 Z" fill="#6b4f35" {...line} />}
           {hat === 'turban' && <path d="M-56 -14 Q-54 -78 0 -80 Q54 -78 56 -14 Q0 -40 -56 -14 Z" fill="#f4ecd8" {...line} />}
           {hat === 'fez' && <path d="M-32 -42 L-24 -92 H24 L32 -42 Z" fill="#c8342f" {...line} />}
+          {hat === 'crown' && <path d="M-46 -40 L-50 -108 L-24 -76 L0 -118 L24 -76 L50 -108 L46 -40 Z" fill="#ffd21f" {...line} />}
+          {hat === 'cap' && <path d="M-54 -18 Q-50 -80 6 -78 Q56 -76 54 -18 L96 -10 Q60 -4 54 -18 Z" fill="#3a6ea5" {...line} />}
+          {hat === 'veil' && <g><path fillRule="evenodd" d="M-64 30 Q-88 -86 0 -86 Q88 -86 64 30 Q74 150 38 205 H-38 Q-74 150 -64 30 Z M-52 -4 Q-52 -64 0 -64 Q52 -64 52 -4 Q52 54 0 60 Q-52 54 -52 -4 Z" fill="#fff" opacity="0.92" {...line} /><path d="M-30 -70 L-24 -98 L-10 -78 L0 -104 L10 -78 L24 -98 L30 -70 Z" fill="#ffd21f" {...line} strokeWidth="5" /></g>}
+          {hat === 'scarf' && <path d="M-58 30 Q-70 -76 0 -74 Q70 -76 58 30 Q50 -34 0 -38 Q-50 -34 -58 30 Z" fill="#c8342f" {...line} />}
           {hat === 'top' && <path d="M-60 -40 H60 V-52 H35 V-115 H-35 V-52 H-60 Z" fill="#1d1d24" stroke="#ffd21f" strokeWidth="5" />}
         </g>
       </g>
