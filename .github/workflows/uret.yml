@@ -17,7 +17,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Türkçe ses motoru (yazgi-tts)
         run: pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" soundfile numpy scipy
-      - name: Seslendirmeyi üret (102 cümle)
+      - name: Seslendirmeyi üret (113 cümle)
         run: mkdir -p out && python tts_yazgi.py lines.json out male-01
       - name: Anlatımı hafif hızlandır (tempo korunarak)
         run: |
@@ -94,7 +94,7 @@ jobs:
         run: chmod +x mux.sh && ./mux.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: WhatIfLab-video
+          name: WhatIfLab-para
           path: |
             out/final.mp4
             out/voice.wav
