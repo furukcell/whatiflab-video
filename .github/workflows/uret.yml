@@ -1,6 +1,17 @@
 name: Üret
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      motor:
+        description: 'Ses motoru (yazgi = mevcut ses, edge = Microsoft Ahmet)'
+        type: choice
+        options: [yazgi, edge]
+        default: yazgi
+      hiz:
+        description: 'Hız çarpanı (1.0 normal, 1.2 hızlı, 1.3 çok hızlı)'
+        type: string
+        default: '1.18'
 
 jobs:
   ses:
@@ -16,9 +27,27 @@ jobs:
       - name: FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Türkçe ses motoru (yazgi-tts)
+        if: inputs.motor == 'yazgi'
         run: pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" soundfile numpy scipy
-      - name: Seslendirmeyi üret (88 cümle)
-        run: mkdir -p out && python tts_yazgi.py lines.json out male-01
+      - name: Türkçe ses motoru (edge-tts)
+        if: inputs.motor == 'edge'
+        run: pip install edge-tts
+      - name: Seslendirmeyi üret (88 cümle, motor ${{ inputs.motor }}, hız ${{ inputs.hiz }})
+        env:
+          HIZ: ${{ inputs.hiz }}
+        run: |
+          mkdir -p out
+          if [ "${{ inputs.motor }}" = "edge" ]; then
+            PCT=$(awk -v h="$HIZ" 'BEGIN{printf "%+d%%", (h-1)*100}')
+            TTS_RATE="$PCT" python tts_edge.py lines.json out tr-TR-AhmetNeural
+          else
+            python tts_yazgi.py lines.json out male-01
+            for f in out/*.wav; do
+              tmp="${f%.wav}.fast.wav"
+              ffmpeg -y -v error -i "$f" -filter:a "atempo=$HIZ" "$tmp"
+              mv "$tmp" "$f"
+            done
+          fi
       - name: Gerçek sürelere göre zamanlama + tek parça ses
         run: python make_timing.py && python build_voice.py
       - name: Render parçalarını planla
@@ -49,7 +78,7 @@ jobs:
       - name: Yazı tipi ve tarayıcı kütüphaneleri
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-inter fonts-dejavu-core libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          sudo apt-get install -y fonts-inter fonts-dejavu-core fonts-noto-color-emoji libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
           sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
           fc-list | grep -i "Inter" | head -3
       - uses: actions/download-artifact@v4

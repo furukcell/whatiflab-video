@@ -1,0 +1,45 @@
+name: Ses testi
+
+# Sadece 8 cümleyi farklı motor ve hızlarla seslendirir, video üretmez (birkaç dakika sürer).
+# Bitince Actions > çalışmanın en altı > Artifacts > ses-testi indirilir, klasörlerdeki wav'lar dinlenir.
+on: workflow_dispatch
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Test cümlelerini seç
+        run: |
+          python - <<'PY'
+          import json
+          ids = ['s1_01', 's1_05', 's1_06', 's1_07', 's2_07', 's3_05', 's6_02', 's8_13']
+          L = [l for l in json.load(open('lines.json', encoding='utf-8')) if l['base'] in ids]
+          json.dump(L, open('test_lines.json', 'w', encoding='utf-8'), ensure_ascii=False)
+          print(len(L), 'cümle')
+          PY
+      - name: yazgi motoru (hız 1.10 / 1.20 / 1.30)
+        run: |
+          pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" soundfile numpy scipy
+          mkdir -p t/yazgi_ham
+          python tts_yazgi.py test_lines.json t/yazgi_ham male-01
+          for h in 1.10 1.20 1.30; do
+            mkdir -p t/yazgi_x$h
+            for f in t/yazgi_ham/*.wav; do ffmpeg -y -v error -i "$f" -filter:a "atempo=$h" "t/yazgi_x$h/$(basename "$f")"; done
+          done
+      - name: edge motoru (Ahmet, hız +15% / +25%)
+        continue-on-error: true
+        run: |
+          pip install edge-tts
+          for r in 15 25; do
+            mkdir -p t/edge_$r
+            TTS_RATE="+$r%" python tts_edge.py test_lines.json t/edge_$r tr-TR-AhmetNeural
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: ses-testi, path: t }
