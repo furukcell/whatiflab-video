@@ -1,42 +1,42 @@
 [
  {
   "base": "s1_01",
-  "text": "Ayın biri. Sabah dokuz.",
+  "text": "Bu videonun sonunda, bir tavuğa özür borçlu olduğunu anlayacaksın.",
   "seed": 7
  },
  {
   "base": "s1_02",
-  "text": "Milyarlarca insan telefonuna bakıyor.",
+  "text": "Ama önce sana bir şey göstermem lazım.",
   "seed": 7
  },
  {
   "base": "s1_03",
-  "text": "Hepsi aynı bildirimi bekliyor: \"Maaşınız yatmıştır.\"",
+  "text": "Dünyada yaklaşık yirmi beş milyar tavuk var.",
   "seed": 7
  },
  {
   "base": "s1_04",
-  "text": "Gelmiyor. Gelemez de.",
+  "text": "İnsan sayısı sekiz milyar.",
   "seed": 7
  },
  {
   "base": "s1_05",
-  "text": "Çünkü maaş yok. Banka yok. Kredi kartı yok. Ay sonunu getirememe derdi bile yok.",
+  "text": "Yani sayıca bizi üçe bir yeniyorlar. Ve biz fark etmedik bile.",
   "seed": 7
  },
  {
   "base": "s1_06",
-  "text": "Bir dakika. Bu aslında iyi bir şey mi?",
+  "text": "Bin yıl sonra arkeologlar bu çağı kazdığında en çok bulacakları şey tavuk kemiği olacak.",
   "seed": 7
  },
  {
   "base": "s1_07",
-  "text": "Bu videonun sonunda cevabı vereceğim. Bir de, neden herkesin birine bir tavuk borçlu olduğunu açıklayacağım.",
+  "text": "İnsanlık çağının fosili: KFC kovası.",
   "seed": 7
  },
  {
   "base": "s1_08",
-  "text": "Peki ya para hiçbir zaman icat edilmeseydi?",
+  "text": "Peki ya o kuşu hiç kimse evcilleştirmeseydi?",
   "seed": 7
  },
  {
@@ -51,422 +51,307 @@
  },
  {
   "base": "s1_11",
-  "text": "Başlangıç noktası: yaklaşık beş bin yıl önce. Mezopotamya.",
+  "text": "Başlangıç noktası: binlerce yıl önce. Güneydoğu Asya ormanları. İlk kurbanımız, elinde bir avuç tane olan bir avcı.",
   "seed": 7
  },
  {
   "base": "s2_01",
-  "text": "Paradan önce insanlar takas yapıyordu.",
+  "text": "Her şey yabani orman horozuyla başladı.",
   "seed": 7
  },
  {
   "base": "s2_02",
-  "text": "Sen bana arpa ver, ben sana testi vereyim.",
+  "text": "Uçabilen, ürkek, kimseyle arkadaş olmak gibi bir derdi olmayan huysuz bir kuş.",
   "seed": 7
  },
  {
   "base": "s2_03",
-  "text": "Kulağa güzel geliyor. Ama bir sorun var.",
+  "text": "Yılda yaklaşık on beş yirmi yumurta bırakıyordu.",
   "seed": 7
  },
  {
   "base": "s2_04",
-  "text": "Testiyi yapan adam arpa istemiyorsa?",
+  "text": "Bugünkü tavuk yılda üç yüze yakın bırakıyor.",
   "seed": 7
  },
  {
   "base": "s2_05",
-  "text": "Mesela bir koyun istiyorsa? Koyunun sahibi de testiye ihtiyaç duymuyorsa?",
+  "text": "Yani insanlar bu kuşu yıllarca seçip seçip yumurta makinesine çevirdi.",
   "seed": 7
  },
  {
   "base": "s2_06",
-  "text": "Ekonomistler buna ihtiyaçların çakışması sorunu diyor.",
+  "text": "Ama en komik kısım şu: onu ilk başta yemek için bile almadılar.",
   "seed": 7
  },
  {
   "base": "s2_07",
-  "text": "Gerçek tarihte insanlar herkesin kabul ettiği bir ölçü buldu. Arpa, gümüş, deniz kabuğu. Hatta bir adada, arabadan büyük taş diskler.",
+  "text": "Horoz dövüşü ve ritüeller için aldılar. Yani nugget'ın atası aslında bir ring dövüşçüsüydü.",
   "seed": 7
  },
  {
   "base": "s2_08",
-  "text": "Ama simülasyonumuzda küçük bir değişiklik yapıyoruz.",
+  "text": "Simülasyonumuzda avcı ormanda yürüyor. Önünde yabani bir horoz.",
   "seed": 7
  },
  {
   "base": "s2_09",
-  "text": "Kimse \"herkesin kabul ettiği bir şey\" fikrine yanaşmıyor.",
+  "text": "Horoz avcıya bakıyor. Avcı horoza bakıyor.",
   "seed": 7
  },
  {
   "base": "s2_10",
-  "text": "Pazarda bir çömlekçi sabahtan akşama dolaşıyor. Elinde yirmi testi. Aklında tek bir soru: \"Koyunun var mı?\"",
+  "text": "Avcı içinden geçiriyor: \"Uçuyor, huysuz, bir de ötüyor.\"",
   "seed": 7
  },
  {
   "base": "s2_11",
-  "text": "Kimsenin koyunu yok. Ya da var ama testi istemiyor.",
+  "text": "İkisi de ters yöne yürüyor.",
   "seed": 7
  },
  {
   "base": "s2_12",
-  "text": "Akşam oluyor. Çömlekçi tek bir takas yapabilmiş: bir testiye karşılık bir tavuk.",
-  "seed": 7
- },
- {
-  "base": "s2_13",
-  "text": "Tavuğun ne işe yaradığını bilmiyor. Ama eve götürüyor.",
-  "seed": 7
- },
- {
-  "base": "s2_14",
-  "text": "Tarihin ilk ekonomik krizi: bir adam, on dokuz testi ve bir tavuk.",
+  "text": "Tarihin en kısa ilişkisi: dört saniye.",
   "seed": 7
  },
  {
   "base": "s3_01",
-  "text": "Şimdi yaklaşık iki bin altı yüz yıl önce, Anadolu'dayız. Lidya Krallığı. Başkent Sard.",
+  "text": "Şimdi yaklaşık iki bin üç yüz yıl önce, Roma'dayız.",
   "seed": 7
  },
  {
   "base": "s3_02",
-  "text": "Gerçek tarihte burada bir şey oldu. Bir kral, altın ve gümüş karışımı küçük parçaların üzerine kendi mührünü bastı.",
+  "text": "Romalılar savaşa girmeden önce kutsal tavuklara yem atardı.",
   "seed": 7
  },
  {
   "base": "s3_03",
-  "text": "Mesaj basitti: bu parçanın değeri bellidir. Kralın sözü.",
+  "text": "Tavuklar iştahla yerse zafer işaretiydi.",
   "seed": 7
  },
  {
   "base": "s3_04",
-  "text": "İşte ilk sikkeler böyle doğdu. Ve ticaret bir anda hızlandı.",
+  "text": "Rivayete göre konsül Claudius Pulcher'in tavukları yemek yemedi.",
   "seed": 7
  },
  {
   "base": "s3_05",
-  "text": "Sonra Kral Krezüs geldi. Altını ve gümüşü ayrı ayrı bastırdı. Batıda bugün hâlâ \"Krezüs kadar zengin\" derler. Bizde ise \"Karun kadar zengin\".",
+  "text": "O da \"yemiyorlarsa içsinler\" deyip tavukları denize attı. Savaşı kaybetti.",
   "seed": 7
  },
  {
   "base": "s3_06",
-  "text": "Simülasyonumuzda ise Sard'da sıradan bir gün yaşanıyor.",
+  "text": "Simülasyonumuzda ise ordu savaşa hazırlanıyor. Ama kutsal tavuk yok.",
   "seed": 7
  },
  {
   "base": "s3_07",
-  "text": "Altın hazır. Ateş hazır. Kralın mührü hazır.",
+  "text": "General soruyor: \"Savaşa ne zaman gireceğimize kim karar verecek?\"",
   "seed": 7
  },
  {
   "base": "s3_08",
-  "text": "Danışman diyor ki: \"Efendim, şunları küçük parçalara bölüp üstüne resminizi basalım.\"",
+  "text": "Danışman: \"Siz?\"",
   "seed": 7
  },
  {
   "base": "s3_09",
-  "text": "Kral soruyor: \"Ne işe yarayacak?\"",
+  "text": "General: \"Hayır. Çok sorumluluk. Bana bir hayvan bulun.\"",
   "seed": 7
  },
  {
   "base": "s3_10",
-  "text": "Danışman bir fikri ilk kez açıklayamıyor. Çünkü ortada \"para\" diye bir kelime bile yok.",
+  "text": "Kutsal bir kaplumbağa getiriyorlar. Ordu üç gün bekliyor.",
   "seed": 7
  },
  {
   "base": "s3_11",
-  "text": "Kral omuz silkiyor. Mührünü bir somunun üstüne basıyor. Altınlarla da kendine bir taht yaptırıyor.",
-  "seed": 7
- },
- {
-  "base": "s3_12",
-  "text": "Paktolos Nehri altın taşımaya devam ediyor. Ama kimse bunu ölçmüyor.",
-  "seed": 7
- },
- {
-  "base": "s3_13",
-  "text": "Krezüs hiçbir zaman ünlü bir zengin olamıyor. Batıda \"Krezüs kadar zengin\" diye bir deyim hiç doğmuyor.",
-  "seed": 7
- },
- {
-  "base": "s3_14",
-  "text": "Onun yerine yeni bir deyim doğuyor: \"Kral kadar tavuklu.\"",
+  "text": "Düşman da bekliyor. Çünkü o da kaplumbağayı merak ediyor.",
   "seed": 7
  },
  {
   "base": "s4_01",
-  "text": "Para bir kez doğunca dünya hızla küçüldü.",
+  "text": "Şimdi Osmanlı saray mutfağındayız.",
   "seed": 7
  },
  {
   "base": "s4_02",
-  "text": "Gerçek tarihte sikkeler Akdeniz'den Asya'ya yayıldı. Tüccarlar yüklerini kervanlarla taşıdı.",
+  "text": "Gerçek tarihte en meşhur tatlılardan biri tavuk göğsüydü.",
   "seed": 7
  },
  {
   "base": "s4_03",
-  "text": "Çin'de ise yaklaşık bin yıl önce, insanlar ağır sikkeleri taşımaktan bıktı ve kâğıt para çıkardı.",
+  "text": "Haşlanmış tavuk göğsü lif lif ayrılır, süt ve şekerle pişirilirdi.",
   "seed": 7
  },
  {
   "base": "s4_04",
-  "text": "Avrupalılar bunu duyunca anlatılanlara inanmakta zorlandı.",
+  "text": "Rivayete göre kazandibi de onun tavuksuz hâliydi.",
   "seed": 7
  },
  {
   "base": "s4_05",
-  "text": "Bizim simülasyonumuzda ise İpek Yolu'ndayız.",
+  "text": "Simülasyonumuzda padişah aşçıbaşıya diyor ki: \"Sürprizli bir tatlı istiyorum.\"",
   "seed": 7
  },
  {
   "base": "s4_06",
-  "text": "Bir tüccar yirmi deveyle Çin'den yola çıkıyor. Develerin üstünde ipek var.",
+  "text": "Aşçıbaşı sarayın hayvanlarına bakıyor. Koyun göğsünü deniyor.",
   "seed": 7
  },
  {
   "base": "s4_07",
-  "text": "Karşıdaki tüccarın elinde baharat var. Ama o ipek istemiyor. Halı istiyor.",
+  "text": "Padişah bir lokma alıyor. Üç dakika çiğniyor.",
   "seed": 7
  },
  {
   "base": "s4_08",
-  "text": "Halıcı ise ne ipek istiyor, ne baharat. Sadece kayısı istiyor.",
+  "text": "Sonra: \"Bu tatlı değil, çalışma.\"",
   "seed": 7
  },
  {
   "base": "s4_09",
-  "text": "Yani halı için kayısı lazım. Kayısı için ipek lazım. İpek için de halı lazım.",
+  "text": "Tavuk göğsü doğmayınca kazandibi de doğmuyor.",
   "seed": 7
  },
  {
   "base": "s4_10",
-  "text": "Üç aylık yolculuk, altı aylık bir takas zincirine dönüşüyor.",
-  "seed": 7
- },
- {
-  "base": "s4_11",
-  "text": "Develer yoruluyor. Tüccar yoruluyor. Bir tek kayısı mutlu.",
-  "seed": 7
- },
- {
-  "base": "s4_12",
-  "text": "İpek Yolu bu evrende \"İpek ve Kayısı Yolu\" adıyla anılıyor.",
+  "text": "Padişah sütlaçla yetiniyor. Ama içinde bir eksiklik var.",
   "seed": 7
  },
  {
   "base": "s5_01",
-  "text": "Para sadece alışveriş aracı olmadı. Devletin kasası, ordunun maaşı, şehrin kalbi oldu.",
+  "text": "Şimdi laboratuvardayız.",
   "seed": 7
  },
  {
   "base": "s5_02",
-  "text": "Gerçek tarihte İtalya'da bankalar doğdu. Medici ailesi, parayı bir imparatorluk gibi yönetti.",
+  "text": "Bugün grip aşılarının büyük kısmı tavuk yumurtasının içinde üretiliyor.",
   "seed": 7
  },
  {
   "base": "s5_03",
-  "text": "Hollanda'da dört yüz yıldan fazla önce büyük bir şirket hisse sattı. Böylece borsa doğdu.",
+  "text": "Virüs yumurtada çoğalıyor, sonra aşıya dönüşüyor.",
   "seed": 7
  },
  {
   "base": "s5_04",
-  "text": "Simülasyonumuzda ise Orta Çağ'dayız. Vergi günü.",
+  "text": "Yani kümesteki o şaşkın hayvan, sessizce hepimizin sağlığını taşıyor.",
   "seed": 7
  },
  {
   "base": "s5_05",
-  "text": "Vergi memuru köye geliyor. Yanında bir çanta yok. Bir kamyon yok. Bir çiftlik ekibi var.",
+  "text": "Simülasyonumuzda bilim insanı elinde virüsle, çoğaltacak yer arıyor.",
   "seed": 7
  },
  {
   "base": "s5_06",
-  "text": "Köylü vergisini ödüyor: bir inek, üç çuval buğday ve yedi tavuk.",
+  "text": "Yardımcısı: \"Yumurta?\" Bilim insanı: \"Tavuk yok.\"",
   "seed": 7
  },
  {
   "base": "s5_07",
-  "text": "Memur sayıyor, yazıyor, tavukları tartıyor. Bir tanesi kaçıyor.",
+  "text": "Fareyi deniyorlar. Sonuçlar karışık.",
   "seed": 7
  },
  {
   "base": "s5_08",
-  "text": "Memur sakin bir sesle: \"Eksik var.\"",
+  "text": "Aşı yıllarca gecikiyor. Grip her kış okulları dolaşıyor.",
   "seed": 7
  },
  {
   "base": "s5_09",
-  "text": "Köylü: \"Tavuk kendi kendine kaçtı.\"",
-  "seed": 7
- },
- {
-  "base": "s5_10",
-  "text": "Memur ilk kez \"borç\" kavramıyla tanışıyor. Ama ne yazacağını bilmiyor. Çünkü yazılacak bir sayı yok.",
-  "seed": 7
- },
- {
-  "base": "s5_11",
-  "text": "Bankalar da kurulamıyor. Kasada saklanacak şey tavuk. Banka müdürü her sabah yem veriyor.",
-  "seed": 7
- },
- {
-  "base": "s5_12",
-  "text": "Borsa fikri ise hisseyi tavuk tüyüyle göstermeye çalışınca başarısız oluyor. İlk rüzgârda borsa dağılıyor.",
+  "text": "Hasta olunca iyi gelen tavuk suyu çorbası da yok.",
   "seed": 7
  },
  {
   "base": "s6_01",
-  "text": "Şimdi yeniden iki bin yirmi altı.",
+  "text": "Tavuk, dünyanın en ucuz proteinlerinden biri.",
   "seed": 7
  },
  {
   "base": "s6_02",
-  "text": "Ayın biri. Kira günü.",
+  "text": "Fast food, öğrenci yemekhanesi, \"bu akşam dışarıda yiyelim\" cümlesi. Hepsinin arkasında o var.",
   "seed": 7
  },
  {
   "base": "s6_03",
-  "text": "Normal dünyada kira bir telefon ekranıdır. Banka uygulamasını açarsın, havale edersin, bitti.",
+  "text": "Simülasyonda bir market. Çocuk soruyor: \"Anne, akşam ne yiyeceğiz?\"",
   "seed": 7
  },
  {
   "base": "s6_04",
-  "text": "Bizim simülasyonda ise ev sahibi kapıda. Sen de kapıdasın. Elinde altı tavuk.",
+  "text": "Anne: \"Dana.\"",
   "seed": 7
  },
  {
   "base": "s6_05",
-  "text": "Ev sahibi: \"Bu ne?\" Sen: \"Kira.\"",
+  "text": "Çocuk: \"Ben tavuk istiyorum.\"",
   "seed": 7
  },
  {
   "base": "s6_06",
-  "text": "Ev sahibi: \"Anlaşma on iki tavuktu.\"",
+  "text": "Anne: \"Tavuk diye bir şey yok oğlum.\"",
   "seed": 7
  },
  {
   "base": "s6_07",
-  "text": "Sen: \"Altısı yumurtlayan tavuk. Yumurtayı da sayarsan on iki eder.\"",
+  "text": "Çocuk: \"Peki dana neden bu kadar pahalı?\" Anne cevap veremiyor.",
   "seed": 7
  },
  {
   "base": "s6_08",
-  "text": "Ev sahibi bir süre düşünüyor. Sonra kabul ediyor. Çünkü ne yapacağını bilmiyor.",
+  "text": "Üniversitede öğrenciler dilekçe yazıyor: \"Bize tavuk verin, yoksa notları vermeyiz.\"",
   "seed": 7
  },
  {
   "base": "s6_09",
-  "text": "Ertesi gün bina yönetimi acil toplantı yapıyor. Gündem: ikinci kattan gelen tavuk sesi.",
-  "seed": 7
- },
- {
-  "base": "s6_10",
-  "text": "Aynı gün komşu kapıyı çalıyor: \"Borç verir misin?\"",
-  "seed": 7
- },
- {
-  "base": "s6_11",
-  "text": "Kimse artık \"param yok\" diyemiyor.",
-  "seed": 7
- },
- {
-  "base": "s6_12",
-  "text": "Bunun yerine \"bugün verebileceğim hiçbir şey bulamadım\" diyor.",
-  "seed": 7
- },
- {
-  "base": "s6_13",
-  "text": "Bu cümle yüksek sesle söylenince daha acı.",
-  "seed": 7
- },
- {
-  "base": "s6_14",
-  "text": "Kredi kartı yok. Taksit yok. Ay sonu yok. Ama kümes sezonu var.",
+  "text": "Dilekçeyi okuyacak kimse de tavuk yememiş.",
   "seed": 7
  },
  {
   "base": "s7_01",
-  "text": "Şimdi yine Türkiye'ye geliyoruz.",
+  "text": "Şimdi yeniden iki bin yirmi altı.",
   "seed": 7
  },
  {
   "base": "s7_02",
-  "text": "Bir düğün salonu. Davul zurna. Gelin ve damat sahnede.",
+  "text": "Pazar sabahı. Çay demli, peynir kesilmiş.",
   "seed": 7
  },
  {
   "base": "s7_03",
-  "text": "Normal dünyada bu gecenin en güzel anı bellidir. Takı merasimi.",
+  "text": "Anne tavayı ocağa koyuyor.",
   "seed": 7
  },
  {
   "base": "s7_04",
-  "text": "Sıra olur. Herkes gelinin yakasına bir altın ya da para iliştirir.",
+  "text": "Baba: \"Menemen mi yapıyorsun?\"",
   "seed": 7
  },
  {
   "base": "s7_05",
-  "text": "Anons başlar: \"Dayısı, çeyrek altın taktı!\" Salon alkışlar.",
+  "text": "Anne: \"Yumurta yok.\"",
   "seed": 7
  },
  {
   "base": "s7_06",
-  "text": "Ama bizim simülasyonumuzda ne altın var ne para.",
+  "text": "Baba tavaya bakıyor. \"Peki soğanlı mı soğansız mı olacaktı?\"",
   "seed": 7
  },
  {
   "base": "s7_07",
-  "text": "İlk misafir geliyor. Elinde bir civciv.",
+  "text": "Anne: \"Olacak bir şey yok.\"",
   "seed": 7
  },
  {
   "base": "s7_08",
-  "text": "Anons: \"Teyzesi, bir civciv taktı!\" Salon alkışlıyor. Civciv alkıştan korkup gelinin saçına saklanıyor.",
+  "text": "Baba ilk kez sabah sabah tartışacak bir şey bulamıyor.",
   "seed": 7
  },
  {
   "base": "s7_09",
-  "text": "İkinci misafir bir çuval patates getiriyor. Gelinin omzuna koyuyor. Gelin yere yığılıyor.",
-  "seed": 7
- },
- {
-  "base": "s7_10",
-  "text": "Üçüncü misafir elleri boş geliyor. Sadece söz veriyor: \"İki hafta bahçe işlerinde yardım.\"",
-  "seed": 7
- },
- {
-  "base": "s7_11",
-  "text": "Anons yapılıyor. Salonda sessizlik. Çünkü bu sözün kaç alkış ettiğini kimse bilmiyor.",
-  "seed": 7
- },
- {
-  "base": "s7_12",
-  "text": "Damat sessizce yanındakine soruyor: \"Bu iyi mi, kötü mü?\"",
-  "seed": 7
- },
- {
-  "base": "s7_13",
-  "text": "Kuzen hesap yapmaya çalışıyor. Parmaklarını katlıyor, açıyor, iç çekiyor.",
-  "seed": 7
- },
- {
-  "base": "s7_14",
-  "text": "Nikâh memuru hediyeleri deftere yazıyor. İlk sayfa civciv. İkinci sayfa patates. Üçüncü sayfa sözler.",
-  "seed": 7
- },
- {
-  "base": "s7_15",
-  "text": "Dördüncü sayfada civciv deftere kaçıyor.",
-  "seed": 7
- },
- {
-  "base": "s7_16",
-  "text": "Gece sonunda çift eve dönüyor. Ellerinde bir civciv, bir çuval patates ve on dört söz.",
-  "seed": 7
- },
- {
-  "base": "s7_17",
-  "text": "Gelin ilk kez evlilik kararından biraz şüphe ediyor. Çünkü sözlerin hepsi sulama gününe denk geliyor.",
+  "text": "Sonra kaşar mı beyaz peynir mi tartışması başlıyor. Üç saat sürüyor.",
   "seed": 7
  },
  {
@@ -481,86 +366,76 @@
  },
  {
   "base": "s8_03",
-  "text": "Paranın icat edilmediği bir dünyada insanlık yine tarım yaptı.",
+  "text": "Tavuğun evcilleştirilmediği bir dünyada insanlık yine tarım yaptı. Yine şehirler kurdu.",
   "seed": 7
  },
  {
   "base": "s8_04",
-  "text": "Yine şehirler kurdu.",
+  "text": "Ama her şey biraz daha pahalı, biraz daha yavaş, biraz daha hasta ilerledi.",
   "seed": 7
  },
  {
   "base": "s8_05",
-  "text": "Yine imparatorluklar kurdu. Hatta vergileri tavukla topladı.",
+  "text": "Çünkü tavuk sadece bir yemek değildi.",
   "seed": 7
  },
  {
   "base": "s8_06",
-  "text": "Yine teknoloji geliştirdi. Ama her şey çok daha yavaş, çok daha ağır, çok daha tüylü ilerledi.",
+  "text": "İnsanlığın en sıradan ve en sessiz ortağıydı.",
   "seed": 7
  },
  {
   "base": "s8_07",
-  "text": "Çünkü para sadece bir araç değildi.",
+  "text": "Bin yıl sonra arkeologlar bu çağı kazdığında bir KFC kovası bulacaklar.",
   "seed": 7
  },
  {
   "base": "s8_08",
-  "text": "Para, birbirini hiç tanımayan milyonlarca insanın birbirine güvenmesini sağlayan ortak bir hikâyeydi.",
+  "text": "Bu evrende ise ellerinde kovası bile yok.",
   "seed": 7
  },
  {
   "base": "s8_09",
-  "text": "Bir kâğıt parçasına değer atfediyoruz. Çünkü herkes atfediyor.",
+  "text": "Sadece ormanda bir yabani horoz var. Bir dalın üstünde, kimseye hesap vermeden ötüyor.",
   "seed": 7
  },
  {
   "base": "s8_10",
-  "text": "Bu evrende o hikâye hiç yazılmadı. Ama herkes herkese bir şey borçlu kaldı.",
+  "text": "İnsanlık bir tek bu tavuktan kurtuldu. Bir tek o mutlu.",
   "seed": 7
  },
  {
   "base": "s8_11",
-  "text": "Ve belki de en önemlisi…",
+  "text": "Özür borcuna gelince…",
   "seed": 7
  },
  {
   "base": "s8_12",
-  "text": "Ayın biri, sabah dokuzda, kimse maaş bildirimi beklemedi.",
+  "text": "Bu akşam o tavuğu tabağına alırken ona hiç teşekkür etmedin.",
   "seed": 7
  },
  {
   "base": "s8_13",
-  "text": "Herkes bir komşusuna bir tavuk borçluydu.",
+  "text": "Yirmi beş milyarlık bir orduyu sen büyüttün, sen yedin, adını da \"kümes hayvanı\" koydun.",
   "seed": 7
  },
  {
   "base": "s8_14",
-  "text": "İnsanlık ay sonunu getirememe derdinden kurtuldu.",
-  "seed": 7
- },
- {
-  "base": "s8_15",
-  "text": "Ama bunun bedeli ağırdı. Artık insanlar ay sonunda değil, kümes kapısı açık kaldığında iflas ediyordu.",
-  "seed": 7
- },
- {
-  "base": "s8_16",
   "text": "WHAT IF LAB.",
   "seed": 7
  },
  {
-  "base": "s8_17",
+  "base": "s8_15",
   "text": "Bir küçük değişiklik…",
   "seed": 7
  },
  {
-  "base": "s8_18",
+  "base": "s8_16",
   "text": "Bambaşka bir dünya.",
   "seed": 7
  },
  {
-  "base": "s8_19",
+  "base": "s8_17",
   "text": "Peki sıradaki simülasyonda neyi değiştirelim?",
   "seed": 7
  }
