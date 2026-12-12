@@ -32,7 +32,8 @@
  {
   "base": "s1_07",
   "text": "İnsanlık çağının fosili: KFC kovası.",
-  "seed": 7
+  "seed": 7,
+  "say": "İnsanlık çağının fosili: Key Ef Si kovası."
  },
  {
   "base": "s1_08",
@@ -87,7 +88,8 @@
  {
   "base": "s2_07",
   "text": "Horoz dövüşü ve ritüeller için aldılar. Yani nugget'ın atası aslında bir ring dövüşçüsüydü.",
-  "seed": 7
+  "seed": 7,
+  "say": "Horoz dövüşü ve ritüeller için aldılar. Yani nagıtın atası aslında bir ring dövüşçüsüydü."
  },
  {
   "base": "s2_08",
@@ -272,7 +274,8 @@
  {
   "base": "s6_02",
   "text": "Fast food, öğrenci yemekhanesi, \"bu akşam dışarıda yiyelim\" cümlesi. Hepsinin arkasında o var.",
-  "seed": 7
+  "seed": 7,
+  "say": "Fest fud, öğrenci yemekhanesi, \"bu akşam dışarıda yiyelim\" cümlesi. Hepsinin arkasında o var."
  },
  {
   "base": "s6_03",
@@ -387,7 +390,8 @@
  {
   "base": "s8_07",
   "text": "Bin yıl sonra arkeologlar bu çağı kazdığında bir KFC kovası bulacaklar.",
-  "seed": 7
+  "seed": 7,
+  "say": "Bin yıl sonra arkeologlar bu çağı kazdığında bir Key Ef Si kovası bulacaklar."
  },
  {
   "base": "s8_08",

@@ -2,7 +2,7 @@
 """lines.json (+ varsa out/<id>.wav) -> src/timing.json. Gerçek WAV varsa süreler ölçülür, yoksa tahmin edilir."""
 import json, os, re, subprocess, sys
 CPS = 15.0            # tahmini belgesel hızı (karakter/sn) -- sadece WAV yokken
-GAP_LINE, GAP_SCENE, PAD_IN, TAIL, START = 0.35, 0.9, 1.0, 4.0, 3.2
+GAP_LINE, GAP_SCENE, PAD_IN, TAIL, START = 0.18, 0.7, 1.0, 4.0, 3.2
 CARD_ROW, CARD_HOLD = 1.3, 1.8      # çıktı kartı: satır aralığı ve son satırdan sonra okuma süresi (src/timing.ts ile aynı CARD_ROW)
 CARDS = json.load(open('src/ciktilar.json'))
 lines = json.load(open('lines.json'))
