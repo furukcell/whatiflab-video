@@ -17,15 +17,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Türkçe ses motoru (yazgi-tts)
         run: pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" soundfile numpy scipy
-      - name: Seslendirmeyi üret (113 cümle)
+      - name: Seslendirmeyi üret (88 cümle)
         run: mkdir -p out && python tts_yazgi.py lines.json out male-01
-      - name: Anlatımı hafif hızlandır (tempo korunarak)
-        run: |
-          for f in out/*.wav; do
-            tmp="${f%.wav}.fast.wav"
-            ffmpeg -y -v error -i "$f" -filter:a "atempo=1.10" "$tmp"
-            mv "$tmp" "$f"
-          done
       - name: Gerçek sürelere göre zamanlama + tek parça ses
         run: python make_timing.py && python build_voice.py
       - name: Render parçalarını planla
@@ -56,7 +49,7 @@ jobs:
       - name: Yazı tipi ve tarayıcı kütüphaneleri
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-inter fonts-dejavu-core fonts-noto-color-emoji libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          sudo apt-get install -y fonts-inter fonts-dejavu-core libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
           sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
           fc-list | grep -i "Inter" | head -3
       - uses: actions/download-artifact@v4
@@ -94,7 +87,7 @@ jobs:
         run: chmod +x mux.sh && ./mux.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: WhatIfLab-para
+          name: WhatIfLab-tavuk
           path: |
             out/final.mp4
             out/voice.wav
