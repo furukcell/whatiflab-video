@@ -1,0 +1,47 @@
+name: Ses testi
+
+on: workflow_dispatch
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Motorları kur
+        run: |
+          pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" soundfile numpy scipy edge-tts
+      - name: Örnek metin
+        run: |
+          cat > ornek.json <<'JSON'
+          [
+           {"base":"a1","text":"Gökyüzüne baktığında Güneş'i görürsün. Ama gördüğün şey, sekiz dakika önceki Güneş.","seed":7},
+           {"base":"a2","text":"Işık oraya kadar yol alıyor. Yani Güneş tam şu an sönmüş olabilir.","seed":7},
+           {"base":"a3","text":"Videonun sonunda da bu işten en mutlu çıkan canlıyı öğreneceksin. Spoiler: sen değilsin.","seed":7}
+          ]
+          JSON
+      - name: yazgi-tts sesleri
+        run: |
+          for v in male-01 male-02 male-03 male-04 female-01 female-02; do
+            python tts_yazgi.py ornek.json out_$v $v || true
+          done
+      - name: Edge neural sesleri
+        run: |
+          python -I tts_edge.py ornek.json out_edge_ahmet tr-TR-AhmetNeural || true
+          python -I tts_edge.py ornek.json out_edge_emel tr-TR-EmelNeural || true
+      - name: Hepsini tek mp3 listesine çevir
+        run: |
+          mkdir -p ornekler
+          for d in out_*; do
+            n=$(echo "$d" | sed 's/^out_//')
+            ls $d/*.wav >/dev/null 2>&1 || continue
+            printf "file '%s'\n" $(ls $d/*.wav | sort) | sed "s#file '#file '$PWD/#" > l.txt
+            ffmpeg -y -v error -f concat -safe 0 -i l.txt -ar 44100 -ac 1 ornekler/$n.mp3 || true
+          done
+          ls -la ornekler
+      - uses: actions/upload-artifact@v4
+        with: { name: ses-ornekleri, path: ornekler }
