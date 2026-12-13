@@ -20,6 +20,7 @@ for i, l in enumerate(lines):
     out.append({'id': l['base'], 'scene': sc, 'text': l['text'], 'start': round(t, 3), 'end': round(t + d, 3), 'words': words})
     nxt = lines[i + 1]['base'].split('_')[0] if i + 1 < len(lines) else None
     gap = GAP_SCENE if nxt != sc else GAP_LINE
+    gap = max(gap, l.get('pause_after', 0))     # lines.json'da pause_after (sn) varsa bu cümleden sonra o kadar bekle
     if nxt != sc and sc in CARDS:     # kart açılır (son cümle biterken) -> satırlar yazılır -> okuma payı -> sonra sahne değişir
         rows = len(CARDS[sc]) - 1
         card_read_end = (t + d - 0.2) + 0.35 + rows * CARD_ROW + CARD_HOLD
