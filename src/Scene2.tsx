@@ -1,180 +1,89 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { L, W, cardAt } from './timing';
-import { beats, lerp } from './scene';
+import { cardAt, L } from './timing';
+import { GROUND } from './scene';
 import { Stage } from './Stage';
-import { Meso, SimGrid } from './sets2';
-import { Person } from './chars';
-import { Hen, Jug, Sack, Sheep, Emote, Burst, Feathers, Dust, Zigzag, rnd, Apricot } from './para';
-import { BigText, Chip, OutputCard, Bubble, clamp, easeOut } from './ui';
+import { Person, K } from './chars';
+import { Bird } from './para';
+import { Stamp } from './fx';
+import { Chip, OutputCard, clamp, easeOut } from './ui';
+import { Sky, Stars, SunO, EarthI, Beam, Digi, Cloud, Tree, Txt, FS } from './gunes';
+import { cur, pad2 } from './gutil';
 import CARDS from './ciktilar.json';
 
-const K = '#0a0a0a';
-const FONTSTR = "Inter,'DejaVu Sans',sans-serif";
-const Silver: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-90 40 L-60 -40 H60 L90 40 Z" fill="#cfd5dc" stroke={K} strokeWidth="8" strokeLinejoin="round" /><path d="M-50 -20 H40" stroke="#fff" strokeWidth="9" strokeLinecap="round" /></g>;
-const Shell: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-70 30 Q-80 -60 0 -70 Q80 -60 70 30 Q0 60 -70 30 Z" fill="#ffc2c8" stroke={K} strokeWidth="8" strokeLinejoin="round" />{[-36, -12, 12, 36].map((c) => <path key={c} d={`M${c} -62 Q${c * 1.2} -10 ${c * 0.8} 40`} stroke="#e08a95" strokeWidth="6" fill="none" />)}</g>;
-const StoneDisc: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}><circle r="170" fill="#aab0b8" stroke={K} strokeWidth="10" /><circle r="34" fill="#4a4f58" stroke={K} strokeWidth="8" /><path d="M-100 -90 q40 -50 110 -50" stroke="#d9dde2" strokeWidth="12" fill="none" strokeLinecap="round" />
-    <g transform="translate(250 130)"><rect x="-90" y="-60" width="180" height="62" rx="20" fill="#e0342c" stroke={K} strokeWidth="7" /><rect x="-50" y="-100" width="100" height="46" rx="16" fill="#9fd8f0" stroke={K} strokeWidth="7" />{[-52, 52].map((c) => <circle key={c} cx={c} cy="4" r="22" fill="#2a2a2a" stroke={K} strokeWidth="6" />)}</g></g>
-);
-const Bulb: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`}><circle r="70" fill="#fff3a0" stroke={K} strokeWidth="9" /><rect x="-30" y="62" width="60" height="44" rx="10" fill="#cfd5dc" stroke={K} strokeWidth="8" />{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} transform={`rotate(${i * 36 - 90})`} d="M0 -96 V-130" stroke="#ffd21f" strokeWidth="10" strokeLinecap="round" />)}</g>;
-const Label: React.FC<{ x: number; y: number; txt: string; s?: number }> = ({ x, y, txt, s = 44 }) => <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight="900" fill="#fff" stroke={K} strokeWidth="10" paintOrder="stroke fill" fontFamily={FONTSTR}>{txt}</text>;
+const simSec = (t: number) => {
+  const A: [number, number][] = [[L('s2_01').start, 0], [L('s2_02').start, 60], [L('s2_03').start, 120], [L('s2_05').start, 200], [L('s2_06').start, 240], [L('s2_09').start, 420], [L('s2_10').start, 480], [L('s2_11').end, 500]];
+  if (t <= A[0][0]) return 0;
+  for (let i = 0; i < A.length - 1; i++) if (t <= A[i + 1][0]) return A[i][1] + (A[i + 1][1] - A[i][1]) * clamp((t - A[i][0]) / (A[i + 1][0] - A[i][0]));
+  return 500;
+};
 
 export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
-  const { n, p, at, dur } = beats('s2', t, s);
-  const potter = { shirt: '#b5653a', hat: 'none' as const };
-  const swapK = clamp((p - 0.3) / 1.3);
-  const dusk = n < 10 ? 0 : n === 10 ? clamp(p / dur(10)) * 0.55 : n === 11 ? 0.55 : 0.6;
-  const zoom = 1.2 * (n === 14 ? 1.04 + Math.min(p * 0.04, 0.14) : 1 + Math.min(p * 0.008, 0.04));
-  const shake = n === 3 && p > 1.2 ? 8 : 0;
-  const sim = n === 8 && p < 0.9;
+  const { id, p, d } = cur('s2', t, s);
+  const ln = (k: string) => L(k).start;
+  const park = id === 's2_01' || id === 's2_02';
+  const tv = ['s2_06', 's2_07', 's2_08'].includes(id);
+  const sec = simSec(t);
+  const last = id === 's2_11';
+  const flash = last ? clamp((p - d * 0.55) / (d * 0.5)) : 0;
   return (
     <AbsoluteFill>
-      <Stage frame={frame} zoom={zoom} cy={1500} shake={shake}>
-        {sim ? <SimGrid frame={frame} /> : <Meso frame={frame} />}
-        {!sim && n < 14 && <rect width="1080" height="1920" fill="#1b1040" opacity={dusk} />}
-        {n === 14 && <rect width="1080" height="1920" fill="#1b1040" opacity="0.5" />}
-
-        {/* 1-3: takas */}
-        {n <= 3 && (
+      <Stage frame={frame} zoom={1 + (last ? Math.min(p * 0.02, 0.05) : 0)} cy={1000} shake={last ? 2 + flash * 8 : 0}>
+        {park ? (
           <g>
-            <Person x={290} y={1520} s={1.7} frame={frame} act={n === 3 && p > 1.2 ? 'shrug' : 'idle'} shirt="#b5653a" />
-            <Person x={790} y={1520} s={1.7} frame={frame} act={n === 3 && p > 1.2 ? 'shrug' : 'idle'} shirt="#3da86b" hat="straw" flip />
-            {n === 1 && [0, 1].map((i) => { const k = clamp((p - 0.6 - i * 0.2) / 1.1); const a = i ? 1 - k : k; return <g key={i} transform={`translate(${lerp(i ? 760 : 300, i ? 300 : 760, k)} ${1070 - Math.sin(k * Math.PI) * 330})`} opacity={k > 0 && k < 1 ? 1 : 0}>{i ? <Jug x={0} y={40} s={0.7} rot={k * 360} /> : <Sack x={0} y={40} s={0.8} />}</g>; })}
-            {n === 1 && <Chip txt="TAKAS" at={at(1) + 0.4} t={t} x={540} y={460} size={78} />}
-            {n === 2 && <g><Bubble x={300} y={880} lines={['TESTİ']} p={p / 0.4} w={420} /><Bubble x={780} y={880} lines={['ARPA']} p={(p - 0.7) / 0.4} w={420} /><Jug x={300} y={1020} s={0.9} /><Sack x={780} y={1030} s={1} /></g>}
-            {n === 3 && <g>{p < 1.2 ? <g><Burst x={540} y={1100} t0={at(3)} t={t} r={220} c="#6fd08a" /><path d="M360 1100 q180 -90 360 0" stroke="#fff" strokeWidth="14" fill="none" strokeLinecap="round" /></g> : <g><Zigzag x={380} y={1000} w={320} frame={frame} /><Emote x={540} y={820} t0={at(3) + 1.2} t={t} kind="!?" s={1.6} dur={3} /></g>}</g>}
+            <Sky id="day2" top="#3f9fe8" low="#cfeaff" />
+            <Cloud x={250} y={760} s={1.1} /><Cloud x={840} y={900} s={0.9} />
+            <SunO x={850} y={430} r={110} frame={frame} />
+            <rect x="-10" y={GROUND} width="1100" height="500" fill="#79b05a" stroke={K} strokeWidth="7" />
+            <Tree x={160} y={GROUND} s={1.1} /><Tree x={940} y={GROUND} s={0.9} />
+            <Bird x={380} y={560 + Math.sin(frame / 10) * 14} frame={frame} s={1.2} /><Bird x={520} y={500} frame={frame + 5} s={1} />
+            <Person x={330} y={1580} s={1.5} frame={frame} act="cheer" shirt="#e0623d" />
+            <Person x={560} y={1590} s={1.2} frame={frame} act="cheer" shirt="#3da86b" />
+            <Person x={790} y={1580} s={1.6} frame={frame} act="idle" shirt="#3d7be0" hat="straw" />
+            {id === 's2_02' && p > d * 0.5 && <g transform="translate(900 1380)"><rect x="-26" y="-80" width="52" height="80" rx="10" fill="#ff9a1f" stroke={K} strokeWidth="6" /><rect x="-14" y="-100" width="28" height="22" rx="5" fill="#fff" stroke={K} strokeWidth="5" /><text y="-30" textAnchor="middle" fontSize="22" fontWeight="900" fill="#fff" fontFamily={FS}>SPF</text></g>}
+          </g>
+        ) : tv ? (
+          <g>
+            <rect width="1080" height="1920" fill="#262b42" />
+            <rect x="-10" y="1450" width="1100" height="500" fill="#3a2f2a" stroke={K} strokeWidth="7" />
+            <rect x="130" y="470" width="820" height="620" rx="46" fill="#1b1b22" stroke={K} strokeWidth="10" />
+            <g>
+              <rect x="170" y="510" width="740" height="540" rx="22" fill="#4aa8f0" />
+              <circle cx="540" cy="720" r="120" fill="#ffd84a" stroke={K} strokeWidth="8" />
+              <Txt x={540} y={930} t="YARIN" s={84} /><Txt x={780} y={640} t="22°" s={110} c="#ffd21f" />
+            </g>
+            <rect x="440" y="1090" width="200" height="60" fill="#1b1b22" /><rect x="360" y="1130" width="360" height="26" rx="12" fill="#1b1b22" stroke={K} strokeWidth="6" />
+            <Person x={190} y={1580} s={1.7} frame={frame} act={id === 's2_07' ? 'wave' : 'idle'} shirt="#d94f8a" hair />
+            {id === 's2_08' && <Stamp p={(p - 0.4) / 0.6} txt="YANLIŞ" x={540} y={760} />}
+          </g>
+        ) : (
+          <g>
+            <Sky id="sp2" top="#02040b" low="#0a1630" /><Stars frame={frame} op={0.85} />
+            {['s2_03', 's2_04', 's2_05'].includes(id) ? (
+              <g>
+                <SunO x={200} y={540} r={100} frame={frame} on={0.12} />
+                <EarthI x={860} y={1060} r={140} frame={frame} id="d" />
+                <Beam x1={310} y1={590} x2={740} y2={1000} frame={frame} />
+                <Txt x={200} y={740} t="GÜNEŞ (SÖNDÜ)" s={38} anchor="middle" /><Txt x={860} y={1260} t="DÜNYA" s={44} />
+                {id === 's2_03' && <Chip txt="HABER HENÜZ YOLDA" at={ln('s2_03') + 0.5} t={t} x={540} y={400} col="#fff1a0" size={50} />}
+                {id === 's2_04' && <><Chip txt="300.000 KM/SN" at={ln('s2_04') + 0.4} t={t} x={540} y={400} size={62} /><Chip txt="8 DK 20 SN" at={ln('s2_04') + d * 0.55} t={t} x={540} y={1380} col="#ff5a4a" size={62} /></>}
+                {id === 's2_05' && <Chip txt="ESKİ IŞIK" at={ln('s2_05') + 0.4} t={t} x={540} y={400} col="#fff1a0" size={70} />}
+              </g>
+            ) : (
+              <g>
+                <circle cx="540" cy="940" r={360 + Math.sin(frame / 6) * 10} fill="#ffe27a" opacity={0.18 + 0.12 * Math.sin(frame / 5)} />
+                <EarthI x={540} y={940} r={290} frame={frame} id="e" />
+                <Beam x1={90} y1={300} x2={440} y2={760} frame={frame} dots={5} />
+                <Beam x1={990} y1={300} x2={640} y2={760} frame={frame + 20} dots={5} />
+                <Chip txt={id === 's2_09' ? 'DAKİKA 7' : id === 's2_10' ? 'DAKİKA 8' : '8:20'} at={ln(id)} t={t} x={540} y={1360} col={last ? '#ff5a4a' : '#39f0a0'} size={last ? 92 : 70} />
+              </g>
+            )}
           </g>
         )}
-
-        {/* 4: reddediyor */}
-        {n === 4 && (
-          <g>
-            <Person x={290} y={1520} s={1.7} frame={frame} act="idle" {...potter} />
-            <Person x={790} y={1520} s={1.7} frame={frame} act="shrug" shirt="#3da86b" hat="straw" flip />
-            <Bubble x={300} y={860} lines={['ARPA?']} p={p / 0.4} w={420} crossed showCross={p > 1.0} />
-            <Sack x={780} y={1030} s={1} />
-            <Emote x={290} y={1000} t0={at(4) + 1.2} t={t} kind="💧" />
-            <path d={`M${560 - Math.min(1, Math.max(0, p - 0.9)) * 0} 1050`} />
-          </g>
-        )}
-
-        {/* 5: koyun */}
-        {n === 5 && (
-          <g>
-            <Person x={220} y={1520} s={1.6} frame={frame} act="idle" {...potter} />
-            <Sheep x={800} y={1500} s={1.2} frame={frame} walk={false} flip />
-            <Person x={930} y={1520} s={1.5} frame={frame} act="shrug" shirt="#6b4f35" hat="hood" flip />
-            <Bubble x={300} y={880} lines={['KOYUN?']} p={p / 0.4} w={440} />
-            <Bubble x={780} y={880} lines={['TESTİ?']} p={(p - 2.6) / 0.4} w={440} crossed showCross={p > 3.4} />
-            {p > 2.6 && <Jug x={780} y={1010} s={0.8} />}
-          </g>
-        )}
-
-        {/* 6: ekonomist */}
-        {n === 6 && (
-          <g>
-            <rect x="110" y="420" width="860" height="700" rx="30" fill="#2f5a46" stroke={K} strokeWidth="14" />
-            <rect x="90" y="1110" width="900" height="30" rx="12" fill="#7a4a2b" stroke={K} strokeWidth="8" />
-            <circle cx="360" cy="780" r="170" fill="#3d7be0" opacity="0.55" stroke="#fff" strokeWidth="8" /><circle cx="720" cy="780" r="170" fill="#e0623d" opacity="0.55" stroke="#fff" strokeWidth="8" />
-            <Label x={360} y={790} txt="İSTİYORUM" s={40} /><Label x={720} y={790} txt="İSTİYORUM" s={40} />
-            <text x="540" y="800" textAnchor="middle" fontSize="150" fontWeight="900" fill="#ffd21f" stroke={K} strokeWidth="10" paintOrder="stroke fill" opacity={0.5 + 0.5 * Math.abs(Math.sin(frame / 8))}>?</text>
-            <text x="540" y="540" textAnchor="middle" fontSize="54" fontWeight="900" fill="#fff" fontFamily={FONTSTR}>İHTİYAÇLARIN ÇAKIŞMASI</text>
-            <Person x={170} y={1560} s={1.5} frame={frame} act="think" shirt="#3a3a52" hat="top" tie mustache />
-          </g>
-        )}
-
-        {/* 7: gerçek tarihte ölçü */}
-        {n === 7 && (
-          <g>
-            <rect width="1080" height="1920" fill="#101a2e" opacity="0.55" />
-            {[
-              { k: 'arpa', x: 270, y: 640, d: <Sack x={0} y={70} s={1.3} c="#e8cf8a" top="#c9a24a" />, l: 'ARPA' },
-              { k: 'gümüş', x: 810, y: 640, d: <Silver x={0} y={0} s={1.5} />, l: 'GÜMÜŞ' },
-              { k: 'deniz', x: 270, y: 1050, d: <Shell x={0} y={0} s={1.5} />, l: 'DENİZ KABUĞU' },
-              { k: 'taş', x: 790, y: 1030, d: <StoneDisc x={0} y={0} s={0.8} />, l: 'DEV TAŞ DİSK' },
-            ].map((it, i) => { const k = clamp((t - W('s2_07', it.k) + 0.2) / 0.35); if (k <= 0) return null; const bob = Math.sin(frame / 8 + i) * 8;
-              return <g key={i} transform={`translate(${it.x} ${it.y + bob}) scale(${0.4 + 0.6 * easeOut(k)})`} opacity={easeOut(k)}><circle r="210" fill="#fff" opacity="0.92" stroke={K} strokeWidth="10" /><g transform="translate(0 -10)">{it.d}</g><Label x={0} y={270} txt={it.l} s={42} /></g>; })}
-          </g>
-        )}
-
-        {/* 9: kimse yanaşmıyor */}
-        {n === 9 && (
-          <g>
-            {[[150, '#b5653a', 'none'], [400, '#3da86b', 'straw'], [680, '#6b4f35', 'hood'], [930, '#c8342f', 'fez']].map(([x, c, h], i) => <g key={i}><Person x={x as number} y={1540} s={1.35} frame={frame + i * 5} act={i % 2 ? 'shrug' : 'idle'} shirt={c as string} hat={h as any} flip={i > 1} /><Emote x={(x as number) + 20} y={1010} t0={at(9) + 0.4 + i * 0.5} t={t} kind={i % 2 ? '?' : '!'} s={1} dur={2.5} /></g>)}
-            <g opacity={clamp((p - 0.2) / 0.3)} transform={`translate(540 ${700 + Math.sin(frame / 10) * 12})`}><Bulb x={0} y={0} s={1.3} /><path d="M-130 -130 L130 130 M130 -130 L-130 130" stroke="#e0342c" strokeWidth="26" strokeLinecap="round" opacity={clamp((p - 1.2) / 0.2)} /></g>
-          </g>
-        )}
-
-        {/* 10-13: çömlekçi dolaşıyor */}
-        {n === 10 && (() => { const k = clamp(p / dur(10)); const px = lerp(-100, 1100, k); return (
-          <g>
-            {[0, 1, 2, 3].map((i) => { const x = 140 + i * 280; const vend = ['#3da86b', '#6b4f35', '#c8342f', '#3d7be0'][i]; return <g key={i}><rect x={x - 90} y="1300" width="180" height="70" fill="#9b6a38" stroke={K} strokeWidth="7" /><Person x={x} y={1330} s={1.25} frame={frame + i * 9} act="shrug" shirt={vend} hat={(['straw', 'hood', 'fez', 'turban'] as const)[i]} /><Emote x={x} y={980} t0={at(10) + 0.5 + i * 0.9} t={t} kind="…" s={0.9} dur={1.5} /></g>; })}
-            <Person x={px} y={1560} s={1.7} frame={frame} act="walk" {...potter} />
-            {Array.from({ length: 5 }, (_, i) => <Jug key={i} x={px - 90 - (i % 2) * 20} y={1240 - i * 54 + Math.abs(Math.sin(frame / 3.5)) * 5} s={0.38} />)}
-            <Bubble x={Math.min(700, Math.max(500, px))} y={780} lines={['KOYUNUN VAR MI?']} p={(p - 0.5) / 0.4} w={900} fs={58} />
-            <g transform="translate(900 480)"><rect x="-130" y="-60" width="260" height="120" rx="26" fill="#fff" stroke={K} strokeWidth="9" /><text y="-4" textAnchor="middle" fontSize="38" fontWeight="900" fill={K} fontFamily={FONTSTR}>TESTİ</text><text y="40" textAnchor="middle" fontSize="48" fontWeight="900" fill="#e0342c" fontFamily={FONTSTR}>20</text></g>
-          </g>
-        ); })()}
-
-        {/* 11: koyun yok */}
-        {n === 11 && (
-          <g>
-            <Person x={260} y={1530} s={1.7} frame={frame} act="idle" {...potter} />
-            <Person x={820} y={1530} s={1.6} frame={frame} act="shrug" shirt="#6b4f35" hat="hood" flip />
-            <Sheep x={600} y={1500} s={1.0} frame={frame} walk={false} flip />
-            <Emote x={820} y={980} t0={at(11) + 0.3} t={t} kind="…" s={1.2} />
-            {p > 1.4 && <path d="M500 1090 L700 1290 M700 1090 L500 1290" stroke="#e0342c" strokeWidth="26" strokeLinecap="round" opacity={clamp((p - 1.4) / 0.2)} />}
-            <Jug x={260} y={1080} s={0.7} />
-            <Bubble x={780} y={820} lines={['İSTEMEM']} p={(p - 2) / 0.4} w={460} />
-          </g>
-        )}
-
-        {/* 12: tek takas */}
-        {n === 12 && (() => { const k = clamp((p - 0.8) / 0.9); return (
-          <g>
-            <Person x={260} y={1530} s={1.7} frame={frame} act="idle" {...potter} />
-            <Person x={820} y={1530} s={1.6} frame={frame} act="idle" shirt="#3da86b" hat="straw" flip />
-            <g transform={`translate(${lerp(300, 780, k)} ${1130 - Math.sin(k * Math.PI) * 260})`} opacity={k < 1 ? 1 : 0}><Jug x={0} y={40} s={0.7} rot={k * 200} /></g>
-            {k >= 1 && <Jug x={820} y={1140} s={0.7} />}
-            <g transform={`translate(${lerp(780, 330, k)} ${1330 - Math.sin(k * Math.PI) * 220})`}><Hen x={0} y={0} s={1.0} frame={frame} pose="flap" /></g>
-            <Feathers x={540} y={1100} t0={at(12) + 1.7} t={t} />
-            <Burst x={540} y={1060} t0={at(12) + 1.7} t={t} />
-            <g transform="translate(900 480)"><rect x="-130" y="-60" width="260" height="120" rx="26" fill="#fff" stroke={K} strokeWidth="9" /><text y="-4" textAnchor="middle" fontSize="38" fontWeight="900" fill={K} fontFamily={FONTSTR}>TESTİ</text><text y="40" textAnchor="middle" fontSize="48" fontWeight="900" fill="#e0342c" fontFamily={FONTSTR}>{p > 1.7 ? 19 : 20}</text></g>
-          </g>
-        ); })()}
-
-        {/* 13: eve gidiyor */}
-        {n === 13 && (() => { const px = lerp(150, 760, clamp(p / dur(13))); return (
-          <g>
-            <g transform="translate(860 1230)"><rect x="-100" y="-120" width="200" height="120" fill="#c99a66" stroke={K} strokeWidth="8" /><path d="M-130 -120 L0 -230 L130 -120 Z" fill="#8a5a2e" stroke={K} strokeWidth="8" strokeLinejoin="round" /><rect x="-26" y="-70" width="52" height="70" fill="#4a2f1c" stroke={K} strokeWidth="6" /></g>
-            <Person x={px} y={1540} s={1.7} frame={frame} act="walk" {...potter} />
-            <Hen x={px + 60} y={1380} s={0.8} frame={frame} pose="idle" />
-            <Emote x={px + 40} y={940} t0={at(13) + 0.5} t={t} kind="?" s={1.4} dur={2.5} />
-            <Emote x={px + 160} y={1130} t0={at(13) + 1.8} t={t} kind="…" s={0.9} dur={2} />
-            {Array.from({ length: 6 }, (_, i) => <Jug key={i} x={110 + (i % 3) * 80} y={1450 - Math.floor(i / 3) * 90} s={0.4} />)}
-          </g>
-        ); })()}
-
-        {/* 14: kriz */}
-        {n === 14 && (
-          <g>
-            {Array.from({ length: 19 }, (_, i) => { const row = Math.floor((Math.sqrt(8 * i + 1) - 1) / 2); const col = i - (row * (row + 1)) / 2; return <Jug key={i} x={250 + (col - row / 2) * 110} y={1420 - (5 - row) * 70 * 0 - row * 66} s={0.48} />; })}
-            <Person x={720} y={1560} s={1.7} frame={frame} act="think" {...potter} />
-            <Hen x={900} y={1440} s={0.9} frame={frame} pose="idle" flip />
-            <Emote x={760} y={1020} t0={at(14) + 0.4} t={t} kind="💧" s={1.2} dur={4} />
-          </g>
-        )}
-        <SimlessPad />
+        <Digi x={540} y={200} txt={`T + ${pad2(sec / 60)}:${pad2(sec % 60)}`} size={96} col={last ? '#ff5a4a' : '#39f0a0'} w={660} />
       </Stage>
-      {n === 3 && p > 1.2 && <BigText t={t} start={at(3) + 1.2} end={at(4)} y={330} lines={[[{ t: 'AMA...', c: '#ffd21f' }]]} />}
-      {n === 6 && <BigText t={t} start={at(6) + 0.3} end={at(7)} y={300} lines={[[{ t: 'TAKAS ' }, { t: 'SORUNU', c: '#ffd21f' }]]} />}
-      {n === 8 && <BigText t={t} start={at(8) + 0.2} end={at(9)} y={380} lines={[[{ t: 'SİMÜLASYON' }], [{ t: 'DEĞİŞTİ', c: '#39f0a0' }]]} />}
-      {n === 9 && <BigText t={t} start={at(9) + 1.2} end={at(10)} y={330} lines={[[{ t: 'ORTAK ÖLÇÜ ' }, { t: 'YOK', c: '#ff5a4a' }]]} />}
-      {n === 12 && <BigText t={t} start={at(12) + 1.5} end={at(13)} y={330} lines={[[{ t: 'TEK TAKAS', c: '#ffd21f' }]]} />}
-      {n === 14 && <BigText t={t} start={at(14) + 0.3} y={380} lines={[[{ t: 'EKONOMİK' }], [{ t: 'KRİZ #1', c: '#ff5a4a' }]]} />}
-      <OutputCard t={t} at={cardAt('s2')} rows={(CARDS as any).s2} />
+      {flash > 0 && <AbsoluteFill style={{ background: '#fff', opacity: 0.9 * easeOut(flash) }} />}
+      <OutputCard t={t} at={cardAt('s2')} rows={(CARDS as any).s2} y={330} />
     </AbsoluteFill>
   );
 };
-const SimlessPad: React.FC = () => null;
