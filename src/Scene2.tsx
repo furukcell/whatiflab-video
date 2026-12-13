@@ -53,7 +53,7 @@ export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }
               <Txt x={540} y={930} t="YARIN" s={84} /><Txt x={780} y={640} t="22°" s={110} c="#ffd21f" />
             </g>
             <rect x="440" y="1090" width="200" height="60" fill="#1b1b22" /><rect x="360" y="1130" width="360" height="26" rx="12" fill="#1b1b22" stroke={K} strokeWidth="6" />
-            <Person x={190} y={1580} s={1.7} frame={frame} act={id === 's2_07' ? 'wave' : 'idle'} shirt="#d94f8a" hair />
+            <Person x={190} y={1580} s={1.7} frame={frame} act={id === 's2_07' ? 'wave' : 'idle'} shirt="#d94f8a" hair="bob" />
             {id === 's2_08' && <Stamp p={(p - 0.4) / 0.6} txt="YANLIŞ" x={540} y={760} />}
           </g>
         ) : (

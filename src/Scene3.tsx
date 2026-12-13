@@ -46,7 +46,7 @@ export const Scene3: React.FC<{ t: number; frame: number; s: number; e: number }
         )}
         {id === 's3_05' && (
           <g>
-            <Person x={540} y={1580} s={1.9} frame={frame} act="think" shirt="#3da86b" hair mustache />
+            <Person x={540} y={1580} s={1.9} frame={frame} act="think" shirt="#3da86b" mustache />
             <Bubble x={540} y={720} lines={['Bulut var', 'herhalde']} p={p} fs={72} w={640} />
             <Chip txt="BULUT YOK" at={ln('s3_05') + d * 0.62} t={t} x={540} y={1030} col="#ff5a4a" size={70} />
           </g>

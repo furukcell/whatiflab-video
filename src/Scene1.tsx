@@ -30,7 +30,7 @@ export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }
         {id === 's1_01' && (
           <g>
             <SunO x={540} y={560} r={150} frame={frame} on={1} />
-            <Person x={540} y={1570} s={1.8} frame={frame} act="idle" shirt="#3d7be0" hair />
+            <Person x={540} y={1570} s={1.8} frame={frame} act="idle" shirt="#3d7be0" hair="ponytail" />
             <Chip txt="8 DK ÖNCEKİ GÜNEŞ" at={ln('s1_01') + d * 0.55} t={t} x={540} y={900} size={54} />
           </g>
         )}
