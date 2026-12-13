@@ -1,40 +1,43 @@
 {
  "s2": [
   "SİMÜLASYON ÇIKTISI #1",
-  "Pazarda geçirilen süre: bütün gün",
-  "Satılan testi: 1",
-  "Evde kalan testi: 19"
+  "Zaman: T + 8 dakika 20 saniye",
+  "Haberi olan: kimse",
+  "Güneş kremi: hâlâ sürülüyor"
  ],
  "s3": [
   "SİMÜLASYON ÇIKTISI #2",
-  "Basılan sikke: 0",
-  "Batıdaki \"Krezüs kadar zengin\" deyimi: icat edilemedi",
-  "Altının kullanım amacı: taht"
+  "Zaman: T + 1 gün",
+  "Gökyüzü: sadece yıldızlar",
+  "Güneş panelleri: pahalı cam",
+  "Sıcaklık: henüz çökmedi"
  ],
  "s4": [
   "SİMÜLASYON ÇIKTISI #3",
-  "Yolculuk süresi: üç kat arttı",
-  "Takas zinciri: on bir tüccar",
-  "En değerli mal: kayısı",
-  "Develerin görüşü: sorulmadı"
+  "Zaman: T + 1 hafta",
+  "Ortalama sıcaklık: sıfırın altı",
+  "İlk biten ürün: ekmek",
+  "Doğalgaz: geliyor. Fatura da."
  ],
  "s5": [
   "SİMÜLASYON ÇIKTISI #4",
-  "Banka sayısı: 0. Kümes sayısı: çok",
-  "Mevduat faizi: günde bir yumurta",
-  "Borsa: ilk rüzgârda dağıldı"
+  "Zaman: T + 1 ay",
+  "Bitkiler: çoğu öldü",
+  "Büyük ağaçlar: dayanıyor",
+  "Oksijen: binlerce yıl yeter"
  ],
  "s6": [
   "SİMÜLASYON ÇIKTISI #5",
-  "Kira: on iki tavuk",
-  "Apartman toplantısı: tavuk sesi gündemiyle üç saat sürdü",
-  "Taksit: icat edilemedi",
-  "\"Param yok\" bahanesi: yok oldu"
+  "Zaman: T + 1 yıl",
+  "Ortalama sıcaklık: eksi 73 derece",
+  "En mutlu canlı: tüp kurt",
+  "Sen: değilsin"
  ],
  "s7": [
   "SİMÜLASYON ÇIKTISI #6",
-  "Düğün hediyesi: 1 civciv, 1 çuval patates, 14 söz",
-  "Anonsçunun morali: tarihi düşük",
-  "Gelinin omzu: ağır yaralı"
+  "İzlanda'nın nüfusu: birkaç yüz bin",
+  "Dünyanın nüfusu: sekiz milyar",
+  "Uçak bileti: sorulmadı",
+  "Termal ilan manzarası: yıldızlar"
  ]
 }
