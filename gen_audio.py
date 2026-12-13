@@ -69,7 +69,7 @@ def fsnap():                                                             # parma
     n = int(0.09 * SR); x = np.arange(n) / SR
     return (signal.sosfilt(signal.butter(2, [1500, 4000], 'bp', fs=SR, output='sos'), rng.standard_normal(n)) * np.exp(-x * 55)).astype(np.float32)
 level = {'s1': 0.7, 's2': 0.9, 's3': 0.85, 's4': 1.0, 's5': 0.8, 's6': 1.0, 's7': 0.75, 's8': 0.7}
-calm = [(LN['s1_06']['start'], LN['s1_08']['start']), (LN['s8_07']['start'], LN['s8_10']['start'])]
+calm = [(LN['s1_01']['start'], LN['s1_04']['start']), (LN['s8_09']['start'], LN['s8_12']['start'])]
 def scene_at(tm):
     return next((k for k, s in SC.items() if s['start'] <= tm < s['end']), 's8')
 bar = 0
@@ -127,45 +127,38 @@ def trombone(f0, dur=0.55):                                              # üzg�
     x = signal.sosfilt(signal.butter(2, 900, 'lp', fs=SR, output='sos'), x)
     return (x * np.minimum(1, tt / 0.04) * np.exp(-tt * 1.8) * 0.9).astype(np.float32)
 
-TI, LOGO = LN['s1_08']['start'], LN['s8_11']['start']
+TI, LOGO = LN['s1_08']['start'], LN['s8_13']['start']
 for at in (TI, LOGO): put(music, thump(1.6, 90, 28) * 1.5 + sweep_noise(1.6, 3000, 300, 1.2) * 0.4, at, g=0.9)
 put(music, sweep_noise(TI - LN['s1_07']['start'], 300, 7000, 1.6, ramp=True), LN['s1_07']['start'], g=0.4)
 music /= np.abs(music).max()
 
-# ---------------- SES EFEKTLERİ ----------------
+# ---------------- SES EFEKTLERİ (Güneş videosu) ----------------
 sfx = np.zeros((2, N), np.float32)
 def whoosh(at, dur=0.5, f0=500, f1=5000, g=0.5, pan=0.0): put(sfx, sweep_noise(dur, f0, f1), at, pan, g)
 def pop(at, g=0.8): put(sfx, thump(0.4, 170, 55), at, g=g * 0.9); put(sfx, click(), at, g=g * 0.5)
 def stamp(at): put(sfx, thump(0.35, 120, 40), at, g=1.0); put(sfx, click(), at, g=0.8)
-def clink(at, f=3520): put(sfx, ping(f, 0.35), at, g=0.28)
-def alarm(at, n=4): [put(sfx, ping(1976, 0.16), at + k * 0.22, g=0.3) for k in range(n)]
 for sid in list(SC)[1:]: whoosh(SC[sid]['start'] - 0.1, 0.32, 700, 6500, 0.5)
-# büyük yazılar
-for lid in ('s1_01', 's1_04', 's2_03', 's2_10', 's3_04', 's3_06', 's4_02', 's4_07', 's5_01', 's6_02', 's6_07', 's7_01', 's8_01', 's8_11'): pop(wt(lid))
-# damgalar
-stamp(wt('s3_08') + 5.0); stamp(wt('s4_09') + 2.6); stamp(wt('s5_09') + 2.0); stamp(wt('s7_05') + 1.6)
-# ayna parıltısı
-for lid, dt in (('s2_01', 1.6), ('s3_01', 0.4), ('s4_02', 0.3), ('s7_02', 0.3)): put(sfx, ping(2600, 0.5), wt(lid) + dt, g=0.25)
-# simülasyon cızırtısı
-put(sfx, sweep_noise(0.9, 6000, 300, 1.2), wt('s2_03') + 0.2, g=0.6)
-for k in range(6): put(sfx, ping(3000 - 300 * k, 0.1), wt('s2_03') + 0.3 + k * 0.1, pan=(-0.6 if k % 2 else 0.6), g=0.25)
+# büyük yazılar / vurgu
+for lid in ('s1_01', 's1_06', 's2_01', 's2_11', 's3_01', 's4_01', 's4_02', 's5_01', 's6_01', 's6_02', 's7_01', 's8_01', 's8_13'): pop(wt(lid))
+# simülasyon başlangıcı
 put(sfx, sweep_noise(0.9, 6000, 300, 1.2), wt('s1_08') + 0.2, g=0.5)
-# ördek (vaklama) ve saksağan
-for dt, f in [(2.4, 900), (2.9, 820)]: put(sfx, bleat(0.3, f), wt('s2_05') + dt, g=0.28)
-for dt, f in [(1.2, 900), (1.7, 860)]: put(sfx, bleat(0.3, f), wt('s7_07') + dt, g=0.28)
-for dt, f in [(0.3, 1000), (0.7, 900), (1.1, 1000)]: put(sfx, bleat(0.35, f), wt('s7_09') + dt, g=0.3)
-# selfie flaşı, makas, çarpma
-for k in range(2): put(sfx, sweep_noise(0.12, 8000, 3000, 1.4), wt('s6_03') + 1.2 + k * 1.6, g=0.5)
-for k in range(6): put(sfx, click(), wt('s4_03') + 0.4 + k * 0.35, g=0.4)
-put(sfx, thump(0.3, 120, 50), wt('s4_09') + 2.6, g=0.7)
-# onay tikleri ve kalpler
-for dt in (0.3, 1.5, 2.8): put(sfx, ping(1400, 0.2), wt('s5_04') + dt, g=0.3)
-put(sfx, ping(1400, 0.2), wt('s5_05') + 2.2, g=0.3); put(sfx, ping(1400, 0.2), wt('s5_03') + 2.2, g=0.3)
-for dt in (0.6, 1.2): put(sfx, ping(1200, 0.2), wt('s7_08') + dt, g=0.3)
-put(sfx, ping(1200, 0.2), wt('s8_10') + 1.8, g=0.3)
-for dt in (0.2, 0.6): put(sfx, thump(0.2, 220, 90), wt('s2_10') + dt, g=0.3)
-# "Kral bilmiyor" ve final: üzgün trombon
-for k, f in enumerate([233, 220, 208, 196]): put(sfx, trombone(f, 0.55 if k < 3 else 1.3), wt('s3_08') + 5.4 + k * 0.5, g=0.35)
+whoosh(wt('s1_09'), 1.8, 250, 2800, 0.45)
+# s2: tik-tak geri sayımı (yedinci dakikadan 8:20'ye kadar her saniye)
+t0 = LN['s2_09']['start']
+for k in range(int(LN['s2_11']['end'] - t0) + 1): put(sfx, click(), t0 + k * 1.0, g=0.35)
+# hava durumu spikerinden sonra üzgün trombon
+for k, (f, d) in enumerate([(233, 0.4), (208, 0.4), (196, 0.9)]): put(sfx, trombone(f, d), LN['s2_08']['end'] + 0.1 + k * 0.4, g=0.35)
+# s3: ışıklar sönüyor (alçalan süpürme + derin vuruş)
+put(sfx, sweep_noise(1.8, 4000, 60, 1.2), wt('s3_01'), g=0.8); put(sfx, thump(1.5, 80, 25), wt('s3_01'), g=1.0)
+# s4-s6: soğuk rüzgâr (gittikçe şiddetli)
+for sid, gv in (('s4', 0.10), ('s5', 0.13), ('s6', 0.17)):
+    a, b = SC[sid]['start'], SC[sid]['end']; put(sfx, sweep_noise(b - a, 250, 900, 1.2) * 0.5, a, g=gv)
+# s6: buz çatırtısı, tüp kurt, damga
+for dt in (0.5, 1.4): put(sfx, ping(2800, 0.12), wt('s6_04') + dt, g=0.25); put(sfx, click(), wt('s6_04') + dt, g=0.5)
+put(sfx, ping(1568, 1.0), wt('s6_06'), g=0.3)
+stamp(wt('s6_09') + 0.2)
+# s7: termal ilan "tık"
+put(sfx, ping(1400, 0.2), wt('s7_07'), g=0.3)
 # bölüm sonu çıktı kartları (terminal bip) -- kart zamanı src/timing.ts cardAt() ile aynı: sahnenin son cümlesi biterken, satırlar CARD_ROW arayla
 CARD_ROW = 1.3; CARDS = json.load(open('src/ciktilar.json'))
 for sc, rows in CARDS.items():
@@ -173,7 +166,6 @@ for sc, rows in CARDS.items():
     for k in range(len(rows) - 1): put(sfx, ping(1320 + 90 * k, 0.08), at + 0.35 + k * CARD_ROW, g=0.22)
 # kapanış
 for i, f in enumerate([1568, 2093]): put(sfx, ping(f, 1.4), LOGO + 0.05 + i * 0.12, g=0.35)
-whoosh(wt('s1_09'), 1.8, 250, 2800, 0.45)
 sfx = reverb(sfx, 0.12, 1.2)
 def save(name, x):
     x = np.clip(x, -1, 1); w = wave.open(name, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x.T * 32767).astype('<i2').tobytes()); w.close()
