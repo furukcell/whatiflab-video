@@ -14,18 +14,21 @@
   "base": "s1_03",
   "text": "Ve sen bunu sekiz dakika boyunca anlayamazsın.",
   "seed": 7,
-  "pause_after": 0.5
+  "pause_after": 0.5,
+  "style": "drama"
  },
  {
   "base": "s1_04",
   "text": "Peki o sekiz dakikadan sonra ne olur?",
-  "seed": 7
+  "seed": 7,
+  "style": "question"
  },
  {
   "base": "s1_06",
   "text": "Videonun sonunda da bu işten en mutlu çıkan canlıyı öğreneceksin. Spoiler: sen değilsin.",
   "seed": 7,
-  "pause_after": 0.5
+  "pause_after": 0.5,
+  "style": "punch"
  },
  {
   "base": "s1_07",
@@ -40,7 +43,8 @@
  {
   "base": "s1_09",
   "text": "Saat sıfır. Güneş'in düğmesine basıldı.",
-  "seed": 7
+  "seed": 7,
+  "style": "drama"
  },
  {
   "base": "s2_01",
@@ -82,28 +86,33 @@
   "base": "s2_08",
   "text": "Bu, tarihin en kısa ömürlü tahmini.",
   "seed": 7,
-  "pause_after": 1.8
+  "pause_after": 1.8,
+  "style": "punch"
  },
  {
   "base": "s2_09",
   "text": "Yedinci dakika. Her şey normal.",
-  "seed": 7
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s2_10",
   "text": "Sekizinci dakika. Kimse bir şey fark etmedi.",
-  "seed": 7
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s2_11",
   "text": "Sekiz dakika yirmi saniye.",
   "seed": 7,
-  "pause_after": 0.9
+  "pause_after": 0.9,
+  "style": "drama"
  },
  {
   "base": "s3_01",
   "text": "Şalter iniyor. Öğle vakti, gece başlıyor.",
-  "seed": 7
+  "seed": 7,
+  "style": "drama"
  },
  {
   "base": "s3_02",
@@ -129,7 +138,8 @@
   "base": "s3_07",
   "text": "Ama sıcaklık hemen çökmüyor.",
   "seed": 7,
-  "pause_after": 0.3
+  "pause_after": 0.3,
+  "style": "punch"
  },
  {
   "base": "s3_08",
@@ -145,7 +155,8 @@
   "base": "s4_01",
   "text": "Bir hafta sonra.",
   "seed": 7,
-  "pause_after": 0.5
+  "pause_after": 0.5,
+  "style": "soft"
  },
  {
   "base": "s4_02",
@@ -165,12 +176,14 @@
  {
   "base": "s4_06",
   "text": "İkinci biten ürün: pil. Üçüncü: kibrit. Ateş yakacak odun bulan çıkarsa tabii.",
-  "seed": 7
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s4_07",
   "text": "Doğalgaz şimdilik geliyor. Faturası da.",
-  "seed": 7
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s4_08",
@@ -195,7 +208,8 @@
  {
   "base": "s5_05",
   "text": "Sorun nefes değil. Sorun soğuk ve yemek.",
-  "seed": 7
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s5_06",
@@ -218,12 +232,14 @@
   "text": "Ben buradayım.",
   "seed": 7,
   "voice": "male-02",
-  "pause_after": 0.5
+  "pause_after": 0.5,
+  "style": "soft"
  },
  {
   "base": "s5_10",
   "text": "Ama tilkinin gidecek yeri yok.",
-  "seed": 7
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s5_11",
@@ -234,7 +250,8 @@
   "base": "s6_01",
   "text": "Bir yıl sonra.",
   "seed": 7,
-  "pause_after": 0.4
+  "pause_after": 0.4,
+  "style": "soft"
  },
  {
   "base": "s6_02",
@@ -266,13 +283,15 @@
   "text": "Güneş mi? Hangi Güneş?",
   "seed": 7,
   "voice": "male-02",
-  "pause_after": 0.5
+  "pause_after": 0.5,
+  "style": "punch"
  },
  {
   "base": "s6_09",
   "text": "Evet. Sen değilsin.",
   "seed": 7,
-  "pause_after": 0.6
+  "pause_after": 0.6,
+  "style": "drama"
  },
  {
   "base": "s6_10",
@@ -283,7 +302,8 @@
   "base": "s7_01",
   "text": "Peki insanlık?",
   "seed": 7,
-  "pause_after": 0.4
+  "pause_after": 0.4,
+  "style": "soft"
  },
  {
   "base": "s7_02",
@@ -303,7 +323,8 @@
  {
   "base": "s7_05",
   "text": "Uçak bileti: sorulmadı.",
-  "seed": 7
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s7_07",
@@ -318,12 +339,14 @@
  {
   "base": "s7_09",
   "text": "Ama bildiğimiz dünya bitmiş olur.",
-  "seed": 7
+  "seed": 7,
+  "style": "drama"
  },
  {
   "base": "s8_01",
   "text": "Simülasyon tamamlandı.",
-  "seed": 7
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s8_02",
@@ -353,23 +376,27 @@
  {
   "base": "s8_07",
   "text": "Yani asıl sorun Güneş'in sönmesi değil, fazla parlaması.",
-  "seed": 7
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s8_09",
   "text": "Bu akşam Güneş batarken bir bak. Gördüğün şey, sekiz dakika önceki hâli.",
-  "seed": 7
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s8_10",
   "text": "Hatta bu cümleyi söylediğim sırada Güneş sönmüş olabilir.",
-  "seed": 7
+  "seed": 7,
+  "style": "drama"
  },
  {
   "base": "s8_11",
   "text": "Biz sekiz dakika sonra öğreniriz. O zamana kadar çayını demle.",
   "seed": 7,
-  "pause_after": 0.6
+  "pause_after": 0.6,
+  "style": "punch"
  },
  {
   "base": "s8_12",
@@ -379,21 +406,25 @@
  {
   "base": "s8_13",
   "text": "WHAT IF LAB.",
-  "seed": 7
+  "seed": 7,
+  "style": "drama"
  },
  {
   "base": "s8_14",
   "text": "Bir küçük değişiklik…",
-  "seed": 7
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s8_15",
   "text": "Bambaşka bir dünya.",
-  "seed": 7
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s8_16",
   "text": "Peki sıradaki simülasyonda neyi değiştirelim?",
-  "seed": 7
+  "seed": 7,
+  "style": "excited"
  }
 ]
