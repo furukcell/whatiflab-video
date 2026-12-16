@@ -1,0 +1,62 @@
+name: Ses karsilastirma
+
+# Aynı 7 cümleyi 4 farklı yöntemle okutur, 4 mp3 verir (artifact: ses-karsilastirma). Telefondan sırayla dinle:
+#   A_orijinal      : ilk videolardaki ses (sadece 1.10x hız)
+#   B_onceki        : son render'daki ses (yavaşlatma + perde + yankı/de-esser zinciri)
+#   C_yeni          : yeni sistem (hafif hız, nefes payı, vurgu işaretleri, temiz zincir)
+#   D_yeni_seedli   : C + her cümle 4 farklı tohumla üretilip en canlısı seçilmiş
+
+on: workflow_dispatch
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Ses motoru
+        run: pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl" soundfile numpy scipy
+      - name: Örnek cümleler
+        run: |
+          python - <<'PY'
+          import json, re
+          L = json.load(open('lines.json', encoding='utf-8'))
+          ids = ['s1_01', 's1_06', 's2_08', 's6_09', 's8_03', 's8_09', 's8_11']
+          S = [l for l in L if l['base'] in ids]
+          json.dump(S, open('demo.json', 'w', encoding='utf-8'), ensure_ascii=False)
+          json.dump([dict(l, text=re.sub(r'[*|]', '', l['text'])) for l in S], open('demo_plain.json', 'w', encoding='utf-8'), ensure_ascii=False)
+          PY
+          mkdir -p A B C D ornekler
+      - name: A orijinal
+        run: |
+          python -I tts_yazgi_v1.py demo_plain.json A male-01
+          for f in A/*.wav; do ffmpeg -y -v error -i "$f" -filter:a atempo=1.10 "${f%.wav}.t.wav" && mv "${f%.wav}.t.wav" "$f"; done
+          python demo_concat.py demo_plain.json A A.wav
+          ffmpeg -y -v error -i A.wav -b:a 192k ornekler/A_orijinal.mp3
+      - name: B onceki
+        run: |
+          cp demo_plain.json dB.json
+          python -I tts_yazgi_v1.py dB.json B male-01
+          python shape_voice_v1.py dB.json B
+          python demo_concat.py dB.json B B.wav
+          ffmpeg -y -v error -i B.wav -af "highpass=f=80,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=2.5,deesser=i=0.35,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=4,aecho=0.8:0.9:35:0.10,loudnorm=I=-16" -b:a 192k ornekler/B_onceki.mp3
+      - name: C yeni
+        run: |
+          cp demo.json dC.json
+          python -I tts_yazgi.py dC.json C male-01
+          python shape_voice.py dC.json C
+          python demo_concat.py dC.json C C.wav
+          ffmpeg -y -v error -i C.wav -af "highpass=f=70,equalizer=f=3500:t=q:w=1:g=2,treble=g=2:f=8000,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=2,loudnorm=I=-16" -b:a 192k ornekler/C_yeni.mp3
+      - name: D yeni seedli
+        run: |
+          cp demo.json dD.json
+          SEEDS=4 python -I tts_yazgi.py dD.json D male-01
+          python shape_voice.py dD.json D
+          python demo_concat.py dD.json D D.wav
+          ffmpeg -y -v error -i D.wav -af "highpass=f=70,equalizer=f=3500:t=q:w=1:g=2,treble=g=2:f=8000,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:makeup=2,loudnorm=I=-16" -b:a 192k ornekler/D_yeni_seedli.mp3
+      - uses: actions/upload-artifact@v4
+        with: { name: ses-karsilastirma, path: ornekler }
