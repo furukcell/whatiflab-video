@@ -1,7 +1,7 @@
 [
  {
   "base": "s1_01",
-  "text": "Gökyüzüne baktığında Güneş'i görürsün. Ama gördüğün şey, sekiz dakika önceki Güneş.",
+  "text": "Gökyüzüne baktığında Güneş'i görürsün. Ama gördüğün şey, *sekiz dakika önceki Güneş.*",
   "seed": 7,
   "pause_after": 0.4
  },
@@ -25,7 +25,7 @@
  },
  {
   "base": "s1_06",
-  "text": "Videonun sonunda da bu işten en mutlu çıkan canlıyı öğreneceksin. Spoiler: sen değilsin.",
+  "text": "Videonun sonunda da bu işten en mutlu çıkan canlıyı öğreneceksin. | Spoiler: *sen değilsin.*",
   "seed": 7,
   "pause_after": 0.5,
   "style": "punch"
@@ -110,7 +110,7 @@
  },
  {
   "base": "s3_01",
-  "text": "Şalter iniyor. Öğle vakti, gece başlıyor.",
+  "text": "Şalter iniyor. | *Öğle vakti, gece başlıyor.*",
   "seed": 7,
   "style": "drama"
  },
@@ -143,7 +143,7 @@
  },
  {
   "base": "s3_08",
-  "text": "Demli çayı buzdolabına koysan anında buz tutmaz. Dünya da öyle: önce yavaş yavaş soğuyor.",
+  "text": "Demli çayı buzdolabına koysan anında buz tutmaz. | Dünya da öyle: önce yavaş yavaş soğuyor.",
   "seed": 7
  },
  {
@@ -175,13 +175,13 @@
  },
  {
   "base": "s4_06",
-  "text": "İkinci biten ürün: pil. Üçüncü: kibrit. Ateş yakacak odun bulan çıkarsa tabii.",
+  "text": "İkinci biten ürün: pil. Üçüncü: kibrit. | *Ateş yakacak odun bulan çıkarsa tabii.*",
   "seed": 7,
   "style": "punch"
  },
  {
   "base": "s4_07",
-  "text": "Doğalgaz şimdilik geliyor. Faturası da.",
+  "text": "Doğalgaz şimdilik geliyor. | *Faturası da.*",
   "seed": 7,
   "style": "punch"
  },
@@ -207,7 +207,7 @@
  },
  {
   "base": "s5_05",
-  "text": "Sorun nefes değil. Sorun soğuk ve yemek.",
+  "text": "Sorun nefes değil. | *Sorun soğuk ve yemek.*",
   "seed": 7,
   "style": "punch"
  },
@@ -288,7 +288,7 @@
  },
  {
   "base": "s6_09",
-  "text": "Evet. Sen değilsin.",
+  "text": "Evet. | *Sen değilsin.*",
   "seed": 7,
   "pause_after": 0.6,
   "style": "drama"
@@ -322,7 +322,7 @@
  },
  {
   "base": "s7_05",
-  "text": "Uçak bileti: sorulmadı.",
+  "text": "Uçak bileti: *sorulmadı.*",
   "seed": 7,
   "style": "punch"
  },
@@ -355,7 +355,7 @@
  },
  {
   "base": "s8_03",
-  "text": "İlk sekiz dakika hiçbir şey olmuyor. İlk haftada Dünya donuyor. İlk yılda yeryüzü, insanlığın büyük kısmı için yaşanmaz oluyor.",
+  "text": "İlk sekiz dakika hiçbir şey olmuyor. | İlk haftada Dünya donuyor. | *İlk yılda yeryüzü, insanlığın büyük kısmı için yaşanmaz oluyor.*",
   "seed": 7
  },
  {
@@ -375,25 +375,25 @@
  },
  {
   "base": "s8_07",
-  "text": "Yani asıl sorun Güneş'in sönmesi değil, fazla parlaması.",
+  "text": "Yani asıl sorun Güneş'in sönmesi değil, *fazla parlaması.*",
   "seed": 7,
   "style": "punch"
  },
  {
   "base": "s8_09",
-  "text": "Bu akşam Güneş batarken bir bak. Gördüğün şey, sekiz dakika önceki hâli.",
+  "text": "Bu akşam Güneş batarken bir bak. | *Gördüğün şey, sekiz dakika önceki hâli.*",
   "seed": 7,
   "style": "soft"
  },
  {
   "base": "s8_10",
-  "text": "Hatta bu cümleyi söylediğim sırada Güneş sönmüş olabilir.",
+  "text": "Hatta bu cümleyi söylediğim sırada, *Güneş sönmüş olabilir.*",
   "seed": 7,
   "style": "drama"
  },
  {
   "base": "s8_11",
-  "text": "Biz sekiz dakika sonra öğreniriz. O zamana kadar çayını demle.",
+  "text": "Biz sekiz dakika sonra öğreniriz. | *O zamana kadar çayını demle.*",
   "seed": 7,
   "pause_after": 0.6,
   "style": "punch"
