@@ -1,403 +1,413 @@
 [
  {
   "base": "s1_01",
-  "text": "Sabah. Uyanıyorsun ve banyoya gidiyorsun.",
-  "seed": 7
+  "text": "Sabah gözünü açıyorsun. Ellerin yok. Ayakların yok. Telefonun hiç yok, ki bu en büyük kayıp.",
+  "seed": 7,
+  "pause_after": 0.4
  },
  {
   "base": "s1_02",
-  "text": "Lavabonun üstünde bir duvar var. Sadece duvar. Ayna yok.",
+  "text": "Etrafında on bin tane akraban var. Hepsi aynı yöne yüzüyor.",
   "seed": 7
  },
  {
   "base": "s1_03",
-  "text": "Hiç olmadı.",
-  "seed": 7
+  "text": "Sen bir çipurasın.",
+  "seed": 7,
+  "pause_after": 0.5,
+  "style": "drama"
  },
  {
   "base": "s1_04",
-  "text": "Ve bir şey fark ediyorsun: Kendi yüzünü hiç görmedin.",
+  "text": "Görevin basit: yirmi dört saat hayatta kal.",
   "seed": 7
  },
  {
   "base": "s1_05",
-  "text": "Sen de saçını elinle yokluyor, dişini fırçalıyor ve hayatına devam ediyorsun.",
-  "seed": 7
+  "text": "Videonun sonunda da bu akşam menüye neden farklı bakacağını öğreneceksin. | Spoiler: *bu bir tehdit değil, bilgilendirme.*",
+  "seed": 7,
+  "pause_after": 0.5,
+  "style": "punch"
  },
  {
   "base": "s1_06",
-  "text": "Peki ya ayna hiçbir zaman icat edilmeseydi?",
-  "seed": 7
- },
- {
-  "base": "s1_07",
-  "text": "Dünya nasıl işlerdi?",
-  "seed": 7
- },
- {
-  "base": "s1_08",
   "text": "Simülasyonu başlatıyoruz.",
   "seed": 7
  },
  {
-  "base": "s1_09",
-  "text": "Başlangıç noktası: Anadolu. Yaklaşık sekiz bin yıl önce.",
-  "seed": 7
- },
- {
   "base": "s2_01",
-  "text": "Gerçek tarihte, Çatalhöyük'te insanlar obsidyen denen volkanik camı parlatıp ilk aynaları yaptı.",
-  "seed": 7
+  "text": "Önce küçük bir geri sarma. Başlangıçta üç milimetrelik bir larvasın.",
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s2_02",
-  "text": "Bilinen en eski aynalardan bazıları bunlar. Mezarlardan, boyalarla birlikte çıktılar.",
+  "text": "Gözünü açtığında dünya seni yemek için sıraya girmiş.",
   "seed": 7
  },
  {
   "base": "s2_03",
-  "text": "Ama simülasyonumuzda küçük bir değişiklik yapıyoruz.",
+  "text": "Doğada yumurtadan çıkan larvaların çok küçük bir kısmı yetişkin oluyor.",
   "seed": 7
  },
  {
   "base": "s2_04",
-  "text": "Kimse taşı parlatmıyor. Taş sadece taş kalıyor. Ok ucu oluyor, bıçak oluyor.",
-  "seed": 7
+  "text": "Sen o azınlıksın. Tebrikler. | *Hayatın ilk piyangosunu kazandın.*",
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s2_05",
-  "text": "İnsanlar yüzlerini sadece suda görüyor. Bulanık, titrek, bir de ördek geçerse bozuluyor.",
+  "text": "Sonra bir gün seni toplayıp havuza alıyorlar. Kaçırılmadın. Aşı oluyorsun.",
   "seed": 7
  },
  {
   "base": "s2_06",
-  "text": "Biri göle bakıyor: \"Bu ben miyim?\" Ördek geçiyor. \"Hayır, bu ördek.\"",
+  "text": "Evet, balıklar da aşı olur. Çünkü bir hasta balık, bütün kafesi hasta edebilir.",
   "seed": 7
  },
  {
   "base": "s2_07",
-  "text": "Kimse yüzü hakkında kesin bir fikre varamıyor.",
+  "text": "Yani çiftçi senin sağlığına, kendi sağlığından fazla dikkat ediyor.",
   "seed": 7
  },
  {
   "base": "s2_08",
-  "text": "Çözümü buluyorlar: Birbirine sormak. \"Nasıl görünüyorum?\"",
+  "text": "Ve sonunda deniz. Ağlarla çevrili dev bir daire. Yeni mahallen burası.",
   "seed": 7
  },
  {
   "base": "s2_09",
-  "text": "Cevap hep aynı: \"İyi.\"",
+  "text": "Sınırsız su, sınırlı alan. Tam bir *öğrenci evi* durumu.",
   "seed": 7
  },
  {
   "base": "s2_10",
-  "text": "Tarihin en çok söylenen cümlesi böyle doğuyor.",
-  "seed": 7
+  "text": "Kapı yok. Zaten kimse çıkmak istemiyor. Ya da istiyor ama haber vermiyor.",
+  "seed": 7,
+  "pause_after": 0.4
  },
  {
   "base": "s3_01",
-  "text": "Gerçek tarihte cam ayna, Venedik'te geliştirildi.",
+  "text": "Sabah sekiz. Yukarıdan bir ses geliyor: pırrrt.",
   "seed": 7
  },
  {
   "base": "s3_02",
-  "text": "Venedik, cam ustalarını sırrı korumak için Murano adasına topladı.",
+  "text": "Pelet yağıyor. Balık dünyasında bu, *indirim başladı* demek.",
   "seed": 7
  },
  {
   "base": "s3_03",
-  "text": "Aynalar o kadar değerliydi ki sadece krallar ve soylular alabiliyordu.",
+  "text": "Kimse \"önce sen\" demiyor. Kimse sıra beklemiyor.",
   "seed": 7
  },
  {
   "base": "s3_04",
-  "text": "Bir gün Fransa Kralı on dördüncü Louis, Versay Sarayı'nda koskoca bir Aynalar Salonu yaptırdı.",
+  "text": "Sen bir tanesini kapıyorsun. Yan taraftaki de aynı tanesini. İkiniz de şaşırıyorsunuz.",
   "seed": 7
  },
  {
   "base": "s3_05",
-  "text": "Üç yüz elli yedi ayna vardı. Her biri bir servetti.",
+  "text": "Çiftçi sana bir kilo büyütmek için yaklaşık iki kilo yem veriyor.",
   "seed": 7
  },
  {
   "base": "s3_06",
-  "text": "Simülasyonumuzda ise Aynalar Salonu yok. Sadece… Uzun Salon.",
-  "seed": 7
+  "text": "Sen teşekkür bile etmiyorsun.",
+  "seed": 7,
+  "pause_after": 0.4,
+  "style": "punch"
  },
  {
   "base": "s3_07",
-  "text": "Kral her gün salona girip boş duvarlara bakıyor.",
+  "text": "Bir şey fark ediyorsun: göz kapağın yok.",
   "seed": 7
  },
  {
   "base": "s3_08",
-  "text": "Ziyafette biri çekinerek yaklaşıyor: \"Majesteleri, peruğunuz yan duruyor.\" Kral: \"Tabii ki biliyorum.\" Kral bilmiyor.",
+  "text": "Yani uyurken de gözün açık. Zaten uyumuyorsun. Dinleniyorsun.",
   "seed": 7
  },
  {
   "base": "s3_09",
-  "text": "Sarayda yeni bir meslek doğuyor: Saray Aynası.",
+  "text": "Bir anda herkes sola dönüyor. Sen de dönüyorsun.",
   "seed": 7
  },
  {
   "base": "s3_10",
-  "text": "Görevi tek bir cümle: \"Harika görünüyorsunuz.\"",
+  "text": "Çünkü vücudunun iki yanında yanal çizgi var. Komşunun suda yarattığı basıncı hissediyorsun.",
   "seed": 7
  },
  {
+  "base": "s3_11",
+  "text": "Kimse liderlik etmiyor. On bin balık, hiç toplantı yapmadan karar veriyor. | *İnsanlar bunu hâlâ başaramadı.*",
+  "seed": 7,
+  "style": "punch"
+ },
+ {
   "base": "s4_01",
-  "text": "Şimdi Türkiye'deyiz. Berber dükkânı.",
+  "text": "Yan kafeste levrekler var. Aynı çiftlik, aynı su, aynı yem.",
   "seed": 7
  },
  {
   "base": "s4_02",
-  "text": "Normalde burada her şey tek bir nesnenin etrafında döner: Ayna.",
+  "text": "Ama aranızda görünmez bir rekabet var.",
   "seed": 7
  },
  {
   "base": "s4_03",
-  "text": "Simülasyonda ayna yok. Berber saçı kesiyor, müşteri duvara bakıyor.",
+  "text": "Onlar senden biraz daha uzun. Sen onlardan biraz daha yassısın.",
   "seed": 7
  },
  {
   "base": "s4_04",
-  "text": "İş bitince berber soruyor: \"Nasıl oldu abi?\"",
+  "text": "Aynı tabakta bile bitseniz, birbirinize *yan mahalle* gözüyle bakıyorsunuz.",
   "seed": 7
  },
  {
   "base": "s4_05",
-  "text": "Müşteri hiçbir şey göremiyor. Tek cevap var: \"Eline sağlık usta.\"",
-  "seed": 7
+  "text": "Öğle vakti. Üstünde bir gölge. Kanatlı, hızlı.",
+  "seed": 7,
+  "style": "drama"
  },
  {
   "base": "s4_06",
-  "text": "Bu cümle bütün Türkiye'de otomatik hâle geliyor.",
+  "text": "Bir martı. Martı seni görünce üç şey düşünüyor: Karnım aç. Bu bana yeter. Neden bu kadar kolay?",
   "seed": 7
  },
  {
   "base": "s4_07",
-  "text": "Trafikte de işler karışıyor. Dikiz aynası yok.",
+  "text": "Sen derine dalıyorsun. Kafesin ağı tam bunun için orada. Martı vazgeçiyor.",
   "seed": 7
  },
  {
   "base": "s4_08",
-  "text": "Park eden şoföre arkadan biri bağırıyor: \"Gel gel gel gel gel…\"",
+  "text": "Ve sen bunu unutmayacaksın. Çünkü \"balığın hafızası üç saniye\" bir efsane.",
   "seed": 7
  },
  {
   "base": "s4_09",
-  "text": "Şoför soruyor: \"Daha var mı?\" Cevap: \"Dur! Çok geç oldu.\"",
-  "seed": 7
- },
- {
-  "base": "s4_10",
-  "text": "Aynası olmayan bir dünyada birbirine güvenmek zorundasın. Bazen yanlış yönlendirenler de çıkıyor.",
-  "seed": 7
+  "text": "Balıklar bir şeyi haftalarca, hatta aylarca hatırlayabiliyor. | *Martı da seni hatırlıyor olabilir.*",
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s5_01",
-  "text": "Bilimde ayna testi diye bir deney var.",
+  "text": "Öğleden sonra rüzgâr çıkıyor.",
   "seed": 7
  },
  {
   "base": "s5_02",
-  "text": "Hayvanın vücuduna, sadece aynada görebileceği bir yere işaret koyuyorsun.",
+  "text": "Dalgalar kafesi sallıyor. Yüzeyde kıyamet var.",
   "seed": 7
  },
  {
   "base": "s5_03",
-  "text": "İşareti yoklarsa, aynadakinin kendisi olduğunu anlamış demektir.",
+  "text": "Ama sen derinde, sessizliktesin. Sürü yavaşça aşağı iniyor.",
   "seed": 7
  },
  {
   "base": "s5_04",
-  "text": "Şempanzeler geçti. Orangutanlar geçti. Üç filden biri geçti.",
+  "text": "On bin balık aynı anda, aynı derinliğe. Kimse \"ben yukarıda kalayım\" demiyor.",
   "seed": 7
  },
  {
   "base": "s5_05",
-  "text": "İki bin sekizde saksağanlar da geçti. Testi geçen ilk kuş oldular.",
+  "text": "Bu yüzden çiftlikler kafesleri korunaklı koylara kuruyor.",
   "seed": 7
  },
  {
   "base": "s5_06",
-  "text": "Simülasyonda bu deney hiç yapılamıyor, çünkü ayna yok.",
-  "seed": 7
+  "text": "Akşam oluyor. Fırtına geçti. Ama yeni bir sorun var: oksijen.",
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s5_07",
-  "text": "Yani saksağanın bu kadar zeki olduğunu öğrenemiyoruz. Saksağan bunu biliyor ve içten içe bize gülüyor.",
+  "text": "Gece, özellikle sıcak suda, oksijen düşüyor. On bin balık nefes alıyor, bu bir kalabalık meselesi.",
   "seed": 7
  },
  {
   "base": "s5_08",
-  "text": "Kişisel gelişim kitapları da değişiyor: \"Duvara bak ve kendine söyle: Sen harikasın.\"",
+  "text": "Bu yüzden çiftliklerde geceleri nöbet tutuluyor.",
   "seed": 7
  },
  {
   "base": "s5_09",
-  "text": "Duvar hiç cevap vermiyor.",
-  "seed": 7
+  "text": "Şu an senin hayatın, uykusuz bir adamın elinde. | *Ve o adam kahve içiyor.*",
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s6_01",
-  "text": "Şimdi yeniden iki bin yirmi altı.",
-  "seed": 7
+  "text": "Gece yarısı. Işık yok, ses yok. Sadece su.",
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s6_02",
-  "text": "Telefonun ön kamerası aslında dijital bir ayna. Simülasyonda ön kamera yok.",
+  "text": "Kendine bakıyorsun. Çipura erkek doğar. Doğada iki üç yaşında dişiye dönüşür.",
   "seed": 7
  },
  {
   "base": "s6_03",
-  "text": "Selfie çekmeye çalışıyorsun, kolunu uzatıyorsun ve duvarı çekiyorsun.",
-  "seed": 7
+  "text": "Yani bu gece erkeksin.",
+  "seed": 7,
+  "pause_after": 0.4
  },
  {
   "base": "s6_04",
-  "text": "İnternette herkes manzara paylaşıyor. Yüz yok, sadece duvarlar.",
+  "text": "Ama kafesteki çipuranın çoğu o yaşa gelemeden sofraya çıkıyor.",
   "seed": 7
  },
  {
   "base": "s6_05",
-  "text": "Spor salonunda da duvarlar boş. Kimse formunu göremiyor.",
-  "seed": 7
+  "text": "Bu bir sürpriz değil. | *Bu bir takvim.*",
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s6_06",
-  "text": "Spor hocası bütün gün tek bir cümle söylüyor: \"Belini düz tut.\"",
+  "text": "Sabaha karşı bir ağ yaklaşıyor. Panik yok. Bu bir sayım.",
   "seed": 7
  },
  {
   "base": "s6_07",
-  "text": "Ve en büyük kayıp: Dişteki maydanoz.",
+  "text": "Seni boyuna göre ayırıyorlar. Büyükler bir tarafa, küçükler bir tarafa.",
   "seed": 7
  },
  {
   "base": "s6_08",
-  "text": "Dişinde maydanoz varsa, biri sana söyleyene kadar bütün gün gülümsüyorsun.",
+  "text": "Çipura için tabak boyu, yaklaşık üç yüz dört yüz gram.",
   "seed": 7
  },
  {
   "base": "s6_09",
-  "text": "Bu yüzden yeni bir kural doğuyor: Maydanozu gören söyler. Mutlaka.",
-  "seed": 7
+  "text": "Sen daha o boyda değilsin. Yani bir süre daha yüzeceksin. | *Mezuniyet henüz değil.*",
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s7_01",
-  "text": "Şimdi masallara bakıyoruz.",
+  "text": "Bu iş sadece senin kafesinde bitmiyor.",
   "seed": 7
  },
  {
   "base": "s7_02",
-  "text": "Gerçek masalda kötü kraliçe aynaya sorar: \"Ayna ayna, söyle bana, dünyanın en güzeli kim?\"",
+  "text": "Türkiye, çipura ve levrek üretiminde dünyanın en büyük ülkelerinden biri.",
   "seed": 7
  },
  {
   "base": "s7_03",
-  "text": "Simülasyonda ayna yok. Kraliçe komşusuna soruyor. Komşu: \"Valla ben bakmıyorum.\"",
+  "text": "Ege kıyısında yüzlerce kafes var. Muğla da bunun tam ortasında.",
   "seed": 7
  },
  {
   "base": "s7_04",
-  "text": "Kraliçe saraydaki herkese tek tek soruyor. Cevap hep aynı: \"Bilmiyorum, ben kendime bile bakamıyorum.\"",
+  "text": "Senin kafesin, bir ihracat zincirinin ilk halkası.",
   "seed": 7
  },
  {
   "base": "s7_05",
-  "text": "Pamuk Prenses hiç kaçmıyor. Çünkü kimse kimin daha güzel olduğunu bilmiyor. Masal çıkmıyor.",
-  "seed": 7
+  "text": "Yani sen, farkında olmadan bir *milli ürünsün.*",
+  "seed": 7,
+  "style": "punch"
  },
  {
   "base": "s7_06",
-  "text": "Eski Yunan mitolojisinde Narkissos, suda gördüğü yansımasına âşık olmuştu.",
+  "text": "Pasaportun yok. Ama bir ülkenin dış ticaretindesin.",
   "seed": 7
  },
  {
   "base": "s7_07",
-  "text": "Simülasyonda Narkissos suya bakıyor. Ördek yüzüyor.",
-  "seed": 7
- },
- {
-  "base": "s7_08",
-  "text": "Ve ördeğe âşık oluyor.",
-  "seed": 7
- },
- {
-  "base": "s7_09",
-  "text": "Ördek bu duruma çok şaşırıyor.",
-  "seed": 7
+  "text": "Bu kadar önemli olmak insanı yoruyor.",
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s8_01",
-  "text": "Simülasyon tamamlandı.",
-  "seed": 7
+  "text": "Yirmi dört saat doldu. Hayatta kaldın.",
+  "seed": 7,
+  "style": "drama"
  },
  {
   "base": "s8_02",
-  "text": "Sonuçlara göre…",
+  "text": "Tebrikler. | *Çipura olarak bir günü atlattın.*",
   "seed": 7
  },
  {
   "base": "s8_03",
-  "text": "Aynanın icat edilmediği bir dünyada insanlık yine şehirler kurdu. Yine imparatorluklar kurdu.",
+  "text": "Şimdi söz verdiğim şeye geliyoruz.",
   "seed": 7
  },
  {
   "base": "s8_04",
-  "text": "Ama bir fark vardı: Kimse kendine bakıp kusur bulmadı.",
+  "text": "Adın Latince'de altın demek. Alnındaki altın şerit yüzünden.",
   "seed": 7
  },
  {
   "base": "s8_05",
-  "text": "Kimse \"bugün çok kötü görünüyorum\" demedi. Çünkü bilmiyordu.",
+  "text": "Dişlerin midye kabuğunu kıracak kadar güçlü. Ama sen bir ömür boyu pelet yedin.",
   "seed": 7
  },
  {
   "base": "s8_06",
-  "text": "Herkes kendini, kafasında hayal ettiği kadar güzel sandı.",
+  "text": "Ve bu akşam bir restoranda menüyü açacaksın.",
   "seed": 7
  },
  {
   "base": "s8_07",
-  "text": "Ama bunun bir bedeli vardı.",
-  "seed": 7
+  "text": "\"Çipura ızgara.\"",
+  "seed": 7,
+  "pause_after": 0.6,
+  "style": "punch"
  },
  {
   "base": "s8_08",
-  "text": "Hiç kimse dişindeki maydanozu kendi başına fark edemedi.",
+  "text": "Artık o satırı eskisi gibi okuyamayacaksın.",
   "seed": 7
  },
  {
   "base": "s8_09",
-  "text": "Onu hep bir başkası söyledi.",
-  "seed": 7
+  "text": "Yine de siparişi vereceksin. | *Çünkü bazı simülasyonlar tabakta biter.*",
+  "seed": 7,
+  "pause_after": 0.6,
+  "style": "punch"
  },
  {
   "base": "s8_10",
-  "text": "Belki de ayna, yüzümüzü gösterirken birbirimize olan ihtiyacımızı gizlemişti.",
-  "seed": 7
+  "text": "Simülasyon tamamlandı.",
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s8_11",
-  "text": "WHAT IF LAB.",
-  "seed": 7,
-  "say": "Vat İf Leb."
+  "text": "Sence sen kaçıncı saatte pes ederdin? Yorumlara yaz.",
+  "seed": 7
  },
  {
   "base": "s8_12",
-  "text": "Bir küçük değişiklik…",
-  "seed": 7
+  "text": "WHAT IF LAB.",
+  "seed": 7,
+  "style": "drama"
  },
  {
   "base": "s8_13",
-  "text": "Bambaşka bir dünya.",
-  "seed": 7
+  "text": "Bir küçük değişiklik…",
+  "seed": 7,
+  "style": "soft"
  },
  {
   "base": "s8_14",
+  "text": "Bambaşka bir dünya.",
+  "seed": 7,
+  "style": "soft"
+ },
+ {
+  "base": "s8_15",
   "text": "Peki sıradaki simülasyonda neyi değiştirelim?",
-  "seed": 7
+  "seed": 7,
+  "style": "excited"
  }
 ]
