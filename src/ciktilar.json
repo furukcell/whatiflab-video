@@ -1,40 +1,43 @@
 {
  "s2": [
   "SİMÜLASYON ÇIKTISI #1",
-  "Pazarda geçirilen süre: bütün gün",
-  "Satılan testi: 1",
-  "Evde kalan testi: 19"
+  "Başlangıç boyu: 3 milimetre",
+  "Yumurtadan çıkanların yetişkin olma oranı: düşük",
+  "Aşı: tamam. Rıza: sorulmadı"
  ],
  "s3": [
   "SİMÜLASYON ÇIKTISI #2",
-  "Basılan sikke: 0",
-  "Batıdaki \"Krezüs kadar zengin\" deyimi: icat edilemedi",
-  "Altının kullanım amacı: taht"
+  "Yem dönüşümü: 2 kilo yem, 1 kilo balık",
+  "Göz kapağı: 0",
+  "Peleti paylaşan balık: 0",
+  "Teşekkür: yapılmadı"
  ],
  "s4": [
   "SİMÜLASYON ÇIKTISI #3",
-  "Yolculuk süresi: üç kat arttı",
-  "Takas zinciri: on bir tüccar",
-  "En değerli mal: kayısı",
-  "Develerin görüşü: sorulmadı"
+  "Balık hafızası: üç saniye değil, haftalar",
+  "Levrekle rekabet: sürüyor",
+  "Martının başarı oranı: sıfır",
+  "Martının seni unutma ihtimali: düşük"
  ],
  "s5": [
   "SİMÜLASYON ÇIKTISI #4",
-  "Banka sayısı: 0. Kümes sayısı: çok",
-  "Mevduat faizi: günde bir yumurta",
-  "Borsa: ilk rüzgârda dağıldı"
+  "Fırtınada liderlik eden balık: 0",
+  "Gece oksijeni: düşüyor",
+  "Hayatını elinde tutan kişi: uykusuz bir nöbetçi",
+  "Nöbetçinin kahvesi: üçüncü"
  ],
  "s6": [
   "SİMÜLASYON ÇIKTISI #5",
-  "Kira: on iki tavuk",
-  "Apartman toplantısı: tavuk sesi gündemiyle üç saat sürdü",
-  "Taksit: icat edilemedi",
-  "\"Param yok\" bahanesi: yok oldu"
+  "Cinsiyet: erkek (şimdilik)",
+  "Dişiye dönüşme yaşı: 2-3 yıl",
+  "Kafesten sofraya çıkış yaşı: ondan önce",
+  "Mezuniyet: ertelendi"
  ],
  "s7": [
   "SİMÜLASYON ÇIKTISI #6",
-  "Düğün hediyesi: 1 civciv, 1 çuval patates, 14 söz",
-  "Anonsçunun morali: tarihi düşük",
-  "Gelinin omzu: ağır yaralı"
+  "Pasaport: yok",
+  "Dış ticarete katkı: var",
+  "Milli ürün olduğunu bilen balık: 0",
+  "Yorgunluk seviyesi: yüksek"
  ]
 }
