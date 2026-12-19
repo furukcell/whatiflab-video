@@ -179,7 +179,7 @@ for k in range(2): put(sfx, ping(2093, 1.2), wt('s8_07') + 0.7 + k * 0.18, g=0.4
 # final: üzgün trombon ("tabakta biter")
 for k, f in enumerate([233, 220, 208, 196]): put(sfx, trombone(f, 0.55 if k < 3 else 1.3), wt('s8_09', 'tabakta') + 0.5 + k * 0.5, g=0.35)
 # bölüm sonu çıktı kartları (terminal bip) -- kart zamanı src/timing.ts cardAt() ile aynı: sahnenin son cümlesi biterken, satırlar CARD_ROW arayla
-CARD_ROW = 1.3; CARDS = json.load(open('src/ciktilar.json'))
+CARD_ROW = 1.0; CARDS = json.load(open('src/ciktilar.json'))
 for sc, rows in CARDS.items():
     last = [l for l in T['lines'] if l['scene'] == sc][-1]; at = last['end'] - 0.2
     for k in range(len(rows) - 1): put(sfx, ping(1320 + 90 * k, 0.08), at + 0.35 + k * CARD_ROW, g=0.22)
