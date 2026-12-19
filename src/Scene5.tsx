@@ -1,11 +1,12 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W } from './timing';
+import { W, cardAt } from './timing';
 import { beats, lerp } from './scene';
 import { Stage } from './Stage';
 import { Emote } from './para';
 import { Person } from './chars';
-import { BigText, Chip, clamp, easeOut } from './ui';
+import { OutputCard, BigText, Chip, clamp, easeOut } from './ui';
+import CARDS from './ciktilar.json';
 import { Sea, FishLite } from './fish';
 import { CageTop, SchoolX, SayBubble, rr } from './fish2';
 import { Sky, FloatCage, Bolt, Gauge } from './fish3';
@@ -90,7 +91,7 @@ export const Scene5: React.FC<{ t: number; frame: number; s: number; e: number }
           <g>
             <Sky frame={frame} mood="night" amp={8} seaTop={800} />
             <rect x="120" y="800" width="840" height="40" fill="#8a6a3a" stroke={K} strokeWidth="8" />
-            <Person x={380} y={800} s={1.7} frame={frame} act="idle" shirt="#e0623d" hair />
+            <Person x={380} y={800} s={1.7} frame={frame} act="idle" shirt="#e0623d" hat="cap" mustache />
             <circle cx="700" cy="700" r="170" fill="#ffd21f" opacity={0.25 + 0.05 * Math.sin(frame / 6)} /><circle cx="700" cy="700" r="40" fill="#ffe28a" stroke={K} strokeWidth="6" />
             {Array.from({ length: 10 }, (_, i) => <circle key={i} cx={300 + rr(i) * 480} cy={1900 - ((frame * (2 + rr(i + 4) * 2) + rr(i + 8) * 1000) % 1000)} r={6 + rr(i + 12) * 10} fill="none" stroke="#fff" strokeWidth="3" opacity="0.5" />)}
           </g>
@@ -101,7 +102,7 @@ export const Scene5: React.FC<{ t: number; frame: number; s: number; e: number }
           <g>
             <Sky frame={frame} mood="night" amp={6} seaTop={1500} />
             <rect x="0" y="1500" width="1080" height="46" fill="#8a6a3a" stroke={K} strokeWidth="8" />
-            <Person x={340} y={1500} s={2.3} frame={frame} act="idle" shirt="#e0623d" hair />
+            <Person x={340} y={1500} s={2.3} frame={frame} act="idle" shirt="#e0623d" hat="cap" mustache />
             <SayBubble x={540} y={520} txt="10.000 CAN" k={(p - 0.3) / 0.3} w={620} size={72} />
             {[0, 1, 2].map((i) => (
               <g key={i} transform={`translate(${760 + i * 90} ${1440 - cup(i) * 0}) scale(${easeOut(cup(i))})`}>
@@ -121,6 +122,7 @@ export const Scene5: React.FC<{ t: number; frame: number; s: number; e: number }
       {n === 7 && <Chip txt="KALABALIK MESELESİ" at={at(7) + 3.4} t={t} x={540} y={330} size={62} />}
       {n === 8 && <Chip txt="GECE NÖBETİ" at={at(8) + 0.4} t={t} x={540} y={330} size={72} />}
       {n === 9 && <BigText t={t} start={at(9) + 2.2} end={at(9) + 9} y={330} lines={[[{ t: 'VE O ADAM ' }], [{ t: 'KAHVE İÇİYOR', c: '#ffd21f' }]]} />}
+      <OutputCard t={t} at={cardAt('s5')} rows={(CARDS as any).s5} y={330} />
     </AbsoluteFill>
   );
 };
