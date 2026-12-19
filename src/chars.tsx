@@ -75,8 +75,9 @@ export const Mouse: React.FC<P & { run?: boolean; cheese?: boolean }> = (p) => {
 
 export type Act = 'idle' | 'walk' | 'sow' | 'carry' | 'wave' | 'angry' | 'sleep' | 'tray' | 'sip' | 'cheer' | 'shrug' | 'hold' | 'think';
 export type Hat = 'none' | 'straw' | 'egypt' | 'hood' | 'fez' | 'top' | 'turban' | 'crown' | 'cap' | 'veil' | 'scarf';
-export const Person: React.FC<P & { act?: Act; shirt?: string; hat?: Hat; hair?: boolean; mustache?: boolean; tie?: boolean }> = (p) => {
-  const { frame: f, act = 'idle', shirt = '#3d7be0', hat = 'none', hair, mustache, tie } = p;
+export const Person: React.FC<P & { act?: Act; shirt?: string; hat?: Hat; hair?: boolean | 'long' | 'bob' | 'ponytail' | 'bun'; hairc?: string; mustache?: boolean; tie?: boolean }> = (p) => {
+  const { frame: f, act = 'idle', shirt = '#3d7be0', hat = 'none', hair, hairc = '#3b2a20', mustache, tie } = p;
+  const hs_ = hair === true ? 'long' : hair || '';
   const walk = act === 'walk' || act === 'carry';
   const arm = act === 'sow' ? -60 + Math.sin(f / 6) * 55 : act === 'wave' ? -140 + Math.sin(f / 4) * 25
     : act === 'angry' ? -150 + Math.sin(f / 2) * 18 : act === 'carry' ? -150 : act === 'tray' ? -90 : act === 'sip' ? -150 + Math.sin(f / 25) * 12 : act === 'sleep' ? 6 : act === 'cheer' ? -150 + Math.sin(f / 3) * 22 : act === 'shrug' ? -70 + Math.sin(f / 9) * 8 : act === 'hold' ? -95 : act === 'think' ? -140 : swing(f, walk, 0, 28);
@@ -97,12 +98,20 @@ export const Person: React.FC<P & { act?: Act; shirt?: string; hat?: Hat; hair?:
         {act === 'tray' && <g transform="translate(130 -222)"><rect x="-70" y="-8" width="140" height="14" rx="7" fill="#d9dde2" {...line} strokeWidth="5" /><path d="M-22 -8 L-17 -72 H17 L22 -8 Z" fill="#bfe8f5" stroke={K} strokeWidth="5" strokeLinejoin="round" /><path d="M-19 -40 H19" stroke="#fff" strokeWidth="4" /></g>}
         {act === 'sip' && <g transform="translate(88 -296)"><Cup x={0} y={0} s={0.28} frame={f} steam={false} /></g>}
         <g transform={sleep ? `translate(22 ${-272 + Math.sin(f / 18) * 4}) rotate(24)` : 'translate(0 -290)'}>
-          {hair && <path d="M-54 -8 Q-74 90 -46 118 H46 Q74 90 54 -8 Z" fill="#3b2a20" {...line} />}
+          {hs_ && <g fill={hairc} {...line}>
+            {hs_ === 'long' && <path d="M-56 -24 Q-78 -70 0 -80 Q78 -70 56 -24 Q86 30 70 96 Q54 108 38 92 L34 30 L-34 30 L-38 92 Q-54 108 -70 96 Q-86 30 -56 -24 Z" />}
+            {hs_ === 'bob' && <path d="M-56 -24 Q-76 -66 0 -76 Q76 -66 56 -24 Q72 20 60 56 Q40 66 34 50 L34 20 L-34 20 L-34 50 Q-40 66 -60 56 Q-72 20 -56 -24 Z" />}
+            {hs_ === 'ponytail' && <><path d="M-54 -20 Q-66 -72 0 -74 Q66 -72 54 -20 L40 -10 L-40 -10 Z" /><path d="M26 -58 Q112 -96 108 8 Q104 76 72 58 Q88 6 44 -34 Z" /></>}
+            {hs_ === 'bun' && <><path d="M-54 -20 Q-66 -72 0 -74 Q66 -72 54 -20 L40 -10 L-40 -10 Z" /><circle cx="0" cy="-86" r="28" /></>}
+          </g>}
+          {hs_ && <><ellipse cx="-50" cy="6" rx="10" ry="15" fill={skin} {...line} strokeWidth="5" /><ellipse cx="50" cy="6" rx="10" ry="15" fill={skin} {...line} strokeWidth="5" /></>}
           <circle r="50" fill={skin} {...line} />
-          {hair && <path d="M-53 -4 Q-66 -70 0 -68 Q66 -70 53 -4 Q36 -40 6 -36 Q-24 -40 -53 -4 Z" fill="#3b2a20" {...line} />}
+          {hs_ && <g><path d="M-51 -12 Q-62 -74 0 -72 Q62 -74 51 -12 Q44 -30 30 -42 Q4 -40 -28 -22 Q-40 -26 -51 -12 Z" fill={hairc} {...line} /><path d="M-6 -68 Q-30 -56 -40 -34 M12 -69 Q-8 -52 -16 -38 M34 -62 Q44 -50 46 -34" stroke={K} strokeWidth="3" fill="none" opacity="0.45" strokeLinecap="round" /></g>}
+          {hs_ && !sleep && <path d="M-20 -9 l-9 -6 M-13 -14 l-4 -9 M31 -9 l9 -6 M38 -13 l4 -9" stroke={K} strokeWidth="4.5" strokeLinecap="round" fill="none" />}
           {sleep ? <path d="M-26 -6 q10 8 20 0 M8 -6 q10 8 20 0" fill="none" stroke={K} strokeWidth="5" strokeLinecap="round" /> : <Eyes x={6} y={-6} gap={34} f={f} r={8} />}
           {act === 'angry' && <path d="M-34 -26 L-6 -14 M42 -26 L14 -14" stroke={K} strokeWidth="7" strokeLinecap="round" />}
           {mustache && <path transform="translate(6 0)" d="M-30 14 Q-16 -6 0 6 Q16 -6 30 14 Q16 8 0 15 Q-16 8 -30 14 Z" fill="#2a1d14" stroke="#2a1d14" strokeWidth="4" strokeLinejoin="round" />}
+          {hs_ && act !== 'angry' && <path d="M-9 20 q15 13 30 0 q-15 4 -30 0 Z" fill="#e0607a" />}
           <path d={act === 'angry' ? 'M-10 26 q16 -14 32 0' : 'M-10 18 q16 14 32 0'} fill="none" stroke={K} strokeWidth="5" strokeLinecap="round" />
           {hat === 'straw' && <path d="M-80 -28 H80 M-40 -32 Q0 -100 40 -32 Z" fill="#e6c25a" stroke={K} strokeWidth="12" strokeLinejoin="round" />}
           {hat === 'egypt' && <path d="M-52 -10 Q-50 -72 0 -70 Q50 -72 52 -10 L70 45 L45 45 L40 -28 H-40 L-45 45 L-70 45 Z" fill="#2f6fd6" {...line} />}
