@@ -1,8 +1,10 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
+import { cardAt } from './timing';
 import { beats, lerp } from './scene';
 import { Stage } from './Stage';
-import { BigText, Chip, clamp, easeOut } from './ui';
+import { OutputCard, BigText, Chip, clamp, easeOut } from './ui';
+import CARDS from './ciktilar.json';
 import { Sea, Fish, FishLite } from './fish';
 import { SchoolX, rr } from './fish2';
 import { Calendar } from './fish3';
@@ -121,6 +123,7 @@ export const Scene6: React.FC<{ t: number; frame: number; s: number; e: number }
       {n === 6 && <Chip txt="PANİK YOK" at={at(6) + 0.8} t={t} x={540} y={330} size={72} />}
       {n === 7 && <Chip txt="BOYUNA GÖRE AYIRMA" at={at(7) + 0.4} t={t} x={540} y={330} size={62} />}
       {n === 9 && <BigText t={t} start={at(9) + 2.4} end={at(9) + 9} y={330} lines={[[{ t: 'MEZUNİYET ' }], [{ t: 'HENÜZ DEĞİL', c: '#ff5a4a' }]]} />}
+      <OutputCard t={t} at={cardAt('s6')} rows={(CARDS as any).s6} y={330} />
     </AbsoluteFill>
   );
 };
