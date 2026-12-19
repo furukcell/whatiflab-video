@@ -1,11 +1,12 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W } from './timing';
+import { W, cardAt } from './timing';
 import { beats, lerp } from './scene';
 import { Stage } from './Stage';
 import { Emote, Burst } from './para';
 import { Person } from './chars';
-import { BigText, Chip, clamp, easeOut } from './ui';
+import { OutputCard, BigText, Chip, clamp, easeOut } from './ui';
+import CARDS from './ciktilar.json';
 import { Sea, Fish, FishLite } from './fish';
 import { Larva, Predator, CageTop, Syringe, SayBubble, rr } from './fish2';
 
@@ -111,7 +112,7 @@ export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }
         {n === 7 && (
           <g>
             <rect x="0" y="1480" width="1080" height="46" fill="#9a6b3a" stroke={K} strokeWidth="8" />
-            <Person x={300} y={1480} s={1.8} frame={frame} act="idle" shirt="#3d7be0" hair />
+            <Person x={300} y={1480} s={1.8} frame={frame} act="idle" shirt="#3d7be0" hat="cap" mustache />
             <Fish x={760} y={1120} s={1.2} frame={frame} />
             {[0, 1, 2].map((i) => <text key={i} x={700 + i * 60} y={900 - ((frame * 2 + i * 50) % 160)} fontSize="70" textAnchor="middle" opacity={1 - ((frame * 2 + i * 50) % 160) / 160}>❤️</text>)}
           </g>
@@ -148,6 +149,7 @@ export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }
       {n === 9 && <Chip txt="SINIRLI ALAN" at={at(9) + 1.6} t={t} x={540} y={1500} size={64} />}
       {n === 9 && <Chip txt="ÖĞRENCİ EVİ" at={at(9) + 3.0} t={t} x={540} y={1640} size={64} />}
       {n === 10 && <BigText t={t} start={at(10) + 0.3} end={at(10) + 4} y={330} lines={[[{ t: 'KAPI ' }, { t: 'YOK', c: '#ff5a4a' }]]} />}
+      <OutputCard t={t} at={cardAt('s2')} rows={(CARDS as any).s2} y={330} />
     </AbsoluteFill>
   );
 };
