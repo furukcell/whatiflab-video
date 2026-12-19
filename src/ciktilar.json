@@ -2,42 +2,37 @@
  "s2": [
   "SİMÜLASYON ÇIKTISI #1",
   "Başlangıç boyu: 3 milimetre",
-  "Yumurtadan çıkanların yetişkin olma oranı: düşük",
+  "Yetişkin olma oranı: düşük",
   "Aşı: tamam. Rıza: sorulmadı"
  ],
  "s3": [
   "SİMÜLASYON ÇIKTISI #2",
   "Yem dönüşümü: 2 kilo yem, 1 kilo balık",
   "Göz kapağı: 0",
-  "Peleti paylaşan balık: 0",
   "Teşekkür: yapılmadı"
  ],
  "s4": [
   "SİMÜLASYON ÇIKTISI #3",
   "Balık hafızası: üç saniye değil, haftalar",
   "Levrekle rekabet: sürüyor",
-  "Martının başarı oranı: sıfır",
-  "Martının seni unutma ihtimali: düşük"
+  "Martının başarı oranı: sıfır"
  ],
  "s5": [
   "SİMÜLASYON ÇIKTISI #4",
   "Fırtınada liderlik eden balık: 0",
   "Gece oksijeni: düşüyor",
-  "Hayatını elinde tutan kişi: uykusuz bir nöbetçi",
-  "Nöbetçinin kahvesi: üçüncü"
+  "Hayatını elinde tutan: uykusuz bir nöbetçi"
  ],
  "s6": [
   "SİMÜLASYON ÇIKTISI #5",
   "Cinsiyet: erkek (şimdilik)",
-  "Dişiye dönüşme yaşı: 2-3 yıl",
-  "Kafesten sofraya çıkış yaşı: ondan önce",
+  "Kafesten sofraya çıkış: dönüşümden önce",
   "Mezuniyet: ertelendi"
  ],
  "s7": [
   "SİMÜLASYON ÇIKTISI #6",
   "Pasaport: yok",
   "Dış ticarete katkı: var",
-  "Milli ürün olduğunu bilen balık: 0",
   "Yorgunluk seviyesi: yüksek"
  ]
 }
