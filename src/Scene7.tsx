@@ -1,9 +1,11 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
+import { cardAt } from './timing';
 import { beats, lerp } from './scene';
 import { Stage } from './Stage';
 import { Burst } from './para';
-import { BigText, Chip, clamp, easeOut } from './ui';
+import { OutputCard, BigText, Chip, clamp, easeOut } from './ui';
+import CARDS from './ciktilar.json';
 import { Sea, Fish } from './fish';
 import { CageTop, SayBubble, rr } from './fish2';
 import { TurkeyMap, proj, MUGLA, EGE_COAST, Flag } from './fish3';
@@ -15,9 +17,9 @@ const MAP_Y = 960;
 export const Scene7: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
   const { n, p, at } = beats('s7', t, s);
   const zoom = n === 1 ? 1.5 - Math.min(p * 0.18, 0.5) : n === 3 ? 2.2 : 1 + Math.min(p * 0.01, 0.04);
-  const cx = n === 3 ? 540 + MUGLA[0] : 540;
-  const cy = n === 3 ? MAP_Y + MUGLA[1] : 1000;
-  const dots = Math.floor(clamp(p / 4) * 60);
+  const cx = n === 3 ? 540 + MUGLA[0] * 1.1 : 540;
+  const cy = n === 3 ? MAP_Y + MUGLA[1] * 1.1 : 1000;
+  const dots = Math.floor(clamp(p / 4) * EGE_COAST.length);
   const node = (i: number) => clamp((p - i * 0.55) / 0.3);
   return (
     <AbsoluteFill>
@@ -35,13 +37,13 @@ export const Scene7: React.FC<{ t: number; frame: number; s: number; e: number }
         {(n === 2 || n === 3) && (
           <g>
             <TurkeyMap x={540} y={MAP_Y} s={1.1} />
-            {EGE_COAST.slice(0, n === 2 ? 4 : 13).map(([lo, la], i) => {
+            {n === 2 && EGE_COAST.filter((_, i) => i % 7 === 0).map(([lo, la], i) => {
               const [px, py] = proj(lo, la);
-              return <text key={i} x={540 + px * 1.1 - 26} y={MAP_Y + py * 1.1} fontSize="44" opacity={n === 2 ? clamp((p - 1 - i * 0.2) / 0.3) : 1}>🐟</text>;
+              return <text key={i} x={540 + px * 1.1 - 22} y={MAP_Y + py * 1.1 + 14} fontSize="40" opacity={clamp((p - 1 - i * 0.25) / 0.3)}>🐟</text>;
             })}
-            {n === 3 && Array.from({ length: dots }, (_, i) => {
-              const c = EGE_COAST[i % EGE_COAST.length]; const [px, py] = proj(c[0], c[1]);
-              return <circle key={i} cx={540 + px * 1.1 - 40 + rr(i) * 70} cy={MAP_Y + py * 1.1 + (rr(i + 30) - 0.2) * 50} r="7" fill="#ffd21f" stroke={K} strokeWidth="2" />;
+            {n === 3 && EGE_COAST.slice(0, dots).map(([lo, la], i) => {
+              const [px, py] = proj(lo, la);
+              return <circle key={i} cx={540 + px * 1.1} cy={MAP_Y + py * 1.1} r="5" fill="#ffd21f" stroke={K} strokeWidth="2" />;
             })}
             {n === 3 && (
               <g transform={`translate(${540 + MUGLA[0] * 1.1} ${MAP_Y + MUGLA[1] * 1.1})`}>
@@ -110,6 +112,7 @@ export const Scene7: React.FC<{ t: number; frame: number; s: number; e: number }
       {n === 5 && <BigText t={t} start={at(5) + 0.1} end={at(6)} y={330} lines={[[{ t: 'SEN BİR ' }, { t: 'MİLLİ ÜRÜNSÜN', c: '#ffd21f' }]]} />}
       {n === 6 && <Chip txt="PASAPORT: YOK" at={at(6) + 0.5} t={t} x={540} y={330} size={66} />}
       {n === 7 && <Chip txt="ÖNEMLİ OLMAK YORUCU" at={at(7) + 0.8} t={t} x={540} y={330} size={60} />}
+      <OutputCard t={t} at={cardAt('s7')} rows={(CARDS as any).s7} y={330} />
     </AbsoluteFill>
   );
 };
