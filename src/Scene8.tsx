@@ -106,7 +106,7 @@ export const Scene8: React.FC<{ t: number; frame: number; s: number; e: number }
         {/* 6: restoranda menüyü açacaksın */}
         {n === 6 && (
           <g>
-            <Person x={260} y={1500} s={2.1} frame={frame} act="hold" shirt="#3d7be0" hair />
+            <Person x={260} y={1500} s={2.1} frame={frame} act="hold" shirt="#3d7be0" mustache />
             <Menu x={720} y={1060} s={0.72} frame={frame} open={easeOut(clamp(p / 0.8))} />
             <g transform="translate(900 1440)"><rect x="-8" y="-80" width="16" height="80" fill="#fff" stroke={K} strokeWidth="5" /><ellipse cy="-96" rx="14" ry="24" fill="#ffb21f" opacity={0.7 + 0.3 * Math.sin(frame / 4)} /></g>
           </g>
