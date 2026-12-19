@@ -3,9 +3,10 @@
 import json, os, re, subprocess, sys
 CPS = 15.0            # tahmini belgesel hızı (karakter/sn) -- sadece WAV yokken
 GAP_LINE, GAP_SCENE, PAD_IN, TAIL, START = 0.18, 0.5, 1.0, 3.0, 1.6
-CARD_ROW, CARD_HOLD = 1.3, 3.2      # çıktı kartı: satır aralığı ve son satırdan sonra okuma süresi (src/timing.ts ile aynı CARD_ROW)
+CARD_ROW, CARD_HOLD = 1.0, 1.2      # çıktı kartı: satır aralığı ve son satırdan sonra okuma süresi (src/timing.ts ile aynı CARD_ROW)
 CARDS = json.load(open('src/ciktilar.json'))
 lines = json.load(open('lines.json'))
+for _l in lines: _l['text'] = re.sub(r'[*|]', '', _l['text']).replace('  ', ' ').strip()   # tts işaretleri (* vurgu, | nefes) altyazıda görünmesin
 def dur(l):
     f = f"out/{l['base']}.wav"
     if os.path.exists(f):
@@ -20,10 +21,11 @@ for i, l in enumerate(lines):
     out.append({'id': l['base'], 'scene': sc, 'text': l['text'], 'start': round(t, 3), 'end': round(t + d, 3), 'words': words})
     nxt = lines[i + 1]['base'].split('_')[0] if i + 1 < len(lines) else None
     gap = GAP_SCENE if nxt != sc else GAP_LINE
+    gap = max(gap, l.get('pause_after', 0))     # lines.json'da pause_after (sn) varsa bu cümleden sonra o kadar bekle
     if nxt != sc and sc in CARDS:     # kart açılır (son cümle biterken) -> satırlar yazılır -> okuma payı -> sonra sahne değişir
         rows = len(CARDS[sc]) - 1
         card_read_end = (t + d - 0.2) + 0.35 + rows * CARD_ROW + CARD_HOLD
-        gap = max(gap, card_read_end + 1.0 - (t + d))
+        gap = max(gap, card_read_end + 0.4 - (t + d))
     t += d + gap
 total = out[-1]['end'] + TAIL
 ids = list(dict.fromkeys(l['scene'] for l in out)); bounds = []
