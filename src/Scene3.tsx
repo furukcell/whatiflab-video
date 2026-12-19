@@ -1,10 +1,11 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { W } from './timing';
+import { W, cardAt } from './timing';
 import { beats, lerp } from './scene';
 import { Stage } from './Stage';
 import { Emote } from './para';
-import { BigText, Chip, clamp, easeOut } from './ui';
+import { OutputCard, BigText, Chip, clamp, easeOut } from './ui';
+import CARDS from './ciktilar.json';
 import { Sea, Fish, FishLite } from './fish';
 import { Pellets, SchoolX, SayBubble, FPS, rr } from './fish2';
 
@@ -158,6 +159,7 @@ export const Scene3: React.FC<{ t: number; frame: number; s: number; e: number }
       {n === 11 && <Chip txt="LİDER: YOK" at={at(11) + 0.4} t={t} x={540} y={330} size={66} />}
       {n === 11 && <Chip txt="TOPLANTI: 0" at={at(11) + 1.6} t={t} x={540} y={1500} size={66} />}
       {n === 11 && <BigText t={t} start={at(11) + 4.2} end={at(11) + 9} y={330} lines={[[{ t: 'İNSANLAR ' }], [{ t: 'HÂLÂ BAŞARAMADI', c: '#ffd21f' }]]} />}
+      <OutputCard t={t} at={cardAt('s3')} rows={(CARDS as any).s3} y={330} />
     </AbsoluteFill>
   );
 };
