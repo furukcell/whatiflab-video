@@ -70,7 +70,7 @@ const WarBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>
    <ArrowVolley x={540} y={1110} s={.65} frame={frame} progress={clamp(p/3)} reverse/>
    <BronzeBridge x={540} y={1420} s={.52} frame={frame} fracture={clamp(p/3)}/>
   </g>}
-  {n===6&&<g>
+  {n===8&&<g>
    <BronzeForest x={540} y={1420} s={.75} frame={frame} cut={clamp(p/3)}/>
    <WoodenPloughDetail x={540} y={1170} s={.58} frame={frame}/>
    <Stamp p={p} txt="YOK!" x={540} y={720} col="#e0342c" rot={7}/>
@@ -80,7 +80,7 @@ const WarBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>
    <BronzeTower x={540} y={1200} s={.55} frame={frame} breach={.2}/>
    <g opacity={.55}><path d="M-30 760 L1110 1280 M1110 760 L-30 1280" stroke="#e0342c" strokeWidth="22"/></g>
   </g>}
-  {n===8&&<g>
+  {n===9&&<g>
    <BronzeMapDetail x={540} y={1000} s={.95} frame={frame}/>
    <ArrowVolley x={540} y={1050} s={.85} frame={frame} progress={clamp(p/2.4)}/>
    <BronzeShield x={220} y={1300} s={.5} frame={frame}/>
@@ -101,7 +101,7 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
  return <AbsoluteFill>
   <Stage frame={frame} zoom={1.08+Math.min(p*0.01,0.1)} cy={1470} shake={n===4?Math.sin(frame*3)*6:0}>
    {n<=2?<Silk frame={frame}/>:n<=7?<Meso frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
-   <YearHUD p={p} frame={frame}/>
+   <SimulationHUD frame={frame} year={Math.round(100+400*clamp((n-1+p/4)/10))} stock={1-clamp((n-1+p/4)/10)} red={n>=5}/>
    {n===1&&<g>
     <BronzeMap x={540} y={960} s={1.3}/>
     <TradeRoute x={540} y={1120} s={1.1}/>
@@ -134,6 +134,13 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <Stamp p={p} txt="YOK!" x={540} y={720} col="#e0342c" rot={-8}/>
     <Chip txt="BÜYÜK İMPARATORLUK KURULAMIYOR" at={at(6)+0.25} t={t} x={540} y={430} size={46} col="#ff5a4a"/>
    </g>}
+   {n===7&&<g>
+    <Person x={300} y={1530} s={1.6} frame={frame} act="hold" shirt="#3da86b" hat="straw"/>
+    <BronzeForest x={540} y={1420} s={.68} frame={frame} cut={clamp(p/3)}/>
+    <WoodenPloughDetail x={540} y={1170} s={.55} frame={frame}/>
+    <Stamp p={p} txt="YOK!" x={540} y={720} col="#e0342c" rot={7}/>
+    <Chip txt="ORMAN ELLE TEMİZLENİYOR" at={at(7)+0.25} t={t} x={540} y={430} size={48}/>
+   </g>}
    {n===8&&<g>
     <SmallCity x={540} y={1050} s={1.2}/>
     <Person x={260} y={1530} s={1.4} frame={frame} act="think" shirt="#c58b4a" hat="hood"/>
@@ -159,7 +166,7 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
   </Stage>
   {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="YOK!" hot/>}
   {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="ÇÖKTÜ!" hot/>}
-  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="MADEN!" hot/>}
+  {n===9&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="MADEN!" hot/>}\n  {n===10&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="YOK!" hot/>}
   {n===1&&title('YIL 100 → 500','#39f0a0')}
   {n===2&&title('MADEN İÇİN SAVAŞ','#ff5a4a')}
   {n===3&&title('BRONZ PAHALI')}
