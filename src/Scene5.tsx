@@ -87,66 +87,75 @@ export const Scene5:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
  return <AbsoluteFill>
   <Stage frame={frame} zoom={1.08+Math.min(p*0.01,0.1)} cy={1470} shake={n===4?Math.sin(frame*3)*6:0}>
    {n<=2?<Silk frame={frame}/>:n<=7?<Meso frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
-   <YearHUD p={p}/>
+   <SimulationHUD frame={frame} year={Math.round(500+1000*clamp((n-1+p/4)/8))} stock={1-clamp((n-1+p/4)/8)} red={n>=5}/>
    {n===1&&<g>
     <BronzeMap x={540} y={940} s={1.45}/><TradeRoute x={540} y={1080} s={1.25}/>
     <SmallCity x={210} y={1430} s={0.65}/><SmallCity x={850} y={1430} s={0.65}/>
     <Chip txt="YIL 500 → 1500" at={at(1)+0.25} t={t} x={540} y={430} size={60} col="#39f0a0"/>
    </g>}
    {n===2&&<g>
-    <SmallCity x={230} y={1320} s={0.8}/><SmallCity x={850} y={1320} s={0.8}/>
-    <BronzeMap x={540} y={880} s={1.1}/><TradeRoute x={540} y={1080} s={1.25}/>
-    {[0,1,2,3].map(i=><g key={i} transform={`translate(${180+i*240} 1580)`}><Person x={0} y={0} s={0.75} frame={frame+i*4} act="hold" shirt="#8b4a32" hat="egypt"/></g>)}
-    <Chip txt="ŞEHİRLER BİRBİRİNDEN KOPUK" at={at(2)+0.2} t={t} x={540} y={430} size={45} col="#ff5a4a"/>
+    <TinQueue x={540} y={1510} s={.82} frame={frame} price={.35}/>
+    <PalacePriceTag x={540} y={860} s={.62} frame={frame} price="KALAY KUYRUĞU"/>
+    <Stamp p={p} txt="YOK!" x={540} y={690} col="#e0342c" rot={-8}/>
+    <Chip txt="HÂLÂ AYNI KUYRUK" at={at(2)+0.2} t={t} x={540} y={430} size={52} col="#ff5a4a"/>
    </g>}
    {n===3&&<g>
-    <BronzeShip x={540} y={1120} s={1.3} frame={frame}/>
-    <TradeRoute x={540} y={930} s={1.0}/>
-    <Chip txt="KIYIDAN UZAĞA GİTMEK PAHALI" at={at(3)+0.25} t={t} x={540} y={430} size={45}/>
+    <BronzeArmory x={540} y={1290} s={.72} frame={frame}/>
+    <IronRailDetail x={540} y={1120} s={.52} frame={frame}/>
+    <BronzeShip x={540} y={1500} s={.62} frame={frame}/>
+    <ImpactLabel x={540} y={700} s={.62} frame={frame} txt="GERÇEK TARİHTE" col="#ffd21f"/>
+    <Chip txt="GÜÇLÜ ORDULAR • DEMİR ÇİVİLİ GEMİLER" at={at(3)+0.2} t={t} x={540} y={430} size={42}/>
    </g>}
    {n===4&&<g>
-    <BronzeShip x={540} y={1120} s={1.2} frame={frame}/>
-    <CrackEffect x={540} y={1050} s={1.2}/>
-    <g transform="translate(540 700)"><rect x="-360" y="-100" width="720" height="200" rx="22" fill="#fff" stroke="#e0342c" strokeWidth="12"/><text y="28" textAnchor="middle" fontSize="64" fontWeight="900" fill="#e0342c">BRONZ ÇİVİ!</text></g>
-    <Chip txt="HER BAĞLANTI BRONZ" at={at(4)+0.25} t={t} x={540} y={430} size={54} col="#ff5a4a"/>
+    <BronzeMapDetail x={540} y={1020} s={.92} frame={frame}/>
+    <BronzeTower x={220} y={1450} s={.45} frame={frame} breach={.15}/>
+    <BronzeTower x={860} y={1450} s={.45} frame={frame} breach={.15}/>
+    <BronzeBridge x={540} y={1370} s={.52} frame={frame} fracture={clamp(p/3)}/>
+    <Stamp p={p} txt="YOK!" x={540} y={740} col="#e0342c" rot={-6}/>
+    <Chip txt="HER ŞEHİR KENDİ KÖŞESİNDE" at={at(4)+0.2} t={t} x={540} y={430} size={46} col="#ff5a4a"/>
    </g>}
    {n===5&&<g>
-    <BronzeMap x={540} y={920} s={1.25}/><TradeRoute x={540} y={1050} s={1.15}/>
-    <Person x={250} y={1600} s={1.5} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
-    <Person x={830} y={1600} s={1.5} frame={frame} act="hold" shirt="#3a3a52" hat="top"/>
-    <Chip txt="USTA • ÇIRAK" at={at(5)+0.25} t={t} x={540} y={430} size={54}/>
+    <CoastBoundShip x={540} y={1330} s={.78} frame={frame} range={.22}/>
+    <BronzeDock x={540} y={1460} s={.58} frame={frame}/>
+    <BronzeBridge x={540} y={1260} s={.48} frame={frame} fracture={clamp(p/3)}/>
+    <ImpactLabel x={540} y={760} s={.62} frame={frame} txt="YAVAŞ ÜRETİM" col="#ff9a36"/>
+    <Chip txt="HER BAĞLANTI BRONZ" at={at(5)+0.25} t={t} x={540} y={430} size={50}/>
    </g>}
    {n===6&&<g>
-    <Person x={260} y={1620} s={1.8} frame={frame} act="wave" shirt="#8b4a32" hat="egypt" mustache/>
-    <Person x={820} y={1620} s={1.7} frame={frame} act="wave" shirt="#b58b4a" hat="hood" flip/>
-    <BronzeShip x={540} y={1050} s={0.85} frame={frame}/>
-    <Bubble x={350} y={720} lines={["O BRONZ KESKİYİ","DİKKATLİ KULLAN!"]} p={(p-0.1)/0.35} w={520} fs={44}/>
-    <Bubble x={760} y={1250} lines={["MAAŞIMIN YARISI","KESKİYE GİDİYOR!"]} p={(p-0.5)/0.35} w={570} fs={42}/>
-    <Chip txt="USTA • ÇIRAK" at={at(6)+0.2} t={t} x={540} y={430} size={50}/>
+    <CoastBoundShip x={540} y={1330} s={.7} frame={frame} range={.08}/>
+    <BronzeDock x={540} y={1460} s={.52} frame={frame}/>
+    <PalacePriceTag x={540} y={850} s={.62} frame={frame} price="OKYANUS: ÇOK PAHALI"/>
+    <Stamp p={p} txt="YOK!" x={540} y={700} col="#e0342c" rot={8}/>
+    <Chip txt="KIYIDAN UZAKLAŞMAK BİLE PAHALI" at={at(6)+0.2} t={t} x={540} y={430} size={42} col="#ff5a4a"/>
    </g>}
    {n===7&&<g>
-    <Person x={280} y={1620} s={1.8} frame={frame} act="shrug" shirt="#3da86b" hat="straw"/>
-    <Person x={800} y={1620} s={1.7} frame={frame} act="hold" shirt="#3a3a52" hat="top" flip/>
-    <g transform="translate(540 920)"><rect x="-330" y="-170" width="660" height="340" rx="24" fill="#1b2734" stroke={K} strokeWidth="10"/><text y="-70" textAnchor="middle" fontSize="48" fontWeight="900" fill="#ffd21f">ŞEHİR ŞEHİR</text><text y="20" textAnchor="middle" fontSize="58" fontWeight="900" fill="#fff">AYRI KRALLIK</text><path d="M-250 100 H250" stroke="#ff5a4a" strokeWidth="16" strokeDasharray="20 18"/></g>
-    <Chip txt="BÜYÜK İMPARATORLUK YOK" at={at(7)+0.25} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
+    <Person x={260} y={1620} s={1.8} frame={frame} act="wave" shirt="#8b4a32" hat="egypt" mustache/>
+    <Person x={820} y={1620} s={1.7} frame={frame} act="think" shirt="#b58b4a" hat="hood" flip/>
+    <BronzeArmory x={540} y={1320} s={.58} frame={frame}/>
+    <Bubble x={350} y={720} lines={["O BRONZ KESKİYİ","DİKKATLİ KULLAN!"]} p={(p-0.1)/0.35} w={520} fs={44}/>
+    <Chip txt="USTA UYARIYOR" at={at(7)+0.2} t={t} x={540} y={430} size={50}/>
    </g>}
-   {n>=8&&<g>
-    <BronzeMap x={540} y={900} s={1.25}/><CrackEffect x={540} y={900} s={1.2}/>
-    <SmallCity x={540} y={1430} s={1.0}/>
-    <Chip txt="KALAY YOLU: ÇATIŞMA" at={at(8)+0.25} t={t} x={540} y={430} size={54} col="#ff5a4a"/>
+   {n===8&&<g>
+    <Person x={260} y={1620} s={1.8} frame={frame} act="shrug" shirt="#3da86b" hat="straw"/>
+    <Person x={820} y={1620} s={1.7} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
+    <BronzeArmory x={540} y={1320} s={.58} frame={frame}/>
+    <PalacePriceTag x={540} y={850} s={.62} frame={frame} price="MAAŞIN %50'Sİ"/>
+    <Bubble x={760} y={1250} lines={["MAAŞIMIN YARISI","KESKİYE GİDİYOR!"]} p={(p-0.1)/0.35} w={570} fs={42}/>
+    <Stamp p={p} txt="ZAMLANDI!" x={540} y={700} col="#e0342c" rot={8}/>
+    <Chip txt="ÇIRAK CEVAP VERİYOR" at={at(8)+0.2} t={t} x={540} y={430} size={46} col="#ff5a4a"/>
    </g>}
   </Stage>
   {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="YOK!" hot/>}
-  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="YOK!" hot/>}
-  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="ZAMLANDI!" hot/>}
-  {n===1&&title('YIL 500 → 1500','#39f0a0')}
-  {n===2&&title('ŞEHİRLER KOPUK','#ff5a4a')}
-  {n===3&&title('KIYIYA MAHKÛM','#fff')}
-  {n===4&&title('BRONZ ÇİVİLER','#ff5a4a')}
-  {n===5&&title('USTA • ÇIRAK')}
-  {n===6&&title('KESKİ MAAŞTAN PAHALI','#ff5a4a')}
-  {n===7&&title('İMPARATORLUK YOK','#ff5a4a')}
-  {n>=8&&title('KALAY YOLU ÇATIŞMASI','#ff5a4a')}
+  {n===6&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="YOK!" hot/>}
+  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="ZAMLANDI!" hot/>}
+  {n===1&&title('BİN YIL GEÇTİ','#39f0a0')}
+  {n===2&&title('HÂLÂ AYNI KALAY KUYRUĞU','#ff5a4a')}
+  {n===3&&title('GERÇEK TARİHTE BÜYÜK İMPARATORLUKLAR','#fff')}
+  {n===4&&title('ŞEHİRLER KOPUK','#ff5a4a')}
+  {n===5&&title('GEMİ YAPIMI YAVAŞ','#ff9a36')}
+  {n===6&&title('OKYANUS AŞMAK PAHALI','#ff5a4a')}
+  {n===7&&title('USTA: KESKİYİ DİKKATLİ KULLAN','#ffd21f')}
+  {n===8&&title('ÇIRAK: MAAŞIN YARISI KESKİYE','#ff5a4a')}
   <OutputCard t={t} at={cardAt('s5')} rows={(CARDS as any).s5}/>
  </AbsoluteFill>;
 };
