@@ -99,7 +99,7 @@ export const Scene6:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
  return <AbsoluteFill>
   <Stage frame={frame} zoom={1.08+Math.min(p*0.01,0.1)} cy={1470} shake={n===3&&p<.22?Math.sin(frame*4)*12:n===4&&p<.3?Math.sin(frame*3)*14:n===8&&p<.2?Math.sin(frame*4)*16:0}>
    {n<=2?<Street frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
-   <SimulationHUD frame={frame} year={Math.round(1500+300*clamp((n-1+p/4)/8))} stock={1-clamp((n-1+p/4)/8)} red={n>=5}/>
+   <SimulationHUD frame={frame} year={Math.round(1500+300*clamp((n-1+p/4)/8))} stock={.05-.05*clamp((n-1+p/4)/8)} red/>
    {n===1&&<g>
     <BronzeFactory x={540} y={1180} s={1.5}/>
     <SmallCity x={240} y={1510} s={0.8}/><SmallCity x={850} y={1510} s={0.8}/>
