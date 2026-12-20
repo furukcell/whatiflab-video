@@ -44,8 +44,8 @@ export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,fram
     <Bubble x={540} y={650} lines={["DEMİR SADECE METAL DEĞİL…","MEDENİYETİN İSKELETİ!"]} p={(p-0.15)/0.4} w={840} fs={50}/>
    </g>}
    {n===5&&<g>
-    <Person x={270} y={1620} s={1.8} frame={frame} act="talk" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="talk" shirt="#3a3a52" hat="top" flip/>
+    <Person x={270} y={1620} s={1.8} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
+    <Person x={820} y={1620} s={1.8} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
     <Bubble x={540} y={650} lines={["PEKİ SIRADAKİ","WHAT IF NE OLSUN?"]} p={(p-0.2)/0.4} w={760} fs={56}/>
     <Chip txt="YORUMLARA YAZ ↓" at={at(5)+0.4} t={t} x={540} y={430} size={54} col="#39f0a0"/>
    </g>}
