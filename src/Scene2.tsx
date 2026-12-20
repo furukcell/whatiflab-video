@@ -1,13 +1,13 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { cardAt } from './timing';
-import { beats } from './scene';
+import { beats, lerp } from './scene';
 import { Stage } from './Stage';
 import { Meso, SimGrid, Silk } from './sets2';
 import { Person } from './chars';
-import { BigText, Chip, OutputCard } from './ui';
+import { BigText, Chip, OutputCard, clamp } from './ui';
 import { CopperOre, TinOre, BronzeMap, TradeRoute, Caravan, RuinedCity, MeteorDagger, IronKey, IronKeyDetail, BronzeMapDetail, CrackEffect, SpeechBubble, MeteorImpact } from './demir';
-import { OreMine, OreCart, AnimatedTradeRoute, AnimatedCaravan, CollapsingCity, OreVein, BronzeForge, BronzeCasting, BronzeAtmosphere, IronShockLayer, BronzeLegion, BronzeShield, ArrowVolley, BronzeTower, DebrisRain, BronzeArmory, EmptyTinCrate, MetalFlare } from './demir2';
+import { OreMine, OreCart, AnimatedTradeRoute, AnimatedCaravan, CollapsingCity, OreVein, BronzeForge, BronzeCasting, BronzeAtmosphere, BronzeNightVillage, Miner, IronShockLayer, BronzeLegion, BronzeShield, ArrowVolley, BronzeTower, DebrisRain, BronzeArmory, EmptyTinCrate, MetalFlare } from './demir2';
 import { Stamp, Glitch, Dust } from './fx';
 import CARDS from './ciktilar.json';
 
@@ -71,7 +71,7 @@ const HistoricalBeatLayers:React.FC<{n:number;frame:number;p:number}> = ({n,fram
   {n===3&&<g>
    <MineSequence frame={frame} kind="copper" p={p}/>
    <MineSequence frame={frame} kind="tin" p={p}/>
-   <g transform={`translate(${x} 650)`}><path d="M-340 0 H340" stroke="#ffd21f" strokeWidth="12" strokeDasharray="22 18"/><circle cx={-340+clamp(p/2)*680} r="28" fill="#fff4b0" stroke={K} strokeWidth="8"/></g>
+   <g transform={`translate(540 650)`}><path d="M-340 0 H340" stroke="#ffd21f" strokeWidth="12" strokeDasharray="22 18"/><circle cx={-340+clamp(p/2)*680} r="28" fill="#fff4b0" stroke={K} strokeWidth="8"/></g>
   </g>}
   {n===4&&<g>
    <MineSequence frame={frame} kind="tin" p={p}/>
