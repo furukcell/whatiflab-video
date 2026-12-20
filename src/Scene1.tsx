@@ -138,7 +138,7 @@ export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }
           <text x="540" y="1240" textAnchor="middle" fontSize="76" fontWeight="900" fill="#fff" stroke={K} strokeWidth="10" paintOrder="stroke fill">WHAT IF LAB</text>
           <Chip txt="#10 • DEMİR" at={at(7) + 0.2} t={t} x={540} y={430} size={66} />
         </g>}
-      </Stage>\n      <HookShock frame={frame} t={t} p={p} n={n}/>\n      {n===4&&frame%18<5&&<svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,pointerEvents:"none"}}><Glitch frame={frame}/></svg>}
+      </Stage>\n      <HookShock frame={frame} t={t} p={p} n={n}/>\n  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={1} stamp="BRONZ ÇAĞI" hot/>}\n      {n===4&&frame%18<5&&<svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,pointerEvents:"none"}}><Glitch frame={frame}/></svg>}
       {n === 1 && <BigText t={t} start={at(1) + 0.35} end={at(2)} y={300} lines={[[{ t: 'ELİNDE BİR ' }, { t: 'ANAHTAR', c: '#ffd21f' }]]} />}
       {n === 2 && <BigText t={t} start={at(2) + 0.25} end={at(3)} y={300} lines={[[{ t: 'ÇİVİ. BIÇAK.', c: '#ffd21f' }]]} />}
       {n === 3 && <BigText t={t} start={at(3) + 0.25} end={at(4)} y={300} lines={[[{ t: 'AYNI METAL', c: '#ffd21f' }]]} />}
