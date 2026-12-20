@@ -8,7 +8,7 @@ import { Person } from './chars';
 import { BigText, Chip, Bubble, OutputCard, clamp, easeOut } from './ui';
 import CARDS from './ciktilar.json';
 import { IronRail, WoodenPlough, IronKey, IronKnife, IronNail, WhatIfLabOutro, EmptyHorizon, MeteorDagger, IronRailDetail, WoodenPloughDetail, IronKeyDetail, IronNailDetail, IronKnifeDetail, BronzeMapDetail } from './demir';
-import { BronzeAtmosphere, TinyWorld, BronzeBridge, GhostInfrastructure, BronzeArmory, BronzeCasting, MetalFlare, IronShockLayer, Dust, ImpactLabel, BronzeTower } from './demir2';
+import { BronzeAtmosphere, TinyWorld, BronzeBridge, GhostInfrastructure, BronzeArmory, BronzeCasting, MetalFlare, IronShockLayer, Dust, ImpactLabel, BronzeTower, SimulationCornerBadge } from './demir2';
 import { Stamp, Glitch } from './fx';
 
 const K='#0a0a0a';
@@ -168,8 +168,8 @@ export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,fram
  const {n,p,at,dur}=beats('s8',t,s);
  const zoom=n>=6?1.25-clamp(p/3)*.22:1.08+Math.min(p*0.01,0.16);
  return <AbsoluteFill>
-  <Stage frame={frame} zoom={zoom} cy={n>=6?960:1450} shake={n===3&&p<.3?Math.sin(frame*4)*10:n===7&&p<.2?Math.sin(frame*3)*8:0}>
-   <FinaleAtmosphere frame={frame} n={n} p={p}/>{n<3?<Street frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
+  <Stage frame={frame} zoom={zoom} cy={n>=6?960:1450} shake={n===3&&p<.3?Math.sin(frame*4)*10:n===4&&p<.25?Math.sin(frame*4)*12:n===7&&p<.2?Math.sin(frame*3)*8:0}>
+   <SimulationCornerBadge frame={frame}/><FinaleAtmosphere frame={frame} n={n} p={p}/>{n<3?<Street frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
    {n===1&&<g>
     <EmptyHorizon x={540} y={1250} s={1.5}/>
     <Person x={260} y={1620} s={1.8} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
