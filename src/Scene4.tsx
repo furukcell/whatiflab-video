@@ -149,12 +149,16 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <Bubble x={740} y={1160} lines={['HERKES AYNI','HARİTAYA BAKIYOR']} p={(p-0.5)/0.35} w={590} fs={40}/>
     <Chip txt="KOMUTAN • DANIŞMAN" at={at(8)+0.2} t={t} x={540} y={430} size={48}/>
    </g>}
-   <WarBeatLayers frame={frame} n={n} p={p}/>\n   {n>=9&&<g>
+   <WarBeatLayers frame={frame} n={n} p={p}/>
+   {n>=9&&<g>
     <BronzeMap x={540} y={920} s={1.2}/>
     <CrackEffect x={540} y={920} s={1.2}/>
     <Chip txt="KALAY YOLU: ÇATIŞMA" at={at(9)+0.25} t={t} x={540} y={430} size={56} col="#ff5a4a"/>
    </g>}
-  </Stage>\n  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="YOK!" hot/>}\n  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="ÇÖKTÜ!" hot/>}\n  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="MADEN!" hot/>}
+  </Stage>
+  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="YOK!" hot/>}
+  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="ÇÖKTÜ!" hot/>}
+  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="MADEN!" hot/>}
   {n===1&&title('YIL 100 → 500','#39f0a0')}
   {n===2&&title('MADEN İÇİN SAVAŞ','#ff5a4a')}
   {n===3&&title('BRONZ PAHALI')}
