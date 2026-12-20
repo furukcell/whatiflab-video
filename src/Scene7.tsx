@@ -6,8 +6,8 @@ import { Stage } from './Stage';
 import { SimGrid, Street } from './sets2';
 import { Person } from './chars';
 import { BigText, Chip, OutputCard, Bubble, clamp } from './ui';
-import { EmptyHorizon, SmallCity, IronKey, IronNail, MachineFailure, IronKeyDetail, IronNailDetail, CopperOre, BronzeShip } from './demir';
-import { BronzeAtmosphere, BronzeNightVillage, CandleNight, CandlePhoneCloseup, GhostInfrastructure, CoastBoundShip, BronzeDock, SimulationHUD, IronShockLayer, ImpactLabel, BronzeTower } from './demir2';
+import { EmptyHorizon, SmallCity, IronKey, IronNail, MachineFailure, IronKeyDetail, IronNailDetail, CopperOre, BronzeShip, BronzeMapDetail } from './demir';
+import { BronzeAtmosphere, BronzeNightVillage, CandleNight, CandlePhoneCloseup, GhostInfrastructure, CoastBoundShip, BronzeDock, BronzeBridge, SimulationHUD, IronShockLayer, ImpactLabel, BronzeTower } from './demir2';
 import { Stamp, Glitch, Dust } from './fx';
 import CARDS from './ciktilar.json';
 
