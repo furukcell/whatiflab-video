@@ -129,31 +129,32 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <Chip txt="GURUR BÜYÜK • ORDU KÜÇÜK" at={at(5)+0.25} t={t} x={540} y={430} size={48}/>
    </g>}
    {n===6&&<g>
-    <Person x={300} y={1530} s={1.6} frame={frame} act="hold" shirt="#3da86b" hat="straw"/>
-    <WoodenPlough x={540} y={1000} s={1.4}/>
-    <g transform={`translate(790 1080) rotate(${Math.sin(frame/4)*12})`}><path d="M-120 120 L120 -120 M-140 20 L20 140" stroke="#6b4b2e" strokeWidth="38" strokeLinecap="round"/><path d="M-180 160 L180 -160" stroke="#c58b4a" strokeWidth="12" strokeDasharray="12 10"/></g>
-    <Chip txt="ORMAN: ELLE TEMİZLENİYOR" at={at(6)+0.25} t={t} x={540} y={430} size={48}/>
+    <BronzeMapDetail x={540} y={980} s={.9} frame={frame}/>
+    <SmallCity x={230} y={1420} s={.6}/><SmallCity x={850} y={1420} s={.6}/>
+    <Stamp p={p} txt="YOK!" x={540} y={720} col="#e0342c" rot={-8}/>
+    <Chip txt="BÜYÜK İMPARATORLUK KURULAMIYOR" at={at(6)+0.25} t={t} x={540} y={430} size={46} col="#ff5a4a"/>
    </g>}
-   {n===7&&<g>
+   {n===8&&<g>
     <SmallCity x={540} y={1050} s={1.2}/>
     <Person x={260} y={1530} s={1.4} frame={frame} act="think" shirt="#c58b4a" hat="hood"/>
     <Person x={820} y={1530} s={1.4} frame={frame} act="shrug" shirt="#3d7be0" hat="turban"/>
-    <Chip txt="NÜFUS BÜYÜMÜ DURDU" at={at(7)+0.25} t={t} x={540} y={430} size={52} col="#ff5a4a"/>
+    <Chip txt="NÜFUS BÜYÜMÜ DURDU" at={at(8)+0.25} t={t} x={540} y={430} size={52} col="#ff5a4a"/>
    </g>}
-   {n===8&&<g>
+   {n===9&&<g>
     <Person x={250} y={1530} s={1.65} frame={frame} act="wave" shirt="#8b4a32" hat="egypt" mustache/>
-    <Person x={830} y={1530} s={1.65} frame={frame} act="wave" shirt="#b58b4a" hat="turban" mustache/>
+    <Person x={830} y={1530} s={1.65} frame={frame} act="think" shirt="#b58b4a" hat="turban" mustache/>
     <BronzeMap x={540} y={770} s={0.9}/>
     <TradeRoute x={540} y={940} s={0.95}/>
     <Bubble x={350} y={850} lines={['ŞU KALAY','MADENİNİ AL!']} p={(p-0.1)/0.35} w={500} fs={46}/>
-    <Bubble x={740} y={1160} lines={['HERKES AYNI','HARİTAYA BAKIYOR']} p={(p-0.5)/0.35} w={590} fs={40}/>
-    <Chip txt="KOMUTAN • DANIŞMAN" at={at(8)+0.2} t={t} x={540} y={430} size={48}/>
+    <Chip txt="KOMUTANIN EMRİ" at={at(9)+0.2} t={t} x={540} y={430} size={48}/>
    </g>}
    <WarBeatLayers frame={frame} n={n} p={p}/>
-   {n>=9&&<g>
-    <BronzeMap x={540} y={920} s={1.2}/>
-    <CrackEffect x={540} y={920} s={1.2}/>
-    <Chip txt="KALAY YOLU: ÇATIŞMA" at={at(9)+0.25} t={t} x={540} y={430} size={56} col="#ff5a4a"/>
+   {n===10&&<g>
+    <Person x={250} y={1530} s={1.65} frame={frame} act="think" shirt="#8b4a32" hat="egypt" mustache/>
+    <Person x={830} y={1530} s={1.65} frame={frame} act="shrug" shirt="#b58b4a" hat="turban" mustache/>
+    <BronzeMapDetail x={540} y={970} s={.8} frame={frame}/>
+    <Bubble x={740} y={1160} lines={['HERKES AYNI','HARİTAYA BAKIYOR']} p={(p-0.1)/0.35} w={590} fs={40}/>
+    <Chip txt="DANIŞMANIN CEVABI" at={at(10)+0.2} t={t} x={540} y={430} size={48}/>
    </g>}
   </Stage>
   {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="YOK!" hot/>}
@@ -164,9 +165,9 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
   {n===3&&title('BRONZ PAHALI')}
   {n===4&&title('KÜÇÜK KRALLIK','#ff5a4a')}
   {n===5&&title('GURUR BÜYÜK','#fff')}
-  {n===6&&title('AHŞAP ALETLE ORMAN','#fff')}
-  {n===7&&title('NÜFUS SINIRLI','#ff5a4a')}
-  {n===8&&title('HARİTA HERKESİN','#fff')}
+  {n===6&&title('BÜYÜK İMPARATORLUK YOK','#ff5a4a')}\n  {n===7&&title('ORMAN ELLE TEMİZLENİYOR','#fff')}\n  {n===8&&title('NÜFUS BÜYÜMÜYOR','#ff5a4a')}
+  
+  {n===9&&title('KOMUTAN: MADENİ AL','#ff5a4a')}\n  {n===10&&title('DANIŞMAN: HERKES AYNI HARİTADA','#ff5a4a')}
   <OutputCard t={t} at={cardAt('s4')} rows={(CARDS as any).s4}/>
  </AbsoluteFill>;
 };
