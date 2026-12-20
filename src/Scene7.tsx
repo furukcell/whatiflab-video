@@ -51,8 +51,8 @@ export const Scene7:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     <Chip txt="ŞARJ CİHAZI YOK" at={at(4)+0.2} t={t} x={540} y={430} size={52} col="#ff5a4a"/>
    </g>}
    {n===5&&<g>
-    <Person x={270} y={1620} s={1.8} frame={frame} act="talk" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="talk" shirt="#3a3a52" hat="top" flip/>
+    <Person x={270} y={1620} s={1.8} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
+    <Person x={820} y={1620} s={1.8} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
     <EmptyHorizon x={540} y={1200} s={1.2}/>
     <Bubble x={350} y={720} lines={["TREN NE ZAMAN","GELİYOR?"]} p={(p-0.1)/0.35} w={500} fs={48}/>
     <Bubble x={760} y={1190} lines={["RAYI BRONZLA","DÖŞÜYORUZ!"]} p={(p-0.5)/0.35} w={550} fs={42}/>
