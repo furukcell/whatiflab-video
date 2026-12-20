@@ -551,3 +551,17 @@ export const SimulationHeaderGlint:React.FC<{frame:number;x?:number;y?:number}> 
   <path d="M-12 -40 L0 -52 L12 -40 M-12 40 L0 52 L12 40" fill="none" stroke="#39f0a0" strokeWidth="4" strokeLinecap="round" opacity=".35"/>
  </g>
 );
+
+
+/** Kontürlü metal shine trail: kısa yatay sweep, altın renkli sparkle'lar. */
+export const MetalShineTrail:React.FC<{frame:number;x:number;y:number;w?:number}> = ({frame,x,y,w=260})=>{
+ const offset=((frame*7)%w)-w/2;
+ return <g transform={`translate(${x} ${y})`} opacity={.3+.5*Math.abs(Math.sin(frame/4))}>
+  <path d={`M${-w/2} 0 H${w/2}`} stroke="#303943" strokeWidth="18" strokeLinecap="round"/>
+  <path d={`M${-w/2} 0 H${w/2}`} stroke="#dce5ec" strokeWidth="8" strokeLinecap="round"/>
+  <path d={`M${offset-35} -18 L${offset} 0 L${offset+35} 18 L${offset} 0 Z`} fill="#fff4b0" stroke="#ffd21f" strokeWidth="5"/>
+  <circle cx={offset} cy="0" r={10+Math.sin(frame/3)*4} fill="#fff" stroke="#ffd21f" strokeWidth="5"/>
+  <path d={`M${offset-70} 0 H${offset+70}`} stroke="#fff" strokeWidth="4" strokeLinecap="round"/>
+  {[-1,1].map(d=><path key={d} d={`M${offset+d*50} -25 l${d*15} -15 l${d*15} 15`} fill="none" stroke="#ffd21f" strokeWidth="5" strokeLinecap="round"/>)}
+ </g>;
+};
