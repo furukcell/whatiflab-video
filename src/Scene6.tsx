@@ -153,7 +153,8 @@ export const Scene6:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     <Chip txt="MAKİNE: NE BEKLİYORSUN?" at={at(8)+0.2} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
    </g>}
   </Stage>
-  {n===3&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="YOK!" hot/>}\n  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="ZAMLANDI!" hot/>}
+  {n===3&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="YOK!" hot/>}
+  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="ZAMLANDI!" hot/>}
   {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="BAŞLAMADI!" hot/>}
   {n===1&&title('YIL 1500 → 1800','#39f0a0')}
   {n===2&&title('BRONZ MAKİNE')}
@@ -161,7 +162,8 @@ export const Scene6:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
   {n===4&&title('BRONZ MAKİNE İNANILMAZ PAHALI','#ff5a4a')}
   {n===5&&title('ÖNCE HAZİNE SATILDI','#ff5a4a')}
   {n===6&&title('FABRİKA = SARAY FİYATI','#ff5a4a')}
-  {n===7&&title('MUCİT: ÇALIŞMASI LAZIM!','#fff')}\n  {n===8&&title('MAKİNE: NE BEKLİYORSUN?','#ff5a4a')}
+  {n===7&&title('MUCİT: ÇALIŞMASI LAZIM!','#fff')}
+  {n===8&&title('MAKİNE: NE BEKLİYORSUN?','#ff5a4a')}
   
   <OutputCard t={t} at={cardAt('s6')} rows={(CARDS as any).s6}/>
  </AbsoluteFill>;
