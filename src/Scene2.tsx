@@ -154,6 +154,23 @@ const HistoricalParallax:React.FC<{frame:number;n:number;p:number}> = ({frame,n,
  </g>
 );
 
+
+/** Zamanlanmış üç hit: amber flash, kırmızı deprem vuruşu ve metal cızırtı çizgileri. */
+const AncientCameraShocks:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>{
+ const hitA=n===3&&p<.16;
+ const hitB=n===6&&p<.24;
+ const hitC=n===9&&p<.2;
+ const active=hitA||hitB||hitC;
+ return <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,pointerEvents:'none'}}>
+  <defs><radialGradient id="ancient-hit"><stop offset="0%" stopColor="#fff4b0" stopOpacity=".7"/><stop offset="100%" stopColor="#ff9a36" stopOpacity="0"/></radialGradient></defs>
+  {active&&<rect width="1080" height="1920" fill={hitB?'#e0342c':'#ffd21f'} opacity={.24*(1-p/.24)}/>}
+  {active&&<circle cx="540" cy="920" r={260+frame%8*18} fill="url(#ancient-hit)" opacity={.8}/>}
+  {hitB&&<g opacity=".7"><path d="M0 720 L1080 1240 M1080 720 L0 1240" stroke="#e0342c" strokeWidth="26"/><path d="M0 760 L1080 1280 M1080 760 L0 1280" stroke="#ffd21f" strokeWidth="8"/></g>}
+  {hitC&&Array.from({length:8},(_,i)=><rect key={i} x={Math.sin(frame*i)*90} y={(i*241+frame*55)%1920} width="1080" height={10+i*4} fill={i%2?'#39f0ff':'#ff3d9a'} opacity=".55"/> )}
+  {Array.from({length:14},(_,i)=>{const a=i*Math.PI/7+frame/6;return <path key={i} d={`M${540+Math.cos(a)*150} ${920+Math.sin(a)*120} L${540+Math.cos(a)*310} ${920+Math.sin(a)*250}`} stroke="#fff4b0" strokeWidth="8" strokeLinecap="round" opacity={active?.6:0}/>;})}
+ </svg>;
+};
+
 export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
   const { n, p, at } = beats('s2', t, s);
   const title = (txt: string, color = '#ffd21f') => <BigText t={t} start={at(n) + 0.25} end={at(n + 1)} y={300} lines={[[{ t: txt, c: color }]]} />;
@@ -173,7 +190,7 @@ export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }
       {n === 11 && <g><Person x={540} y={1530} s={1.7} frame={frame} act="shrug" shirt="#b5653a" hat="fez"/><IronKeyDetail x={540} y={850} s={.8} frame={frame}/><CrackEffect x={540} y={850} s={0.8}/><Chip txt="ÇAresİZLİKTEN ÖĞRENDİLER" at={at(11)+0.3} t={t} x={540} y={440} size={48}/></g>}
       {n === 12 && <g><IronKeyDetail x={540} y={850} s={.9} frame={frame}/><CrackEffect x={540} y={850} s={1.1}/><SpeechBubble x={540} y={1180} s={1} text="ÖĞRENMİYORLAR"/></g>}
 undefined
-      <HistoricalParallax frame={frame} n={n} p={p}/>\n      <HistoricalBeatLayers n={n} frame={frame} p={p}/>\n    </Stage>\n    {n===6&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ÇÖKTÜ!" hot/>}\n    {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="YOK!" hot/>}\n    {n===11&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ZAMLANDI!" hot/>}\n    {n===12&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="BAŞLAMADI!" hot/>}
+      <HistoricalParallax frame={frame} n={n} p={p}/>\n      <AncientCameraShocks frame={frame} n={n} p={p}/>\n      <HistoricalBeatLayers n={n} frame={frame} p={p}/>\n    </Stage>\n    {n===6&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ÇÖKTÜ!" hot/>}\n    {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="YOK!" hot/>}\n    {n===11&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ZAMLANDI!" hot/>}\n    {n===12&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="BAŞLAMADI!" hot/>}
     {n===1 && title('MÖ 1200 CİVARI','#fff')}{n===2 && title('BRONZ SÜPER METAL')}{n===3 && title('BAKIR + KALAY')}{n===4 && title('KALAY UZAKTAN GELİYOR')}{n===5 && title('MEDENİYET AĞA BAĞLI')}{n===6 && title('ÇÖKÜŞLER BAŞLIYOR','#ff5a4a')}{n===7 && title('TİCARET KOPTU','#ff5a4a')}{n===8 && title('DEMİR SON UMUT','#39f0a0')}{n===9 && title('GÖKTAŞI HANÇER','#aeb7bf')}{n===10 && title('ERİTMEK ZOR','#ff9a36')}{n===11 && title('ÇARESİZLİK','#ff9a36')}{n===12 && title('BU DÜNYADA ÖĞRENİLMİYOR','#ff5a4a')}{n===12 && title('DEMİR YOK: BRONZ ÇAĞI SÜRECEK','#ff5a4a')}
     <OutputCard t={t} at={cardAt('s2')} rows={(CARDS as any).s2}/>
   </AbsoluteFill>;
