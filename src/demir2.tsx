@@ -488,3 +488,22 @@ export const CandlePhoneCloseup:React.FC<D & {battery?:number}> = ({x,y,s=1,fram
   <g transform={`translate(0 260) scale(${.75+.08*Math.sin(frame/4)})`}><path d="M0 -30 Q-55 -100 -5 -180 Q60 -100 0 -30" fill="#ff9a36" stroke="#e0342c" strokeWidth="10"/><path d="M0 -45 Q-25 -90 0 -140 Q30 -90 0 -45" fill="#fff1a0"/></g>
  </g>
 );
+
+
+/** Bronz bağlantı köprüsü: ahşap taşıyıcı, bronz bağlantı plakaları ve çatlak ilerlemesi. */
+export const BronzeBridge:React.FC<D & {fracture?:number}> = ({x,y,s=1,frame,fracture=0})=>(
+ <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <ellipse cy="160" rx="420" ry="35" fill={K} opacity=".25"/>
+  <path d="M-420 0 Q-210 -110 0 0 T420 0" fill="none" stroke="#8b5a2b" strokeWidth="60" strokeLinecap="round"/>
+  <path d="M-420 -15 Q-210 -125 0 -15 T420 -15" fill="none" stroke="#c99b61" strokeWidth="18" strokeLinecap="round"/>
+  {Array.from({length:13},(_,i)=><g key={i} transform={`translate(${-390+i*65} ${Math.sin(frame/8+i)*6})`}>
+   <rect x="-24" y="-45" width="48" height="100" rx="10" fill="#795a3b" stroke={K} strokeWidth="8"/>
+   <rect x="-30" y="-35" width="60" height="30" rx="8" fill="#b96b43" stroke={K} strokeWidth="6"/>
+   <circle cy="-20" r="9" fill="#ffd21f" stroke={K} strokeWidth="5"/>
+   <path d="M-15 10 H15" stroke="#c99b61" strokeWidth="8"/>
+  </g>)}
+  <path d="M-380 90 H380" stroke="#6b3925" strokeWidth="18"/>
+  <path d={`M-20 -100 L${fracture*65} -20 L-60 45 L${fracture*90} 130`} fill="none" stroke="#e0342c" strokeWidth={fracture*18} strokeLinecap="round"/>
+  {Array.from({length:10},(_,i)=>{const k=(frame*2+i*33)%220;return <path key={i} d={`M${-300+(i*61)%600} ${-140+k} l${Math.sin(frame/4+i)*20} -25 l18 35`} fill="#c99b61" stroke={K} strokeWidth="4" opacity={.65-k/400}/>;})}
+ </g>
+);
