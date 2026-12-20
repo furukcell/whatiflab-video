@@ -188,6 +188,15 @@ const RoutePulse:React.FC<{frame:number;p:number;broken?:boolean}> = ({frame,p,b
  </g>
 );
 
+
+const SimulationBadge:React.FC<{frame:number}> = ({frame})=>(
+ <g transform={`translate(52 64) rotate(${Math.sin(frame/12)*1.5})`}>
+  <rect width="300" height="70" rx="18" fill="#07121e" stroke="#ffd21f" strokeWidth="6"/>
+  <text x="150" y="46" textAnchor="middle" fontSize="34" fontWeight="900" fill="#ffd21f" fontFamily="monospace">SİMÜLASYON #10</text>
+  <circle cx="275" cy="18" r="7" fill="#e0342c"/>
+ </g>
+);
+
 export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
   const { n, p, at } = beats('s2', t, s);
   const title = (txt: string, color = '#ffd21f') => <BigText t={t} start={at(n) + 0.25} end={at(n + 1)} y={300} lines={[[{ t: txt, c: color }]]} />;
@@ -207,7 +216,7 @@ export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }
       {n === 11 && <g><Person x={540} y={1530} s={1.7} frame={frame} act="shrug" shirt="#b5653a" hat="fez"/><IronKeyDetail x={540} y={850} s={.8} frame={frame}/><CrackEffect x={540} y={850} s={0.8}/><Chip txt="ÇAresİZLİKTEN ÖĞRENDİLER" at={at(11)+0.3} t={t} x={540} y={440} size={48}/></g>}
       {n === 12 && <g><IronKeyDetail x={540} y={850} s={.9} frame={frame}/><CrackEffect x={540} y={850} s={1.1}/><SpeechBubble x={540} y={1180} s={1} text="ÖĞRENMİYORLAR"/></g>}
 undefined
-      <HistoricalParallax frame={frame} n={n} p={p}/>\n      <AncientCameraShocks frame={frame} n={n} p={p}/>\n      <HistoricalBeatLayers n={n} frame={frame} p={p}/>\n      {(n===5||n===7)&&<RoutePulse frame={frame} p={p} broken={n===7}/>} \n    </Stage>\n    {n===6&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ÇÖKTÜ!" hot/>}\n    {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="YOK!" hot/>}\n    {n===11&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ZAMLANDI!" hot/>}\n    {n===12&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="BAŞLAMADI!" hot/>}
+      <SimulationBadge frame={frame}/>\n      <HistoricalParallax frame={frame} n={n} p={p}/>\n      <AncientCameraShocks frame={frame} n={n} p={p}/>\n      <HistoricalBeatLayers n={n} frame={frame} p={p}/>\n      {(n===5||n===7)&&<RoutePulse frame={frame} p={p} broken={n===7}/>} \n    </Stage>\n    {n===6&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ÇÖKTÜ!" hot/>}\n    {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="YOK!" hot/>}\n    {n===11&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ZAMLANDI!" hot/>}\n    {n===12&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="BAŞLAMADI!" hot/>}
     {n===1 && title('MÖ 1200 CİVARI','#fff')}{n===2 && title('BRONZ SÜPER METAL')}{n===3 && title('BAKIR + KALAY')}{n===4 && title('KALAY UZAKTAN GELİYOR')}{n===5 && title('MEDENİYET AĞA BAĞLI')}{n===6 && title('ÇÖKÜŞLER BAŞLIYOR','#ff5a4a')}{n===7 && title('TİCARET KOPTU','#ff5a4a')}{n===8 && title('DEMİR SON UMUT','#39f0a0')}{n===9 && title('GÖKTAŞI HANÇER','#aeb7bf')}{n===10 && title('ERİTMEK ZOR','#ff9a36')}{n===11 && title('ÇARESİZLİK','#ff9a36')}{n===12 && title('BU DÜNYADA ÖĞRENİLMİYOR','#ff5a4a')}{n===12 && title('DEMİR YOK: BRONZ ÇAĞI SÜRECEK','#ff5a4a')}
     <OutputCard t={t} at={cardAt('s2')} rows={(CARDS as any).s2}/>
   </AbsoluteFill>;
