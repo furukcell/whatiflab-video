@@ -155,6 +155,15 @@ const FinaleTagline:React.FC<{frame:number;p:number}> = ({frame,p})=>(
  </g>
 );
 
+
+const OutroLensFlare:React.FC<{frame:number}> = ({frame})=><g opacity={.3+.45*Math.sin(frame/4)}>
+ <path d="M0 900 H1080 M540 0 V1920" stroke="#39f0a0" strokeWidth="5"/>
+ <path d="M180 900 H900" stroke="#fff4b0" strokeWidth="16" strokeLinecap="round"/>
+ <circle cx={540+Math.sin(frame/6)*220} cy="900" r="24" fill="#fff" stroke="#ffd21f" strokeWidth="10"/>
+ <circle cx={540+Math.sin(frame/6)*220} cy="900" r="80" fill="#ffd21f" opacity=".12"/>
+ <path d={`M${540+Math.sin(frame/6)*220-100} 900 L${540+Math.sin(frame/6)*220+100} 900`} stroke="#fff" strokeWidth="28" strokeLinecap="round"/>
+</g>;
+
 export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,frame,s})=>{
  const {n,p,at,dur}=beats('s8',t,s);
  const zoom=n>=6?1.25-clamp(p/3)*.22:1.08+Math.min(p*0.01,0.16);
@@ -205,6 +214,6 @@ export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,fram
   </Stage>\n  {n===3&&<IronShockLayer frame={frame} t={t} p={p} scene={8} stamp="YOK!" hot/>}\n  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={8} stamp="WHAT IF LAB"/>}
   {n===1&&<BigText t={t} start={at(1)+0.2} end={at(2)} y={330} lines={[[{t:'KÜÇÜK ',c:'#fff'},{t:'DEĞİŞİKLİK',c:'#39f0a0'}]]}/>}
   {n===3&&<BigText t={t} start={at(3)+0.2} end={at(4)} y={330} lines={[[{t:'DÜNYA ',c:'#fff'},{t:'BAŞKA',c:'#ff5a4a'}]], [{t:'BİR YERE',c:'#fff'}]]}/>}
-  {n===6&&<BigText t={t} start={at(6)+0.2} end={at(7)} y={330} lines={[[{t:'WHAT IF LAB',c:'#39f0a0'}]]}/>}\n  {n===7&&<FinaleTagline frame={frame} p={p}/>} 
+  {n===6&&<BigText t={t} start={at(6)+0.2} end={at(7)} y={330} lines={[[{t:'WHAT IF LAB',c:'#39f0a0'}]]}/>}\n  {n===7&&<><FinaleTagline frame={frame} p={p}/><svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,pointerEvents:'none'}}><OutroLensFlare frame={frame}/></svg></>}  
   <OutputCard t={t} at={cardAt('s8')} rows={(CARDS as any).s8}/>\n </AbsoluteFill>;
 };
