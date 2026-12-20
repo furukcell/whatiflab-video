@@ -141,13 +141,16 @@ export const Scene6:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     <Bubble x={760} y={700} lines={["BENİ BRONZDAN","YAPTIN. NE BEKLİYORSUN?"]} p={(p-0.35)/0.35} w={600} fs={42}/>
     <Chip txt="MAKİNE CEVAP VERİYOR" at={at(7)+0.2} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
    </g>}
-   <IndustrialBeatLayers frame={frame} n={n} p={p}/>\n   {n>=8&&<g>
+   <IndustrialBeatLayers frame={frame} n={n} p={p}/>
+   {n>=8&&<g>
     <BronzeFactory x={540} y={1150} s={1.4}/><MachineFailure x={540} y={950} s={1.2}/>
     <Person x={260} y={1620} s={1.7} frame={frame} act="shrug" shirt="#3da86b" hat="straw"/>
     <Person x={820} y={1620} s={1.7} frame={frame} act="hold" shirt="#3a3a52" hat="top" flip/>
     <Chip txt="SANAYİ DEVRİMİ: DURAKLADI" at={at(8)+0.2} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
    </g>}
-  </Stage>\n  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="ZAMLANDI!" hot/>}\n  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="BAŞLAMADI!" hot/>}
+  </Stage>
+  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="ZAMLANDI!" hot/>}
+  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="BAŞLAMADI!" hot/>}
   {n===1&&title('YIL 1500 → 1800','#39f0a0')}
   {n===2&&title('BRONZ MAKİNE')}
   {n===3&&title('İMKÂNSIZ MALİYET','#ff5a4a')}
