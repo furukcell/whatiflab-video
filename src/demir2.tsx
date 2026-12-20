@@ -1,0 +1,213 @@
+import React from 'react';
+
+const K = '#0a0a0a';
+const OUT = { stroke: K, strokeWidth: 9, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
+type D = { x:number; y:number; s?:number; frame:number; p?:number; flip?:boolean };
+const pulse = (f:number, a=1, b=0.08) => a + Math.sin(f/5)*b;
+const dustX = (f:number, i:number) => ((i*173+f*2.6)%560)-280;
+
+/** Çok katmanlı bakır/k​​alay galerisi: kemer, kaya damarları, ray, vagon ve kıvılcım/toz. */
+export const OreMine:React.FC<D & {kind?:'copper'|'tin'; workers?:number}> = ({x,y,s=1,frame,kind='tin',workers=3}) => {
+ const ore=kind==='copper'?'#bd6d43':'#9baab5', glint=kind==='copper'?'#f2b18a':'#e7f2fa';
+ return <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <ellipse cy="100" rx="390" ry="255" fill="#120f13" opacity=".55"/>
+  <path d="M-390 130 L-330 -220 L-190 -330 L190 -330 L330 -220 L390 130 L300 240 H-300 Z" fill="#55453a" stroke={K} strokeWidth="16"/>
+  <path d="M-340 100 L-290 -190 L-170 -270 H170 L290 -190 L340 100 L260 190 H-260 Z" fill="#29252a" stroke="#806650" strokeWidth="10"/>
+  {Array.from({length:8},(_,i)=><path key={i} d={`M${-290+i*78} -200 l${35+(i%3)*15} 90 l${-25+(i%2)*30} 80 l40 90`} fill="none" stroke={i%2?ore:'#6b5b4d'} strokeWidth={12+i%3*4} opacity=".8"/>)}
+  <path d="M-260 100 Q-180 -40 -80 50 T100 -30 T260 80" fill="none" stroke={glint} strokeWidth="14" opacity=".7"/>
+  <path d="M-300 190 H300 M-270 225 H270" stroke="#8d969e" strokeWidth="18"/>
+  {Array.from({length:11},(_,i)=><rect key={i} x={-270+i*54} y="170" width="20" height="70" fill="#755238" stroke={K} strokeWidth="5"/>)}
+  <g transform={`translate(${Math.sin(frame/16)*110} 0)`}>
+   <rect x="-115" y="60" width="230" height="125" rx="18" fill="#9a6b3c" stroke={K} strokeWidth="12"/>
+   <rect x="-95" y="75" width="190" height="86" rx="12" fill={ore} stroke="#f5d2a1" strokeWidth="7"/>
+   {[-65,-20,25,70].map(cx=><path key={cx} d={`M${cx} 80 l18 35 l-12 35`} fill="none" stroke={glint} strokeWidth="9"/>)}
+   {[-75,75].map(cx=><g key={cx}><circle cx={cx} cy="195" r="36" fill="#30343a" stroke={K} strokeWidth="10"/><circle cx={cx} cy="195" r="13" fill="#b7c0c8" stroke={K} strokeWidth="5"/><path d={`M${cx-22} 195 h44`} stroke={K} strokeWidth="5"/></g>)}
+  </g>
+  {Array.from({length:workers},(_,i)=><g key={i} transform={`translate(${-250+i*170} ${120+Math.sin(frame/7+i)*5})`}>
+   <path d="M-20 0 l-22 70 h20 l20 -42 l18 42 h20 L15 0" fill="#6c4730" stroke={K} strokeWidth="8"/>
+   <path d="M-28 -50 q0 -40 28 -40 q28 0 28 40 v52 h-56 z" fill={i%2?'#3d7be0':'#c58b4a'} stroke={K} strokeWidth="8"/>
+   <circle cy="-75" r="30" fill="#c98d62" stroke={K} strokeWidth="8"/>
+   <path d="M-38 -90 q38 -44 76 0" fill="#d5a45d" stroke={K} strokeWidth="8"/>
+   <path d={`M0 -10 L${Math.sin(frame/6+i)*35} -85`} stroke={K} strokeWidth="16" strokeLinecap="round"/>
+   <path d={`M0 -10 L${Math.sin(frame/6+i)*35} -85`} stroke="#c58b4a" strokeWidth="9" strokeLinecap="round"/>
+  </g>)}
+  {Array.from({length:16},(_,i)=><circle key={i} cx={dustX(frame,i)} cy={-180+(i*37)%330+Math.sin(frame/8+i)*20} r={3+i%4} fill="#d9b48a" opacity=".65"/>)}
+ </g>;
+};
+
+/** Maden işçisi yakın plan: hareketli kazma, kask ışığı ve gölgeli beden. */
+export const Miner:React.FC<D & {shirt?:string; tool?:boolean}> = ({x,y,s=1,frame,shirt='#b96b43',tool=true})=><g transform={`translate(${x} ${y}) scale(${s})`}>
+ <ellipse cy="10" rx="110" ry="24" fill={K} opacity=".25"/>
+ <path d="M-60 -10 L-95 170 H-35 L0 45 L40 170 H100 L60 -10 Z" fill="#45362d" stroke={K} strokeWidth="12"/>
+ <path d="M-75 -125 Q0 -175 75 -125 L85 0 Q0 40 -85 0 Z" fill={shirt} stroke={K} strokeWidth="12"/>
+ <path d="M-65 -100 L-15 -25 L-60 10 M65 -100 L15 -25 L60 10" fill="none" stroke="#f3c68d" strokeWidth="12"/>
+ <circle cy="-180" r="70" fill="#c88c60" stroke={K} strokeWidth="12"/>
+ <path d="M-85 -205 Q0 -290 85 -205 L65 -180 H-65 Z" fill="#c58b4a" stroke={K} strokeWidth="12"/>
+ <path d="M-55 -205 H55 L40 -220 H-40 Z" fill="#ffd21f" stroke={K} strokeWidth="7"/>
+ <ellipse cx="-25" cy="-180" rx="12" ry="15" fill="#fff" stroke={K} strokeWidth="5"/><ellipse cx="25" cy="-180" rx="12" ry="15" fill="#fff" stroke={K} strokeWidth="5"/>
+ <circle cx="-25" cy="-180" r="5" fill={K}/><circle cx="25" cy="-180" r="5" fill={K}/>
+ <path d="M-25 -140 Q0 -125 25 -140" fill="none" stroke={K} strokeWidth="7"/>
+ {tool&&<g transform={`rotate(${Math.sin(frame/4)*32} 80 -80)`}><path d="M80 -80 L130 -260" stroke={K} strokeWidth="28" strokeLinecap="round"/><path d="M80 -80 L130 -260" stroke="#8b5a2b" strokeWidth="17" strokeLinecap="round"/><path d="M60 -270 Q130 -310 200 -270 L185 -240 H75 Z" fill="#9da8b2" stroke={K} strokeWidth="10"/></g>}
+ <g opacity={.55+Math.sin(frame/8)*.25}><path d="M-115 -60 l-45 -25 M115 -60 l45 -25" stroke="#ffd21f" strokeWidth="8" strokeLinecap="round"/></g>
+</g>;
+
+/** Kalay/bronze vagonu: dönen tekerler ve kayan cevher yığınları. */
+export const OreCart:React.FC<D> = ({x,y,s=1,frame})=><g transform={`translate(${x} ${y}) scale(${s})`}>
+ <path d="M-170 -90 H170 L130 70 H-130 Z" fill="#8b5a2b" stroke={K} strokeWidth="12"/>
+ <path d="M-145 -75 H145 L110 25 H-110 Z" fill="#b77b45" stroke="#e7bd83" strokeWidth="7"/>
+ {Array.from({length:9},(_,i)=><path key={i} d={`M${-130+i*32} -55 l${12+i%3*5} -${18+i%4*10} l18 30`} fill="none" stroke={i%2?'#9baab5':'#c87a4d'} strokeWidth="10"/>)}
+ {[-100,100].map(cx=><g key={cx} transform={`translate(${cx} 90) rotate(${frame*7})`}><circle r="42" fill="#343a40" stroke={K} strokeWidth="10"/><circle r="26" fill="#aeb7bf" stroke={K} strokeWidth="7"/>{[0,60,120].map(a=><path key={a} transform={`rotate(${a})`} d="M-20 0 H20" stroke={K} strokeWidth="6"/>)}</g>)}
+ <path d="M-210 145 H210 M-210 180 H210" stroke="#aeb7bf" strokeWidth="14"/>{Array.from({length:8},(_,i)=><rect key={i} x={-190+i*54} y="125" width="20" height="70" fill="#6e4c31" stroke={K} strokeWidth="5"/>)}
+ <g opacity={.6}><path d={`M-160 -120 q-45 -35 -15 -65 q35 -25 50 10`} fill="#dce5ec"/><path d={`M150 -130 q50 -40 20 -75`} fill="#dce5ec"/></g>
+</g>;
+
+/** Harita üzerinde parlayan, ilerleyen ve kırılma anında parçalanan ticaret koridoru. */
+export const AnimatedTradeRoute:React.FC<D & {broken?:boolean;from?:string;to?:string}> = ({x,y,s=1,frame,p=1,broken=false,from='BAKIR',to='KALAY'})=>{
+ const k=Math.max(0,Math.min(1,p));
+ return <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <path d="M-360 0 C-250 -190 -80 180 80 -20 S270 80 360 0" fill="none" stroke="#2a2119" strokeWidth="34" strokeLinecap="round"/>
+  <path d="M-360 0 C-250 -190 -80 180 80 -20 S270 80 360 0" fill="none" stroke="#ffd21f" strokeWidth="18" strokeDasharray={`${700*k} 900`} strokeLinecap="round"/>
+  <path d="M-360 0 C-250 -190 -80 180 80 -20 S270 80 360 0" fill="none" stroke="#fff4b0" strokeWidth="5" strokeDasharray={`${500*k} 900`} opacity=".8"/>
+  <g transform={`translate(${-360+720*k} ${Math.sin(frame/10)*22})`}><circle r="30" fill="#ffd21f" stroke={K} strokeWidth="8"/><circle r="12" fill="#fff"/></g>
+  <g transform="translate(-360 -10)"><circle r="48" fill="#b96b43" stroke={K} strokeWidth="10"/><path d="M-20 -15 L20 15 M-20 15 L20 -15" stroke="#f6c08c" strokeWidth="8"/></g>
+  <g transform="translate(360 0)"><circle r="48" fill="#9baab5" stroke={K} strokeWidth="10"/><path d="M-22 0 H22 M0 -22 V22" stroke="#e7f2fa" strokeWidth="8"/></g>
+  {broken&&<g opacity={Math.max(0,Math.min(1,(p-.72)*5))}><path d="M-45 -70 L-10 -10 L-55 40 L25 100 L10 20 L70 -45" fill="none" stroke="#e0342c" strokeWidth="22"/>{[-1,1].map(d=><path key={d} d={`M${d*90} -80 l${d*70} -65`} stroke="#ffd21f" strokeWidth="15" strokeLinecap="round"/>)}</g>}
+ </g>;
+};
+
+/** Hareketli kervan: develer/atlılar, yük kumaşları, ayak döngüsü, arkada toz kuyruğu. */
+export const AnimatedCaravan:React.FC<D> = ({x,y,s=1,frame})=><g transform={`translate(${x} ${y}) scale(${s})`}>
+ <g opacity=".35"><ellipse cx="-80" cy="100" rx="260" ry="30" fill={K}/></g>
+ {[-170,0,170].map((cx,i)=><g key={i} transform={`translate(${cx+Math.sin(frame/15+i)*8} ${Math.sin(frame/8+i)*4})`}>
+  <path d="M-65 -50 Q-110 -110 -60 -170 Q-10 -205 35 -155 Q70 -105 45 -50 Z" fill="#b88753" stroke={K} strokeWidth="12"/>
+  <path d="M-30 -145 Q-5 -215 45 -190 Q80 -165 60 -120 L40 -80" fill="none" stroke="#b88753" strokeWidth="32" strokeLinecap="round"/>
+  <ellipse cx="45" cy="-190" rx="42" ry="30" fill="#c99a6b" stroke={K} strokeWidth="9"/>
+  <path d="M65 -205 l40 -10 l-20 30 Z" fill="#e7bd83" stroke={K} strokeWidth="7"/>
+  <circle cx="58" cy="-200" r="6" fill={K}/>
+  <path d="M-50 -80 L-90 30 M-15 -75 L-25 35 M25 -75 L60 25" stroke={K} strokeWidth="24" strokeLinecap="round"/>
+  <path d={`M-50 -80 L-90 ${30+Math.sin(frame/4+i)*25} M-15 -75 L-25 ${35+Math.sin(frame/4+i+1)*25} M25 -75 L60 ${25+Math.sin(frame/4+i+2)*25}`} stroke="#8b5a2b" strokeWidth="14" strokeLinecap="round"/>
+  <path d="M-65 -135 L-5 -125 L30 -70 L-80 -70 Z" fill={i%2?'#c8342f':'#3d7be0'} stroke={K} strokeWidth="9"/>
+  <path d="M-60 -125 L-5 -118 M-45 -105 L15 -100" stroke="#ffd21f" strokeWidth="7"/>
+ </g>)}
+ {Array.from({length:22},(_,i)=><circle key={i} cx={-320+((frame*3+i*47)%450)} cy={40+(i*19)%95+Math.sin(frame/10+i)*15} r={3+i%5} fill="#c9b49b" opacity={.4+(i%3)*.15}/>)}
+ <path d="M-300 125 Q0 170 300 125" fill="none" stroke="#a88b68" strokeWidth="12" strokeDasharray="24 18"/>
+</g>;
+
+/** Bronz birlikleri: mızrak/alkan, senkron yürüyüş, kumaş sancak. */
+export const BronzeLegion:React.FC<D & {count?:number; alarm?:boolean}> = ({x,y,s=1,frame,count=5,alarm=false})=><g transform={`translate(${x} ${y}) scale(${s})`}>
+ {Array.from({length:count},(_,i)=><g key={i} transform={`translate(${-260+i*130} ${Math.sin(frame/3+i)*12})`}>
+  <path d="M-25 0 L-42 110 H-8 L0 55 L22 110 H52 L30 0" fill="#795638" stroke={K} strokeWidth="8"/>
+  <path d="M-45 -110 Q0 -145 45 -110 L50 0 H-50 Z" fill="#b77b45" stroke={K} strokeWidth="9"/>
+  <path d="M-42 -70 H42 M-40 -35 H40" stroke="#e9c48d" strokeWidth="9"/>
+  <circle cy="-155" r="42" fill="#c98c60" stroke={K} strokeWidth="9"/>
+  <path d="M-55 -180 Q0 -235 55 -180 L45 -145 H-45 Z" fill="#c58b4a" stroke={K} strokeWidth="9"/>
+  <path d="M-18 -155 H-5 M18 -155 H31" stroke={K} strokeWidth="8" strokeLinecap="round"/>
+  <g transform={`rotate(${Math.sin(frame/4+i)*15} 35 -55)`}><path d="M35 -55 L90 -260" stroke={K} strokeWidth="16"/><path d="M35 -55 L90 -260" stroke="#aeb7bf" strokeWidth="8"/><path d="M70 -270 L90 -320 L110 -270 Z" fill="#dce5ec" stroke={K} strokeWidth="7"/></g>
+  <path d="M-80 -85 Q-120 -45 -80 15 Q-30 0 -20 -45 Z" fill={alarm?'#e0342c':'#9baab5'} stroke={K} strokeWidth="9"/><path d="M-65 -70 L-35 -25" stroke="#e7f2fa" strokeWidth="7"/>
+ </g>)}
+ <g transform={`translate(${270+Math.sin(frame/6)*15} -300)`}><path d="M0 0 V260" stroke={K} strokeWidth="18"/><path d="M10 15 Q100 35 145 90 Q70 150 10 130 Z" fill={alarm?'#e0342c':'#ffd21f'} stroke={K} strokeWidth="9"/><path d="M25 40 L100 90 L25 110" fill="none" stroke="#f6e6a0" strokeWidth="7"/></g>
+</g>;
+
+/** Duvarlar parça parça düşerken toz/kırıntı: collapse progress. */
+export const CollapsingCity:React.FC<D & {collapse?:number}> = ({x,y,s=1,frame,collapse=0})=><g transform={`translate(${x} ${y}) scale(${s})`}>
+ <ellipse cy="110" rx="370" ry="35" fill={K} opacity=".3"/>
+ {Array.from({length:9},(_,i)=>{const k=Math.max(0,Math.min(1,collapse*1.4-i*.11));return <g key={i} transform={`translate(${-300+i*75} ${k*180}) rotate(${k*(i%2?28:-32)})`}>
+  <rect x="-42" y={-160-(i%3)*65} width="84" height={270+(i%3)*65} fill={i%2?'#8c7865':'#a6947f'} stroke={K} strokeWidth="9"/>
+  <path d={`M-42 ${-125-(i%3)*65} H42 M-42 ${-65-(i%3)*65} H42 M-42 ${-5-(i%3)*65} H42`} stroke="#5c5044" strokeWidth="7"/>
+  <path d={`M-25 ${-150-(i%3)*65} l20 30 l-18 24`} fill="none" stroke="#d6c1a4" strokeWidth="8"/>
+ </g>})}
+ {Array.from({length:30},(_,i)=>{const k=(frame*2.2+i*37)%260;return <path key={i} d={`M${-330+(i*67)%660} ${-100+k} l${-12+i%5*7} 20 l18 10`} fill="#b9a28a" stroke={K} strokeWidth="4" opacity={.6-k/420}/>})}
+</g>;
+
+/** Ağaç gövdesi, yaprak kütlesi ve baltayla kesme: kesim ilerleyince ağaç yatıyor. */
+export const BronzeForest:React.FC<D & {cut?:number}> = ({x,y,s=1,frame,cut=0})=><g transform={`translate(${x} ${y}) scale(${s})`}>
+ {[-260,-120,80,250].map((cx,i)=><g key={i} transform={`translate(${cx} 0) rotate(${i===2?cut*65:Math.sin(frame/15+i)*2} 0 0)`}>
+  <path d="M-25 0 L-40 -300 H40 L25 0 Z" fill="#8b5a2b" stroke={K} strokeWidth="12"/>
+  <path d="M0 -300 L-100 -230 L-80 -340 L-140 -390 L-60 -410 L0 -500 L65 -410 L140 -390 L80 -340 L100 -230 Z" fill={i%2?'#466b36':'#5b7d3b'} stroke={K} strokeWidth="12"/>
+  <path d="M-75 -370 Q0 -440 75 -370 M-70 -300 Q0 -360 70 -300" fill="none" stroke="#9dbb68" strokeWidth="10"/>
+ </g>)}
+ <g transform={`translate(${Math.sin(frame/5)*30} -80) rotate(${-20+Math.sin(frame/4)*35})`}><path d="M0 0 L110 -160" stroke={K} strokeWidth="25" strokeLinecap="round"/><path d="M0 0 L110 -160" stroke="#8b5a2b" strokeWidth="15" strokeLinecap="round"/><path d="M90 -180 Q160 -220 200 -175 L165 -140 L100 -150 Z" fill="#aeb7bf" stroke={K} strokeWidth="9"/></g>
+ {Array.from({length:12},(_,i)=><path key={i} d={`M${-150+i*28} 20 l${Math.sin(frame/4+i)*20} -${30+i%4*10}`} stroke="#b96b43" strokeWidth="8" strokeLinecap="round" opacity={cut*.7}/>)}
+</g>;
+
+/** Kalay bekleme kuyruğu: sıralanmış halk/kişiler ve ekrana animasyonla gelen fiyat etiketi. */
+export const TinQueue:React.FC<D & {price?:number}> = ({x,y,s=1,frame,price=0})=><g transform={`translate(${x} ${y}) scale(${s})`}>
+ {Array.from({length:7},(_,i)=><g key={i} transform={`translate(${-300+i*100} ${Math.sin(frame/7+i)*5})`}>
+  <circle cy="-120" r="34" fill="#c98c60" stroke={K} strokeWidth="8"/><path d="M-42 -145 Q0 -190 42 -145 L30 -125 H-30 Z" fill="#c58b4a" stroke={K} strokeWidth="8"/>
+  <path d="M-40 -75 H40 V35 H-40 Z" fill={i%2?'#3d7be0':'#b96b43'} stroke={K} strokeWidth="8"/>
+  <path d="M-28 35 L-45 115 M28 35 L45 115" stroke="#795638" strokeWidth="16" strokeLinecap="round"/>
+  {i===6&&<g transform={`translate(20 -250) rotate(-8) scale(${.7+Math.min(price,1)*.3})`}><rect x="-100" y="-55" width="200" height="110" rx="16" fill="#e0342c" stroke={K} strokeWidth="9"/><text textAnchor="middle" y="18" fontSize="50" fontWeight="900" fill="#fff">+${Math.round(price*900)}%</text></g>}
+ </g>)}
+ <path d="M-350 155 H350" stroke="#ffd21f" strokeWidth="12" strokeDasharray="30 22"/>
+</g>;
+
+/** Deniz kıyısında bronz gemi: kısa kıyı menzili, dönen kürekler ve dalga. */
+export const CoastBoundShip:React.FC<D & {range?:number}> = ({x,y,s=1,frame,range=1})=><g transform={`translate(${x} ${y}) scale(${s})`}>
+ <path d="M-360 40 Q-260 10 -160 40 T40 40 T240 40 T360 40 V170 H-360 Z" fill="#236c93" stroke={K} strokeWidth="10"/>
+ {Array.from({length:7},(_,i)=><path key={i} d={`M${-320+i*100} ${75+Math.sin(frame/7+i)*14} q40 -20 80 0`} fill="none" stroke="#8bd4ed" strokeWidth="10" strokeLinecap="round"/>)}
+ <g transform={`translate(${Math.sin(frame/12)*70*range} 0)`}>
+  <path d="M-260 -10 H260 L170 100 H-170 Z" fill="#8b5a2b" stroke={K} strokeWidth="12"/>
+  <path d="M0 -270 V0 M-5 -250 L-180 -40 H-5 Z M10 -230 L170 -40 H10 Z" fill="#e7d3a2" stroke={K} strokeWidth="10"/>
+  <path d="M-200 0 L-200 60 M-120 0 L-120 60 M-40 0 L-40 60 M40 0 L40 60 M120 0 L120 60 M200 0 L200 60" stroke="#aeb7bf" strokeWidth="14"/>
+  {[-200,-120,-40,40,120,200].map(cx=><g key={cx} transform={`translate(${cx} 30) rotate(${frame*4})`}><circle r="12" fill="#dce5ec"/><path d="M-40 0 H40" stroke="#cbd2d8" strokeWidth="10"/></g>)}
+ </g>
+ <path d="M-350 185 H350" stroke="#ffd21f" strokeWidth="10" strokeDasharray="22 18"/>
+</g>;
+
+/** Mucit ve arızalı bronz makine: piston döngüsü, duman, patlayan kıvılcımlar. */
+export const InventorMachine:React.FC<D & {failed?:boolean}> = ({x,y,s=1,frame,failed=false})=><g transform={`translate(${x} ${y}) scale(${s})`}>
+ <ellipse cy="170" rx="350" ry="55" fill={K} opacity=".3"/>
+ <rect x="-300" y="-170" width="600" height="330" rx="34" fill="#5b6268" stroke={K} strokeWidth="15"/>
+ <rect x="-270" y="-140" width="540" height="270" rx="25" fill="#8d969e" stroke="#c5cbd0" strokeWidth="8"/>
+ <path d="M-250 -95 H250 M-250 -35 H250 M-250 25 H250" stroke="#626a71" strokeWidth="12"/>
+ <circle cx="-150" cy="-40" r="110" fill="#41474e" stroke={K} strokeWidth="12"/><circle cx="-150" cy="-40" r="75" fill="#9baab5" stroke={K} strokeWidth="9"/>
+ <g transform={`rotate(${frame*8} -150 -40)`}><path d="M-150 -40 L-150 -115 M-150 -40 L-80 -10 M-150 -40 L-220 -10" stroke="#30343a" strokeWidth="18" strokeLinecap="round"/><circle cx="-150" cy="-40" r="20" fill="#ffd21f" stroke={K} strokeWidth="8"/></g>
+ <rect x="10" y="-120" width="140" height="240" rx="22" fill="#b96b43" stroke={K} strokeWidth="10"/><rect x="35" y="-90" width="90" height="180" rx="14" fill="#e5a078" stroke="#6b3925" strokeWidth="7"/>
+ <g transform={`translate(200 ${Math.sin(frame*1.2)*45})`}><path d="M0 -160 V80" stroke={K} strokeWidth="26"/><path d="M0 -160 V80" stroke="#dce5ec" strokeWidth="14"/><rect x="-55" y="-190" width="110" height="55" rx="12" fill="#aeb7bf" stroke={K} strokeWidth="9"/></g>
+ <rect x="-280" y="130" width="560" height="50" rx="18" fill="#6e4c31" stroke={K} strokeWidth="10"/>
+ {failed&&Array.from({length:18},(_,i)=>{const a=i*Math.PI/9+k;return <path key={i} d={`M${Math.cos(a)*250} ${Math.sin(a)*150} L${Math.cos(a)*[?25l350} ${Math.sin(a)*250}`} stroke="#ffd21f" strokeWidth="12" strokeLinecap="round"/>;})}
+</g>;
+
+/** Mumlu gece: titreyen alev, ışık halkası, karanlıkta boş ufuk ve telefon gag'i. */
+export const CandleNight:React.FC<D & {phone?:boolean}> = ({x,y,s=1,frame,phone=true})=><g transform={`translate(${x} ${y}) scale(${s})`}>
+ <circle cy="-180" r={250+Math.sin(frame/6)*18} fill="#ff9a36" opacity=".08"/>
+ <circle cy="-180" r={170+Math.sin(frame/4)*12} fill="#ffd21f" opacity=".12"/>
+ <rect x="-80" y="-120" width="160" height="300" rx="28" fill="#f0e2c4" stroke={K} strokeWidth="12"/>
+ <path d="M-80 100 Q-45 70 -20 100 T40 100 T80 100 V180 H-80 Z" fill="#b9a28a" stroke="#806650" strokeWidth="8"/>
+ <path d="M0 -120 Q-90 -220 -10 -340 Q100 -230 0 -120" fill="#ff9a36" stroke="#e0342c" strokeWidth="12"/>
+ <path d={`M0 -145 Q-40 -220 0 -285 Q50 -220 0 -145`} fill="#fff1a0" stroke="#ffd21f" strokeWidth="8" transform={`scale(${pulse(frame,1,.06)})`}/>
+ <path d="M0 -120 V-165" stroke={K} strokeWidth="12" strokeLinecap="round"/>
+ {phone&&<g transform="translate(230 -30) rotate(8)"><rect x="-100" y="-210" width="200" height="400" rx="32" fill="#252b34" stroke={K} strokeWidth="14"/><rect x="-78" y="-175" width="156" height="300" rx="18" fill="#111827" stroke="#8d969e" strokeWidth="8"/><text textAnchor="middle" y="-20" fontSize="35" fontWeight="900" fill="#fff">NO</text><text textAnchor="middle" y="40" fontSize="30" fontWeight="900" fill="#ff5a4a">CHARGE</text><circle cy="155" r="12" fill="#8d969e"/></g>}
+ {Array.from({length:10},(_,i)=><path key={i} d={`M${-160+i*35} ${-350-Math.sin(frame/5+i)*18} l${Math.sin(frame/3+i)*20} -${25+i%3*12}`} stroke="#ff9a36" strokeWidth="7" strokeLinecap="round" opacity=".55"/>)}
+</g>;
+
+/** Üst köşe HUD: simülasyon numarası, yılda hızlı rakam akışı ve kalay stoku meter. */
+export const SimulationHUD:React.FC<{frame:number;year:number;stock:number;red?:boolean}> = ({frame,year,stock,red=false})=><g>
+ <rect x="42" y="44" width="300" height="74" rx="22" fill="#07121e" stroke="#ffd21f" strokeWidth="6"/>
+ <text x="192" y="92" textAnchor="middle" fontSize="34" fontWeight="900" fill="#ffd21f" fontFamily="monospace">SİMÜLASYON #10</text>
+ <rect x="42" y="130" width="300" height="78" rx="22" fill="#07121e" stroke="#39f0a0" strokeWidth="6"/>
+ <text x="192" y="184" textAnchor="middle" fontSize="42" fontWeight="900" fill="#39f0a0" fontFamily="monospace">YIL {Math.round(year+Math.sin(frame/2)*Math.min(8,year*.01))}</text>
+ <rect x="730" y="55" width="300" height="60" rx="20" fill="#07121e" stroke={red?'#e0342c':'#ffd21f'} strokeWidth="6"/>
+ <text x="880" y="96" textAnchor="middle" fontSize="30" fontWeight="900" fill={red?'#ff5a4a':'#ffd21f'}>KALAY STOĞU</text>
+ <rect x="730" y="128" width="300" height="44" rx="12" fill="#252a32" stroke={K} strokeWidth="5"/>
+ <rect x="737" y="135" width={286*Math.max(0,Math.min(1,stock))} height="30" rx="8" fill={red?'#e0342c':'#ffd21f'}/>
+ <text x="880" y="218" textAnchor="middle" fontSize="34" fontWeight="900" fill={red?'#ff5a4a':'#fff'}>{stock<.08?'TÜKENDİ':stock<.28?'KRİTİK':`%${Math.round(stock*100)}`}</text>
+</g>;
+
+/** Arka plan katmanları: parallax bulut, güneş ışığı, sıcak hava ve kenar vignette. */
+export const BronzeAtmosphere:React.FC<{frame:number;mode?:'sunset'|'war'|'coal'|'night';p?:number}> = ({frame,mode='sunset',p=0})=>{
+ const sky=mode==='night'?'#090d1b':mode==='war'?'#6a3826':mode==='coal'?'#1b2027':'#d78a4a';
+ const glow=mode==='night'?'#ff9a36':mode==='war'?'#e0342c':mode==='coal'?'#8d969e':'#ffd21f';
+ return <g>
+  <rect width="1080" height="1920" fill={sky}/>
+  <circle cx={850+Math.sin(frame/70)*35} cy="350" r={220+Math.sin(frame/12)*10} fill={glow} opacity=".16"/>
+  <circle cx={850+Math.sin(frame/70)*35} cy="350" r="145" fill={glow} opacity=".24"/>
+  {Array.from({length:8},(_,i)=><g key={i} transform={`translate(${((i*220+frame*(mode==='war'?-.5:.3))%1400)-160} ${260+i*95+Math.sin(frame/25+i)*25})`} opacity={mode==='night'?.1:.3}>
+   <ellipse rx={140+i%3*30} ry={35+i%2*15} fill={mode==='coal'?'#59616b':'#f5d0a0'}/><ellipse cx="-65" rx="80" ry="40" fill={mode==='coal'?'#59616b':'#f5d0a0'}/>
+  </g>)}
+  <path d="M0 1450 Q180 1260 360 1450 T720 1400 T1080 1440 V1920 H0 Z" fill={mode==='night'?'#0b1320':mode==='war'?'#382a25':mode==='coal'?'#282c31':'#7b4a2e'}/>
+  <path d="M0 1660 Q270 1500 540 1660 T1080 1620 V1920 H0 Z" fill={mode==='night'?'#05080e':'#493324'} opacity=".8"/>
+  {Array.from({length:24},(_,i)=><path key={i} d={`M${i*48} 0 V1920`} stroke="#fff" strokeWidth="2" opacity={.012+Math.sin(frame/20+i)*.006}/>)}
+  <rect width="1080" height="1920" fill="none" stroke={K} strokeWidth="30"/>
+ </g>;
+};
