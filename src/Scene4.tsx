@@ -41,7 +41,7 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <Chip txt="MADEN YOLU = SAVAŞ" at={at(2)+0.25} t={t} x={540} y={430} size={54} col="#ff5a4a"/>
    </g>}
    {n===3&&<g>
-    {[0,1,2].map(i=><g key={i} transform={`translate(${280+i*260} 1080) rotate(${Math.sin(frame/5+i)*8})`}><Person x={0} y={250} s={1.2} frame={frame+i*3} act="hold" shirt="#9b4d37" hat="helmet"/><BronzeSword x={0} y={-80} s={0.55}/></g>)}
+    {[0,1,2].map(i=><g key={i} transform={`translate(${280+i*260} 1080) rotate(${Math.sin(frame/5+i)*8})`}><Person x={0} y={250} s={1.2} frame={frame+i*3} act="hold" shirt="#9b4d37" hat="egypt"/><BronzeSword x={0} y={-80} s={0.55}/></g>)}
     <Chip txt="KÜÇÜK BRONZ ORDULAR" at={at(3)+0.25} t={t} x={540} y={430} size={54}/>
    </g>}
    {n===4&&<g>
@@ -69,8 +69,8 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <Chip txt="NÜFUS BÜYÜMÜ DURDU" at={at(7)+0.25} t={t} x={540} y={430} size={52} col="#ff5a4a"/>
    </g>}
    {n===8&&<g>
-    <Person x={250} y={1530} s={1.65} frame={frame} act="talk" shirt="#8b4a32" hat="helmet" mustache/>
-    <Person x={830} y={1530} s={1.65} frame={frame} act="talk" shirt="#b58b4a" hat="turban" mustache/>
+    <Person x={250} y={1530} s={1.65} frame={frame} act="wave" shirt="#8b4a32" hat="egypt" mustache/>
+    <Person x={830} y={1530} s={1.65} frame={frame} act="wave" shirt="#b58b4a" hat="turban" mustache/>
     <BronzeMap x={540} y={770} s={0.9}/>
     <TradeRoute x={540} y={940} s={0.95}/>
     <Bubble x={350} y={850} lines={['ŞU KALAY','MADENİNİ AL!']} p={(p-0.1)/0.35} w={500} fs={46}/>
