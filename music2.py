@@ -21,15 +21,25 @@ MEL = [
     [(0, 76), (2, 79), (3, 76), (6, 74)],
     [(0, 72), (2, 69), (4, 67)],
 ]
-PROFILE = {   # level: genel ses, drums: 0 yok / 1 hafif / 2 tam, mel: ezgi yoğunluğu (0-1)
-    's1': dict(level=0.75, drums=0, mel=0.5),
-    's2': dict(level=0.85, drums=1, mel=0.8),
-    's3': dict(level=0.8, drums=1, mel=0.6),
-    's4': dict(level=1.0, drums=2, mel=1.0),
-    's5': dict(level=0.7, drums=0, mel=0.5),
-    's6': dict(level=1.0, drums=2, mel=1.0),
-    's7': dict(level=0.95, drums=2, mel=1.0),
-    's8': dict(level=0.75, drums=0, mel=0.7),
+PROFILE = {
+    's1': dict(level=0.52, drums=0, mel=0.32), 's2': dict(level=0.58, drums=0, mel=0.42),
+    's3': dict(level=0.48, drums=1, mel=0.52), 's4': dict(level=0.52, drums=1, mel=0.58),
+    's5': dict(level=0.42, drums=0, mel=0.38), 's6': dict(level=0.62, drums=2, mel=0.52),
+    's7': dict(level=0.30, drums=0, mel=0.18), 's8': dict(level=0.50, drums=0, mel=0.42),
+}
+BASS_BY_SCENE = {
+ 's1':[45,44,41,43], 's2':[45,42,38,40], 's3':[45,48,43,41], 's4':[41,45,43,38],
+ 's5':[43,41,38,40], 's6':[40,43,45,38], 's7':[38,41,36,38], 's8':[45,41,48,43]
+}
+CHORDS_BY_SCENE = {
+ 's1':[[57,60,63,67],[56,60,63,66],[53,57,60,64],[55,58,62,65]],
+ 's2':[[57,60,63,67],[54,57,61,64],[50,54,57,60],[52,55,59,62]],
+ 's3':[[57,60,64,67],[55,60,64,67],[53,57,60,64],[55,59,62,65]],
+ 's4':[[53,57,60,64],[57,60,64,67],[55,59,62,65],[50,54,57,60]],
+ 's5':[[55,59,62,65],[53,57,60,64],[50,55,59,62],[52,55,59,62]],
+ 's6':[[52,55,59,62],[55,59,62,64],[57,60,64,67],[50,54,57,60]],
+ 's7':[[50,53,57,60],[53,57,60,62],[48,52,55,59],[50,53,57,60]],
+ 's8':[[57,60,64,67],[53,57,60,64],[55,60,64,67],[57,59,62,65]],
 }
 
 
@@ -87,24 +97,27 @@ def make_music(DUR, SC, LN, rng, calm, bpm=84):
 
     bar = 0
     for t0 in np.arange(0, DUR, BEAT * 4):
-        pr = PROFILE[scene_at(t0)]
+        scene = scene_at(t0)
+        pr = PROFILE[scene]
+        bass_line = BASS_BY_SCENE[scene]
+        chord_line = CHORDS_BY_SCENE[scene]
         quiet = any(a <= t0 < b for a, b in calm)
         lv = pr['level'] * (0.6 if quiet else 1.0)
         k = bar % 4
         # --- akor (her ölçü başında hafif arpej gibi) ---
-        for j, m in enumerate(CHORDS[k]):
+        for j, m in enumerate(chord_line[k]):
             put(rhodes(m), t0 + j * 0.018, pan=(-0.25 + 0.17 * j), g=0.085 * lv)
         # --- bas (1. ve 3. vuruş) ---
-        put(sub(BASS[k]), t0, g=0.5 * lv)
-        put(sub(BASS[k] + (7 if k != 3 else 5), 0.5), t0 + BEAT * 2.5, g=0.28 * lv)
+        put(sub(bass_line[k]), t0, g=0.5 * lv)
+        put(sub(bass_line[k] + (7 if k != 3 else 5), 0.5), t0 + BEAT * 2.5, g=0.28 * lv)
         # --- davul ---
         dr = 0 if quiet else pr['drums']
         if dr:
-            put(kick(), t0, g=0.5 * (0.7 if dr == 1 else 1.0) * lv)
+            put(kick(), t0, g=0.28 * (0.65 if dr == 1 else 0.8) * lv)
             if dr == 2:
                 put(kick(), t0 + BEAT * 2.5, g=0.3 * lv)
             for b in (1, 3):
-                put(snare(), t0 + b * BEAT, pan=0.1, g=(0.16 if dr == 1 else 0.26) * lv)
+                put(snare(), t0 + b * BEAT, pan=0.1, g=(0.09 if dr == 1 else 0.14) * lv)
             for e in range(8):
                 sw = BEAT * 0.5 * (0.16 if e % 2 else 0)            # lo-fi swing
                 put(hat(e == 7), t0 + e * BEAT * 0.5 + sw, pan=0.3, g=(0.03 if e % 2 else 0.05) * (0.7 if dr == 1 else 1.0) * lv)
@@ -114,7 +127,7 @@ def make_music(DUR, SC, LN, rng, calm, bpm=84):
                 if rng.random() > pr['mel'] + (0.2 if idx == 0 else 0) or (quiet and idx % 2):
                     continue
                 at = t0 + (pos // 2) * BEAT + (pos % 2) * BEAT * 0.58
-                put(kalimba(m), at, pan=0.18, g=0.16 * lv)
+                put(kalimba(m), at, pan=0.18, g=0.10 * lv)
         bar += 1
 
     # --- tüm müziğe sıcak (lo-fi) alçak geçiren + yumuşak giriş/çıkış ---
