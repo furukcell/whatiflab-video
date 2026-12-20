@@ -150,13 +150,16 @@ export const Scene3: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
   </Stage>
   {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="YOK!" hot/>}
   {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="ZAMLANDI!" hot/>}
-  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="YOK!" hot/>}\n  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="BAŞLAMADI!" hot/>}
+  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="YOK!" hot/>}
+  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="BAŞLAMADI!" hot/>}
   {n===1&&title('KRALLAR PANİKTE','#fff')}
   {n===2&&title('KALAY KASASI BOŞ','#ff5a4a')}
   {n===3&&title('ASKER ÖNCELİKLİ','#ffd21f')}
   {n===4&&title('PULLUK AHŞAPTA','#fff')}
   {n===5&&title('KALAY FİYATI: UÇTU','#ff5a4a')}
-  {n===6&&title('TOPRAK EŞİLİYOR','#fff')}\n  {n===7&&title('KALAY GELDİ Mİ?','#fff')}\n  {n===8&&title('BU YIL DA TOPRAĞI İKNA','#ff5a4a')}
+  {n===6&&title('TOPRAK EŞİLİYOR','#fff')}
+  {n===7&&title('KALAY GELDİ Mİ?','#fff')}
+  {n===8&&title('BU YIL DA TOPRAĞI İKNA','#ff5a4a')}
   {n===1&&title('YIL 0 → 100','#39f0a0')}
   <OutputCard t={t} at={cardAt('s3')} rows={(CARDS as any).s3}/>
  </AbsoluteFill>;
