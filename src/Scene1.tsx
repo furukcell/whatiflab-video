@@ -45,6 +45,35 @@ const HookShock:React.FC<{frame:number;t:number;p:number;n:number}> = ({frame,t,
 };
 
 
+
+/** Metal yüzeyinin parlak çelikten kül grisine dönüşen renk sweep'i. */
+const MetalSpectrum:React.FC<{frame:number;p:number}> = ({frame,p})=>(
+ <g opacity={clamp(p/1.1)}>
+  <defs>
+   <linearGradient id="hook-metal-sweep" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stopColor="#303943"/>
+    <stop offset="28%" stopColor="#dce5ec"/>
+    <stop offset="52%" stopColor="#fff"/>
+    <stop offset="74%" stopColor="#8d969e"/>
+    <stop offset="100%" stopColor="#303943"/>
+   </linearGradient>
+   <radialGradient id="hook-metal-glow">
+    <stop offset="0%" stopColor="#fff4b0" stopOpacity=".7"/>
+    <stop offset="100%" stopColor="#ffd21f" stopOpacity="0"/>
+   </radialGradient>
+  </defs>
+  <rect x={-1080+((frame*14)%2160)} y="0" width="320" height="1920" fill="url(#hook-metal-sweep)" opacity=".16"/>
+  <circle cx={540+Math.sin(frame/7)*240} cy={900+Math.cos(frame/9)*180} r={220+Math.sin(frame/5)*18} fill="url(#hook-metal-glow)"/>
+  {Array.from({length:20},(_,i)=>{
+   const k=(frame*2.1+i*53)%1080;
+   return <g key={i} transform={`translate(${k} ${200+(i*83)%1500})`} opacity={.35+.4*Math.sin(frame/4+i)}>
+    <path d="M-22 0 H22 M0 -22 V22" stroke="#fff" strokeWidth="5" strokeLinecap="round"/>
+    <path d="M-12 -12 L12 12 M12 -12 L-12 12" stroke="#ffd21f" strokeWidth="3"/>
+   </g>;
+  })}
+ </g>
+);
+
 export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
   const { n, p, at } = beats('s1', t, s);
   const zoom = n === 5 ? 1.12 + Math.min(p * 0.025, 0.08) : 1 + Math.min(p * 0.01, 0.04);
@@ -52,7 +81,7 @@ export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }
     <AbsoluteFill>
       <Stage frame={frame} zoom={zoom} cy={1450} shake={n===4&&p<.35?Math.sin(frame*4)*12:n===6&&p<.25?Math.sin(frame*5)*8:0}>
         <BronzeAtmosphere frame={frame} mode={n===4?'war':n>=6?'night':'sunset'} p={p}/>{n <= 3 ? <Street frame={frame} /> : n <= 5 ? <Meso frame={frame} /> : <SimGrid frame={frame} />}
-        {n<=3&&<HookLighting frame={frame} n={n}/>} 
+        {n<=3&&<HookLighting frame={frame} n={n}/>}\n        {n===3&&<MetalSpectrum frame={frame} p={p}/>}  
         {n === 1 && <g>
           <circle cx="540" cy="780" r="210" fill="#f4ead5" stroke={K} strokeWidth="12" />
           <IronKeyDetail x={540} y={780} s={0.82} frame={frame}/><MetalFlare x={540} y={780} frame={frame} strength={.85}/>
