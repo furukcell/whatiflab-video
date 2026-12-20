@@ -524,3 +524,16 @@ export const BronzeCasting:React.FC<D & {pour?:number}> = ({x,y,s=1,frame,pour=0
   <path d="M-65 145 H65" stroke="#ffd21f" strokeWidth="12" strokeLinecap="round"/>
  </g>
 );
+
+
+/** Mini kalay sandığı: boş iç hacim ve kayıp stok vurgusu. */
+export const EmptyTinCrate:React.FC<D & {open?:number}> = ({x,y,s=1,frame,open=1})=>(
+ <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <ellipse cy="125" rx="190" ry="30" fill={K} opacity=".28"/>
+  <path d="M-180 -60 H180 V120 H-180 Z" fill="#795a3b" stroke={K} strokeWidth="14"/>
+  <path d="M-155 -40 H155 V95 H-155 Z" fill="#30251e" stroke="#c99b61" strokeWidth="9"/>
+  {[-140,-70,0,70,140].map(cx=><path key={cx} d={`M${cx} -55 V115`} stroke="#c99b61" strokeWidth="14"/> )}
+  <g transform={`translate(0 ${-100-open*80}) rotate(${-10+Math.sin(frame/8)*4})`}><path d="M-190 -25 H190 V25 H-190 Z" fill="#9a6b3c" stroke={K} strokeWidth="12"/><path d="M-150 -10 H150" stroke="#d5a45d" strokeWidth="8"/></g>
+  {Array.from({length:8},(_,i)=><circle key={i} cx={-130+i*37} cy={20+Math.sin(frame/4+i)*8} r={4+i%3*3} fill="#9baab5" opacity={.25}/>)}
+ </g>
+);
