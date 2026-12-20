@@ -129,7 +129,8 @@ def trombone(f0, dur=0.55):                                              # üzg�
 
 TI, LOGO = LN['s1_06']['start'], LN['s8_07']['start']
 for at in (TI, LOGO): put(music, thump(1.6, 90, 28) * 1.5 + sweep_noise(1.6, 3000, 300, 1.2) * 0.4, at, g=0.9)
-put(music, sweep_noise(TI - LN['s1_07']['start'], 300, 7000, 1.6, ramp=True), LN['s1_07']['start'], g=0.4)
+# Crescendo sweep: from the start of s1_06 up to s1_07 (positive duration).
+put(music, sweep_noise(LN['s1_07']['start'] - TI, 300, 7000, 1.6, ramp=True), TI, g=0.4)
 music /= np.abs(music).max()
 
 # ---------------- SES EFEKTLERİ: demir senaryosu olaylarına bağlı ----------------
