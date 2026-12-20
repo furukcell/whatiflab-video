@@ -135,7 +135,10 @@ export const Scene5:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     <SmallCity x={540} y={1430} s={1.0}/>
     <Chip txt="KALAY YOLU: ÇATIŞMA" at={at(8)+0.25} t={t} x={540} y={430} size={54} col="#ff5a4a"/>
    </g>}
-  </Stage>\n  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="YOK!" hot/>}\n  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="YOK!" hot/>}\n  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="ZAMLANDI!" hot/>}
+  </Stage>
+  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="YOK!" hot/>}
+  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="YOK!" hot/>}
+  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={5} stamp="ZAMLANDI!" hot/>}
   {n===1&&title('YIL 500 → 1500','#39f0a0')}
   {n===2&&title('ŞEHİRLER KOPUK','#ff5a4a')}
   {n===3&&title('KIYIYA MAHKÛM','#fff')}
