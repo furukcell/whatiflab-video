@@ -250,3 +250,98 @@ export const MetalFlare:React.FC<{x:number;y:number;frame:number;strength?:numbe
   <circle r={34+Math.sin(frame/2)*8} fill="#fff4b0" stroke="#ffd21f" strokeWidth="8"/>
  </g>;
 };
+
+
+/** El yapımı bronz kalkan: göbek, kabartmalı perçin, hareketli yansıma. */
+export const BronzeShield:React.FC<D & {hit?:number}> = ({x,y,s=1,frame,hit=0})=>(
+ <g transform={`translate(${x} ${y}) scale(${s}) rotate(${Math.sin(frame/8)*5-hit*12})`}>
+  <ellipse cy="140" rx="150" ry="32" fill={K} opacity=".3"/>
+  <path d="M0 -240 Q155 -200 170 -100 L145 70 Q80 180 0 225 Q-80 180 -145 70 L-170 -100 Q-155 -200 0 -240 Z" fill="#8b5a2b" stroke={K} strokeWidth="16"/>
+  <path d="M0 -205 Q130 -170 140 -90 L115 55 Q60 145 0 180 Q-60 145 -115 55 L-140 -90 Q-130 -170 0 -205 Z" fill="#c58b4a" stroke="#e7bd83" strokeWidth="10"/>
+  <path d="M0 -180 V155 M-115 -70 H115" stroke="#6b3925" strokeWidth="12"/>
+  <path d="M0 -180 L45 -70 L0 55 L-45 -70 Z" fill="#d5a45d" stroke={K} strokeWidth="10"/>
+  <circle cy="-70" r="40" fill="#ffd21f" stroke={K} strokeWidth="12"/>
+  <circle cy="-70" r="18" fill="#fff4b0"/>
+  {[-90,0,90].map(a=><g key={a} transform={`rotate(${a})`}><circle cx="0" cy="-150" r="12" fill="#e7f2fa" stroke={K} strokeWidth="6"/></g>)}
+  <path d={`M-100 -130 Q${Math.sin(frame/5)*30} -40 -55 45`} fill="none" stroke="#fff4b0" strokeWidth="10" opacity={.4+.4*Math.sin(frame/6)}/>
+ </g>
+);
+
+/** Uçuş animasyonlu oklar; savaş beat'inde yönü ve menzili progress ile açılır. */
+export const ArrowVolley:React.FC<D & {progress?:number;reverse?:boolean}> = ({x,y,s=1,frame,p=1,progress=1,reverse=false})=>{
+ const k=Math.max(0,Math.min(1,progress));
+ return <g transform={`translate(${x} ${y}) scale(${s})`}>
+  {Array.from({length:9},(_,i)=>{
+   const lane=i-4;
+   const start=reverse?320:-320;
+   const end=reverse?-320:320;
+   const xx=start+(end-start)*k;
+   const yy=lane*35+Math.sin(frame/4+i)*12;
+   return <g key={i} transform={`translate(${xx} ${yy}) rotate(${reverse?180:0})`} opacity={k}>
+    <path d="M-90 0 H45" stroke={K} strokeWidth="18" strokeLinecap="round"/>
+    <path d="M-90 0 H45" stroke="#8b5a2b" strokeWidth="10" strokeLinecap="round"/>
+    <path d="M45 0 L5 -25 L5 25 Z" fill="#aeb7bf" stroke={K} strokeWidth="8"/>
+    <path d="M-70 0 L-100 -22 L-85 0 L-100 22 Z" fill="#c58b4a" stroke={K} strokeWidth="6"/>
+    <path d="M-25 -5 H20" stroke="#e7f2fa" strokeWidth="5"/>
+   </g>;
+  })}
+  {k>.85&&<g opacity={(k-.85)*6}><path d="M-80 -160 L80 160 M80 -160 L-80 160" stroke="#e0342c" strokeWidth="22" strokeLinecap="round"/></g>}
+ </g>;
+};
+
+/** Ocak: sıcaklık katmanları, körük ritmi, köz ve dönen baca dumanı. */
+export const BronzeForge:React.FC<D & {heat?:number}> = ({x,y,s=1,frame,heat=1})=>(
+ <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <ellipse cy="170" rx="280" ry="45" fill={K} opacity=".35"/>
+  <path d="M-260 120 V-80 L-170 -150 H170 L260 -80 V120 Z" fill="#4a3730" stroke={K} strokeWidth="16"/>
+  <path d="M-210 100 V-50 L-145 -110 H145 L210 -50 V100 Z" fill="#8b5a2b" stroke="#d5a45d" strokeWidth="10"/>
+  <rect x="-155" y="-60" width="310" height="170" rx="25" fill="#1b1112" stroke={K} strokeWidth="14"/>
+  <path d="M-125 80 Q-80 -80 -25 30 T85 -25 T125 75" fill="none" stroke="#e0342c" strokeWidth="28" strokeLinecap="round"/>
+  <path d="M-120 70 Q-70 -35 -25 30 T85 -25 T120 75" fill="none" stroke="#ff9a36" strokeWidth="16" strokeLinecap="round"/>
+  <path d="M-90 60 Q-45 -20 0 50 T90 45" fill="none" stroke="#ffd21f" strokeWidth="8" strokeLinecap="round"/>
+  <g transform={`translate(${-220+Math.sin(frame/5)*15} 0)`}><rect x="-50" y="-10" width="90" height="110" rx="14" fill="#aeb7bf" stroke={K} strokeWidth="10"/><path d="M-25 0 V80" stroke="#dce5ec" strokeWidth="10"/></g>
+  {Array.from({length:20},(_,i)=>{const k=(frame*1.4+i*23)%240;return <circle key={i} cx={-100+(i*37)%200+Math.sin(frame/7+i)*20} cy={-120-k} r={5+i%5*2} fill={i%2?'#59636d':'#8d969e'} opacity={.5-k/500}/>;})}
+  {Array.from({length:14},(_,i)=>{const a=i*Math.PI/7+frame/3;return <path key={i} d={`M${Math.cos(a)*130} ${Math.sin(a)*100} L${Math.cos(a)*220} ${Math.sin(a)*180}`} stroke={i%2?'#ff9a36':'#ffd21f'} strokeWidth="9" strokeLinecap="round" opacity={heat*(.3+.6*Math.sin(frame/4+i))}/>;})}
+ </g>
+);
+
+/** Saray hesabı etiket: kırmızı maliyet çerçevesi, altın kabartma ve sallanan fiyat. */
+export const PalacePriceTag:React.FC<D & {price?:string}> = ({x,y,s=1,frame,price='1000 ALTIN'})=>(
+ <g transform={`translate(${x} ${y}) scale(${s}) rotate(${Math.sin(frame/7)*4})`}>
+  <path d="M-250 -110 L-190 -160 H250 V160 H-250 Z" fill="#1b1217" stroke={K} strokeWidth="14"/>
+  <path d="M-225 -90 L-175 -130 H225 V130 H-225 Z" fill="#5b2c28" stroke="#e0342c" strokeWidth="10"/>
+  <path d="M-195 -95 H195 V95 H-195 Z" fill="#ffd21f" stroke={K} strokeWidth="12"/>
+  <text textAnchor="middle" y="-20" fontSize="42" fontWeight="900" fill="#5b2c28">SARAY HAZİNESİ</text>
+  <text textAnchor="middle" y="65" fontSize="64" fontWeight="900" fill="#e0342c" stroke={K} strokeWidth="5" paintOrder="stroke fill">{price}</text>
+  <circle cx="-180" cy="-105" r="18" fill="#dce5ec" stroke={K} strokeWidth="8"/>
+  <circle cx="180" cy="-105" r="18" fill="#dce5ec" stroke={K} strokeWidth="8"/>
+  <path d="M-160 -145 L-120 -185 M160 -145 L120 -185" stroke="#ffd21f" strokeWidth="12" strokeLinecap="round"/>
+ </g>
+);
+
+/** Parçacık yağmuru: çöken taş ve toprak parçaları, fizik hissi veren salınım. */
+export const DebrisRain:React.FC<D & {amount?:number;fall?:number}> = ({x,y,s=1,frame,amount=28,fall=1})=>(
+ <g transform={`translate(${x} ${y}) scale(${s})`}>
+  {Array.from({length:amount},(_,i)=>{
+   const k=(frame*(1.5+i%4*.4)+i*31)%560;
+   const xx=-500+(i*73)%1000+Math.sin(frame/6+i)*30;
+   return <g key={i} transform={`translate(${xx} ${k*fall-260}) rotate(${frame*4+i*27})`} opacity={.85-k/750}>
+    <path d={i%3?'M-15 -12 L20 -20 L28 12 L-8 24 Z':'M-20 -20 L25 -5 L10 25 L-25 10 Z'} fill={i%2?'#a6947f':'#806650'} stroke={K} strokeWidth="6"/>
+    <path d="M-8 -8 L10 8" stroke="#d6c1a4" strokeWidth="4"/>
+   </g>;
+  })}
+ </g>
+);
+
+/** Mini dünya: deniz, bronz çağ kıtaları ve ışıklı son zoom noktası. */
+export const TinyWorld:React.FC<D & {zoom?:number}> = ({x,y,s=1,frame,zoom=1})=>(
+ <g transform={`translate(${x} ${y}) scale(${s*zoom})`}>
+  <circle r="260" fill="#07121e" stroke={K} strokeWidth="20"/>
+  <circle r="240" fill="#236c93" stroke="#39f0a0" strokeWidth="12"/>
+  <path d="M-160 -130 L-70 -210 L40 -160 L100 -100 L40 -40 L-40 -20 L-100 60 L-190 20 Z" fill="#8b5a2b" stroke={K} strokeWidth="12"/>
+  <path d="M40 30 L160 -30 L210 50 L150 150 L80 190 L20 100 Z" fill="#c58b4a" stroke={K} strokeWidth="12"/>
+  <path d="M-20 -180 Q80 -70 -20 20 T80 180" fill="none" stroke="#39f0a0" strokeWidth="8" strokeDasharray="18 12" opacity=".7"/>
+  <circle r={180+Math.sin(frame/7)*8} fill="none" stroke="#ffd21f" strokeWidth="8" opacity=".25"/>
+  {Array.from({length:18},(_,i)=>{const a=i*Math.PI/9+frame/90;return <circle key={i} cx={Math.cos(a)*280} cy={Math.sin(a)*280} r="8" fill="#ffd21f"/>;})}
+ </g>
+);
