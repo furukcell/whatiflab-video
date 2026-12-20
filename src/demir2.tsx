@@ -211,3 +211,42 @@ export const BronzeAtmosphere:React.FC<{frame:number;mode?:'sunset'|'war'|'coal'
   <rect width="1080" height="1920" fill="none" stroke={K} strokeWidth="30"/>
  </g>;
 };
+
+
+/** Ortak sahne üstü kamera/partikül/şok imzası; üç beat vuruşunda damga cızırtısı. */
+import { cam, Dust, Glitch, Stamp } from './fx';
+
+export const IronShockLayer:React.FC<{frame:number;t:number;p:number;scene:number;stamp?:string;hot?:boolean}> = ({frame,t,p,scene,stamp='ÇÖKTÜ!',hot=false})=>{
+ const phase=p%3.2;
+ const active=phase<.42;
+ const stampP=phase;
+ const glitchOn=hot&&phase>.08&&phase<.24;
+ return <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,pointerEvents:'none',...cam(p,frame,{push:.012,max:.055,sway:4,origin:'50% 55%'})}}>
+  <defs>
+   <radialGradient id={`iron-vignette-${scene}`}>
+    <stop offset="48%" stopColor="#000" stopOpacity="0"/>
+    <stop offset="100%" stopColor="#000" stopOpacity=".48"/>
+   </radialGradient>
+   <linearGradient id={`iron-glow-${scene}`} x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stopColor={hot?'#ff5a2a':'#ffd21f'} stopOpacity=".22"/>
+    <stop offset="100%" stopColor="#ff9a36" stopOpacity="0"/>
+   </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill={`url(#iron-vignette-${scene})`}/>
+  <rect width="1080" height="820" fill={`url(#iron-glow-${scene})`}/>
+  <Dust frame={frame} n={hot?42:28} col={hot?'#ff9a36':'#d8b58b'} op={hot?.65:.38} speed={hot?1.8:.75} up={hot}/>
+  {active&&<Stamp p={stampP} txt={stamp} x={540} y={scene===1?860:1040} col={hot?'#e0342c':'#ffd21f'} rot={scene%2?-9:8}/>}
+  {glitchOn&&<Glitch frame={frame}/>}
+  {Array.from({length:3},(_,i)=>{const k=(p*1.7+i*.33)%1;return <g key={i} opacity={1-k}><path d={`M${120+i*420} ${520+k*420} l${30+Math.sin(frame+i)*20} -65 l30 65 l-35 40 Z`} fill="#ffd21f" stroke="#ff5a2a" strokeWidth="7"/><circle cx={120+i*420} cy={520+k*420} r={10+20*k} fill="#fff4b0"/></g>;})}
+ </svg>;
+};
+
+/** Çok küçük yakın plan kesmelerinde metal parıltısı lens flare çizgileri. */
+export const MetalFlare:React.FC<{x:number;y:number;frame:number;strength?:number}> = ({x,y,frame,strength=1})=>{
+ const k=.35+.65*Math.abs(Math.sin(frame/3));
+ return <g transform={`translate(${x} ${y}) rotate(${frame*1.8})`} opacity={strength*k}>
+  <path d="M-220 0 H220 M0 -180 V180 M-120 -120 L120 120 M-120 120 L120 -120" stroke="#fff4b0" strokeWidth="9" strokeLinecap="round"/>
+  <path d="M-160 0 H160 M0 -130 V130" stroke="#fff" strokeWidth="22" strokeLinecap="round" opacity=".45"/>
+  <circle r={34+Math.sin(frame/2)*8} fill="#fff4b0" stroke="#ffd21f" strokeWidth="8"/>
+ </g>;
+};
