@@ -7,8 +7,8 @@ import { Street, SimGrid } from './sets2';
 import { Person } from './chars';
 import { BigText, Chip, OutputCard, Bubble, clamp } from './ui';
 import { BronzeSteamEngine, BronzeFactory, MachineFailure, CrackEffect, SmallCity, BronzeSteamEngineDetail } from './demir';
-import { BronzeAtmosphere, BronzeForge, InventorMachine, PalacePriceTag, BronzeCasting, SimulationHUD, IronShockLayer, DebrisRain, BronzeTower, Dust, ImpactLabel } from './demir2';
-import { Stamp, Glitch } from './fx';
+import { BronzeAtmosphere, BronzeForge, InventorMachine, PalacePriceTag, BronzeCasting, SimulationHUD, IronShockLayer, DebrisRain, BronzeTower, ImpactLabel } from './demir2';
+import { Stamp, Glitch, Dust } from './fx';
 import CARDS from './ciktilar.json';
 
 const K='#0a0a0a';
