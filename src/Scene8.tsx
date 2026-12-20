@@ -8,8 +8,8 @@ import { Person } from './chars';
 import { BigText, Chip, Bubble, OutputCard, clamp, easeOut } from './ui';
 import CARDS from './ciktilar.json';
 import { IronRail, WoodenPlough, IronKey, IronKnife, IronNail, WhatIfLabOutro, EmptyHorizon, MeteorDagger, IronRailDetail, WoodenPloughDetail, IronKeyDetail, IronNailDetail, IronKnifeDetail, BronzeMapDetail } from './demir';
-import { BronzeAtmosphere, TinyWorld, BronzeBridge, GhostInfrastructure, BronzeArmory, BronzeCasting, MetalFlare, IronShockLayer, Dust, ImpactLabel, BronzeTower, SimulationCornerBadge } from './demir2';
-import { Stamp, Glitch } from './fx';
+import { BronzeAtmosphere, TinyWorld, BronzeBridge, GhostInfrastructure, BronzeArmory, BronzeCasting, MetalFlare, IronShockLayer, ImpactLabel, BronzeTower, SimulationCornerBadge } from './demir2';
+import { Stamp, Glitch, Dust } from './fx';
 
 const K='#0a0a0a';
 const FONT="Inter,'DejaVu Sans',sans-serif";
