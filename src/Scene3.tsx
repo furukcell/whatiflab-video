@@ -86,8 +86,8 @@ const FarmBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=
 const FarmHUD:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>{
  const progress=clamp((n-1+p/4)/8);
  const year=Math.round(progress*100);
- const stock=1-progress;
- return <SimulationHUD frame={frame} year={year} stock={stock} red={n>=5}/>;
+ const stock=.75-.20*progress;
+ return <SimulationHUD frame={frame} year={year} stock={stock} red={false}/>;
 };
 
 export const Scene3: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,frame,s}) => {
