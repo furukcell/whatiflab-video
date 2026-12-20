@@ -97,7 +97,7 @@ export const Scene6:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
  const {n,p,at}=beats('s6',t,s);
  const title=(txt:string,col='#ffd21f')=><BigText t={t} start={at(n)+0.2} end={at(n+1)} y={330} lines={[[{t:txt,c:col}]]} base={88}/>;
  return <AbsoluteFill>
-  <Stage frame={frame} zoom={1.08+Math.min(p*0.01,0.1)} cy={1470} shake={n===4?Math.sin(frame*3)*5:0}>
+  <Stage frame={frame} zoom={1.08+Math.min(p*0.01,0.1)} cy={1470} shake={n===3&&p<.22?Math.sin(frame*4)*12:n===4&&p<.3?Math.sin(frame*3)*14:n===8&&p<.2?Math.sin(frame*4)*16:0}>
    {n<=2?<Street frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
    <SimulationHUD frame={frame} year={Math.round(1500+300*clamp((n-1+p/4)/8))} stock={1-clamp((n-1+p/4)/8)} red={n>=5}/>
    {n===1&&<g>
