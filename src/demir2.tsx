@@ -404,3 +404,49 @@ export const OreVein:React.FC<D & {kind?:'copper'|'tin';glow?:number}> = ({x,y,s
   {Array.from({length:10},(_,i)=>{const a=i*Math.PI/5+frame/8;return <path key={i} d={`M${Math.cos(a)*130} ${Math.sin(a)*100} L${Math.cos(a)*230} ${Math.sin(a)*180}`} stroke="#ffd21f" strokeWidth="8" strokeLinecap="round" opacity={glow*(.3+.5*Math.sin(frame/4+i) )}/>;})}
  </g>;
 };
+
+
+/** Bronz gemi limanı: rıhtım taşları, halat gerginliği ve dalga hareketi. */
+export const BronzeDock:React.FC<D> = ({x,y,s=1,frame})=>(
+ <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <path d="M-520 70 Q-300 25 -80 70 T360 70 T520 70 V220 H-520 Z" fill="#236c93" stroke={K} strokeWidth="12"/>
+  {Array.from({length:9},(_,i)=><path key={i} d={`M${-470+i*115} ${100+Math.sin(frame/6+i)*14} q45 -24 90 0`} fill="none" stroke="#8bd4ed" strokeWidth="10" strokeLinecap="round"/>)}
+  <path d="M-420 -20 H420 V80 H-420 Z" fill="#806650" stroke={K} strokeWidth="14"/>
+  {Array.from({length:10},(_,i)=><rect key={i} x={-400+i*88} y="-10" width="75" height="80" fill={i%2?'#9a8874':'#a6947f'} stroke={K} strokeWidth="8"/>)}
+  <path d="M-300 -20 L-220 -190 H220 L300 -20 Z" fill="#8b5a2b" stroke={K} strokeWidth="14"/>
+  <path d="M0 -330 V-20 M-10 -310 L-190 -55 H-10 Z M10 -290 L190 -55 H10 Z" fill="#e7d3a2" stroke={K} strokeWidth="12"/>
+  <path d="M-300 -15 Q-380 -120 -260 -180" fill="none" stroke={K} strokeWidth="20"/>
+  <path d="M-300 -15 Q-380 -120 -260 -180" fill="none" stroke="#c99b61" strokeWidth="10"/>
+  <g transform={`translate(280 -230) rotate(${Math.sin(frame/8)*15})`}><path d="M0 0 V200" stroke={K} strokeWidth="14"/><path d="M10 20 Q80 55 120 95 Q70 145 10 125 Z" fill="#e0342c" stroke={K} strokeWidth="9"/></g>
+ </g>
+);
+
+/** Gece köyü: kandil ışığı, karanlıkta çatılar, bacadan çıkan duman ve gökyüzü. */
+export const BronzeNightVillage:React.FC<D & {lamp?:number}> = ({x,y,s=1,frame,lamp=1})=>(
+ <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <ellipse cy="120" rx="500" ry="90" fill="#05080e" opacity=".55"/>
+  <path d="M-520 70 Q-260 -20 0 70 T520 70 V260 H-520 Z" fill="#151d2b" stroke={K} strokeWidth="12"/>
+  {[-380,-200,0,210,390].map((cx,i)=><g key={i} transform={`translate(${cx} 0)`}>
+   <path d="M-110 90 V-70 L0 -180 L110 -70 V90 Z" fill={i%2?'#6b3925':'#8b5a2b'} stroke={K} strokeWidth="12"/>
+   <path d="M-130 -65 L0 -210 L130 -65 Z" fill="#303943" stroke={K} strokeWidth="12"/>
+   <rect x="-38" y="-20" width="76" height="110" rx="12" fill="#111827" stroke={K} strokeWidth="9"/>
+   <rect x="-75" y="-80" width="48" height="55" rx="8" fill="#ffd21f" stroke={K} strokeWidth="8" opacity={lamp*(.55+.35*Math.sin(frame/7+i))}/>
+   <rect x="28" y="-80" width="48" height="55" rx="8" fill="#ffd21f" stroke={K} strokeWidth="8" opacity={lamp*(.55+.35*Math.sin(frame/7+i+1))}/>
+   <path d="M0 -180 V-245 H40 V-180" fill="#59636d" stroke={K} strokeWidth="9"/>
+   {Array.from({length:4},(_,j)=><ellipse key={j} cx={45+Math.sin(frame/6+j)*15} cy={-280-j*35} rx={25+j*4} ry={16+j*3} fill="#8d969e" opacity={.35-j*.06}/> )}
+  </g>)}
+  {Array.from({length:24},(_,i)=><circle key={i} cx={-480+(i*41)%960} cy={-300+(i*59)%450} r={3+i%3} fill="#ffd21f" opacity={.25+.3*Math.sin(frame/10+i)}/>)}
+ </g>
+);
+
+/** Damga kartı: sahneye giren kırmızı/sarı etiket, sallanma ve iki kontur. */
+export const ImpactLabel:React.FC<D & {txt:string;col?:string;scaleIn?:number}> = ({x,y,s=1,frame,txt,col='#e0342c',scaleIn=1})=>(
+ <g transform={`translate(${x} ${y}) rotate(${Math.sin(frame/5)*3}) scale(${s*scaleIn})`}>
+  <rect x="-300" y="-100" width="600" height="200" rx="26" fill="#fff" stroke={K} strokeWidth="22"/>
+  <rect x="-275" y="-75" width="550" height="150" rx="18" fill="#fff" stroke={col} strokeWidth="14"/>
+  <text textAnchor="middle" y="45" fontSize={txt.length>9?82:110} fontWeight="900" fill={col} stroke={K} strokeWidth="6" paintOrder="stroke fill">{txt}</text>
+  <path d="M-245 -50 L-205 -50 M205 50 L245 50" stroke={col} strokeWidth="12" strokeLinecap="round"/>
+  <circle cx="-250" cy="-75" r="12" fill="#ffd21f" stroke={K} strokeWidth="5"/>
+  <circle cx="250" cy="75" r="12" fill="#ffd21f" stroke={K} strokeWidth="5"/>
+ </g>
+);
