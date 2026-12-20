@@ -6,7 +6,7 @@ import { Stage } from './Stage';
 import { SimGrid, Street } from './sets2';
 import { Person } from './chars';
 import { BigText, Chip, OutputCard, Bubble, clamp } from './ui';
-import { EmptyHorizon, SmallCity, IronKey, IronNail, MachineFailure, IronKeyDetail, IronNailDetail } from './demir';
+import { EmptyHorizon, SmallCity, IronKey, IronNail, MachineFailure, IronKeyDetail, IronNailDetail, CopperOre, BronzeShip } from './demir';
 import { BronzeAtmosphere, BronzeNightVillage, CandleNight, CandlePhoneCloseup, GhostInfrastructure, CoastBoundShip, BronzeDock, SimulationHUD, IronShockLayer, Dust, ImpactLabel, BronzeTower } from './demir2';
 import { Stamp, Glitch } from './fx';
 import CARDS from './ciktilar.json';
@@ -117,34 +117,45 @@ export const Scene7:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     <Chip txt="YIL 1800 → 2026" at={at(1)+0.25} t={t} x={540} y={430} size={58} col="#39f0a0"/>
    </g>}
    {n===2&&<g>
-    <EmptyHorizon x={540} y={1250} s={1.5}/>
-    <Person x={270} y={1620} s={1.8} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="shrug" shirt="#3a3a52" hat="top" flip/>
-    <Chip txt="GÖKDELEN YOK" at={at(2)+0.25} t={t} x={540} y={430} size={58} col="#ff5a4a"/>
+    <CandlePhoneCloseup x={540} y={1120} s={.55} frame={frame} battery={0}/>
+    <CandleNight x={540} y={1470} s={.72} frame={frame} phone/>
+    <Person x={220} y={1620} s={.65} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
+    <Person x={860} y={1620} s={.65} frame={frame} act="shrug" shirt="#3a3a52" hat="top" flip/>
+    <Chip txt="TELEFON YOK • MUM ÇOK" at={at(2)+0.25} t={t} x={540} y={430} size={48} col="#ff9a36"/>
    </g>}
    {n===3&&<g>
     <EmptyHorizon x={540} y={1250} s={1.4}/>
-    <g transform="translate(540 930)"><rect x="-260" y="-180" width="520" height="360" rx="32" fill="#1b2634" stroke={K} strokeWidth="12"/><rect x="-220" y="-140" width="440" height="280" rx="20" fill="#293d52" stroke="#9fd8ff" strokeWidth="8"/><text y="-40" textAnchor="middle" fontSize="58" fontWeight="900" fill="#fff">SMARTPHONE</text><text y="60" textAnchor="middle" fontSize="48" fontWeight="900" fill="#9fd8ff">BATARYA: 0%</text></g>
-    <Chip txt="TELEFON VAR MI?" at={at(3)+0.2} t={t} x={540} y={430} size={52}/>
+    <BronzeNightVillage x={540} y={1510} s={.62} frame={frame} lamp={.3}/>
+    <SmallCity x={260} y={1450} s={.5}/><SmallCity x={820} y={1450} s={.5}/>
+    <Person x={270} y={1620} s={1.2} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
+    <Person x={820} y={1620} s={1.2} frame={frame} act="shrug" shirt="#3a3a52" hat="top" flip/>
+    <Chip txt="TAŞ VE AHŞAP ŞEHİRLER" at={at(3)+0.2} t={t} x={540} y={430} size={50} col="#ff9a36"/>
    </g>}
    {n===4&&<g>
-    <EmptyHorizon x={540} y={1260} s={1.3}/>
-    <g transform={`translate(540 930) rotate(${Math.sin(frame/4)*4})`}><rect x="-210" y="-340" width="420" height="680" rx="42" fill="#232b35" stroke={K} strokeWidth="14"/><rect x="-170" y="-270" width="340" height="500" rx="22" fill="#101826" stroke="#8d969e" strokeWidth="8"/><path d="M0 180 L-40 70 L40 70 Z" fill="#ffd21f" stroke={K} strokeWidth="8"/><path d="M0 70 C-70 0 -20 -90 0 -130 C30 -60 80 0 0 70" fill="#ff9a36" stroke="#e0342c" strokeWidth="8"/><text y="290" textAnchor="middle" fontSize="50" fontWeight="900" fill="#ff5a4a">ŞARJ: MUM</text></g>
-    <Chip txt="ŞARJ CİHAZI YOK" at={at(4)+0.2} t={t} x={540} y={430} size={52} col="#ff5a4a"/>
+    <GhostInfrastructure x={540} y={1260} s={.72} frame={frame} vanish={1}/>
+    <BronzeBridge x={540} y={1420} s={.55} frame={frame} fracture={.75}/>
+    <ImpactLabel x={260} y={760} s={.52} frame={frame} txt="GÖKDELEN: YOK" col="#e0342c"/>
+    <ImpactLabel x={820} y={940} s={.52} frame={frame} txt="TREN: YOK" col="#e0342c"/>
+    <Stamp p={p} txt="YOK!" x={540} y={700} col="#e0342c" rot={-8}/>
+    <Chip txt="KÖPRÜLER KISA • TREN YOK" at={at(4)+0.2} t={t} x={540} y={430} size={46} col="#ff5a4a"/>
    </g>}
    {n===5&&<g>
-    <Person x={270} y={1620} s={1.8} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
-    <EmptyHorizon x={540} y={1200} s={1.2}/>
-    <Bubble x={350} y={720} lines={["TREN NE ZAMAN","GELİYOR?"]} p={(p-0.1)/0.35} w={500} fs={48}/>
-    <Bubble x={760} y={1190} lines={["RAYI BRONZLA","DÖŞÜYORUZ!"]} p={(p-0.5)/0.35} w={550} fs={42}/>
-    <Chip txt="DEMİRYOLU YOK" at={at(5)+0.2} t={t} x={540} y={430} size={50} col="#ff5a4a"/>
+    <CoastBoundShip x={540} y={1320} s={.75} frame={frame} range={.12}/>
+    <BronzeDock x={540} y={1480} s={.55} frame={frame}/>
+    <BronzeMapDetail x={540} y={980} s={.55} frame={frame}/>
+    <Person x={250} y={1620} s={1.3} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
+    <Person x={830} y={1620} s={1.3} frame={frame} act="shrug" shirt="#3a3a52" hat="top" flip/>
+    <Chip txt="GEMİLER KITALARI BAĞLAYAMIYOR" at={at(5)+0.2} t={t} x={540} y={430} size={44} col="#ff5a4a"/>
    </g>}
    {n===6&&<g>
-    <Person x={260} y={1620} s={1.8} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="shrug" shirt="#3a3a52" hat="top" flip/>
-    <IronKey x={540} y={1080} s={1.5}/><IronNail x={540} y={1330} s={1.4}/>
-    <Chip txt="DEMİR: NADİR HAZİNE" at={at(6)+0.2} t={t} x={540} y={430} size={52}/>
+    <CopperOre x={540} y={1100} s={1.1}/>
+    <g transform={`translate(540 1320) rotate(${Math.sin(frame/6)*5})`}>
+     <path d="M-360 -80 Q-180 -150 0 -80 T360 -80" fill="none" stroke="#c58b4a" strokeWidth="24" strokeLinecap="round"/>
+     <path d="M-360 -80 Q-180 -150 0 -80 T360 -80" fill="none" stroke="#ffd21f" strokeWidth="10" strokeLinecap="round"/>
+     {Array.from({length:9},(_,i)=><g key={i} transform={`translate(${-320+i*80} ${-80+Math.sin(frame/4+i)*8})`}><circle r="18" fill="#ffd21f" stroke={K} strokeWidth="6"/><path d="M-35 -30 L35 30 M35 -30 L-35 30" stroke="#fff4b0" strokeWidth="6" strokeLinecap="round"/></g>)}
+    </g>
+    <ImpactLabel x={540} y={760} s={.62} frame={frame} txt="ELEKTRİK?" col="#39f0a0"/>
+    <Chip txt="BAKIR VAR • MAKİNE YOK" at={at(6)+0.2} t={t} x={540} y={430} size={48} col="#ff9a36"/>
    </g>}
    {n===7&&<g>
     <EmptyHorizon x={540} y={1250} s={1.5}/>
