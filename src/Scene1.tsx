@@ -81,7 +81,8 @@ export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }
     <AbsoluteFill>
       <Stage frame={frame} zoom={zoom} cy={1450} shake={n===4&&p<.35?Math.sin(frame*4)*12:n===6&&p<.25?Math.sin(frame*5)*8:0}>
         <BronzeAtmosphere frame={frame} mode={n===4?'war':n>=6?'night':'sunset'} p={p}/><SimulationCornerBadge frame={frame}/>{n <= 3 ? <Street frame={frame} /> : n <= 5 ? <Meso frame={frame} /> : <SimGrid frame={frame} />}
-        {n<=3&&<HookLighting frame={frame} n={n}/>}\n        {n===3&&<MetalSpectrum frame={frame} p={p}/>}  
+        {n<=3&&<HookLighting frame={frame} n={n}/>}
+        {n===3&&<MetalSpectrum frame={frame} p={p}/>}  
         {n === 1 && <g>
           <circle cx="540" cy="780" r="210" fill="#f4ead5" stroke={K} strokeWidth="12" />
           <IronKeyDetail x={540} y={780} s={0.82} frame={frame}/><MetalFlare x={540} y={780} frame={frame} strength={.85}/>
@@ -138,7 +139,10 @@ export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }
           <text x="540" y="1240" textAnchor="middle" fontSize="76" fontWeight="900" fill="#fff" stroke={K} strokeWidth="10" paintOrder="stroke fill">WHAT IF LAB</text>
           <Chip txt="#10 • DEMİR" at={at(7) + 0.2} t={t} x={540} y={430} size={66} />
         </g>}
-      </Stage>\n      <HookShock frame={frame} t={t} p={p} n={n}/>\n  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={1} stamp="BRONZ ÇAĞI" hot/>}\n      {n===4&&frame%18<5&&<svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,pointerEvents:"none"}}><Glitch frame={frame}/></svg>}
+      </Stage>
+      <HookShock frame={frame} t={t} p={p} n={n}/>
+  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={1} stamp="BRONZ ÇAĞI" hot/>}
+      {n===4&&frame%18<5&&<svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,pointerEvents:"none"}}><Glitch frame={frame}/></svg>}
       {n === 1 && <BigText t={t} start={at(1) + 0.35} end={at(2)} y={300} lines={[[{ t: 'ELİNDE BİR ' }, { t: 'ANAHTAR', c: '#ffd21f' }]]} />}
       {n === 2 && <BigText t={t} start={at(2) + 0.25} end={at(3)} y={300} lines={[[{ t: 'ÇİVİ. BIÇAK.', c: '#ffd21f' }]]} />}
       {n === 3 && <BigText t={t} start={at(3) + 0.25} end={at(4)} y={300} lines={[[{ t: 'AYNI METAL', c: '#ffd21f' }]]} />}
