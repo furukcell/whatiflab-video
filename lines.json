@@ -22,12 +22,15 @@
   {
     "base": "s1_05",
     "text": "Dünya taş devrine dönmüyor. Daha sinir bozucu bir şey oluyor.",
-    "seed": 7
+    "seed": 7,
+    "style": "punch"
   },
   {
     "base": "s1_06",
     "text": "Bronz Çağı bitmiyor. Hiç bitmiyor.",
-    "seed": 7
+    "seed": 7,
+    "style": "drama",
+    "pause_after": 0.5
   },
   {
     "base": "s1_07",
@@ -92,7 +95,9 @@
   {
     "base": "s2_12",
     "text": "Bu simülasyonda öğrenmiyorlar.",
-    "seed": 7
+    "seed": 7,
+    "style": "drama",
+    "pause_after": 0.6
   },
   {
     "base": "s3_01",
@@ -115,6 +120,11 @@
     "seed": 7
   },
   {
+    "base": "s3_05b",
+    "text": "Kalay fiyatı bu hafta da zamlandı.",
+    "seed": 7
+  },
+  {
     "base": "s3_05",
     "text": "Köylü toprağı, kral ise sınırı eşiyor.",
     "seed": 7
@@ -122,12 +132,16 @@
   {
     "base": "s3_06",
     "text": "Çiftçi komşusuna sesleniyor: \"Kalay geldi mi?\"",
-    "seed": 7
+    "seed": 7,
+    "style": "punch",
+    "pause_after": 0.4
   },
   {
     "base": "s3_07",
     "text": "Komşu: \"Gelmedi. Bu yıl da toprağı ikna edeceğiz.\"",
-    "seed": 7
+    "seed": 7,
+    "style": "punch",
+    "pause_after": 0.4
   },
   {
     "base": "s4_01",
@@ -147,6 +161,11 @@
   {
     "base": "s4_04",
     "text": "Küçük ordu, küçük krallık demek.",
+    "seed": 7
+  },
+  {
+    "base": "s4_05b",
+    "text": "Ordu küçük ama gururu büyük.",
     "seed": 7
   },
   {
@@ -172,11 +191,18 @@
   {
     "base": "s4_09",
     "text": "Danışmanı: \"Efendim, herkes aynı haritaya bakıyor.\"",
-    "seed": 7
+    "seed": 7,
+    "style": "punch",
+    "pause_after": 0.4
   },
   {
     "base": "s5_01",
     "text": "Bin yıl geçti ve aslında pek bir şey olmadı.",
+    "seed": 7
+  },
+  {
+    "base": "s5_02b",
+    "text": "Hâlâ aynı kalay kuyruğu.",
     "seed": 7
   },
   {
@@ -207,7 +233,9 @@
   {
     "base": "s5_07",
     "text": "Çırak: \"Usta, maaşımın yarısı zaten keskiye gidiyor.\"",
-    "seed": 7
+    "seed": 7,
+    "style": "punch",
+    "pause_after": 0.4
   },
   {
     "base": "s6_01",
@@ -230,6 +258,11 @@
     "seed": 7
   },
   {
+    "base": "s6_05b",
+    "text": "Fabrika kurmak için önce hazine satmak gerekiyor.",
+    "seed": 7
+  },
+  {
     "base": "s6_05",
     "text": "Bir fabrikayı bronzla kurmak, bir saray yapmakla aynı fiyatta.",
     "seed": 7
@@ -242,11 +275,18 @@
   {
     "base": "s6_07",
     "text": "Makine: \"Beni bronzdan yaptın. Daha ne bekliyorsun?\"",
-    "seed": 7
+    "seed": 7,
+    "style": "punch",
+    "pause_after": 0.4
   },
   {
     "base": "s7_01",
     "text": "Simülasyon bugüne ulaştı.",
+    "seed": 7
+  },
+  {
+    "base": "s7_02b",
+    "text": "Telefon yok. Ama mum çok.",
     "seed": 7
   },
   {
@@ -297,7 +337,9 @@
   {
     "base": "s8_05",
     "text": "Bir çivi, bir saban, bir ray.",
-    "seed": 7
+    "seed": 7,
+    "style": "soft",
+    "pause_after": 0.6
   },
   {
     "base": "s8_06",
