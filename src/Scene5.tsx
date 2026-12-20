@@ -87,7 +87,7 @@ export const Scene5:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
  return <AbsoluteFill>
   <Stage frame={frame} zoom={1.08+Math.min(p*0.01,0.1)} cy={1470} shake={n===4?Math.sin(frame*3)*6:0}>
    {n<=2?<Silk frame={frame}/>:n<=7?<Meso frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
-   <SimulationHUD frame={frame} year={Math.round(500+1000*clamp((n-1+p/4)/8))} stock={1-clamp((n-1+p/4)/8)} red={n>=5}/>
+   <SimulationHUD frame={frame} year={Math.round(500+1000*clamp((n-1+p/4)/8))} stock={.20-.15*clamp((n-1+p/4)/8)} red/>
    {n===1&&<g>
     <BronzeMap x={540} y={940} s={1.45}/><TradeRoute x={540} y={1080} s={1.25}/>
     <SmallCity x={210} y={1430} s={0.65}/><SmallCity x={850} y={1430} s={0.65}/>
