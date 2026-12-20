@@ -6,7 +6,7 @@ import { Street, Meso, SimGrid } from './sets2';
 import { Person } from './chars';
 import { BigText, Chip, clamp, easeOut } from './ui';
 import { IronKey, IronNail, IronKnife, IronKeyDetail, IronNailDetail, IronKnifeDetail, BronzeMap, CrackEffect, WhatIfLabOutro } from './demir';
-import { MetalFlare, IronShockLayer, BronzeAtmosphere } from './demir2';
+import { MetalFlare, IronShockLayer, BronzeAtmosphere, SimulationCornerBadge } from './demir2';
 import { Glitch, Dust, Stamp } from './fx';
 
 const K = '#0a0a0a';
@@ -80,7 +80,7 @@ export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }
   return (
     <AbsoluteFill>
       <Stage frame={frame} zoom={zoom} cy={1450} shake={n===4&&p<.35?Math.sin(frame*4)*12:n===6&&p<.25?Math.sin(frame*5)*8:0}>
-        <BronzeAtmosphere frame={frame} mode={n===4?'war':n>=6?'night':'sunset'} p={p}/>{n <= 3 ? <Street frame={frame} /> : n <= 5 ? <Meso frame={frame} /> : <SimGrid frame={frame} />}
+        <BronzeAtmosphere frame={frame} mode={n===4?'war':n>=6?'night':'sunset'} p={p}/><SimulationCornerBadge frame={frame}/>{n <= 3 ? <Street frame={frame} /> : n <= 5 ? <Meso frame={frame} /> : <SimGrid frame={frame} />}
         {n<=3&&<HookLighting frame={frame} n={n}/>}\n        {n===3&&<MetalSpectrum frame={frame} p={p}/>}  
         {n === 1 && <g>
           <circle cx="540" cy="780" r="210" fill="#f4ead5" stroke={K} strokeWidth="12" />
