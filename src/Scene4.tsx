@@ -6,7 +6,9 @@ import { Stage } from './Stage';
 import { Meso, Silk, SimGrid } from './sets2';
 import { Person } from './chars';
 import { BigText, Chip, OutputCard, Bubble, clamp } from './ui';
-import { BronzeSword, BronzeMap, WoodenPlough, TradeRoute, SmallCity, CrackEffect } from './demir';
+import { BronzeSword, BronzeMap, WoodenPlough, TradeRoute, SmallCity, CrackEffect, BronzeMapDetail, WoodenPloughDetail } from './demir';
+import { BronzeAtmosphere, BronzeLegion, BronzeShield, ArrowVolley, BronzeForest, BronzeBridge, BronzeTower, BronzeNightVillage, SimulationHUD, IronShockLayer, Dust, ImpactLabel } from './demir2';
+import { Stamp } from './fx';
 import CARDS from './ciktilar.json';
 
 const K = '#0a0a0a';
@@ -23,6 +25,76 @@ const YearHUD: React.FC<{p:number; frame:number}> = ({p,frame}) => {
   {p>5&&<text x="870" y="230" textAnchor="middle" fontSize="40" fontWeight="900" fill="#ff5a4a">KRİTİK!</text>}
  </g>;
 };
+
+/** Savaş tozu atmosferi ve parallax surlar; kırmızı/amber ışık her beat'e nefes verir. */
+const WarAtmosphereLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>(
+ <g>
+  <BronzeAtmosphere frame={frame} mode="war" p={p}/>
+  <g opacity=".28">
+   <path d={`M0 ${1180+Math.sin(frame/35)*20} L170 980 L360 1160 L560 920 L820 1140 L1080 1000 V1520 H0 Z`} fill="#382a25"/>
+   <path d={`M0 ${1350+Math.cos(frame/30)*22} L240 1180 L440 1320 L660 1140 L900 1320 L1080 1200 V1640 H0 Z`} fill="#241c1a"/>
+  </g>
+  <BronzeNightVillage x={540} y={1590} s={.38} frame={frame} lamp={.15}/>
+  <Dust frame={frame} n={34} col="#c9b49b" op={.48} speed={1.3} up/>
+  {Array.from({length:16},(_,i)=><path key={i} d={`M${i*72} ${480+Math.sin(frame/8+i)*35} l60 -25`} stroke="#ff9a36" strokeWidth="7" opacity={.2+.2*Math.sin(frame/5+i)}/>)}
+);
+
+/** Savaş/orman beat'leri için derin aksiyon ekleri: mızraklar, oklar, kalkanlar ve yıkılan sur. */
+const WarBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>(
+ <g>
+  {n===1&&<g>
+   <BronzeLegion x={540} y={1490} s={.58} frame={frame} count={5}/>
+   <BronzeShield x={240} y={1180} s={.58} frame={frame}/>
+   <BronzeShield x={840} y={1180} s={.58} frame={frame}/>
+   <BronzeTower x={540} y={1080} s={.48} frame={frame}/>
+  </g>}
+  {n===2&&<g>
+   <BronzeMapDetail x={540} y={1030} s={.9} frame={frame}/>
+   <ArrowVolley x={540} y={1000} s={.82} frame={frame} progress={clamp(p/2.2)}/>
+   <BronzeShield x={300} y={1300} s={.48} frame={frame} hit={clamp(p/2)}/>
+   <BronzeShield x={780} y={1300} s={.48} frame={frame} hit={clamp(p/2)}/>
+   <Stamp p={p} txt="YOK!" x={540} y={740} col="#e0342c" rot={-9}/>
+  </g>}
+  {n===3&&<g>
+   <BronzeLegion x={540} y={1530} s={.65} frame={frame} count={3} alarm/>
+   <BronzeShield x={540} y={1050} s={.82} frame={frame}/>
+   <ImpactLabel x={540} y={760} s={.65} frame={frame} txt="PAHALI" col="#e0342c" scaleIn={.85+.1*Math.sin(frame/5)}/>
+  </g>}
+  {n===4&&<g>
+   <BronzeTower x={540} y={1220} s={.72} frame={frame} breach={clamp(p/3)}/>
+   <BronzeLegion x={540} y={1510} s={.52} frame={frame} count={4}/>
+   <Dust frame={frame} n={32} col="#c9b49b" op={.65} speed={1.7} up/>
+  </g>}
+  {n===5&&<g>
+   <BronzeMapDetail x={540} y={1040} s={.92} frame={frame}/>
+   <ArrowVolley x={540} y={1110} s={.65} frame={frame} progress={clamp(p/3)} reverse/>
+   <BronzeBridge x={540} y={1420} s={.52} frame={frame} fracture={clamp(p/3)}/>
+  </g>}
+  {n===6&&<g>
+   <BronzeForest x={540} y={1420} s={.75} frame={frame} cut={clamp(p/3)}/>
+   <WoodenPloughDetail x={540} y={1170} s={.58} frame={frame}/>
+   <Stamp p={p} txt="YOK!" x={540} y={720} col="#e0342c" rot={7}/>
+  </g>}
+  {n===7&&<g>
+   <BronzeForest x={540} y={1400} s={.65} frame={frame} cut={.25}/>
+   <BronzeTower x={540} y={1200} s={.55} frame={frame} breach={.2}/>
+   <g opacity={.55}><path d="M-30 760 L1110 1280 M1110 760 L-30 1280" stroke="#e0342c" strokeWidth="22"/></g>
+  </g>}
+  {n===8&&<g>
+   <BronzeMapDetail x={540} y={1000} s={.95} frame={frame}/>
+   <ArrowVolley x={540} y={1050} s={.85} frame={frame} progress={clamp(p/2.4)}/>
+   <BronzeShield x={220} y={1300} s={.5} frame={frame}/>
+   <BronzeShield x={860} y={1300} s={.5} frame={frame} hit={clamp(p/2)}/>
+   <Stamp p={p} txt="MADEN!" x={540} y={700} col="#e0342c" rot={-8}/>
+  </g>}
+  {n>=9&&<g>
+   <BronzeBridge x={540} y={1320} s={.72} frame={frame} fracture={clamp(p/2)}/>
+   <BronzeTower x={540} y={1160} s={.55} frame={frame} breach={clamp(p/2)}/>
+   <Dust frame={frame} n={30} col="#c9b49b" op={.5} speed={1.5} up/>
+  </g>}
+ </g>
+);
+
 export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,frame,s}) => {
  const {n,p,at}=beats('s4',t,s);
  const title=(txt:string,col='#ffd21f')=><BigText t={t} start={at(n)+0.22} end={at(n+1)} y={340} lines={[[{t:txt,c:col}]]} base={100}/>;
@@ -77,12 +149,12 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <Bubble x={740} y={1160} lines={['HERKES AYNI','HARİTAYA BAKIYOR']} p={(p-0.5)/0.35} w={590} fs={40}/>
     <Chip txt="KOMUTAN • DANIŞMAN" at={at(8)+0.2} t={t} x={540} y={430} size={48}/>
    </g>}
-   {n>=9&&<g>
+   <WarBeatLayers frame={frame} n={n} p={p}/>\n   {n>=9&&<g>
     <BronzeMap x={540} y={920} s={1.2}/>
     <CrackEffect x={540} y={920} s={1.2}/>
     <Chip txt="KALAY YOLU: ÇATIŞMA" at={at(9)+0.25} t={t} x={540} y={430} size={56} col="#ff5a4a"/>
    </g>}
-  </Stage>
+  </Stage>\n  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="YOK!" hot/>}\n  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="ÇÖKTÜ!" hot/>}\n  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="MADEN!" hot/>}
   {n===1&&title('YIL 100 → 500','#39f0a0')}
   {n===2&&title('MADEN İÇİN SAVAŞ','#ff5a4a')}
   {n===3&&title('BRONZ PAHALI')}
