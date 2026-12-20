@@ -58,15 +58,15 @@ export const Scene6:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     <Chip txt="MUCİT • MAKİNE" at={at(5)+0.25} t={t} x={540} y={430} size={54}/>
    </g>}
    {n===6&&<g>
-    <Person x={260} y={1620} s={1.8} frame={frame} act="talk" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="talk" shirt="#3a3a52" hat="top" flip/>
+    <Person x={260} y={1620} s={1.8} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
+    <Person x={820} y={1620} s={1.8} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
     <BronzeSteamEngine x={540} y={1130} s={1.1} frame={frame}/>
     <Bubble x={340} y={720} lines={["ÇALIŞMASI","LAZIM!"]} p={(p-0.1)/0.35} w={470} fs={48}/>
     <Chip txt="MUCİT" at={at(6)+0.2} t={t} x={540} y={430} size={54}/>
    </g>}
    {n===7&&<g>
     <Person x={260} y={1620} s={1.8} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="talk" shirt="#3a3a52" hat="top" flip/>
+    <Person x={820} y={1620} s={1.8} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
     <BronzeSteamEngine x={540} y={1130} s={1.1} frame={frame}/>
     <MachineFailure x={540} y={960} s={0.8}/>
     <Bubble x={760} y={700} lines={["BENİ BRONZDAN","YAPTIN. NE BEKLİYORSUN?"]} p={(p-0.35)/0.35} w={600} fs={42}/>
