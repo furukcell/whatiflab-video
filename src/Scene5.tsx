@@ -38,7 +38,7 @@ export const Scene5:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
    {n===2&&<g>
     <SmallCity x={230} y={1320} s={0.8}/><SmallCity x={850} y={1320} s={0.8}/>
     <BronzeMap x={540} y={880} s={1.1}/><TradeRoute x={540} y={1080} s={1.25}/>
-    {[0,1,2,3].map(i=><g key={i} transform={`translate(${180+i*240} 1580)`}><Person x={0} y={0} s={0.75} frame={frame+i*4} act="hold" shirt="#8b4a32" hat="helmet"/></g>)}
+    {[0,1,2,3].map(i=><g key={i} transform={`translate(${180+i*240} 1580)`}><Person x={0} y={0} s={0.75} frame={frame+i*4} act="hold" shirt="#8b4a32" hat="egypt"/></g>)}
     <Chip txt="ŞEHİRLER BİRBİRİNDEN KOPUK" at={at(2)+0.2} t={t} x={540} y={430} size={45} col="#ff5a4a"/>
    </g>}
    {n===3&&<g>
@@ -59,8 +59,8 @@ export const Scene5:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     <Chip txt="USTA • ÇIRAK" at={at(5)+0.25} t={t} x={540} y={430} size={54}/>
    </g>}
    {n===6&&<g>
-    <Person x={260} y={1620} s={1.8} frame={frame} act="talk" shirt="#8b4a32" hat="helmet" mustache/>
-    <Person x={820} y={1620} s={1.7} frame={frame} act="talk" shirt="#b58b4a" hat="hood" flip/>
+    <Person x={260} y={1620} s={1.8} frame={frame} act="wave" shirt="#8b4a32" hat="egypt" mustache/>
+    <Person x={820} y={1620} s={1.7} frame={frame} act="wave" shirt="#b58b4a" hat="hood" flip/>
     <BronzeShip x={540} y={1050} s={0.85} frame={frame}/>
     <Bubble x={350} y={720} lines={["O BRONZ KESKİYİ","DİKKATLİ KULLAN!"]} p={(p-0.1)/0.35} w={520} fs={44}/>
     <Bubble x={760} y={1250} lines={["MAAŞIMIN YARISI","KESKİYE GİDİYOR!"]} p={(p-0.5)/0.35} w={570} fs={42}/>
