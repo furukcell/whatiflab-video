@@ -345,3 +345,62 @@ export const TinyWorld:React.FC<D & {zoom?:number}> = ({x,y,s=1,frame,zoom=1})=>
   {Array.from({length:18},(_,i)=>{const a=i*Math.PI/9+frame/90;return <circle key={i} cx={Math.cos(a)*280} cy={Math.sin(a)*280} r="8" fill="#ffd21f"/>;})}
  </g>
 );
+
+
+/** Bronz kent kapısı ve katmanlı sur: taş işçiliği, meşaleler, hareketli sancak. */
+export const BronzeTower:React.FC<D & {breach?:number}> = ({x,y,s=1,frame,breach=0})=>(
+ <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <ellipse cy="170" rx="380" ry="45" fill={K} opacity=".3"/>
+  <path d="M-350 150 V-170 H-240 V-80 H-150 V-250 H-40 V150 H40 V-250 H150 V-80 H240 V-170 H350 V150 Z" fill="#9a8874" stroke={K} strokeWidth="14"/>
+  {[-290,-190,-90,90,190,290].map(cx=><g key={cx}><rect x={cx-22} y="-120" width="44" height="70" rx="12" fill="#282a30" stroke={K} strokeWidth="8"/><path d={`M${cx-15} -105 l30 35 M${cx+15} -105 l-30 35`} stroke="#d5a45d" strokeWidth="6"/></g>)}
+  <path d="M-350 150 H350 V210 H-350 Z" fill="#806650" stroke={K} strokeWidth="12"/>
+  <path d="M-120 150 V-10 Q0 -180 120 -10 V150 Z" fill="#29252a" stroke={K} strokeWidth="14"/>
+  <path d="M-95 150 V-10 Q0 -140 95 -10 V150 Z" fill="#111827" stroke="#c58b4a" strokeWidth="9"/>
+  <path d={`M-30 0 L-80 ${breach*130} M30 0 L80 ${breach*130}`} stroke="#e0342c" strokeWidth="16" opacity={breach}/>
+  <g transform={`translate(260 -290) rotate(${Math.sin(frame/5)*12})`}><path d="M0 0 V220" stroke={K} strokeWidth="16"/><path d="M10 20 Q100 50 140 100 Q70 160 10 130 Z" fill="#e0342c" stroke={K} strokeWidth="10"/><path d="M30 50 L100 100 L30 120" fill="none" stroke="#ffd21f" strokeWidth="8"/></g>
+  {Array.from({length:12},(_,i)=><path key={i} d={`M${-300+i*55} ${-210+Math.sin(frame/4+i)*8} l15 -24 l15 24`} fill="#ffd21f" stroke="#ff9a36" strokeWidth="6" opacity={.3+.5*Math.sin(frame/3+i)}/>)}
+ </g>
+);
+
+/** Demir yokluğunda boş modern ufuk: gökdelen/tren silüeti hologram gibi çarpılıp çözülür. */
+export const GhostInfrastructure:React.FC<D & {vanish?:number}> = ({x,y,s=1,frame,vanish=0})=>(
+ <g transform={`translate(${x} ${y}) scale(${s})`} opacity={1-vanish*.8}>
+  <path d="M-500 160 H500" stroke="#9baab5" strokeWidth="12" strokeDasharray="22 18"/>
+  {[-330,-210,-70,90,230,350].map((cx,i)=><g key={i} transform={`translate(${cx} 0) scale(${1-vanish*.5})`}>
+   <rect x="-45" y={-90-(i%3)*90} width="90" height={250+(i%3)*90} fill="#59636d" stroke={K} strokeWidth="10" opacity=".55"/>
+   {Array.from({length:4},(_,j)=><rect key={j} x="-28" y={-65-(i%3)*90+j*45} width="18" height="24" fill="#ffd21f" opacity={.35+Math.sin(frame/8+j+i)*.2}/>)}
+   <path d={`M-45 ${-90-(i%3)*90} L45 ${-90-(i%3)*90}`} stroke="#9baab5" strokeWidth="8"/>
+  </g>)}
+  <path d="M-420 50 H420 M-420 90 H420" stroke="#aeb7bf" strokeWidth="14"/>
+  {Array.from({length:12},(_,i)=><rect key={i} x={-400+i*70} y="25" width="24" height="100" fill="#795a3b" stroke={K} strokeWidth="5"/>)}
+  <path d="M-480 -250 L480 250 M480 -250 L-480 250" stroke="#e0342c" strokeWidth={22+Math.sin(frame/4)*3} strokeLinecap="round" opacity={vanish}/>
+  {Array.from({length:20},(_,i)=>{const k=(frame*2+i*41)%400;return <path key={i} d={`M${-450+(i*53)%900} ${-250+k} l${Math.sin(frame/4+i)*25} -35 l20 45`} stroke="#dce5ec" strokeWidth="7" opacity={vanish*.6}/>;})}
+ </g>
+);
+
+/** Ahşap pulluk kullanan çiftçi tarlası: çizilen furrow, animasyonlu ekin ve karakter. */
+export const WoodenField:React.FC<D & {furrow?:number}> = ({x,y,s=1,frame,furrow=1})=>(
+ <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <path d="M-500 0 Q-250 -80 0 0 T500 0 V240 H-500 Z" fill="#7b4a2e" stroke={K} strokeWidth="12"/>
+  {Array.from({length:14},(_,i)=><path key={i} d={`M${-480+i*72} 20 q${Math.sin(frame/6+i)*20} 55 0 120 q20 45 0 80`} fill="none" stroke={i%2?'#c58b4a':'#9a6b3c'} strokeWidth="12" strokeLinecap="round"/>)}
+  {Array.from({length:18},(_,i)=><g key={i} transform={`translate(${-450+i*52} ${Math.sin(frame/8+i)*8})`}><path d="M0 0 V-80" stroke="#5b7d3b" strokeWidth="12"/><path d="M0 -45 Q-45 -65 -35 -20 Q-10 -10 0 -45 M0 -60 Q45 -80 35 -35 Q10 -20 0 -60" fill="#6e9148" stroke={K} strokeWidth="5"/></g>)}
+  <path d={`M-400 150 Q${furrow*120} 100 400 150`} fill="none" stroke="#3a2419" strokeWidth="22" strokeLinecap="round"/>
+  <path d={`M-400 155 Q${furrow*120} 105 400 155`} fill="none" stroke="#d5a45d" strokeWidth="8" strokeLinecap="round"/>
+  {Array.from({length:16},(_,i)=><circle key={i} cx={-400+i*52+Math.sin(frame/4+i)*8} cy={-40+(i*29)%200} r={4+i%3*3} fill="#ffd21f" opacity=".55"/>)}
+ </g>
+);
+
+/** Maden girişinde cevher damarları: renkli mineral facet'leri ve kıvılcım. */
+export const OreVein:React.FC<D & {kind?:'copper'|'tin';glow?:number}> = ({x,y,s=1,frame,kind='tin',glow=1})=>{
+ const base=kind==='copper'?'#b96b43':'#8e9da9';
+ const bright=kind==='copper'?'#f2b18a':'#dce5ec';
+ return <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <path d="M-320 120 L-270 -160 L-100 -280 L120 -240 L300 -90 L240 160 L40 260 L-180 220 Z" fill="#55453a" stroke={K} strokeWidth="18"/>
+  {Array.from({length:12},(_,i)=><path key={i} d={`M${-250+(i*43)%500} ${-190+(i*31)%340} l${60+i%4*15} -${45+i%3*20} l${-20+i%2*40} ${80+i%4*12} Z`} fill={i%2?base:bright} stroke={K} strokeWidth="8" opacity={.65+.3*Math.sin(frame/6+i)}/>)}
+  <path d="M-180 0 L-80 -160 L60 -110 L160 20 L60 150 L-100 120 Z" fill={base} stroke={K} strokeWidth="12"/>
+  <path d="M-80 -160 L60 -110 L-20 10 L-180 0 Z" fill={bright} stroke="#6b737b" strokeWidth="8"/>
+  <path d="M-20 10 L160 20 L60 150 L-100 120 Z" fill="#303943" stroke={K} strokeWidth="10"/>
+  <path d="M-80 -160 L-20 10 L60 150" fill="none" stroke="#fff" strokeWidth="10" opacity={glow*(.3+.5*Math.sin(frame/5))}/>
+  {Array.from({length:10},(_,i)=>{const a=i*Math.PI/5+frame/8;return <path key={i} d={`M${Math.cos(a)*130} ${Math.sin(a)*100} L${Math.cos(a)*230} ${Math.sin(a)*180}`} stroke="#ffd21f" strokeWidth="8" strokeLinecap="round" opacity={glow*(.3+.5*Math.sin(frame/4+i) )}/>;})}
+ </g>;
+};
