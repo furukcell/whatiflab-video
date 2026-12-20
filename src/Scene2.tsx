@@ -197,6 +197,20 @@ const SimulationBadge:React.FC<{frame:number}> = ({frame})=>(
  </g>
 );
 
+
+/** Kalay rezervi yalnız S2-S6 boyunca akar; MÖ tarih sahnesinde yıl HUD'suz meter. */
+const KalayStockHUD:React.FC<{n:number;p:number}> = ({n,p})=>{
+ const progress=clamp((n-1+p/4)/12);
+ const stock=1-.25*progress;
+ return <g>
+  <rect x="730" y="55" width="300" height="60" rx="20" fill="#07121e" stroke="#ffd21f" strokeWidth="6"/>
+  <text x="880" y="96" textAnchor="middle" fontSize="30" fontWeight="900" fill="#ffd21f">KALAY STOĞU</text>
+  <rect x="730" y="128" width="300" height="44" rx="12" fill="#252a32" stroke={K} strokeWidth="5"/>
+  <rect x="737" y="135" width={286*stock} height="30" rx="8" fill="#ffd21f"/>
+  <text x="880" y="218" textAnchor="middle" fontSize="32" fontWeight="900" fill="#fff">STOK: %{Math.round(stock*100)}</text>
+ </g>;
+};
+
 export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
   const { n, p, at } = beats('s2', t, s);
   const title = (txt: string, color = '#ffd21f') => <BigText t={t} start={at(n) + 0.25} end={at(n + 1)} y={300} lines={[[{ t: txt, c: color }]]} />;
@@ -215,7 +229,7 @@ export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }
       {n === 10 && <g><CopperOre x={240} y={950} s={1}/><TinOre x={540} y={950} s={1}/><IronKey x={840} y={950} s={1.2}/><Person x={540} y={1530} s={1.6} frame={frame} act="think" shirt="#6b4f35" hat="hood"/><Chip txt="CEVHER BOL • İŞLEMEK ZOR" at={at(10)+0.3} t={t} x={540} y={440} size={48}/></g>}
       {n === 11 && <g><Person x={540} y={1530} s={1.7} frame={frame} act="shrug" shirt="#b5653a" hat="fez"/><IronKeyDetail x={540} y={850} s={.8} frame={frame}/><CrackEffect x={540} y={850} s={0.8}/><Chip txt="ÇARESİZLİKTEN ÖĞRENDİLER" at={at(11)+0.3} t={t} x={540} y={440} size={48}/></g>}
       {n === 12 && <g><IronKeyDetail x={540} y={850} s={.9} frame={frame}/><CrackEffect x={540} y={850} s={1.1}/><SpeechBubble x={540} y={1180} s={1} text="ÖĞRENMİYORLAR"/></g>}
-      <SimulationBadge frame={frame}/>
+      <SimulationBadge frame={frame}/><KalayStockHUD n={n} p={p}/>
       <HistoricalParallax frame={frame} n={n} p={p}/>
       <AncientCameraShocks frame={frame} n={n} p={p}/>
       <HistoricalBeatLayers n={n} frame={frame} p={p}/>
