@@ -14,11 +14,11 @@ import CARDS from './ciktilar.json';
 const K = '#0a0a0a';
 
 /** Maden kesiti: arka galeri, işçi katmanı, ray/vagon ve cevher parıltısı. */
-const MineSequence:React.FC<{frame:number;kind:'copper'|'tin';p:number}> = ({frame,kind,p})=>(
+const MineSequence:React.FC<{frame:number;kind:'copper'|'tin';p:number;x?:number}> = ({frame,kind,p,x=540})=>(
  <g>
-  <OreMine x={540} y={1150} s={1.08} frame={frame} kind={kind} workers={4}/>
-  <OreCart x={lerp(-220,620,clamp(p/2))} y={1450} s={.82} frame={frame}/>
-  <OreVein x={kind==='copper'?260:820} y={870} s={.65} frame={frame} kind={kind} glow={.9}/>
+  <OreMine x={x} y={1150} s={.72} frame={frame} kind={kind} workers={3}/>
+  <OreCart x={x+lerp(-160,160,clamp(p/2))} y={1450} s={.62} frame={frame}/>
+  <OreVein x={x+(kind==='copper'?-180:180)} y={870} s={.48} frame={frame} kind={kind} glow={.9}/>
   <g opacity={.55}>
    <path d="M80 720 Q540 600 1000 720" fill="none" stroke="#d5a45d" strokeWidth="12" strokeDasharray="28 18"/>
    <path d="M80 745 Q540 625 1000 745" fill="none" stroke="#4b382a" strokeWidth="22"/>
@@ -61,7 +61,7 @@ const HistoricalBeatLayers:React.FC<{n:number;frame:number;p:number}> = ({n,fram
    <BronzeAtmosphere frame={frame} mode="sunset" p={p}/>
    <BronzeNightVillage x={540} y={1510} s={.75} frame={frame} lamp={.6}/>
    <BronzeTower x={540} y={1320} s={.62} frame={frame}/>
-   <Chip txt="DOĞU AKDENİZ • MÖ 1200" at={0} t={0} x={540} y={500} size={46} col="#fff"/>
+   <Chip txt="GERÇEK TARİHİ İNCELEYELİM" at={0} t={0} x={540} y={500} size={46} col="#fff"/>
   </g>}
   {n===2&&<g>
    <BronzeArmory x={540} y={1300} s={.82} frame={frame}/>
@@ -71,7 +71,7 @@ const HistoricalBeatLayers:React.FC<{n:number;frame:number;p:number}> = ({n,fram
   {n===3&&<g>
    <MineSequence frame={frame} kind="copper" p={p}/>
    <MineSequence frame={frame} kind="tin" p={p}/>
-   <g transform="translate(540 650)"><path d="M-340 0 H340" stroke="#ffd21f" strokeWidth="12" strokeDasharray="22 18"/><circle cx={-340+clamp(p/2)*680} r="28" fill="#fff4b0" stroke={K} strokeWidth="8"/></g>
+   <g transform={`translate(${x} 650)`}><path d="M-340 0 H340" stroke="#ffd21f" strokeWidth="12" strokeDasharray="22 18"/><circle cx={-340+clamp(p/2)*680} r="28" fill="#fff4b0" stroke={K} strokeWidth="8"/></g>
   </g>}
   {n===4&&<g>
    <MineSequence frame={frame} kind="tin" p={p}/>
