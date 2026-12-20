@@ -450,3 +450,41 @@ export const ImpactLabel:React.FC<D & {txt:string;col?:string;scaleIn?:number}> 
   <circle cx="250" cy="75" r="12" fill="#ffd21f" stroke={K} strokeWidth="5"/>
  </g>
 );
+
+
+/** Silah deposu: raflarda bronz kılıçlar, yüzey yansıması ve ışık sweep'i. */
+export const BronzeArmory:React.FC<D> = ({x,y,s=1,frame})=>(
+ <g transform={`translate(${x} ${y}) scale(${s})`}>
+  <ellipse cy="180" rx="390" ry="45" fill={K} opacity=".3"/>
+  <rect x="-380" y="-250" width="760" height="430" rx="30" fill="#30251e" stroke={K} strokeWidth="16"/>
+  <rect x="-345" y="-215" width="690" height="360" rx="22" fill="#6b3925" stroke="#c58b4a" strokeWidth="10"/>
+  {[-180,0,180].map(cx=><g key={cx} transform={`translate(${cx} 0)`}>
+   <path d="M-70 -170 H70 V-120 H-70 Z" fill="#8b5a2b" stroke={K} strokeWidth="8"/>
+   <path d="M-55 -130 L0 65 L55 -130 Z" fill="#c58b4a" stroke={K} strokeWidth="10"/>
+   <path d="M0 -110 L20 -20 L0 50 L-20 -20 Z" fill="#e7bd83"/>
+   <path d="M-100 65 H100" stroke={K} strokeWidth="20" strokeLinecap="round"/>
+   <rect x="-22" y="65" width="44" height="90" rx="10" fill="#8b5a2b" stroke={K} strokeWidth="8"/>
+   <path d="M-60 -140 L60 -140" stroke="#ffd21f" strokeWidth="8" opacity={.4+.5*Math.sin(frame/6)}/>
+  </g>)}
+  <path d={`M${-300+((frame*5)%600)} -210 l80 0 l-80 300 l-80 0 Z`} fill="#fff4b0" opacity=".08"/>
+  {Array.from({length:12},(_,i)=><circle key={i} cx={-320+i*58} cy={-235+Math.sin(frame/5+i)*8} r="5" fill="#ffd21f" opacity=".6"/> )}
+ </g>
+);
+
+/** Telefon batarya gag'i: cam yüzeyi, boş pil ikonu ve mum alevinin titreşen yansıması. */
+export const CandlePhoneCloseup:React.FC<D & {battery?:number}> = ({x,y,s=1,frame,battery=0})=>(
+ <g transform={`translate(${x} ${y}) scale(${s}) rotate(${Math.sin(frame/9)*3})`}>
+  <ellipse cy="230" rx="330" ry="45" fill={K} opacity=".35"/>
+  <rect x="-270" y="-360" width="540" height="720" rx="62" fill="#171d27" stroke={K} strokeWidth="22"/>
+  <rect x="-235" y="-325" width="470" height="650" rx="45" fill="#293d52" stroke="#8d969e" strokeWidth="12"/>
+  <rect x="-205" y="-290" width="410" height="580" rx="30" fill="#101826" stroke="#9fd8ff" strokeWidth="8"/>
+  <rect x="-70" y="-260" width="140" height="22" rx="10" fill="#59636d"/>
+  <text textAnchor="middle" y="-120" fontSize="48" fontWeight="900" fill="#fff">BATARYA</text>
+  <rect x="-145" y="-70" width="290" height="150" rx="20" fill="#252a32" stroke="#fff" strokeWidth="12"/>
+  <rect x="145" y="-25" width="35" height="60" rx="8" fill="#fff"/>
+  <rect x="-125" y="-50" width={250*Math.max(0,Math.min(1,battery))} height="110" rx="12" fill={battery<.2?'#e0342c':'#39f0a0'}/>
+  <text textAnchor="middle" y="165" fontSize="66" fontWeight="900" fill="#ff5a4a">0%</text>
+  <path d="M-190 -250 L-90 -250 L-200 10" fill="none" stroke="#fff" strokeWidth="14" opacity={.12+.1*Math.sin(frame/5)}/>
+  <g transform={`translate(0 260) scale(${.75+.08*Math.sin(frame/4)})`}><path d="M0 -30 Q-55 -100 -5 -180 Q60 -100 0 -30" fill="#ff9a36" stroke="#e0342c" strokeWidth="10"/><path d="M0 -45 Q-25 -90 0 -140 Q30 -90 0 -45" fill="#fff1a0"/></g>
+ </g>
+);
