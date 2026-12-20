@@ -17,13 +17,11 @@ export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,fram
  return <AbsoluteFill>
   <Stage frame={frame} zoom={zoom} cy={n>=6?960:1450} shake={n===3?Math.sin(frame*2)*4:0}>
    {n<3?<Street frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
-   {n===0&&<g>
+   {n===1&&<g>
     <EmptyHorizon x={540} y={1250} s={1.5}/>
     <Person x={260} y={1620} s={1.8} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
     <Person x={820} y={1620} s={1.8} frame={frame} act="shrug" shirt="#3a3a52" hat="top" flip/>
     <Bubble x={540} y={700} lines={["DEMİR OLMASAYDI…","NE DEĞİŞİRDİ?"]} p={(p-0.15)/0.35} w={760} fs={58}/>
-   </g>}
-   {n===1&&<g>
     <g transform={`translate(540 980) rotate(${Math.sin(frame/5)*8})`}><IronKey x={0} y={0} s={1.6}/></g>
     <Label x={540} y={1360} txt="BİR ANAHTAR…"/>
     <Chip txt="KÜÇÜK PARÇA, BÜYÜK ETKİ" at={at(1)+0.3} t={t} x={540} y={430} size={46} col="#39f0a0"/>
@@ -37,7 +35,7 @@ export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,fram
    {n===3&&<g>
     <IronRail x={540} y={1240} s={1.5}/>
     <g transform={`translate(${lerp(-200,780,easeOut(clamp(p/2)))} 930)`}><IronKnife x={0} y={0} s={1.2}/></g>
-    <Label x={540} y={550} txt="RAYLAR, MAKİNELER, ALETler" s={48} c="#ff5a4a"/>
+    <Label x={540} y={550} txt="RAYLAR, MAKİNELER, ALETLER" s={48} c="#ff5a4a"/>
     <Chip txt="MODERN DÜNYA SARSILIR" at={at(3)+0.35} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
    </g>}
    {n===4&&<g>
