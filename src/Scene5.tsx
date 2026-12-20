@@ -60,23 +60,23 @@ const TradeEraLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=
    <BronzeDock x={540} y={1460} s={.58} frame={frame}/>
    <g transform={`translate(540 760) rotate(${Math.sin(frame/8)*4})`}><rect x="-260" y="-80" width="520" height="160" rx="22" fill="#1b2734" stroke={K} strokeWidth="10"/><text textAnchor="middle" y="22" fontSize="54" fontWeight="900" fill="#ff5a4a">MENZİL: KIYI</text></g>
   </g>}
-  {n===6&&<g>
+  {n===7&&<g>
    <BronzeArmory x={540} y={1280} s={.78} frame={frame}/>
    <PalacePriceTag x={540} y={850} s={.58} frame={frame} price="KESKİ: MAAŞIN %50'Sİ"/>
    <Person x={240} y={1560} s={.75} frame={frame} act="wave" shirt="#8b4a32" hat="egypt"/>
    <Person x={850} y={1560} s={.75} frame={frame} act="shrug" shirt="#b58b4a" hat="hood" flip/>
    <Stamp p={p} txt="ZAMLANDI!" x={540} y={700} col="#e0342c" rot={8}/>
   </g>}
-  {n===7&&<g>
+  {n===8&&<g>
    <TinQueue x={540} y={1500} s={.75} frame={frame} price={clamp(p/2)}/>
    <BronzeBridge x={540} y={1320} s={.55} frame={frame} fracture={.65}/>
    <ImpactLabel x={540} y={760} s={.62} frame={frame} txt="MAAŞ KESKİYE" col="#e0342c"/>
    <Dust frame={frame} n={30} col="#d5a45d" op={.48} speed={1.4}/>
   </g>}
-  {n>=8&&<g>
-   <BronzeMapDetail x={540} y={1000} s={.9} frame={frame}/>
-   <BronzeTower x={540} y={1400} s={.55} frame={frame} breach={clamp(p/2)}/>
-   <Stamp p={p} txt="YOK!" x={540} y={720} col="#e0342c" rot={-9}/>
+  {n===8&&<g>
+   <BronzeArmory x={540} y={1300} s={.58} frame={frame}/>
+   <PalacePriceTag x={540} y={850} s={.58} frame={frame} price="KESKİ: MAAŞIN %50'Sİ"/>
+   <Stamp p={p} txt="ZAMLANDI!" x={540} y={720} col="#e0342c" rot={-9}/>
   </g>}
  </g>
 );
