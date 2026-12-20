@@ -122,6 +122,38 @@ const HistoricalBeatLayers:React.FC<{n:number;frame:number;p:number}> = ({n,fram
 );
 
 
+
+/** Parallax atmosfer: uzak kıyı dağları, katmanlı bulutlar, meşale ışığı ve foreground grit. */
+const HistoricalParallax:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>(
+ <g pointerEvents="none">
+  <g opacity=".18">
+   <path d={`M0 ${520+Math.sin(frame/50)*18} L180 340 L340 500 L510 300 L700 500 L870 360 L1080 540 V800 H0 Z`} fill="#241c1a"/>
+   <path d={`M0 ${660+Math.cos(frame/45)*22} L220 500 L430 650 L650 470 L850 650 L1080 520 V900 H0 Z`} fill="#493324"/>
+  </g>
+  {Array.from({length:7},(_,i)=><g key={i} transform={`translate(${((i*240+frame*(n===6?-1.2:.45))%1500)-200} ${300+i*70+Math.sin(frame/18+i)*20})`} opacity={.2+i%3*.05}>
+   <ellipse rx={130+i%3*40} ry={28+i%2*18} fill={n===6?'#4b3529':'#f4d1a0'}/>
+   <ellipse cx="-70" rx="75" ry="42" fill={n===6?'#4b3529':'#f4d1a0'}/>
+   <ellipse cx="70" rx="85" ry="35" fill={n===6?'#4b3529':'#f4d1a0'}/>
+  </g>)}
+  <g opacity={.15+.1*Math.sin(frame/9)}>
+   <path d="M80 0 L320 1100 L250 1100 L0 0 Z" fill="#ffd21f"/>
+   <path d="M780 0 L620 1000 L700 1000 L940 0 Z" fill="#ff9a36"/>
+  </g>
+  {Array.from({length:24},(_,i)=>{
+   const xx=(i*137+frame*1.8)%1080;
+   const yy=500+(i*173)%1000+Math.sin(frame/7+i)*18;
+   return <g key={i} transform={`translate(${xx} ${yy})`} opacity={.25+.3*Math.sin(frame/5+i)}>
+    <circle r={4+i%3*2} fill={i%2?'#ffd21f':'#dce5ec'}/>
+    <path d="M-12 0 H12 M0 -12 V12" stroke="#fff4b0" strokeWidth="3"/>
+   </g>;
+  })}
+  <path d="M0 1720 Q180 1650 360 1720 T720 1700 T1080 1720 V1920 H0 Z" fill="#120f13" opacity=".45"/>
+  <path d="M0 1800 Q260 1740 540 1800 T1080 1790 V1920 H0 Z" fill="#05080e" opacity=".55"/>
+  <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#0a0a0a" strokeWidth="26"/>
+  <g opacity={clamp(p/4)*.14}><rect x="0" y="0" width="1080" height="1920" fill={n===6?'#e0342c':'#ffd21f'}/></g>
+ </g>
+);
+
 export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
   const { n, p, at } = beats('s2', t, s);
   const title = (txt: string, color = '#ffd21f') => <BigText t={t} start={at(n) + 0.25} end={at(n + 1)} y={300} lines={[[{ t: txt, c: color }]]} />;
@@ -141,7 +173,7 @@ export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }
       {n === 11 && <g><Person x={540} y={1530} s={1.7} frame={frame} act="shrug" shirt="#b5653a" hat="fez"/><IronKeyDetail x={540} y={850} s={.8} frame={frame}/><CrackEffect x={540} y={850} s={0.8}/><Chip txt="ÇAresİZLİKTEN ÖĞRENDİLER" at={at(11)+0.3} t={t} x={540} y={440} size={48}/></g>}
       {n === 12 && <g><IronKeyDetail x={540} y={850} s={.9} frame={frame}/><CrackEffect x={540} y={850} s={1.1}/><SpeechBubble x={540} y={1180} s={1} text="ÖĞRENMİYORLAR"/></g>}
 undefined
-      <HistoricalBeatLayers n={n} frame={frame} p={p}/>\n    </Stage>\n    {n===6&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ÇÖKTÜ!" hot/>}\n    {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="YOK!" hot/>}\n    {n===11&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ZAMLANDI!" hot/>}\n    {n===12&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="BAŞLAMADI!" hot/>}
+      <HistoricalParallax frame={frame} n={n} p={p}/>\n      <HistoricalBeatLayers n={n} frame={frame} p={p}/>\n    </Stage>\n    {n===6&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ÇÖKTÜ!" hot/>}\n    {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="YOK!" hot/>}\n    {n===11&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ZAMLANDI!" hot/>}\n    {n===12&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="BAŞLAMADI!" hot/>}
     {n===1 && title('MÖ 1200 CİVARI','#fff')}{n===2 && title('BRONZ SÜPER METAL')}{n===3 && title('BAKIR + KALAY')}{n===4 && title('KALAY UZAKTAN GELİYOR')}{n===5 && title('MEDENİYET AĞA BAĞLI')}{n===6 && title('ÇÖKÜŞLER BAŞLIYOR','#ff5a4a')}{n===7 && title('TİCARET KOPTU','#ff5a4a')}{n===8 && title('DEMİR SON UMUT','#39f0a0')}{n===9 && title('GÖKTAŞI HANÇER','#aeb7bf')}{n===10 && title('ERİTMEK ZOR','#ff9a36')}{n===11 && title('ÇARESİZLİK','#ff9a36')}{n===12 && title('BU DÜNYADA ÖĞRENİLMİYOR','#ff5a4a')}{n===12 && title('DEMİR YOK: BRONZ ÇAĞI SÜRECEK','#ff5a4a')}
     <OutputCard t={t} at={cardAt('s2')} rows={(CARDS as any).s2}/>
   </AbsoluteFill>;
