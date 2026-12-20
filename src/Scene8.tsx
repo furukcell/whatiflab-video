@@ -143,6 +143,18 @@ const PullbackRings:React.FC<{frame:number;p:number}> = ({frame,p})=>(
  </g>
 );
 
+
+/** Final sözü tam olarak serinin mottosuyla kapanır; kelime vurgusu animasyonlu. */
+const FinaleTagline:React.FC<{frame:number;p:number}> = ({frame,p})=>(
+ <g transform={`translate(540 1660) scale(${.85+.15*easeOut(p/1.4)})`} opacity={clamp(p/1.2)}>
+  <rect x="-490" y="-115" width="980" height="210" rx="34" fill="#07121e" stroke="#39f0a0" strokeWidth="10"/>
+  <text textAnchor="middle" y="-35" fontSize="46" fontWeight="900" fill="#fff" stroke={K} strokeWidth="8" paintOrder="stroke fill">BİR KÜÇÜK DEĞİŞİKLİK,</text>
+  <text textAnchor="middle" y="45" fontSize="54" fontWeight="900" fill="#39f0a0" stroke={K} strokeWidth="8" paintOrder="stroke fill">BAMBAŞKA BİR DÜNYA.</text>
+  <path d={`M-420 75 H${-420+840*clamp(p/2)}`} stroke="#ffd21f" strokeWidth="12" strokeLinecap="round"/>
+  <circle cx={420*Math.sin(frame/8)} cy="75" r="12" fill="#fff4b0" stroke="#ffd21f" strokeWidth="6"/>
+ </g>
+);
+
 export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,frame,s})=>{
  const {n,p,at,dur}=beats('s8',t,s);
  const zoom=n>=6?1.25-clamp(p/3)*.22:1.08+Math.min(p*0.01,0.16);
@@ -193,6 +205,6 @@ export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,fram
   </Stage>\n  {n===3&&<IronShockLayer frame={frame} t={t} p={p} scene={8} stamp="YOK!" hot/>}\n  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={8} stamp="WHAT IF LAB"/>}
   {n===1&&<BigText t={t} start={at(1)+0.2} end={at(2)} y={330} lines={[[{t:'KÜÇÜK ',c:'#fff'},{t:'DEĞİŞİKLİK',c:'#39f0a0'}]]}/>}
   {n===3&&<BigText t={t} start={at(3)+0.2} end={at(4)} y={330} lines={[[{t:'DÜNYA ',c:'#fff'},{t:'BAŞKA',c:'#ff5a4a'}]], [{t:'BİR YERE',c:'#fff'}]]}/>}
-  {n===6&&<BigText t={t} start={at(6)+0.2} end={at(7)} y={330} lines={[[{t:'WHAT IF LAB',c:'#39f0a0'}]]}/>}
+  {n===6&&<BigText t={t} start={at(6)+0.2} end={at(7)} y={330} lines={[[{t:'WHAT IF LAB',c:'#39f0a0'}]]}/>}\n  {n===7&&<FinaleTagline frame={frame} p={p}/>} 
   <OutputCard t={t} at={cardAt('s8')} rows={(CARDS as any).s8}/>\n </AbsoluteFill>;
 };
