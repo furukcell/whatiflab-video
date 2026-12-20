@@ -133,12 +133,16 @@ export const Scene3: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <TinOre x={540} y={690} s={0.45}/>
     <Chip txt="KÖYLÜ DİYALOĞU" at={at(6)+0.3} t={t} x={540} y={450} size={56}/>
    </g>}
-   <FarmBeatLayers frame={frame} n={n} p={p}/>\n   {n>=7&&<g>
+   <FarmBeatLayers frame={frame} n={n} p={p}/>
+   {n>=7&&<g>
     <Person x={540} y={1530} s={1.7} frame={frame} act="shrug" shirt="#bd7b45" hat="straw"/>
     <SpeechBubble x={540} y={940} s={1.15} text="KALAY YOK"/>
     <Chip txt="#10 • STOĞUN SONU" at={at(7)+0.25} t={t} x={540} y={450} size={58} col="#ff5a4a"/>
    </g>}
-  </Stage>\n  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="YOK!" hot/>}\n  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="ZAMLANDI!" hot/>}\n  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="BAŞLAMADI!" hot/>}
+  </Stage>
+  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="YOK!" hot/>}
+  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="ZAMLANDI!" hot/>}
+  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="BAŞLAMADI!" hot/>}
   {n===1&&title('KRALLAR PANİKTE','#fff')}
   {n===2&&title('KALAY KASASI BOŞ','#ff5a4a')}
   {n===3&&title('ASKER ÖNCELİKLİ','#ffd21f')}
