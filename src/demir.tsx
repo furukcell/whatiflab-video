@@ -115,6 +115,7 @@ export const MeteorImpact: React.FC<XY> = ({x,y,s=1,frame=0}) => (
   </g>
   <ellipse cy="160" rx="230" ry="40" fill="#e0342c" opacity={.3+.2*Math.sin(frame/5)}/>
   {Array.from({length:18},(_,i)=>{const a=i*Math.PI/9+frame/12;return <path key={i} d={`M${Math.cos(a)*120} ${Math.sin(a)*100} L${Math.cos(a)*260} ${Math.sin(a)*220}`} stroke={i%2?'#ff9a36':'#ffd21f'} strokeWidth="10" strokeLinecap="round" opacity=".7"/>;})}
+ </g>
  );
 
 export const WoodenPloughDetail: React.FC<XY> = ({x,y,s=1,frame=0}) => (
