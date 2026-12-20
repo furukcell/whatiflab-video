@@ -98,7 +98,7 @@ export const Scene6:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
  return <AbsoluteFill>
   <Stage frame={frame} zoom={1.08+Math.min(p*0.01,0.1)} cy={1470} shake={n===4?Math.sin(frame*3)*5:0}>
    {n<=2?<Street frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
-   <YearHUD p={p}/>
+   <SimulationHUD frame={frame} year={Math.round(1500+300*clamp((n-1+p/4)/8))} stock={1-clamp((n-1+p/4)/8)} red={n>=5}/>
    {n===1&&<g>
     <BronzeFactory x={540} y={1180} s={1.5}/>
     <SmallCity x={240} y={1510} s={0.8}/><SmallCity x={850} y={1510} s={0.8}/>
@@ -121,44 +121,47 @@ export const Scene6:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     <Chip txt="FABRİKA = SARAY FİYATI" at={at(4)+0.25} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
    </g>}
    {n===5&&<g>
-    <Person x={270} y={1620} s={1.8} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="hold" shirt="#3a3a52" hat="top" flip/>
-    <BronzeSteamEngine x={540} y={1130} s={1.1} frame={frame}/>
-    <Chip txt="MUCİT • MAKİNE" at={at(5)+0.25} t={t} x={540} y={430} size={54}/>
+    <BronzeFactory x={540} y={1180} s={1.35}/>
+    <PalacePriceTag x={540} y={850} s={.7} frame={frame} price="ÖNCE HAZİNE SATILDI"/>
+    <Person x={260} y={1620} s={1.4} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
+    <Person x={820} y={1620} s={1.4} frame={frame} act="shrug" shirt="#3a3a52" hat="top" flip/>
+    <Chip txt="FABRİKA İÇİN HAZİNE GEREK" at={at(5)+0.25} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
    </g>}
    {n===6&&<g>
-    <Person x={260} y={1620} s={1.8} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
-    <BronzeSteamEngine x={540} y={1130} s={1.1} frame={frame}/>
-    <Bubble x={340} y={720} lines={["ÇALIŞMASI","LAZIM!"]} p={(p-0.1)/0.35} w={470} fs={48}/>
-    <Chip txt="MUCİT" at={at(6)+0.2} t={t} x={540} y={430} size={54}/>
+    <BronzeFactory x={540} y={1150} s={1.45}/>
+    <BronzeSteamEngine x={540} y={970} s={1.2} frame={frame}/>
+    <PalacePriceTag x={540} y={750} s={.68} frame={frame} price="FABRİKA = SARAY"/>
+    <ImpactLabel x={540} y={690} s={.55} frame={frame} txt="AYNI FİYAT" col="#e0342c"/>
+    <Chip txt="BRONZ FABRİKA SARAY KADAR PAHALI" at={at(6)+0.2} t={t} x={540} y={430} size={42} col="#ff5a4a"/>
    </g>}
    {n===7&&<g>
-    <Person x={260} y={1620} s={1.8} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
+    <Person x={260} y={1620} s={1.8} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
+    <Person x={820} y={1620} s={1.8} frame={frame} act="think" shirt="#3a3a52" hat="top" flip/>
     <BronzeSteamEngine x={540} y={1130} s={1.1} frame={frame}/>
     <MachineFailure x={540} y={960} s={0.8}/>
-    <Bubble x={760} y={700} lines={["BENİ BRONZDAN","YAPTIN. NE BEKLİYORSUN?"]} p={(p-0.35)/0.35} w={600} fs={42}/>
-    <Chip txt="MAKİNE CEVAP VERİYOR" at={at(7)+0.2} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
+    <Bubble x={340} y={720} lines={["ÇALIŞMASI","LAZIM!"]} p={(p-0.1)/0.35} w={470} fs={48}/>
+    <Chip txt="MUCİT: ÇALIŞMASI LAZIM" at={at(7)+0.2} t={t} x={540} y={430} size={48}/>
    </g>}
    <IndustrialBeatLayers frame={frame} n={n} p={p}/>
-   {n>=8&&<g>
-    <BronzeFactory x={540} y={1150} s={1.4}/><MachineFailure x={540} y={950} s={1.2}/>
+   {n===8&&<g>
     <Person x={260} y={1620} s={1.7} frame={frame} act="shrug" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.7} frame={frame} act="hold" shirt="#3a3a52" hat="top" flip/>
-    <Chip txt="SANAYİ DEVRİMİ: DURAKLADI" at={at(8)+0.2} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
+    <Person x={820} y={1620} s={1.7} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
+    <BronzeSteamEngineDetail x={540} y={1120} s={.62} frame={frame}/>
+    <MachineFailure x={540} y={950} s={1.2}/>
+    <Bubble x={760} y={700} lines={["BENİ BRONZDAN","YAPTIN. NE BEKLİYORSUN?"]} p={(p-0.1)/0.35} w={600} fs={42}/>
+    <Chip txt="MAKİNE: NE BEKLİYORSUN?" at={at(8)+0.2} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
    </g>}
   </Stage>
-  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="ZAMLANDI!" hot/>}
-  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="BAŞLAMADI!" hot/>}
+  {n===3&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="YOK!" hot/>}\n  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="ZAMLANDI!" hot/>}
+  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="BAŞLAMADI!" hot/>}
   {n===1&&title('YIL 1500 → 1800','#39f0a0')}
   {n===2&&title('BRONZ MAKİNE')}
   {n===3&&title('İMKÂNSIZ MALİYET','#ff5a4a')}
   {n===4&&title('FABRİKA SARAY KADAR PAHALI','#ff5a4a')}
-  {n===5&&title('MUCİT MAKİNEYE BAKIYOR')}
-  {n===6&&title('ÇALIŞMASI LAZIM!','#fff')}
-  {n===7&&title('MAKİNE: NE BEKLİYORSUN?','#ff5a4a')}
-  {n>=8&&title('SANAYİ DEVRİMİ DURDU','#ff5a4a')}
+  {n===5&&title('FABRİKA KURMAK İÇİN HAZİNE','#ff5a4a')}
+  {n===6&&title('FABRİKA = SARAY FİYATI','#ff5a4a')}
+  {n===7&&title('MUCİT: ÇALIŞMASI LAZIM!','#fff')}\n  {n===8&&title('MAKİNE: NE BEKLİYORSUN?','#ff5a4a')}
+  
   <OutputCard t={t} at={cardAt('s6')} rows={(CARDS as any).s6}/>
  </AbsoluteFill>;
 };
