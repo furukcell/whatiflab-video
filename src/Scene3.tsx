@@ -126,30 +126,38 @@ export const Scene3: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <Chip txt="KALAY FİYATI ZAMLANDI" at={at(5)+0.2} t={t} x={540} y={450} size={48} col="#ff5a4a"/>
    </g>}
    {n===6&&<g>
+    <Person x={250} y={1530} s={1.7} frame={frame} act="hold" shirt="#3da86b" hat="straw"/>
+    <Person x={830} y={1530} s={1.7} frame={frame} act="think" shirt="#c58b4a" hat="straw" flip/>
+    <WoodenField x={540} y={1350} s={.65} frame={frame} furrow={clamp(p/3)}/>
+    <WoodenPloughDetail x={540} y={1120} s={.58} frame={frame}/>
+    <Chip txt="KÖYLÜ TOPRAĞI EŞİYOR" at={at(6)+0.25} t={t} x={540} y={450} size={50}/>
+   </g>}
+   {n===7&&<g>
     <Person x={250} y={1530} s={1.7} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
-    <Person x={830} y={1530} s={1.7} frame={frame} act="wave" shirt="#c58b4a" hat="straw" flip/>
+    <Person x={830} y={1530} s={1.7} frame={frame} act="think" shirt="#c58b4a" hat="straw" flip/>
     <Bubble x={350} y={900} lines={['KALAY','GELDİ Mİ?']} p={(p-0.1)/0.35} w={500} fs={54}/>
-    <Bubble x={740} y={1120} lines={['GELMEDİ...','TOPRAĞI İKNA EDELİM']} p={(p-0.55)/0.35} w={620} fs={44}/>
     <TinOre x={540} y={690} s={0.45}/>
-    <Chip txt="KÖYLÜ DİYALOĞU" at={at(6)+0.3} t={t} x={540} y={450} size={56}/>
+    <Chip txt="ÇİFTÇİ KOMŞUSUNA SESLENİYOR" at={at(7)+0.25} t={t} x={540} y={450} size={48}/>
+   </g>}
+   {n===8&&<g>
+    <Person x={250} y={1530} s={1.7} frame={frame} act="shrug" shirt="#3da86b" hat="straw"/>
+    <Person x={830} y={1530} s={1.7} frame={frame} act="wave" shirt="#c58b4a" hat="straw" flip/>
+    <Bubble x={740} y={1120} lines={['GELMEDİ.','TOPRAĞI İKNA EDECEĞİZ.']} p={(p-0.1)/0.4} w={620} fs={44}/>
+    <EmptyTinCrate x={540} y={1320} s={.55} frame={frame} open={1}/>
+    <Chip txt="KOMŞU: KALAY YOK" at={at(8)+0.25} t={t} x={540} y={450} size={50} col="#ff5a4a"/>
    </g>}
    <FarmBeatLayers frame={frame} n={n} p={p}/>
-   {n>=7&&<g>
-    <Person x={540} y={1530} s={1.7} frame={frame} act="shrug" shirt="#bd7b45" hat="straw"/>
-    <SpeechBubble x={540} y={940} s={1.15} text="KALAY YOK"/>
-    <Chip txt="#10 • STOĞUN SONU" at={at(7)+0.25} t={t} x={540} y={450} size={58} col="#ff5a4a"/>
-   </g>}
   </Stage>
   {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="YOK!" hot/>}
   {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="ZAMLANDI!" hot/>}
-  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="BAŞLAMADI!" hot/>}
+  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="YOK!" hot/>}\n  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="BAŞLAMADI!" hot/>}
   {n===1&&title('KRALLAR PANİKTE','#fff')}
   {n===2&&title('KALAY KASASI BOŞ','#ff5a4a')}
   {n===3&&title('ASKER ÖNCELİKLİ','#ffd21f')}
   {n===4&&title('PULLUK AHŞAPTA','#fff')}
   {n===5&&title('KALAY FİYATI: UÇTU','#ff5a4a')}
-  {n===6&&title('KALAY GELDİ Mİ?','#fff')}
-  {n===7&&title('YIL 0 → 100','#39f0a0')}
+  {n===6&&title('TOPRAK EŞİLİYOR','#fff')}\n  {n===7&&title('KALAY GELDİ Mİ?','#fff')}\n  {n===8&&title('BU YIL DA TOPRAĞI İKNA','#ff5a4a')}
+  {n===1&&title('YIL 0 → 100','#39f0a0')}
   <OutputCard t={t} at={cardAt('s3')} rows={(CARDS as any).s3}/>
  </AbsoluteFill>;
 };
