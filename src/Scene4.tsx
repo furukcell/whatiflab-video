@@ -166,15 +166,19 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
   </Stage>
   {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="YOK!" hot/>}
   {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="ÇÖKTÜ!" hot/>}
-  {n===9&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="MADEN!" hot/>}\n  {n===10&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="YOK!" hot/>}
+  {n===9&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="MADEN!" hot/>}
+  {n===10&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="YOK!" hot/>}
   {n===1&&title('YIL 100 → 500','#39f0a0')}
   {n===2&&title('MADEN İÇİN SAVAŞ','#ff5a4a')}
   {n===3&&title('BRONZ PAHALI')}
   {n===4&&title('KÜÇÜK KRALLIK','#ff5a4a')}
   {n===5&&title('GURUR BÜYÜK','#fff')}
-  {n===6&&title('BÜYÜK İMPARATORLUK YOK','#ff5a4a')}\n  {n===7&&title('ORMAN ELLE TEMİZLENİYOR','#fff')}\n  {n===8&&title('NÜFUS BÜYÜMÜYOR','#ff5a4a')}
+  {n===6&&title('BÜYÜK İMPARATORLUK YOK','#ff5a4a')}
+  {n===7&&title('ORMAN ELLE TEMİZLENİYOR','#fff')}
+  {n===8&&title('NÜFUS BÜYÜMÜYOR','#ff5a4a')}
   
-  {n===9&&title('KOMUTAN: MADENİ AL','#ff5a4a')}\n  {n===10&&title('DANIŞMAN: HERKES AYNI HARİTADA','#ff5a4a')}
+  {n===9&&title('KOMUTAN: MADENİ AL','#ff5a4a')}
+  {n===10&&title('DANIŞMAN: HERKES AYNI HARİTADA','#ff5a4a')}
   <OutputCard t={t} at={cardAt('s4')} rows={(CARDS as any).s4}/>
  </AbsoluteFill>;
 };
