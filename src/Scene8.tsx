@@ -97,6 +97,52 @@ const FinaleBrand:React.FC<{frame:number;p:number}> = ({frame,p})=>(
  </g>
 );
 
+
+/** Final üçlü macro-cut: çivi → saban → ray, ayrı çerçeveler ve lens sweep ile hızlı kesmeler. */
+const MacroCutPanels:React.FC<{frame:number;p:number}> = ({frame,p})=>(
+ <g>
+  {[
+   {x:180,at:0.05,label:'ÇİVİ',col:'#aeb7bf'},
+   {x:540,at:0.42,label:'SABAN',col:'#c58b4a'},
+   {x:900,at:0.78,label:'RAY',col:'#8d969e'},
+  ].map((item,i)=>{
+   const reveal=clamp((p-item.at)/.35);
+   const pulse=1+.025*Math.sin(frame/4+i);
+   return <g key={item.label} transform={`translate(${item.x} 1080) scale(${(.72+.28*easeOut(reveal))*pulse})`} opacity={reveal}>
+    <rect x="-155" y="-320" width="310" height="640" rx="32" fill="#07121e" stroke={K} strokeWidth="18"/>
+    <rect x="-130" y="-295" width="260" height="590" rx="24" fill="#1b2734" stroke={item.col} strokeWidth="10"/>
+    <path d="M-115 -260 H115" stroke="#ffd21f" strokeWidth="8" strokeLinecap="round"/>
+    {i===0&&<IronNailDetail x={0} y={0} s={.58} frame={frame}/>}
+    {i===1&&<WoodenPloughDetail x={0} y={0} s={.52} frame={frame}/>}
+    {i===2&&<IronRailDetail x={0} y={0} s={.48} frame={frame}/>}
+    <text textAnchor="middle" y="250" fontSize="48" fontWeight="900" fill={item.col} stroke={K} strokeWidth="7" paintOrder="stroke fill">{item.label}</text>
+    <circle cx="0" cy="-240" r={14+Math.sin(frame/3+i)*4} fill="#fff4b0" stroke="#ffd21f" strokeWidth="6"/>
+    <path d={`M-100 -170 L100 170`} stroke="#fff" strokeWidth="8" opacity={.08+.08*Math.sin(frame/5+i)}/>
+   </g>;
+  })}
+  <path d={`M180 1080 Q540 ${900+Math.sin(frame/8)*30} 900 1080`} fill="none" stroke="#ffd21f" strokeWidth="12" strokeDasharray="24 18" opacity={clamp(p/2)*.7}/>
+  <g opacity={.3+.4*Math.sin(frame/4)}>
+   <path d="M0 1080 H1080" stroke="#fff4b0" strokeWidth="3"/>
+   <path d="M0 1090 H1080" stroke="#ffd21f" strokeWidth="12"/>
+  </g>
+  {Array.from({length:18},(_,i)=>{
+   const x=(i*61+frame*6)%1080;
+   const y=960+Math.sin(frame/6+i)*100;
+   return <path key={i} d={`M${x-18} ${y} L${x+18} ${y}`} stroke="#fff4b0" strokeWidth="6" strokeLinecap="round" opacity={.2+.5*Math.sin(frame/3+i)}/>;
+  })}
+ </g>
+);
+
+/** Outro pullback ring: camera retreats from the three material clues into a globe-scale idea. */
+const PullbackRings:React.FC<{frame:number;p:number}> = ({frame,p})=>(
+ <g>
+  <circle cx="540" cy="1100" r={180+clamp(p/2)*360+Math.sin(frame/8)*10} fill="none" stroke="#39f0a0" strokeWidth="8" strokeDasharray="26 18" opacity={.4+.3*Math.sin(frame/7)}/>
+  <circle cx="540" cy="1100" r={150+clamp(p/2)*260} fill="none" stroke="#ffd21f" strokeWidth="5" strokeDasharray="10 20" opacity=".3"/>
+  <path d={`M540 500 V${1700-clamp(p/2)*350} M180 1100 H${900+clamp(p/2)*180}`} stroke="#39f0a0" strokeWidth="6" strokeDasharray="18 18" opacity=".3"/>
+  {Array.from({length:16},(_,i)=>{const a=i*Math.PI/8+frame/90;return <g key={i} transform={`translate(${540+Math.cos(a)*(250+clamp(p/2)*340)} ${1100+Math.sin(a)*(250+clamp(p/2)*340)})`} opacity={.35+.4*Math.sin(frame/5+i)}><circle r="8" fill="#ffd21f"/><path d="M-15 0 H15 M0 -15 V15" stroke="#fff4b0" strokeWidth="4"/></g>;})}
+ </g>
+);
+
 export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,frame,s})=>{
  const {n,p,at,dur}=beats('s8',t,s);
  const zoom=n>=6?1.25-clamp(p/3)*.22:1.08+Math.min(p*0.01,0.16);
@@ -140,7 +186,7 @@ export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,fram
     <Label x={540} y={1320} txt="WHAT IF LAB" s={100} c="#39f0a0"/>
     <Label x={540} y={1450} txt="BİR SORU, BİR EVREN" s={48} c="#fff"/>
    </g>}
-   <FinaleBeatLayers frame={frame} n={n} p={p}/>\n   {n>=7&&<g>
+   <FinaleBeatLayers frame={frame} n={n} p={p}/>\n   {n===5&&<MacroCutPanels frame={frame} p={p}/>}\n   {(n===6||n===7)&&<PullbackRings frame={frame} p={p}/>} \n   {n>=7&&<g>
     <g transform={`translate(540 900) scale(${1+0.1*Math.sin(frame/8)})`}><WhatIfLabOutro x={0} y={0} s={1.8}/></g>
     <Label x={540} y={1320} txt="ABONE OL • YENİ EVRENLER" s={48} c="#39f0a0"/>
    </g>}
