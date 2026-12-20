@@ -71,9 +71,10 @@ const WarBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>
    <BronzeBridge x={540} y={1420} s={.52} frame={frame} fracture={clamp(p/3)}/>
   </g>}
   {n===8&&<g>
-   <BronzeForest x={540} y={1420} s={.75} frame={frame} cut={clamp(p/3)}/>
-   <WoodenPloughDetail x={540} y={1170} s={.58} frame={frame}/>
-   <Stamp p={p} txt="YOK!" x={540} y={720} col="#e0342c" rot={7}/>
+   <SmallCity x={540} y={1050} s={.9}/>
+   <Person x={260} y={1530} s={1.1} frame={frame} act="think" shirt="#c58b4a" hat="hood"/>
+   <Person x={820} y={1530} s={1.1} frame={frame} act="shrug" shirt="#3d7be0" hat="turban"/>
+   <ImpactLabel x={540} y={760} s={.55} frame={frame} txt="NÜFUS: SINIRLI" col="#e0342c"/>
   </g>}
   {n===7&&<g>
    <BronzeForest x={540} y={1400} s={.65} frame={frame} cut={.25}/>
