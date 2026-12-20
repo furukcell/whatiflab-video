@@ -165,7 +165,7 @@ export const InventorMachine:React.FC<D & {failed?:boolean}> = ({x,y,s=1,frame,f
  <rect x="10" y="-120" width="140" height="240" rx="22" fill="#b96b43" stroke={K} strokeWidth="10"/><rect x="35" y="-90" width="90" height="180" rx="14" fill="#e5a078" stroke="#6b3925" strokeWidth="7"/>
  <g transform={`translate(200 ${Math.sin(frame*1.2)*45})`}><path d="M0 -160 V80" stroke={K} strokeWidth="26"/><path d="M0 -160 V80" stroke="#dce5ec" strokeWidth="14"/><rect x="-55" y="-190" width="110" height="55" rx="12" fill="#aeb7bf" stroke={K} strokeWidth="9"/></g>
  <rect x="-280" y="130" width="560" height="50" rx="18" fill="#6e4c31" stroke={K} strokeWidth="10"/>
- {failed&&Array.from({length:18},(_,i)=>{const a=i*Math.PI/9+k;return <path key={i} d={`M${Math.cos(a)*250} ${Math.sin(a)*150} L${Math.cos(a)*[?25l350} ${Math.sin(a)*250}`} stroke="#ffd21f" strokeWidth="12" strokeLinecap="round"/>;})}
+ {failed&&Array.from({length:18},(_,i)=>{const a=i*Math.PI/9+frame/5;return <path key={i} d={`M${Math.cos(a)*250} ${Math.sin(a)*150} L${Math.cos(a)*350} ${Math.sin(a)*250}`} stroke="#ffd21f" strokeWidth="12" strokeLinecap="round"/>;})}
 </g>;
 
 /** Mumlu gece: titreyen alev, ışık halkası, karanlıkta boş ufuk ve telefon gag'i. */
