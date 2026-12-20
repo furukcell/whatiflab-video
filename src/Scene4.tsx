@@ -37,6 +37,7 @@ const WarAtmosphereLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n
   <BronzeNightVillage x={540} y={1590} s={.38} frame={frame} lamp={.15}/>
   <Dust frame={frame} n={34} col="#c9b49b" op={.48} speed={1.3} up/>
   {Array.from({length:16},(_,i)=><path key={i} d={`M${i*72} ${480+Math.sin(frame/8+i)*35} l60 -25`} stroke="#ff9a36" strokeWidth="7" opacity={.2+.2*Math.sin(frame/5+i)}/>)}
+ </g>
 );
 
 /** Savaş/orman beat'leri için derin aksiyon ekleri: mızraklar, oklar, kalkanlar ve yıkılan sur. */
