@@ -1,403 +1,312 @@
 [
- {
-  "base": "s1_01",
-  "text": "Sabah. Uyanıyorsun ve banyoya gidiyorsun.",
-  "seed": 7
- },
- {
-  "base": "s1_02",
-  "text": "Lavabonun üstünde bir duvar var. Sadece duvar. Ayna yok.",
-  "seed": 7
- },
- {
-  "base": "s1_03",
-  "text": "Hiç olmadı.",
-  "seed": 7
- },
- {
-  "base": "s1_04",
-  "text": "Ve bir şey fark ediyorsun: Kendi yüzünü hiç görmedin.",
-  "seed": 7
- },
- {
-  "base": "s1_05",
-  "text": "Sen de saçını elinle yokluyor, dişini fırçalıyor ve hayatına devam ediyorsun.",
-  "seed": 7
- },
- {
-  "base": "s1_06",
-  "text": "Peki ya ayna hiçbir zaman icat edilmeseydi?",
-  "seed": 7
- },
- {
-  "base": "s1_07",
-  "text": "Dünya nasıl işlerdi?",
-  "seed": 7
- },
- {
-  "base": "s1_08",
-  "text": "Simülasyonu başlatıyoruz.",
-  "seed": 7
- },
- {
-  "base": "s1_09",
-  "text": "Başlangıç noktası: Anadolu. Yaklaşık sekiz bin yıl önce.",
-  "seed": 7
- },
- {
-  "base": "s2_01",
-  "text": "Gerçek tarihte, Çatalhöyük'te insanlar obsidyen denen volkanik camı parlatıp ilk aynaları yaptı.",
-  "seed": 7
- },
- {
-  "base": "s2_02",
-  "text": "Bilinen en eski aynalardan bazıları bunlar. Mezarlardan, boyalarla birlikte çıktılar.",
-  "seed": 7
- },
- {
-  "base": "s2_03",
-  "text": "Ama simülasyonumuzda küçük bir değişiklik yapıyoruz.",
-  "seed": 7
- },
- {
-  "base": "s2_04",
-  "text": "Kimse taşı parlatmıyor. Taş sadece taş kalıyor. Ok ucu oluyor, bıçak oluyor.",
-  "seed": 7
- },
- {
-  "base": "s2_05",
-  "text": "İnsanlar yüzlerini sadece suda görüyor. Bulanık, titrek, bir de ördek geçerse bozuluyor.",
-  "seed": 7
- },
- {
-  "base": "s2_06",
-  "text": "Biri göle bakıyor: \"Bu ben miyim?\" Ördek geçiyor. \"Hayır, bu ördek.\"",
-  "seed": 7
- },
- {
-  "base": "s2_07",
-  "text": "Kimse yüzü hakkında kesin bir fikre varamıyor.",
-  "seed": 7
- },
- {
-  "base": "s2_08",
-  "text": "Çözümü buluyorlar: Birbirine sormak. \"Nasıl görünüyorum?\"",
-  "seed": 7
- },
- {
-  "base": "s2_09",
-  "text": "Cevap hep aynı: \"İyi.\"",
-  "seed": 7
- },
- {
-  "base": "s2_10",
-  "text": "Tarihin en çok söylenen cümlesi böyle doğuyor.",
-  "seed": 7
- },
- {
-  "base": "s3_01",
-  "text": "Gerçek tarihte cam ayna, Venedik'te geliştirildi.",
-  "seed": 7
- },
- {
-  "base": "s3_02",
-  "text": "Venedik, cam ustalarını sırrı korumak için Murano adasına topladı.",
-  "seed": 7
- },
- {
-  "base": "s3_03",
-  "text": "Aynalar o kadar değerliydi ki sadece krallar ve soylular alabiliyordu.",
-  "seed": 7
- },
- {
-  "base": "s3_04",
-  "text": "Bir gün Fransa Kralı on dördüncü Louis, Versay Sarayı'nda koskoca bir Aynalar Salonu yaptırdı.",
-  "seed": 7
- },
- {
-  "base": "s3_05",
-  "text": "Üç yüz elli yedi ayna vardı. Her biri bir servetti.",
-  "seed": 7
- },
- {
-  "base": "s3_06",
-  "text": "Simülasyonumuzda ise Aynalar Salonu yok. Sadece… Uzun Salon.",
-  "seed": 7
- },
- {
-  "base": "s3_07",
-  "text": "Kral her gün salona girip boş duvarlara bakıyor.",
-  "seed": 7
- },
- {
-  "base": "s3_08",
-  "text": "Ziyafette biri çekinerek yaklaşıyor: \"Majesteleri, peruğunuz yan duruyor.\" Kral: \"Tabii ki biliyorum.\" Kral bilmiyor.",
-  "seed": 7
- },
- {
-  "base": "s3_09",
-  "text": "Sarayda yeni bir meslek doğuyor: Saray Aynası.",
-  "seed": 7
- },
- {
-  "base": "s3_10",
-  "text": "Görevi tek bir cümle: \"Harika görünüyorsunuz.\"",
-  "seed": 7
- },
- {
-  "base": "s4_01",
-  "text": "Şimdi Türkiye'deyiz. Berber dükkânı.",
-  "seed": 7
- },
- {
-  "base": "s4_02",
-  "text": "Normalde burada her şey tek bir nesnenin etrafında döner: Ayna.",
-  "seed": 7
- },
- {
-  "base": "s4_03",
-  "text": "Simülasyonda ayna yok. Berber saçı kesiyor, müşteri duvara bakıyor.",
-  "seed": 7
- },
- {
-  "base": "s4_04",
-  "text": "İş bitince berber soruyor: \"Nasıl oldu abi?\"",
-  "seed": 7
- },
- {
-  "base": "s4_05",
-  "text": "Müşteri hiçbir şey göremiyor. Tek cevap var: \"Eline sağlık usta.\"",
-  "seed": 7
- },
- {
-  "base": "s4_06",
-  "text": "Bu cümle bütün Türkiye'de otomatik hâle geliyor.",
-  "seed": 7
- },
- {
-  "base": "s4_07",
-  "text": "Trafikte de işler karışıyor. Dikiz aynası yok.",
-  "seed": 7
- },
- {
-  "base": "s4_08",
-  "text": "Park eden şoföre arkadan biri bağırıyor: \"Gel gel gel gel gel…\"",
-  "seed": 7
- },
- {
-  "base": "s4_09",
-  "text": "Şoför soruyor: \"Daha var mı?\" Cevap: \"Dur! Çok geç oldu.\"",
-  "seed": 7
- },
- {
-  "base": "s4_10",
-  "text": "Aynası olmayan bir dünyada birbirine güvenmek zorundasın. Bazen yanlış yönlendirenler de çıkıyor.",
-  "seed": 7
- },
- {
-  "base": "s5_01",
-  "text": "Bilimde ayna testi diye bir deney var.",
-  "seed": 7
- },
- {
-  "base": "s5_02",
-  "text": "Hayvanın vücuduna, sadece aynada görebileceği bir yere işaret koyuyorsun.",
-  "seed": 7
- },
- {
-  "base": "s5_03",
-  "text": "İşareti yoklarsa, aynadakinin kendisi olduğunu anlamış demektir.",
-  "seed": 7
- },
- {
-  "base": "s5_04",
-  "text": "Şempanzeler geçti. Orangutanlar geçti. Üç filden biri geçti.",
-  "seed": 7
- },
- {
-  "base": "s5_05",
-  "text": "İki bin sekizde saksağanlar da geçti. Testi geçen ilk kuş oldular.",
-  "seed": 7
- },
- {
-  "base": "s5_06",
-  "text": "Simülasyonda bu deney hiç yapılamıyor, çünkü ayna yok.",
-  "seed": 7
- },
- {
-  "base": "s5_07",
-  "text": "Yani saksağanın bu kadar zeki olduğunu öğrenemiyoruz. Saksağan bunu biliyor ve içten içe bize gülüyor.",
-  "seed": 7
- },
- {
-  "base": "s5_08",
-  "text": "Kişisel gelişim kitapları da değişiyor: \"Duvara bak ve kendine söyle: Sen harikasın.\"",
-  "seed": 7
- },
- {
-  "base": "s5_09",
-  "text": "Duvar hiç cevap vermiyor.",
-  "seed": 7
- },
- {
-  "base": "s6_01",
-  "text": "Şimdi yeniden iki bin yirmi altı.",
-  "seed": 7
- },
- {
-  "base": "s6_02",
-  "text": "Telefonun ön kamerası aslında dijital bir ayna. Simülasyonda ön kamera yok.",
-  "seed": 7
- },
- {
-  "base": "s6_03",
-  "text": "Selfie çekmeye çalışıyorsun, kolunu uzatıyorsun ve duvarı çekiyorsun.",
-  "seed": 7
- },
- {
-  "base": "s6_04",
-  "text": "İnternette herkes manzara paylaşıyor. Yüz yok, sadece duvarlar.",
-  "seed": 7
- },
- {
-  "base": "s6_05",
-  "text": "Spor salonunda da duvarlar boş. Kimse formunu göremiyor.",
-  "seed": 7
- },
- {
-  "base": "s6_06",
-  "text": "Spor hocası bütün gün tek bir cümle söylüyor: \"Belini düz tut.\"",
-  "seed": 7
- },
- {
-  "base": "s6_07",
-  "text": "Ve en büyük kayıp: Dişteki maydanoz.",
-  "seed": 7
- },
- {
-  "base": "s6_08",
-  "text": "Dişinde maydanoz varsa, biri sana söyleyene kadar bütün gün gülümsüyorsun.",
-  "seed": 7
- },
- {
-  "base": "s6_09",
-  "text": "Bu yüzden yeni bir kural doğuyor: Maydanozu gören söyler. Mutlaka.",
-  "seed": 7
- },
- {
-  "base": "s7_01",
-  "text": "Şimdi masallara bakıyoruz.",
-  "seed": 7
- },
- {
-  "base": "s7_02",
-  "text": "Gerçek masalda kötü kraliçe aynaya sorar: \"Ayna ayna, söyle bana, dünyanın en güzeli kim?\"",
-  "seed": 7
- },
- {
-  "base": "s7_03",
-  "text": "Simülasyonda ayna yok. Kraliçe komşusuna soruyor. Komşu: \"Valla ben bakmıyorum.\"",
-  "seed": 7
- },
- {
-  "base": "s7_04",
-  "text": "Kraliçe saraydaki herkese tek tek soruyor. Cevap hep aynı: \"Bilmiyorum, ben kendime bile bakamıyorum.\"",
-  "seed": 7
- },
- {
-  "base": "s7_05",
-  "text": "Pamuk Prenses hiç kaçmıyor. Çünkü kimse kimin daha güzel olduğunu bilmiyor. Masal çıkmıyor.",
-  "seed": 7
- },
- {
-  "base": "s7_06",
-  "text": "Eski Yunan mitolojisinde Narkissos, suda gördüğü yansımasına âşık olmuştu.",
-  "seed": 7
- },
- {
-  "base": "s7_07",
-  "text": "Simülasyonda Narkissos suya bakıyor. Ördek yüzüyor.",
-  "seed": 7
- },
- {
-  "base": "s7_08",
-  "text": "Ve ördeğe âşık oluyor.",
-  "seed": 7
- },
- {
-  "base": "s7_09",
-  "text": "Ördek bu duruma çok şaşırıyor.",
-  "seed": 7
- },
- {
-  "base": "s8_01",
-  "text": "Simülasyon tamamlandı.",
-  "seed": 7
- },
- {
-  "base": "s8_02",
-  "text": "Sonuçlara göre…",
-  "seed": 7
- },
- {
-  "base": "s8_03",
-  "text": "Aynanın icat edilmediği bir dünyada insanlık yine şehirler kurdu. Yine imparatorluklar kurdu.",
-  "seed": 7
- },
- {
-  "base": "s8_04",
-  "text": "Ama bir fark vardı: Kimse kendine bakıp kusur bulmadı.",
-  "seed": 7
- },
- {
-  "base": "s8_05",
-  "text": "Kimse \"bugün çok kötü görünüyorum\" demedi. Çünkü bilmiyordu.",
-  "seed": 7
- },
- {
-  "base": "s8_06",
-  "text": "Herkes kendini, kafasında hayal ettiği kadar güzel sandı.",
-  "seed": 7
- },
- {
-  "base": "s8_07",
-  "text": "Ama bunun bir bedeli vardı.",
-  "seed": 7
- },
- {
-  "base": "s8_08",
-  "text": "Hiç kimse dişindeki maydanozu kendi başına fark edemedi.",
-  "seed": 7
- },
- {
-  "base": "s8_09",
-  "text": "Onu hep bir başkası söyledi.",
-  "seed": 7
- },
- {
-  "base": "s8_10",
-  "text": "Belki de ayna, yüzümüzü gösterirken birbirimize olan ihtiyacımızı gizlemişti.",
-  "seed": 7
- },
- {
-  "base": "s8_11",
-  "text": "WHAT IF LAB.",
-  "seed": 7,
-  "say": "Vat İf Leb."
- },
- {
-  "base": "s8_12",
-  "text": "Bir küçük değişiklik…",
-  "seed": 7
- },
- {
-  "base": "s8_13",
-  "text": "Bambaşka bir dünya.",
-  "seed": 7
- },
- {
-  "base": "s8_14",
-  "text": "Peki sıradaki simülasyonda neyi değiştirelim?",
-  "seed": 7
- }
+  {
+    "base": "s1_01",
+    "text": "Elinde bir anahtar var.",
+    "seed": 7
+  },
+  {
+    "base": "s1_02",
+    "text": "Cebinde bir çivi, mutfakta bir bıçak.",
+    "seed": 7
+  },
+  {
+    "base": "s1_03",
+    "text": "Hepsinin ortak noktası aynı metal.",
+    "seed": 7
+  },
+  {
+    "base": "s1_04",
+    "text": "Şimdi insanlığın bu metali hiç işlemeyi öğrenmediğini düşün.",
+    "seed": 7
+  },
+  {
+    "base": "s1_05",
+    "text": "Dünya taş devrine dönmüyor. Daha sinir bozucu bir şey oluyor.",
+    "seed": 7
+  },
+  {
+    "base": "s1_06",
+    "text": "Bronz Çağı bitmiyor. Hiç bitmiyor.",
+    "seed": 7
+  },
+  {
+    "base": "s1_07",
+    "text": "Simülasyonu başlatıyorum.",
+    "seed": 7
+  },
+  {
+    "base": "s2_01",
+    "text": "Önce gerçekte ne olduğuna bakalım.",
+    "seed": 7
+  },
+  {
+    "base": "s2_02",
+    "text": "MÖ 1200 civarı. Dünyanın süper metali bronz.",
+    "seed": 7
+  },
+  {
+    "base": "s2_03",
+    "text": "Bronz, bakır ile kalaydan yapılıyor.",
+    "seed": 7
+  },
+  {
+    "base": "s2_04",
+    "text": "Bakır her yerde var. Kalay ise çok nadir ve binlerce kilometre öteden geliyor.",
+    "seed": 7
+  },
+  {
+    "base": "s2_05",
+    "text": "Yani bütün medeniyet, tek bir ticaret yoluna bağlı.",
+    "seed": 7
+  },
+  {
+    "base": "s2_06",
+    "text": "O yıllarda Doğu Akdeniz'de bir sürü büyük uygarlık art arda çöktü.",
+    "seed": 7
+  },
+  {
+    "base": "s2_07",
+    "text": "Sebepler çok, ama kopan ticaret ağları bunların arasında.",
+    "seed": 7
+  },
+  {
+    "base": "s2_08",
+    "text": "Bronz kıtlaşınca insanlar elindeki son seçeneğe baktı: demir.",
+    "seed": 7
+  },
+  {
+    "base": "s2_09",
+    "text": "O zamana kadar demiri sadece gökten düşen taşlardan tanıyorlardı. Tutankamon'un hançeri bile göktaşı demirinden.",
+    "seed": 7
+  },
+  {
+    "base": "s2_10",
+    "text": "Demir cevheri neredeyse her yerde var, ama eritip işlemek zor.",
+    "seed": 7
+  },
+  {
+    "base": "s2_11",
+    "text": "İnsanlar çaresizlikten öğrendi.",
+    "seed": 7
+  },
+  {
+    "base": "s2_12",
+    "text": "Bu simülasyonda öğrenmiyorlar.",
+    "seed": 7
+  },
+  {
+    "base": "s3_01",
+    "text": "Kalay yolları kapandı. Krallar panikte.",
+    "seed": 7
+  },
+  {
+    "base": "s3_02",
+    "text": "Bronz azalınca önce kime verilecek? Çiftçiye mi, askere mi?",
+    "seed": 7
+  },
+  {
+    "base": "s3_03",
+    "text": "Krallar askeri seçiyor. Tabii ki.",
+    "seed": 7
+  },
+  {
+    "base": "s3_04",
+    "text": "Pulluk ahşapta kalıyor.",
+    "seed": 7
+  },
+  {
+    "base": "s3_05",
+    "text": "Köylü toprağı, kral ise sınırı eşiyor.",
+    "seed": 7
+  },
+  {
+    "base": "s3_06",
+    "text": "Çiftçi komşusuna sesleniyor: \"Kalay geldi mi?\"",
+    "seed": 7
+  },
+  {
+    "base": "s3_07",
+    "text": "Komşu: \"Gelmedi. Bu yıl da toprağı ikna edeceğiz.\"",
+    "seed": 7
+  },
+  {
+    "base": "s4_01",
+    "text": "Yüz yıl geçti. Dünya hâlâ kalay peşinde.",
+    "seed": 7
+  },
+  {
+    "base": "s4_02",
+    "text": "Savaşların sebebi artık toprak değil, maden yolu.",
+    "seed": 7
+  },
+  {
+    "base": "s4_03",
+    "text": "Bronz pahalı olduğu için ordular küçük kalıyor.",
+    "seed": 7
+  },
+  {
+    "base": "s4_04",
+    "text": "Küçük ordu, küçük krallık demek.",
+    "seed": 7
+  },
+  {
+    "base": "s4_05",
+    "text": "Büyük imparatorluk kurmak için gereken silahı herkese dağıtmak mümkün değil.",
+    "seed": 7
+  },
+  {
+    "base": "s4_06",
+    "text": "Ve çiftçi hâlâ elinde ahşap aletle orman temizlemeye çalışıyor.",
+    "seed": 7
+  },
+  {
+    "base": "s4_07",
+    "text": "Yeni tarla açılamayınca nüfus büyümüyor.",
+    "seed": 7
+  },
+  {
+    "base": "s4_08",
+    "text": "Bir komutan haritaya bakıyor: \"Şu kalay madenini alırsak savaşı kazanırız.\"",
+    "seed": 7
+  },
+  {
+    "base": "s4_09",
+    "text": "Danışmanı: \"Efendim, herkes aynı haritaya bakıyor.\"",
+    "seed": 7
+  },
+  {
+    "base": "s5_01",
+    "text": "Bin yıl geçti ve aslında pek bir şey olmadı.",
+    "seed": 7
+  },
+  {
+    "base": "s5_02",
+    "text": "Gerçek tarihte bu dönemde büyük imparatorluklar, güçlü ordular, demir çivili gemiler vardı.",
+    "seed": 7
+  },
+  {
+    "base": "s5_03",
+    "text": "Burada ise her şehir kendi köşesinde, kendi kralında.",
+    "seed": 7
+  },
+  {
+    "base": "s5_04",
+    "text": "Gemi yapımı yavaş, çünkü her bağlantı bronz.",
+    "seed": 7
+  },
+  {
+    "base": "s5_05",
+    "text": "Okyanus aşmak şöyle dursun, kıyıdan uzaklaşmak bile pahalı.",
+    "seed": 7
+  },
+  {
+    "base": "s5_06",
+    "text": "Usta çırağına bağırıyor: \"O bronz keskiyi dikkatli kullan!\"",
+    "seed": 7
+  },
+  {
+    "base": "s5_07",
+    "text": "Çırak: \"Usta, maaşımın yarısı zaten keskiye gidiyor.\"",
+    "seed": 7
+  },
+  {
+    "base": "s6_01",
+    "text": "Gerçek tarihte 1700'lerde Sanayi Devrimi başladı.",
+    "seed": 7
+  },
+  {
+    "base": "s6_02",
+    "text": "Buhar makinesi, fabrika, ray, hepsi demir ve çeliğin üzerine kuruldu.",
+    "seed": 7
+  },
+  {
+    "base": "s6_03",
+    "text": "Bu simülasyonda ise bunların hiçbirini büyük ölçekte üretecek metal yok.",
+    "seed": 7
+  },
+  {
+    "base": "s6_04",
+    "text": "Bronzdan makine yapılabilir ama maliyeti inanılmaz.",
+    "seed": 7
+  },
+  {
+    "base": "s6_05",
+    "text": "Bir fabrikayı bronzla kurmak, bir saray yapmakla aynı fiyatta.",
+    "seed": 7
+  },
+  {
+    "base": "s6_06",
+    "text": "Mucit makinesine bakıyor: \"Çalışması lazım!\"",
+    "seed": 7
+  },
+  {
+    "base": "s6_07",
+    "text": "Makine: \"Beni bronzdan yaptın. Daha ne bekliyorsun?\"",
+    "seed": 7
+  },
+  {
+    "base": "s7_01",
+    "text": "Simülasyon bugüne ulaştı.",
+    "seed": 7
+  },
+  {
+    "base": "s7_02",
+    "text": "Şehirler var ama küçük, ve çoğu hâlâ taş ve ahşaptan.",
+    "seed": 7
+  },
+  {
+    "base": "s7_03",
+    "text": "Gökdelen yok. Köprüler kısa. Tren yok.",
+    "seed": 7
+  },
+  {
+    "base": "s7_04",
+    "text": "Gemiler var ama kıtaları birbirine bağlayacak kadar değil.",
+    "seed": 7
+  },
+  {
+    "base": "s7_05",
+    "text": "Elektrik belki var, bakır sayesinde. Ama onu taşıyacak, kullandıracak makineler yok.",
+    "seed": 7
+  },
+  {
+    "base": "s7_06",
+    "text": "Dünya, 1700'lerde takılı kalmış bir medeniyet.",
+    "seed": 7
+  },
+  {
+    "base": "s8_01",
+    "text": "Ve bütün bunların sebebi bir metal.",
+    "seed": 7
+  },
+  {
+    "base": "s8_02",
+    "text": "İnsanlar yine tarım yapıyor, şehir kuruyor, savaşıyor, sevişiyor, ağlıyor.",
+    "seed": 7
+  },
+  {
+    "base": "s8_03",
+    "text": "Ama gökyüzüne uzanan hiçbir yapı yok.",
+    "seed": 7
+  },
+  {
+    "base": "s8_04",
+    "text": "Çünkü medeniyetin kaderi bazen bir madenin sertliğine bağlı.",
+    "seed": 7
+  },
+  {
+    "base": "s8_05",
+    "text": "Bir çivi, bir saban, bir ray.",
+    "seed": 7
+  },
+  {
+    "base": "s8_06",
+    "text": "Küçük parçalar. Ama dünyayı onlar taşıyor.",
+    "seed": 7
+  },
+  {
+    "base": "s8_07",
+    "text": "WHAT IF LAB. Bir küçük değişiklik, bambaşka bir dünya.",
+    "seed": 7
+  }
 ]
