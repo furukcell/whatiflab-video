@@ -5,20 +5,57 @@ import { Stage } from './Stage';
 import { Street, Meso, SimGrid } from './sets2';
 import { Person } from './chars';
 import { BigText, Chip, clamp, easeOut } from './ui';
-import { IronKey, IronNail, IronKnife, BronzeMap, CrackEffect, WhatIfLabOutro } from './demir';
+import { IronKey, IronNail, IronKnife, IronKeyDetail, IronNailDetail, IronKnifeDetail, BronzeMap, CrackEffect, WhatIfLabOutro } from './demir';
+import { MetalFlare, IronShockLayer, BronzeAtmosphere } from './demir2';
+import { Glitch, Dust, Stamp } from './fx';
 
 const K = '#0a0a0a';
+
+/** Hook kesmelerinde her metalin kontür, highlight ve lens parıltısı ayrı hareket eder. */
+const HookLighting:React.FC<{frame:number;n:number}> = ({frame,n})=>(
+ <g>
+  <rect width="1080" height="1920" fill="#0a101a" opacity={n===1?.42:.62}/>
+  <g opacity=".25">
+   <path d={`M0 ${300+Math.sin(frame/12)*40} L1080 ${800+Math.cos(frame/10)*50}`} stroke="#9fd8ff" strokeWidth="24"/>
+   <path d={`M0 ${600+Math.cos(frame/14)*35} L1080 ${1200+Math.sin(frame/11)*45}`} stroke="#fff" strokeWidth="8"/>
+  </g>
+  {Array.from({length:14},(_,i)=>(
+   <g key={i} transform={`translate(${(i*173+frame*2)%1080} ${180+(i*211)%1500+Math.sin(frame/8+i)*24})`} opacity=".4">
+    <circle r={3+i%4*2} fill={i%2?'#dce5ec':'#ffd21f'}/>
+    <path d="M-14 0 H14 M0 -14 V14" stroke="#fff" strokeWidth="3"/>
+   </g>
+  ))}
+  <g opacity={.35+.3*Math.sin(frame/6)}>
+   <path d="M-80 840 H1160" stroke="#fff" strokeWidth="3"/>
+   <path d="M-80 850 H1160" stroke="#9fd8ff" strokeWidth="14"/>
+  </g>
+ </g>
+);
+
+/** Simülasyon açılışının 3 ayrı shock hit'i: glitch, metal flaşı, damga. */
+const HookShock:React.FC<{frame:number;t:number;p:number;n:number}> = ({frame,t,p,n})=>{
+ const hit=n===4||n===5||n===6;
+ return <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,pointerEvents:'none'}}>
+  {n===4&&frame%18<5&&<Glitch frame={frame}/>}
+  {n===5&&p<.42&&<Stamp p={p} txt="BRONZ ÇAĞI" x={540} y={1020} col="#ffd21f" rot={-7}/>}
+  {n===6&&p<.45&&<Stamp p={p} txt="BAŞLIYOR" x={540} y={1020} col="#39f0a0" rot={7}/>}
+  {hit&&<Dust frame={frame} n={42} col={n===4?'#ff9a36':'#dce5ec'} op={.55} speed={1.5} up/>}
+  <rect width="1080" height="1920" fill="#000" opacity={hit&&p<.08?.28:0}/>
+ </svg>;
+};
+
 
 export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
   const { n, p, at } = beats('s1', t, s);
   const zoom = n === 5 ? 1.12 + Math.min(p * 0.025, 0.08) : 1 + Math.min(p * 0.01, 0.04);
   return (
     <AbsoluteFill>
-      <Stage frame={frame} zoom={zoom} cy={1450}>
-        {n <= 3 ? <Street frame={frame} /> : n <= 5 ? <Meso frame={frame} /> : <SimGrid frame={frame} />}
+      <Stage frame={frame} zoom={zoom} cy={1450} shake={n===4&&p<.35?Math.sin(frame*4)*12:n===6&&p<.25?Math.sin(frame*5)*8:0}>
+        <BronzeAtmosphere frame={frame} mode={n===4?'war':n>=6?'night':'sunset'} p={p}/>{n <= 3 ? <Street frame={frame} /> : n <= 5 ? <Meso frame={frame} /> : <SimGrid frame={frame} />}
+        {n<=3&&<HookLighting frame={frame} n={n}/>} 
         {n === 1 && <g>
           <circle cx="540" cy="780" r="210" fill="#f4ead5" stroke={K} strokeWidth="12" />
-          <IronKey x={540} y={780} s={1.15} />
+          <IronKeyDetail x={540} y={780} s={0.82} frame={frame}/><MetalFlare x={540} y={780} frame={frame} strength={.85}/>
           <Person x={540} y={1530} s={1.8} frame={frame} act="hold" shirt="#3d7be0" hair />
           <Chip txt="ANAHTAR" at={at(1) + 0.35} t={t} x={540} y={430} size={68} />
         </g>}
@@ -38,7 +75,7 @@ export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }
         {n === 4 && <g>
           <rect width="1080" height="1920" fill="#101722" opacity="0.65" />
           <BronzeMap x={540} y={850} s={1.45} />
-          <IronKey x={540} y={840} s={1.3} />
+          <IronKeyDetail x={540} y={840} s={0.85} frame={frame}/>
           <CrackEffect x={540} y={850} s={1.15} />
           <Person x={540} y={1530} s={1.8} frame={frame} act="shrug" shirt="#c58b4a" hat="fez" />
           <Chip txt="DEMİR İŞLENMİYOR" at={at(4) + 0.4} t={t} x={540} y={430} size={54} />
@@ -68,11 +105,11 @@ export const Scene1: React.FC<{ t: number; frame: number; s: number; e: number }
         {n >= 7 && <g>
           <rect width="1080" height="1920" fill="#050a18" opacity="0.82" />
           <circle cx="540" cy="850" r={260 + Math.sin(frame / 12) * 10} fill="none" stroke="#39f0a0" strokeWidth="8" strokeDasharray="20 18" />
-          <IronKey x={540} y={850} s={1.5} />
+          <IronKeyDetail x={540} y={850} s={0.95} frame={frame}/>
           <text x="540" y="1240" textAnchor="middle" fontSize="76" fontWeight="900" fill="#fff" stroke={K} strokeWidth="10" paintOrder="stroke fill">WHAT IF LAB</text>
           <Chip txt="#10 • DEMİR" at={at(7) + 0.2} t={t} x={540} y={430} size={66} />
         </g>}
-      </Stage>
+      </Stage>\n      <HookShock frame={frame} t={t} p={p} n={n}/>\n      {n===4&&frame%18<5&&<svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:"absolute",inset:0,pointerEvents:"none"}}><Glitch frame={frame}/></svg>}
       {n === 1 && <BigText t={t} start={at(1) + 0.35} end={at(2)} y={300} lines={[[{ t: 'ELİNDE BİR ' }, { t: 'ANAHTAR', c: '#ffd21f' }]]} />}
       {n === 2 && <BigText t={t} start={at(2) + 0.25} end={at(3)} y={300} lines={[[{ t: 'ÇİVİ. BIÇAK.', c: '#ffd21f' }]]} />}
       {n === 3 && <BigText t={t} start={at(3) + 0.25} end={at(4)} y={300} lines={[[{ t: 'AYNI METAL', c: '#ffd21f' }]]} />}
