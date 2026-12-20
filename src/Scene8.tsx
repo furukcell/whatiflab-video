@@ -180,32 +180,42 @@ export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,fram
     <Chip txt="KÜÇÜK PARÇA, BÜYÜK ETKİ" at={at(1)+0.3} t={t} x={540} y={430} size={46} col="#39f0a0"/>
    </g>}
    {n===2&&<g>
-    <WoodenPlough x={540} y={1100} s={1.6}/>
+    <WoodenPloughDetail x={540} y={1120} s={.72} frame={frame}/>
     <Person x={250} y={1620} s={1.8} frame={frame} act="hold" shirt="#8b5a2b" hat="straw"/>
-    <Person x={830} y={1620} s={1.8} frame={frame} act="think" shirt="#3a3a52" hat="hood" flip/>
-    <Bubble x={540} y={650} lines={["TARIMDAN","SANAYİYE KADAR…"]} p={(p-0.2)/0.35} w={700} fs={56}/>
+    <Person x={830} y={1620} s={1.8} frame={frame} act="wave" shirt="#3a3a52" hat="hood" flip/>
+    <Bubble x={350} y={700} lines={["TARIM VAR.","ŞEHİRLER VAR."]} p={(p-0.1)/0.35} w={520} fs={52}/>
+    <Bubble x={760} y={1120} lines={["İNSANLAR HÂLÂ","SAVAŞIYOR, GÜLÜYOR."]} p={(p-0.5)/0.35} w={600} fs={42}/>
+    <Chip txt="HAYAT DEVAM EDİYOR" at={at(2)+0.25} t={t} x={540} y={430} size={48} col="#39f0a0"/>
    </g>}
    {n===3&&<g>
-    <IronRail x={540} y={1240} s={1.5}/>
-    <g transform={`translate(${lerp(-200,780,easeOut(clamp(p/2)))} 930)`}><IronKnife x={0} y={0} s={1.2}/></g>
-    <Label x={540} y={550} txt="RAYLAR, MAKİNELER, ALETLER" s={48} c="#ff5a4a"/>
-    <Chip txt="MODERN DÜNYA SARSILIR" at={at(3)+0.35} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
+    <EmptyHorizon x={540} y={1250} s={1.5}/>
+    <GhostInfrastructure x={540} y={1260} s={.72} frame={frame} vanish={1}/>
+    <BronzeTower x={220} y={1450} s={.42} frame={frame}/>
+    <BronzeTower x={860} y={1450} s={.42} frame={frame}/>
+    <Stamp p={p} txt="YOK!" x={540} y={720} col="#e0342c" rot={-8}/>
+    <Chip txt="GÖĞE UZANAN YAPI YOK" at={at(3)+0.25} t={t} x={540} y={430} size={48} col="#ff5a4a"/>
    </g>}
    {n===4&&<g>
-    <MeteorDagger x={540} y={1040} s={1.7}/>
-    <IronNail x={270} y={1280} s={1.1}/><IronKey x={810} y={1270} s={1.0}/>
-    <Bubble x={540} y={650} lines={["DEMİR SADECE METAL DEĞİL…","MEDENİYETİN İSKELETİ!"]} p={(p-0.15)/0.4} w={840} fs={50}/>
+    <MeteorDagger x={540} y={1040} s={1.35}/>
+    <IronKeyDetail x={260} y={1260} s={.52} frame={frame}/>
+    <IronNailDetail x={820} y={1260} s={.52} frame={frame}/>
+    <BronzeCasting x={540} y={1480} s={.5} frame={frame} pour={clamp(p/2)}/>
+    <Bubble x={540} y={650} lines={["MEDENİYETİN KADERİ","METALİN SERTLİĞİNE BAĞLI."]} p={(p-0.1)/0.4} w={840} fs={48}/>
    </g>}
    {n===5&&<g>
-    <Person x={270} y={1620} s={1.8} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
-    <Bubble x={540} y={650} lines={["PEKİ SIRADAKİ","WHAT IF NE OLSUN?"]} p={(p-0.2)/0.4} w={760} fs={56}/>
-    <Chip txt="YORUMLARA YAZ ↓" at={at(5)+0.4} t={t} x={540} y={430} size={54} col="#39f0a0"/>
+    <IronNailDetail x={260} y={1080} s={.58} frame={frame}/>
+    <WoodenPloughDetail x={540} y={1180} s={.55} frame={frame}/>
+    <IronRailDetail x={820} y={1280} s={.48} frame={frame}/>
+    <MetalFlare x={260} y={1080} frame={frame} strength={.75}/>
+    <MetalFlare x={540} y={1180} frame={frame} strength={.65}/>
+    <MetalFlare x={820} y={1280} frame={frame} strength={.6}/>
+    <Chip txt="BİR ÇİVİ • BİR SABAN • BİR RAY" at={at(5)+0.25} t={t} x={540} y={430} size={46} col="#39f0a0"/>
    </g>}
    {n===6&&<g>
-    <g transform={`translate(540 900) scale(${1+0.12*Math.sin(frame/8)})`}><WhatIfLabOutro x={0} y={0} s={1.5}/></g>
-    <Label x={540} y={1320} txt="WHAT IF LAB" s={100} c="#39f0a0"/>
-    <Label x={540} y={1450} txt="BİR SORU, BİR EVREN" s={48} c="#fff"/>
+    <g transform={`translate(540 980) scale(${.82+clamp(p/2)*.25})`}><TinyWorld x={0} y={0} s={.75} frame={frame} zoom={.85}/></g>
+    <ImpactLabel x={540} y={700} s={.62} frame={frame} txt="KÜÇÜK PARÇALAR" col="#39f0a0"/>
+    <Chip txt="DÜNYAYI ONLAR TAŞIYOR" at={at(6)+0.25} t={t} x={540} y={430} size={50} col="#fff"/>
+    <Dust frame={frame} n={42} col="#fff4b0" op={.5} speed={1.2} up/>
    </g>}
    <FinaleBeatLayers frame={frame} n={n} p={p}/>
    {n===5&&<MacroCutPanels frame={frame} p={p}/>}
@@ -217,9 +227,9 @@ export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,fram
   </Stage>
   {n===3&&<IronShockLayer frame={frame} t={t} p={p} scene={8} stamp="YOK!" hot/>}
   {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={8} stamp="WHAT IF LAB"/>}
-  {n===1&&<BigText t={t} start={at(1)+0.2} end={at(2)} y={330} lines={[[{t:'KÜÇÜK ',c:'#fff'},{t:'DEĞİŞİKLİK',c:'#39f0a0'}]]}/>}
-  {n===3&&<BigText t={t} start={at(3)+0.2} end={at(4)} y={330} lines={[[{t:'DÜNYA ',c:'#fff'},{t:'BAŞKA',c:'#ff5a4a'}]], [{t:'BİR YERE',c:'#fff'}]]}/>}
-  {n===6&&<BigText t={t} start={at(6)+0.2} end={at(7)} y={330} lines={[[{t:'WHAT IF LAB',c:'#39f0a0'}]]}/>}
+  {n===1&&<BigText t={t} start={at(1)+0.2} end={at(2)} y={330} lines={[[{t:'BİR ',c:'#fff'},{t:'METALİN YOKLUĞU',c:'#39f0a0'}]]}/>} 
+  {n===3&&<BigText t={t} start={at(3)+0.2} end={at(4)} y={330} lines={[[{t:'GÖĞE ',c:'#fff'},{t:'UZANAN YOK',c:'#ff5a4a'}]]}/>} 
+  {n===7&&<BigText t={t} start={at(7)+0.2} end={at(7)+3} y={330} lines={[[{t:'WHAT IF LAB',c:'#39f0a0'}]]}/>} 
   {n===7&&<><FinaleTagline frame={frame} p={p}/><svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,pointerEvents:'none'}}><OutroLensFlare frame={frame}/></svg></>}  
   <OutputCard t={t} at={cardAt('s8')} rows={(CARDS as any).s8}/>
  </AbsoluteFill>;
