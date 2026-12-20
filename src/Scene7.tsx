@@ -59,27 +59,34 @@ const TodayBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})
    <Dust frame={frame} n={24} col="#ff9a36" op={.55} speed={1.2} up/>
   </g>}
   {n===3&&<g>
-   <GhostInfrastructure x={540} y={1280} s={.82} frame={frame} vanish={1}/>
-   <ImpactLabel x={250} y={760} s={.5} frame={frame} txt="GÖKDELEN: YOK" col="#e0342c"/>
-   <ImpactLabel x={820} y={940} s={.5} frame={frame} txt="TREN: YOK" col="#e0342c"/>
-   <Stamp p={p} txt="YOK!" x={540} y={700} col="#e0342c" rot={8}/>
+   <BronzeNightVillage x={540} y={1510} s={.58} frame={frame} lamp={.25}/>
+   <SmallCity x={260} y={1420} s={.55}/><SmallCity x={820} y={1420} s={.55}/>
+   <EmptyHorizon x={540} y={1250} s={1.35}/>
+   <ImpactLabel x={540} y={760} s={.58} frame={frame} txt="TAŞ • AHŞAP" col="#ff9a36"/>
+   <Stamp p={p} txt="KÜÇÜK ŞEHİRLER" x={540} y={700} col="#ffd21f" rot={-5}/>
   </g>}
   {n===4&&<g>
-   <CandleNight x={540} y={1360} s={.82} frame={frame} phone/>
-   <CandlePhoneCloseup x={540} y={950} s={.48} frame={frame} battery={0}/>
-   <ImpactLabel x={540} y={700} s={.6} frame={frame} txt="ŞARJ: MUM" col="#ff9a36"/>
+   <GhostInfrastructure x={540} y={1260} s={.72} frame={frame} vanish={1}/>
+   <BronzeBridge x={540} y={1420} s={.55} frame={frame} fracture={.75}/>
+   <ImpactLabel x={260} y={760} s={.52} frame={frame} txt="GÖKDELEN: YOK" col="#e0342c"/>
+   <ImpactLabel x={820} y={940} s={.52} frame={frame} txt="TREN: YOK" col="#e0342c"/>
+   <Stamp p={p} txt="YOK!" x={540} y={700} col="#e0342c" rot={-8}/>
   </g>}
   {n===5&&<g>
-   <CoastBoundShip x={540} y={1330} s={.72} frame={frame} range={.18}/>
+   <CoastBoundShip x={540} y={1330} s={.72} frame={frame} range={.12}/>
    <BronzeDock x={540} y={1480} s={.5} frame={frame}/>
-   <GhostInfrastructure x={540} y={1120} s={.52} frame={frame} vanish={.85}/>
-   <Stamp p={p} txt="TREN: YOK!" x={540} y={720} col="#e0342c" rot={-8}/>
+   <BronzeMapDetail x={540} y={1080} s={.52} frame={frame}/>
+   <ImpactLabel x={540} y={760} s={.58} frame={frame} txt="KITALAR KOPUK" col="#e0342c"/>
+   <Stamp p={p} txt="BAĞLANMIYOR!" x={540} y={700} col="#e0342c" rot={8}/>
   </g>}
   {n===6&&<g>
-   <IronKeyDetail x={270} y={1080} s={.58} frame={frame}/>
-   <IronNailDetail x={540} y={1150} s={.58} frame={frame}/>
-   <ImpactLabel x={820} y={1080} s={.5} frame={frame} txt="NADİR" col="#ffd21f"/>
-   <g opacity={.45}><path d="M-20 760 L1100 1280 M1100 760 L-20 1280" stroke="#e0342c" strokeWidth="20"/></g>
+   <CopperOre x={540} y={1100} s={.78}/>
+   <g transform={`translate(540 1320) rotate(${Math.sin(frame/6)*5})`}>
+    <path d="M-360 -80 Q-180 -150 0 -80 T360 -80" fill="none" stroke="#c58b4a" strokeWidth="24" strokeLinecap="round"/>
+    <path d="M-360 -80 Q-180 -150 0 -80 T360 -80" fill="none" stroke="#ffd21f" strokeWidth="10" strokeLinecap="round"/>
+    {Array.from({length:9},(_,i)=><g key={i} transform={`translate(${-320+i*80} ${-80+Math.sin(frame/4+i)*8})`}><circle r="18" fill="#ffd21f" stroke={K} strokeWidth="6"/><path d="M-35 -30 L35 30 M35 -30 L-35 30" stroke="#fff4b0" strokeWidth="6" strokeLinecap="round"/></g>)}
+   </g>
+   <ImpactLabel x={540} y={760} s={.62} frame={frame} txt="ELEKTRİK?" col="#39f0a0"/>
   </g>}
   {n===7&&<g>
    <GhostInfrastructure x={540} y={1280} s={.72} frame={frame} vanish={1}/>
@@ -110,7 +117,7 @@ export const Scene7:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
  return <AbsoluteFill>
   <Stage frame={frame} zoom={1.1+Math.min(p*0.012,0.14)} cy={1450} shake={n===4?Math.sin(frame*3)*5:0}>
    {n<=2?<Street frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
-   <YearHUD p={p}/>
+   <TodayHUD frame={frame} n={n} p={p}/>
    {n===1&&<g>
     <EmptyHorizon x={540} y={1300} s={1.4}/>
     <SmallCity x={260} y={1570} s={0.65}/><SmallCity x={820} y={1570} s={0.65}/>
