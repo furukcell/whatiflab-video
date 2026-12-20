@@ -180,6 +180,24 @@ meteor(wt('s2_09')+0.25,0.17); meteor(wt('s8_04')+0.2,0.18)
 dialogue_pop(wt('s8_02')+0.2,0.05); dialogue_pop(wt('s8_04')+0.25,0.05)
 for dt in (0.15,0.55,0.95): clink(wt('s8_05')+dt,3100,0.08)
 rumble(wt('s8_07')+0.15,0.75,0.16)
+# Per-scene Stamp component hits: light, short transient; deliberately sub-voice.
+stamp(wt('s1_06')+0.35,0.18)  # BRONZ ÇAĞI bitmiyor
+stamp(wt('s1_07')+0.15,0.18) # BAŞLIYOR
+stamp(wt('s2_10')+0.4,0.22)  # demir işlemenin maliyetli damgası
+stamp(wt('s3_03')+0.3,0.2)   # asker seçimi
+stamp(wt('s3_05b')+0.25,0.2)  # kalay fiyatı ZAMLANDI!
+stamp(wt('s3_07')+0.2,0.2)   # kalay diyaloğu / YOK!
+stamp(wt('s4_03')+0.25,0.2)  # küçük ordu / YOK!
+stamp(wt('s4_08')+0.25,0.2)  # maden haritası
+stamp(wt('s5_04')+0.3,0.2)   # gemi yapımı YOK!
+stamp(wt('s5_07')+0.2,0.2)   # bronz keski pahalı / ZAMLANDI!
+stamp(wt('s6_05')+0.25,0.2)  # fabrika ZAMLANDI!
+stamp(wt('s6_07')+0.35,0.22) # makine BAŞLAMADI!
+stamp(wt('s7_03')+0.25,0.2)  # gökdelen/tren YOK!
+stamp(wt('s7_04')+0.25,0.2)  # bağlantı BAĞLANMIYOR!
+stamp(wt('s8_03')+0.25,0.2)  # final infrastruktür YOK!
+stamp(wt('s8_07')+0.25,0.22) # WHAT IF LAB stamp/final hit
+
 # bölüm sonu çıktı kartları (terminal bip) -- kart zamanı src/timing.ts cardAt() ile aynı: sahnenin son cümlesi biterken, satırlar CARD_ROW arayla
 CARD_ROW = 1.3; CARDS = json.load(open('src/ciktilar.json'))
 for sc, rows in CARDS.items():
