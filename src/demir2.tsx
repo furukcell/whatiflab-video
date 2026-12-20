@@ -507,3 +507,20 @@ export const BronzeBridge:React.FC<D & {fracture?:number}> = ({x,y,s=1,frame,fra
   {Array.from({length:10},(_,i)=>{const k=(frame*2+i*33)%220;return <path key={i} d={`M${-300+(i*61)%600} ${-140+k} l${Math.sin(frame/4+i)*20} -25 l18 35`} fill="#c99b61" stroke={K} strokeWidth="4" opacity={.65-k/400}/>;})}
  </g>
 );
+
+
+/** Döküm potası: sıvı metal akışı, parlayan kalıp ve damla animasyonu. */
+export const BronzeCasting:React.FC<D & {pour?:number}> = ({x,y,s=1,frame,pour=0})=>(
+ <g transform={`translate(${x} ${y}) scale(${s}) rotate(${-8+pour*18})`}>
+  <ellipse cy="190" rx="260" ry="45" fill={K} opacity=".3"/>
+  <path d="M-200 -180 H200 L150 40 Q0 140 -150 40 Z" fill="#303943" stroke={K} strokeWidth="16"/>
+  <path d="M-170 -150 H170 L130 20 Q0 90 -130 20 Z" fill="#8d969e" stroke="#cfd6dc" strokeWidth="10"/>
+  <path d="M-160 -115 Q0 -160 160 -115 L130 -20 Q0 40 -130 -20 Z" fill="#ff9a36" stroke="#e0342c" strokeWidth="10"/>
+  <path d="M-120 -110 Q0 -145 120 -110" fill="none" stroke="#fff1a0" strokeWidth="12" strokeLinecap="round"/>
+  <path d={`M120 -20 Q${160+pour*35} 70 ${140+pour*45} 190`} fill="none" stroke="#ff9a36" strokeWidth={16+pour*18} strokeLinecap="round" opacity={pour}/>
+  {Array.from({length:12},(_,i)=>{const k=(frame*2+i*27)%180;return <circle key={i} cx={140+Math.sin(frame/4+i)*25+pour*35} cy={-10+k*pour} r={4+i%4*3} fill={i%2?'#ffd21f':'#fff1a0'} opacity={pour*(.8-k/240)}/>;})}
+  <path d="M-240 -190 Q-300 -120 -240 -50 M240 -190 Q300 -120 240 -50" fill="none" stroke="#b96b43" strokeWidth="26" strokeLinecap="round"/>
+  <rect x="-90" y="110" width="180" height="80" rx="20" fill="#5b3928" stroke={K} strokeWidth="12"/>
+  <path d="M-65 145 H65" stroke="#ffd21f" strokeWidth="12" strokeLinecap="round"/>
+ </g>
+);
