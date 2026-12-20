@@ -7,8 +7,8 @@ import { Meso, Silk, SimGrid } from './sets2';
 import { Person } from './chars';
 import { BigText, Chip, OutputCard, Bubble, clamp, easeOut } from './ui';
 import { TinOre, WoodenPlough, BronzeSword, SpeechBubble, CrackEffect, WoodenPloughDetail } from './demir';
-import { TinQueue, EmptyTinCrate, BronzeLegion, BronzeShield, WoodenField, BronzeNightVillage, BronzeAtmosphere, SimulationHUD, IronShockLayer, PalacePriceTag, BronzeTower, Dust } from './demir2';
-import { Stamp } from './fx';
+import { TinQueue, EmptyTinCrate, BronzeLegion, BronzeShield, WoodenField, BronzeNightVillage, BronzeAtmosphere, SimulationHUD, IronShockLayer, PalacePriceTag, BronzeTower } from './demir2';
+import { Stamp, Dust } from './fx';
 import CARDS from './ciktilar.json';
 
 const K = '#0a0a0a';
