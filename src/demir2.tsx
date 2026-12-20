@@ -537,3 +537,17 @@ export const EmptyTinCrate:React.FC<D & {open?:number}> = ({x,y,s=1,frame,open=1
   {Array.from({length:8},(_,i)=><circle key={i} cx={-130+i*37} cy={20+Math.sin(frame/4+i)*8} r={4+i%3*3} fill="#9baab5" opacity={.25}/>)}
  </g>
 );
+
+
+/** SİMÜLASYON #10 badge'inde hareket eden kayıt ışığı ve dijital scan sweep. */
+export const SimulationHeaderGlint:React.FC<{frame:number;x?:number;y?:number}> = ({frame,x=192,y=80})=>(
+ <g transform={`translate(${x} ${y})`}>
+  <circle cx="118" cy="-15" r={7+Math.sin(frame/3)*3} fill="#e0342c" stroke={K} strokeWidth="4"/>
+  <circle cx="118" cy="-15" r={18+Math.sin(frame/4)*5} fill="#e0342c" opacity=".12"/>
+  <path d={`M${-130+((frame*5)%260)} -28 l24 0 l-24 56 l-24 0 Z`} fill="#ffd21f" opacity=".16"/>
+  <path d="M-140 24 H140" stroke="#ffd21f" strokeWidth="3" strokeDasharray="8 14" opacity=".25"/>
+  <path d="M-140 -24 H140" stroke="#39f0a0" strokeWidth="2" strokeDasharray="4 16" opacity=".18"/>
+  <circle cx={-120+((frame*3)%240)} cy="24" r="4" fill="#fff4b0" opacity=".7"/>
+  <path d="M-12 -40 L0 -52 L12 -40 M-12 40 L0 52 L12 40" fill="none" stroke="#39f0a0" strokeWidth="4" strokeLinecap="round" opacity=".35"/>
+ </g>
+);
