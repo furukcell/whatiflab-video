@@ -66,28 +66,29 @@ const IndustrialBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,
    <Dust frame={frame} n={36} col="#8d969e" op={.6} speed={1.5} up/>
   </g>}
   {n===5&&<g>
-   <BronzeSteamEngineDetail x={540} y={1240} s={.58} frame={frame}/>
-   <Person x={220} y={1570} s={.78} frame={frame} act="think" shirt="#3da86b" hat="straw"/>
-   <Person x={860} y={1570} s={.78} frame={frame} act="hold" shirt="#3a3a52" hat="top" flip/>
-   <BronzeCasting x={540} y={1510} s={.55} frame={frame} pour={clamp(p/2)}/>
+   <BronzeFactory x={540} y={1280} s={.75}/>
+   <PalacePriceTag x={540} y={850} s={.62} frame={frame} price="HAZİNE SATILDI"/>
+   <BronzeCasting x={540} y={1500} s={.52} frame={frame} pour={clamp(p/2)}/>
   </g>}
   {n===6&&<g>
-   <InventorMachine x={540} y={1260} s={.68} frame={frame} failed={false}/>
+   <BronzeFactory x={540} y={1300} s={.8}/>
+   <BronzeSteamEngineDetail x={540} y={1120} s={.62} frame={frame}/>
+   <PalacePriceTag x={540} y={820} s={.72} frame={frame} price="FABRİKA = SARAY"/>
+   <ImpactLabel x={540} y={700} s={.58} frame={frame} txt="AYNI FİYAT" col="#e0342c"/>
+  </g>}
+  {n===7&&<g>
+   <InventorMachine x={540} y={1250} s={.72} frame={frame} failed={false}/>
+   <BronzeSteamEngineDetail x={540} y={1120} s={.56} frame={frame}/>
    <ImpactLabel x={540} y={760} s={.65} frame={frame} txt="ÇALIŞ!" col="#ffd21f"/>
    <g opacity={.7}><path d="M-40 900 L1120 1280 M1120 900 L-40 1280" stroke="#ffd21f" strokeWidth="10"/></g>
   </g>}
-  {n===7&&<g>
+  {n===8&&<g>
    <InventorMachine x={540} y={1250} s={.72} frame={frame} failed/>
    <BronzeSteamEngineDetail x={540} y={1120} s={.56} frame={frame}/>
    <Stamp p={p} txt="BAŞLAMADI!" x={540} y={720} col="#e0342c" rot={8}/>
    <Glitch frame={frame}/>
    <DebrisRain x={540} y={980} s={.72} frame={frame} amount={34} fall={1.35}/>
    <Dust frame={frame} n={42} col="#ff9a36" op={.65} speed={2.1} up/>
-  </g>}
-  {n>=8&&<g>
-   <BronzeForge x={540} y={1440} s={.7} frame={frame} heat={.3}/>
-   <InventorMachine x={540} y={1200} s={.6} frame={frame} failed/>
-   <ImpactLabel x={540} y={760} s={.6} frame={frame} txt="STOP" col="#e0342c"/>
   </g>}
  </g>
 );
@@ -156,9 +157,9 @@ export const Scene6:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
   {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="BAŞLAMADI!" hot/>}
   {n===1&&title('YIL 1500 → 1800','#39f0a0')}
   {n===2&&title('BRONZ MAKİNE')}
-  {n===3&&title('İMKÂNSIZ MALİYET','#ff5a4a')}
-  {n===4&&title('FABRİKA SARAY KADAR PAHALI','#ff5a4a')}
-  {n===5&&title('FABRİKA KURMAK İÇİN HAZİNE','#ff5a4a')}
+  {n===3&&title('BÜYÜK ÖLÇEKTE ÜRETİM YOK','#ff5a4a')}
+  {n===4&&title('BRONZ MAKİNE İNANILMAZ PAHALI','#ff5a4a')}
+  {n===5&&title('ÖNCE HAZİNE SATILDI','#ff5a4a')}
   {n===6&&title('FABRİKA = SARAY FİYATI','#ff5a4a')}
   {n===7&&title('MUCİT: ÇALIŞMASI LAZIM!','#fff')}\n  {n===8&&title('MAKİNE: NE BEKLİYORSUN?','#ff5a4a')}
   
