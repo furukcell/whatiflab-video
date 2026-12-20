@@ -95,7 +95,13 @@ const TodayBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})
 const TodayHUD:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>{
  const progress=clamp((n-1+p/4)/7);
  const year=Math.round(1800+226*progress);
- return <SimulationHUD frame={frame} year={year} stock={0} red/>;
+ return <g>
+  <rect x="42" y="44" width="300" height="70" rx="22" fill="#07121e" stroke="#ffd21f" strokeWidth="6"/>
+  <text x="192" y="92" textAnchor="middle" fontSize="34" fontWeight="900" fill="#ffd21f" fontFamily="monospace">SİMÜLASYON #10</text>
+  <rect x="42" y="130" width="300" height="78" rx="22" fill="#07121e" stroke="#39f0a0" strokeWidth="6"/>
+  <text x="192" y="184" textAnchor="middle" fontSize="42" fontWeight="900" fill="#39f0a0" fontFamily="monospace">YIL {year}</text>
+  <circle cx="310" cy="65" r={7+Math.sin(frame/3)*2} fill="#e0342c"/>
+ </g>;
 };
 
 export const Scene7:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,frame,s})=>{
