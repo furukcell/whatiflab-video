@@ -60,8 +60,8 @@ export const Scene3: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <Chip txt="KALAY FİYATI ZAMLANDI" at={at(5)+0.2} t={t} x={540} y={450} size={48} col="#ff5a4a"/>
    </g>}
    {n===6&&<g>
-    <Person x={250} y={1530} s={1.7} frame={frame} act="talk" shirt="#3da86b" hat="straw"/>
-    <Person x={830} y={1530} s={1.7} frame={frame} act="talk" shirt="#c58b4a" hat="straw" flip/>
+    <Person x={250} y={1530} s={1.7} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
+    <Person x={830} y={1530} s={1.7} frame={frame} act="wave" shirt="#c58b4a" hat="straw" flip/>
     <Bubble x={350} y={900} lines={['KALAY','GELDİ Mİ?']} p={(p-0.1)/0.35} w={500} fs={54}/>
     <Bubble x={740} y={1120} lines={['GELMEDİ...','TOPRAĞI İKNA EDELİM']} p={(p-0.55)/0.35} w={620} fs={44}/>
     <TinOre x={540} y={690} s={0.45}/>
