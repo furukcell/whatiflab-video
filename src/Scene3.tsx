@@ -73,7 +73,12 @@ const FarmBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=
    <g opacity={.6}><path d="M120 1150 Q540 980 960 1150" fill="none" stroke="#ffd21f" strokeWidth="12" strokeDasharray="24 18"/></g>
    <Dust frame={frame} n={28} col="#d5a45d" op={.4} speed={1}/>
   </g>}
-  {n>=8&&<g><EmptyTinCrate x={540} y={1280} s={.95} frame={frame} open={1}/><Stamp p={p} txt="BAŞLAMADI!" x={540} y={820} col="#e0342c" rot={-7}/></g>}
+  {n===8&&<g>
+   <EmptyTinCrate x={540} y={1280} s={.72} frame={frame} open={1}/>
+   <WoodenField x={540} y={1460} s={.52} frame={frame} furrow={.45}/>
+   <Stamp p={p} txt="YOK!" x={540} y={820} col="#e0342c" rot={-7}/>
+   <Dust frame={frame} n={28} col="#d5a45d" op={.45} speed={.8}/>
+  </g>}
  </g>
 );
 
