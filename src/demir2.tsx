@@ -214,14 +214,16 @@ export const BronzeAtmosphere:React.FC<{frame:number;mode?:'sunset'|'war'|'coal'
 
 
 /** Ortak sahne üstü kamera/partikül/şok imzası; üç beat vuruşunda damga cızırtısı. */
-import { cam, Dust, Glitch, Stamp } from './fx';
+import { cam, shake, Dust, Glitch, Stamp } from './fx';
 
 export const IronShockLayer:React.FC<{frame:number;t:number;p:number;scene:number;stamp?:string;hot?:boolean}> = ({frame,t,p,scene,stamp='ÇÖKTÜ!',hot=false})=>{
  const phase=p%3.2;
  const active=phase<.42;
  const stampP=phase;
  const glitchOn=hot&&phase>.08&&phase<.24;
- return <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,pointerEvents:'none',...cam(p,frame,{push:.012,max:.055,sway:4,origin:'50% 55%'})}}>
+ const hit=shake(t,t-phase,hot?18:10,.42);
+ const camera=cam(p,frame,{push:.012,max:.055,sway:4,origin:'50% 55%'});
+ return <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{...camera,transform:`translate(${hit.x}px,${hit.y}px) ${camera.transform}`,pointerEvents:'none'}}>
   <defs>
    <radialGradient id={`iron-vignette-${scene}`}>
     <stop offset="48%" stopColor="#000" stopOpacity="0"/>
@@ -565,3 +567,15 @@ export const MetalShineTrail:React.FC<{frame:number;x:number;y:number;w?:number}
   {[-1,1].map(d=><path key={d} d={`M${offset+d*50} -25 l${d*15} -15 l${d*15} 15`} fill="none" stroke="#ffd21f" strokeWidth="5" strokeLinecap="round"/>)}
  </g>;
 };
+
+
+/** Köşe simülasyon kimliği: ince sarı çerçeve, pulse LED ve hareketli scan stripe. */
+export const SimulationCornerBadge:React.FC<{frame:number;x?:number;y?:number}> = ({frame,x=52,y=64})=>(
+ <g transform={`translate(${x} ${y}) rotate(${Math.sin(frame/15)*1.2})`}>
+  <rect width="300" height="70" rx="20" fill="#07121e" stroke="#ffd21f" strokeWidth="6"/>
+  <text x="150" y="46" textAnchor="middle" fontSize="34" fontWeight="900" fill="#ffd21f" fontFamily="monospace">SİMÜLASYON #10</text>
+  <circle cx="275" cy="18" r={7+Math.sin(frame/3)*2} fill="#e0342c" stroke={K} strokeWidth="3"/>
+  <path d={`M${-140+((frame*4)%280)} 10 l25 0 l-25 50 l-25 0 Z`} fill="#fff4b0" opacity=".15"/>
+  <path d="M-135 58 H135" stroke="#39f0a0" strokeWidth="2" strokeDasharray="4 12" opacity=".25"/>
+ </g>
+);
