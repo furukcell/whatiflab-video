@@ -153,11 +153,15 @@ export const Scene7:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     <Bubble x={540} y={730} lines={["2026... AMA","ORTAÇAĞ GİBİ!"]} p={(p-0.2)/0.35} w={700} fs={58}/>
     <Chip txt="YIL 2026" at={at(7)+0.2} t={t} x={540} y={430} size={58} col="#39f0a0"/>
    </g>}
-   <TodayBeatLayers frame={frame} n={n} p={p}/>\n   {n>=8&&<g>
+   <TodayBeatLayers frame={frame} n={n} p={p}/>
+   {n>=8&&<g>
     <EmptyHorizon x={540} y={1250} s={1.5}/><MachineFailure x={540} y={980} s={1.0}/>
     <Chip txt="TEK BİR METAL EKSİKLİĞİ..." at={at(8)+0.2} t={t} x={540} y={430} size={50} col="#ff5a4a"/>
    </g>}
-  </Stage>\n  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={7} stamp="YOK!" hot/>}\n  {n===3&&<IronShockLayer frame={frame} t={t} p={p} scene={7} stamp="YOK!" hot/>}\n  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={7} stamp="TREN: YOK!" hot/>}
+  </Stage>
+  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={7} stamp="YOK!" hot/>}
+  {n===3&&<IronShockLayer frame={frame} t={t} p={p} scene={7} stamp="YOK!" hot/>}
+  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={7} stamp="TREN: YOK!" hot/>}
   {n===1&&title('YIL 1800 → 2026','#39f0a0')}
   {n===2&&title('GÖKDELENLER YOK','#ff5a4a')}
   {n===3&&title('TELEFON VAR… ŞARJ YOK','#fff')}
