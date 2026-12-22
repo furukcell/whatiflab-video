@@ -33,9 +33,6 @@ const HookShock:React.FC<{frame:number;t:number;p:number;n:number}> = ({frame,t,
  const hit=n===4||n===5||n===6;
  return <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,pointerEvents:'none'}}>
   {n===4&&frame%18<5&&<Glitch frame={frame}/>}
-  {n===5&&p<.42&&}
-  {n===6&&p<.45&&}
-  {hit&&<Dust frame={frame} n={42} col={n===4?'#ff9a36':'#dce5ec'} op={.55} speed={1.5} up/>}
   <rect width="1080" height="1920" fill="#000" opacity={hit&&p<.08?.28:0}/>
  </svg>;
 };
