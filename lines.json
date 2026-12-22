@@ -1,471 +1,422 @@
 [
-  {
-    "base": "s1_01",
-    "text": "Elinde bir anahtar var.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s1_02",
-    "text": "Cebinde bir çivi, mutfakta bir bıçak.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s1_03",
-    "text": "Hepsinin ortak noktası aynı metal.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s1_04",
-    "text": "Şimdi insanlığın bu metali hiç işlemeyi öğrenmediğini düşün.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.55
-  },
-  {
-    "base": "s1_05",
-    "text": "Dünya taş devrine dönmüyor. Daha sinir bozucu bir şey oluyor.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s1_06",
-    "text": "Bronz Çağı bitmiyor. Hiç bitmiyor.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.8
-  },
-  {
-    "base": "s1_07",
-    "text": "Simülasyonu başlatıyorum.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s2_01",
-    "text": "Önce gerçekte ne olduğuna bakalım.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s2_02",
-    "text": "MÖ 1200 civarı. Dünyanın süper metali bronz.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s2_03",
-    "text": "Bronz, bakır ile kalaydan yapılıyor.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s2_04",
-    "text": "Bakır her yerde var. Kalay ise çok nadir ve binlerce kilometre öteden geliyor.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s2_05",
-    "text": "Yani bütün medeniyet, tek bir ticaret yoluna bağlı.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s2_06",
-    "text": "O yıllarda Doğu Akdeniz'de bir sürü büyük uygarlık art arda çöktü.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s2_07",
-    "text": "Sebepler çok, ama kopan ticaret ağları bunların arasında.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s2_08",
-    "text": "Bronz kıtlaşınca insanlar elindeki son seçeneğe baktı: demir.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s2_09",
-    "text": "O zamana kadar demiri sadece gökten düşen taşlardan tanıyorlardı. Tutankamon'un hançeri bile göktaşı demirinden.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s2_10",
-    "text": "Demir cevheri neredeyse her yerde var, ama eritip işlemek zor.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s2_11",
-    "text": "İnsanlar çaresizlikten öğrendi.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s2_12",
-    "text": "Bu simülasyonda öğrenmiyorlar.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.7
-  },
-  {
-    "base": "s3_01",
-    "text": "Kalay yolları kapandı. Krallar panikte.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s3_02",
-    "text": "Bronz azalınca önce kime verilecek? Çiftçiye mi, askere mi?",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s3_03",
-    "text": "Krallar askeri seçiyor. Tabii ki.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s3_04",
-    "text": "Pulluk ahşapta kalıyor.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s3_05b",
-    "text": "Kalay fiyatı bu hafta da zamlandı.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s3_05",
-    "text": "Köylü toprağı, kral ise sınırı eşiyor.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s3_06",
-    "text": "Çiftçi komşusuna sesleniyor: \"Kalay geldi mi?\"",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.35
-  },
-  {
-    "base": "s3_07",
-    "text": "Komşu: \"Gelmedi. Bu yıl da toprağı ikna edeceğiz.\"",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.6
-  },
-  {
-    "base": "s4_01",
-    "text": "Yüz yıl geçti. Dünya hâlâ kalay peşinde.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s4_02",
-    "text": "Savaşların sebebi artık toprak değil, maden yolu.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s4_03",
-    "text": "Bronz pahalı olduğu için ordular küçük kalıyor.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s4_04",
-    "text": "Küçük ordu, küçük krallık demek.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s4_05b",
-    "text": "Ordu küçük ama gururu büyük.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s4_05",
-    "text": "Büyük imparatorluk kurmak için gereken silahı herkese dağıtmak mümkün değil.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s4_06",
-    "text": "Ve çiftçi hâlâ elinde ahşap aletle orman temizlemeye çalışıyor.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s4_07",
-    "text": "Yeni tarla açılamayınca nüfus büyümüyor.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s4_08",
-    "text": "Bir komutan haritaya bakıyor: \"Şu kalay madenini alırsak savaşı kazanırız.\"",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s4_09",
-    "text": "Danışmanı: \"Efendim, herkes aynı haritaya bakıyor.\"",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s5_01",
-    "text": "Bin yıl geçti ve aslında pek bir şey olmadı.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s5_02b",
-    "text": "Hâlâ aynı kalay kuyruğu.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s5_02",
-    "text": "Gerçek tarihte bu dönemde büyük imparatorluklar, güçlü ordular, demir çivili gemiler vardı.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s5_03",
-    "text": "Burada ise her şehir kendi köşesinde, kendi kralında.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s5_04",
-    "text": "Gemi yapımı yavaş, çünkü her bağlantı bronz.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s5_05",
-    "text": "Okyanus aşmak şöyle dursun, kıyıdan uzaklaşmak bile pahalı.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s5_06",
-    "text": "Usta çırağına bağırıyor: \"O bronz keskiyi dikkatli kullan!\"",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s5_07",
-    "text": "Çırak: \"Usta, maaşımın yarısı zaten keskiye gidiyor.\"",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s6_01",
-    "text": "Gerçek tarihte 1700'lerde Sanayi Devrimi başladı.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s6_02",
-    "text": "Buhar makinesi, fabrika, ray, hepsi demir ve çeliğin üzerine kuruldu.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s6_03",
-    "text": "Bu simülasyonda ise bunların hiçbirini büyük ölçekte üretecek metal yok.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s6_04",
-    "text": "Bronzdan makine yapılabilir ama maliyeti inanılmaz.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s6_05b",
-    "text": "Fabrika kurmak için önce hazine satmak gerekiyor.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s6_05",
-    "text": "Bir fabrikayı bronzla kurmak, bir saray yapmakla aynı fiyatta.",
-    "seed": 7,
-    "style": "excited",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s6_06",
-    "text": "Mucit makinesine bakıyor: \"Çalışması lazım!\"",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s6_07",
-    "text": "Makine: \"Beni bronzdan yaptın. Daha ne bekliyorsun?\"",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s7_01",
-    "text": "Simülasyon bugüne ulaştı.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s7_02b",
-    "text": "Telefon yok. Ama mum çok.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s7_02",
-    "text": "Şehirler var ama küçük, ve çoğu hâlâ taş ve ahşaptan.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s7_03",
-    "text": "Gökdelen yok. Köprüler kısa. Tren yok.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s7_04",
-    "text": "Gemiler var ama kıtaları birbirine bağlayacak kadar değil.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s7_05",
-    "text": "Elektrik belki var, bakır sayesinde. Ama onu taşıyacak, kullandıracak makineler yok.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s7_06",
-    "text": "Dünya, 1700'lerde takılı kalmış bir medeniyet.",
-    "seed": 7,
-    "style": "soft",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s8_01",
-    "text": "Ve bütün bunların sebebi bir metal.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.2
-  },
-  {
-    "base": "s8_02",
-    "text": "İnsanlar yine tarım yapıyor, şehir kuruyor, savaşıyor, sevişiyor, ağlıyor.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s8_03",
-    "text": "Ama gökyüzüne uzanan hiçbir yapı yok.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s8_04",
-    "text": "Çünkü medeniyetin kaderi bazen bir madenin sertliğine bağlı.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.3
-  },
-  {
-    "base": "s8_05",
-    "text": "Bir çivi, bir saban, bir ray.",
-    "seed": 7,
-    "style": "punch",
-    "pause_after": 0.65
-  },
-  {
-    "base": "s8_06",
-    "text": "Küçük parçalar. Ama dünyayı onlar taşıyor.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.45
-  },
-  {
-    "base": "s8_07",
-    "text": "WHAT IF LAB. Bir küçük değişiklik, bambaşka bir dünya.",
-    "seed": 7,
-    "style": "drama",
-    "pause_after": 0.9
-  }
+ {
+  "base": "s1_01",
+  "text": "Bir sabah tartıya çıkıyorsun.",
+  "seed": 7,
+  "style": "punch",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s1_02",
+  "text": "Yetmiş kiloydun. Ekranda otuz beş yazıyor.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s1_03",
+  "text": "Diyet yok. Spor yok. Mucize.",
+  "seed": 7,
+  "style": "punch",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s1_04",
+  "text": "Sevincin yaklaşık dört saniye sürüyor.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s1_05",
+  "text": "Çünkü sen zayıflamadın. Dünya zayıfladı.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s1_06",
+  "text": "Yerçekimi yarıya indi.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s1_07",
+  "text": "Uçmuyorsun. Ama birazdan nefesin kesilecek.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s1_08",
+  "text": "Simülasyonu başlatıyorum.",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s2_01",
+  "text": "Önce güzel haber.",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s2_02",
+  "text": "Aynı güçle zıpla. İki kat yükseğe çıkıyorsun.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s2_03",
+  "text": "Nuri hayatında ilk kez smaç basıyor.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s2_04",
+  "text": "Nuri: \"Ben bu işi biliyormuşum!\"",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s2_05",
+  "text": "Mahalledeki teyze de smaç basıyor.",
+  "seed": 7,
+  "style": "punch",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s2_06",
+  "text": "Nuri sessizce topu bırakıyor.",
+  "seed": 7,
+  "style": "punch",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s2_07",
+  "text": "Ağırlığın yarıya indi ama kütlen aynı.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s2_08",
+  "text": "Ayakların yere daha az tutunuyor.",
+  "seed": 7,
+  "style": "punch",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s2_09",
+  "text": "Nuri koşuyor. Nuri fren yapıyor. Nuri duvarla tanışıyor.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s3_01",
+  "text": "Dijital tartıya iki kilo domates koyuyorsun.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s3_02",
+  "text": "Ekranda bir kilo yazıyor.",
+  "seed": 7,
+  "style": "punch",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s3_03",
+  "text": "Müşteri: \"Harika fiyat.\"",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s3_04",
+  "text": "Pazarcı: \"Abi ben battım.\"",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s3_05",
+  "text": "Ertesi gün dededen kalma kefeli terazi geri dönüyor.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s3_06",
+  "text": "Çünkü o, iki tarafı karşılaştırıyor. Yerçekimi umurunda değil.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s4_01",
+  "text": "Şimdi kötü haber.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s4_02",
+  "text": "Havanın da ağırlığı var. Basınç dediğimiz şey o.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s4_03",
+  "text": "Dakikalar içinde hava yukarı genleşiyor, basınç yaklaşık yarıya düşüyor.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s4_04",
+  "text": "Deniz kenarındasın, ciğerlerin kendini Everest ana kampında sanıyor.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s4_05",
+  "text": "Başın dönüyor. Merdivende tıkanıyorsun.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s4_06",
+  "text": "Kalp ve akciğer hastaları için durum çok ciddi.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s4_07",
+  "text": "Nuri sakinleşmek için çay koyuyor.",
+  "seed": 7,
+  "style": "punch",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s4_08",
+  "text": "Su seksen iki derece civarında kaynıyor.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s4_09",
+  "text": "Çay demlenmiyor.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s4_10",
+  "text": "Türkiye resmen kriz ilan ediyor.",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s5_01",
+  "text": "Demlenemeyen çayın siniriyle Nuri arabaya biniyor.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s5_02",
+  "text": "Lastik yola yarı kuvvetle basıyor. Arabanın kütlesi aynı.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s5_03",
+  "text": "Elli kilometre hızda fren mesafesi on iki metreydi. Şimdi yaklaşık yirmi beş.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s5_04",
+  "text": "Nuri: \"Fren tutmuyor!\"",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s5_05",
+  "text": "Fren: \"Ben tutuyorum. Yol tutmuyor.\"",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s6_01",
+  "text": "Okyanusun dibindeki su, üstündeki suyun ağırlığıyla sıkışmış halde.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s6_02",
+  "text": "Ağırlık yarıya inince okyanus gevşiyor. Resmen şişiyor.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s6_03",
+  "text": "Kaba hesapla deniz on metreden fazla yükseliyor.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s6_04",
+  "text": "Deniz manzaralı evin artık deniz içi manzaralı.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s6_05",
+  "text": "Emlakçı: \"Balkondan balık tutabilirsiniz.\"",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s7_01",
+  "text": "Uyduları yörüngede tutan çekim yarıya indi, ama hızları aynı.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s7_02",
+  "text": "Bu hız artık Dünya'dan kaçmaya yetiyor.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s7_03",
+  "text": "Navigasyon: \"Rota yeniden hesaplanıyor.\"",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s7_04",
+  "text": "Hesaplanamıyor.",
+  "seed": 7,
+  "style": "punch",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s7_05",
+  "text": "Ay da uzaklaşıyor. Büyük ihtimalle sonunda Güneş onu elimizden alıyor.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s7_06",
+  "text": "Şairler işsiz.",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s8_01",
+  "text": "Peki insanlık biter mi? Büyük ihtimalle hayır.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s8_02",
+  "text": "Peru'da beş bin metrenin üstünde yaşayan insanlar var.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s8_03",
+  "text": "Vücut alışabiliyor. Ama herkes değil, bir günde hiç değil.",
+  "seed": 7,
+  "style": "soft",
+  "pause_after": 0.2
+ },
+ {
+  "base": "s8_04",
+  "text": "Basınçlı evler yapılıyor.",
+  "seed": 7,
+  "style": "punch",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s8_05",
+  "text": "Ve insanlığın en büyük icadı geliyor: düdüklü çaydanlık.",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s8_06",
+  "text": "Nuri sonunda çayını içiyor.",
+  "seed": 7,
+  "style": "punch",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s8_07",
+  "text": "Sevinçle zıplıyor.",
+  "seed": 7,
+  "style": "excited",
+  "pause_after": 0.3
+ },
+ {
+  "base": "s8_08",
+  "text": "Tavanı unutmuştu.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s8_09",
+  "text": "Meğer yerçekimi sadece seni tutmuyormuş.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s8_10",
+  "text": "Havayı, denizi, Ay'ı ve çayını da tutuyormuş.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.45
+ },
+ {
+  "base": "s8_11",
+  "text": "WHAT IF LAB. Bir küçük değişiklik, bambaşka bir dünya.",
+  "seed": 7,
+  "style": "drama",
+  "pause_after": 0.9
+ }
 ]
