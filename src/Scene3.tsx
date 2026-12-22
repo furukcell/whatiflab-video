@@ -153,10 +153,10 @@ export const Scene3: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
    </g>}
    <FarmBeatLayers frame={frame} n={n} p={p}/>
   </Stage>
-  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="" hot}
-  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="ZAMLANDI!" hot}
-  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="YOK!" hot/>}
-  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="" hot}
+  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="" hot/>}
+  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="ZAMLANDI!" hot/>}
+  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="" hot/>}
+  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="" hot/>}
   {n===1&&title('KRALLAR PANİKTE','#fff')}
   {n===2&&title('KALAY KASASI BOŞ','#ff5a4a')}
   {n===3&&title('ASKER ÖNCELİKLİ','#ffd21f')}
