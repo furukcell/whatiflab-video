@@ -123,23 +123,9 @@ export const Scene6:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     
     
    </g>}
-   {n===7&&<g>
-    <Person x={260} y={1620} s={1.8} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.8} frame={frame} act="think" shirt="#3a3a52" hat="top" flip/>
-    <BronzeSteamEngine x={540} y={1130} s={1.1} frame={frame}/>
-    <MachineFailure x={540} y={960} s={0.8}/>
-    <Bubble x={340} y={720} lines={["ÇALIŞMASI","LAZIM!"]} p={(p-0.1)/0.35} w={470} fs={48}/>
-    
-   </g>}
+   {n===7&&<g><Person x={260} y={1620} s={1.7} frame={frame} act="wave" shirt="#3da86b" hat="straw"/><Bubble x={540} y={700} lines={["ÇALIŞMASI","LAZIM!"]} p={(p-0.1)/0.35} w={470} fs={48}/></g>}
    <IndustrialBeatLayers frame={frame} n={n} p={p}/>
-   {n===8&&<g>
-    <Person x={260} y={1620} s={1.7} frame={frame} act="shrug" shirt="#3da86b" hat="straw"/>
-    <Person x={820} y={1620} s={1.7} frame={frame} act="wave" shirt="#3a3a52" hat="top" flip/>
-    <BronzeSteamEngineDetail x={540} y={1120} s={.62} frame={frame}/>
-    <MachineFailure x={540} y={950} s={1.2}/>
-    <Bubble x={760} y={700} lines={["BENİ BRONZDAN","YAPTIN. NE BEKLİYORSUN?"]} p={(p-0.1)/0.35} w={600} fs={42}/>
-    
-   </g>}
+   {n===8&&<g><Person x={260} y={1620} s={1.6} frame={frame} act="shrug" shirt="#3da86b" hat="straw"/><Bubble x={700} y={700} lines={["BENİ BRONZDAN","YAPTIN. NE BEKLİYORSUN?"]} p={(p-0.1)/0.35} w={600} fs={42}/></g>}
   </Stage>
   {n===3&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="YOK!" hot/>}
   {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={6} stamp="ZAMLANDI!" hot/>}
