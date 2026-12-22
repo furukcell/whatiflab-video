@@ -14,7 +14,7 @@ export const W = (id: string, key: string, n = 0): number => {
 };
 
 // Çıktı kartı: sahnenin son cümlesi biterken açılır, satırlar CARD_ROW sn arayla yazılır, make_timing.py aynı sabitleri kullanır.
-export const CARD_ROW = 1.3;
+export const CARD_ROW = 0.6;
 export const cardAt = (sc: string): number => {
   const ls = LINES.filter((l: any) => l.scene === sc);
   return ls[ls.length - 1].end - 0.2;
