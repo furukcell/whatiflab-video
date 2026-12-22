@@ -67,9 +67,9 @@ const TodayHUD:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>{
  const year=Math.round(1800+226*progress);
  return <g>
   <rect x="42" y="44" width="300" height="70" rx="22" fill="#07121e" stroke="#ffd21f" strokeWidth="6"/>
-  <text x="192" y="92" textAnchor="middle" fontSize="24" fontWeight="700" fill="#ffd21f" opacity=".4 fontFamily="monospace">SİMÜLASYON #10</text>
+  <text x="192" y="92" textAnchor="middle" fontSize="24" fontWeight="700" fill="#ffd21f" opacity=".4" fontFamily="monospace">SİMÜLASYON #10</text>
   <rect x="42" y="130" width="300" height="78" rx="22" fill="#07121e" stroke="#39f0a0" strokeWidth="6"/>
-  <text x="192" y="184" textAnchor="middle" fontSize="28" fontWeight="700" fill="#39f0a0" opacity=".42 fontFamily="monospace">YIL {year}</text>
+  <text x="192" y="184" textAnchor="middle" fontSize="28" fontWeight="700" fill="#39f0a0" opacity=".42" fontFamily="monospace">YIL {year}</text>
   <circle cx="310" cy="65" r={7+Math.sin(frame/3)*2} fill="#e0342c"/>
  </g>;
 };
