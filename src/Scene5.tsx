@@ -144,9 +144,6 @@ export const Scene5:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
     
    </g>}
   </Stage>
-  {n===2&&}
-  {n===6&&}
-  {n===8&&}
   {n===1&&title('BİN YIL GEÇTİ','#39f0a0')}
   {n===2&&title('HÂLÂ AYNI KALAY KUYRUĞU','#ff5a4a')}
   {n===3&&title('GERÇEK TARİHTE BÜYÜK İMPARATORLUKLAR','#fff')}
@@ -154,7 +151,6 @@ export const Scene5:React.FC<{t:number;frame:number;s:number;e:number}> = ({t,fr
   {n===5&&title('GEMİ YAPIMI YAVAŞ','#ff9a36')}
   {n===6&&title('OKYANUS AŞMAK PAHALI','#ff5a4a')}
   
-  undefined
   <OutputCard t={t} at={cardAt('s5')} rows={(CARDS as any).s5}/>
  </AbsoluteFill>;
 };
