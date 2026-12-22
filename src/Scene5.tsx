@@ -6,8 +6,8 @@ import { Stage } from './Stage';
 import { Meso, Silk, SimGrid } from './sets2';
 import { Person } from './chars';
 import { BigText, OutputCard, Bubble, clamp } from './ui';
-import { BronzeMap, TradeRoute, BronzeShip, SmallCity, CrackEffect, BronzeMapDetail, IronRailDetail } from './demir';
-import { BronzeAtmosphere, TinQueue, CoastBoundShip, BronzeDock, BronzeBridge, BronzeArmory, PalacePriceTag, IronShockLayer, BronzeTower } from './demir2';
+import {BronzeMap, TradeRoute, BronzeShip, SmallCity, BronzeMapDetail, IronRailDetail} from './demir';
+import {BronzeAtmosphere, TinQueue, CoastBoundShip, BronzeDock, BronzeBridge, BronzeArmory, PalacePriceTag, BronzeTower} from './demir2';
 import { Dust } from './fx';
 import CARDS from './ciktilar.json';
 
