@@ -222,15 +222,10 @@ export const Scene8:React.FC<{t:number;frame:number;s:number;e:number}>=({t,fram
    {(n===6||n===7)&&<PullbackRings frame={frame} p={p}/>} 
    {n>=7&&<g>
     <g transform={`translate(540 900) scale(${1+0.1*Math.sin(frame/8)})`}><WhatIfLabOutro x={0} y={0} s={1.8}/></g>
-    <Label x={540} y={1320} txt="ABONE OL • YENİ EVRENLER" s={48} c="#39f0a0"/>
+    <Label x={540} y={1320} txt="ABONE OL" s={48} c="#39f0a0"/>
    </g>}
   </Stage>
-  {n===3&&<IronShockLayer frame={frame} t={t} p={p} scene={8} stamp="YOK!" hot/>}
-  {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={8} stamp="WHAT IF LAB"/>}
   {n===1&&<BigText t={t} start={at(1)+0.2} end={at(2)} y={330} lines={[[{t:'BİR ',c:'#fff'},{t:'METALİN YOKLUĞU',c:'#39f0a0'}]]}/>} 
   {n===3&&<BigText t={t} start={at(3)+0.2} end={at(4)} y={330} lines={[[{t:'GÖĞE ',c:'#fff'},{t:'UZANAN YOK',c:'#ff5a4a'}]]}/>} 
-  {n===7&&<BigText t={t} start={at(7)+0.2} end={at(7)+3} y={330} lines={[[{t:'WHAT IF LAB',c:'#39f0a0'}]]}/>} 
-  {n===7&&<><FinaleTagline frame={frame} p={p}/><svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,pointerEvents:'none'}}><OutroLensFlare frame={frame}/></svg></>}  
-  <OutputCard t={t} at={cardAt('s8')} rows={(CARDS as any).s8}/>
  </AbsoluteFill>;
 };
