@@ -140,7 +140,7 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <Person x={300} y={1530} s={1.6} frame={frame} act="hold" shirt="#3da86b" hat="straw"/>
     <BronzeForest x={540} y={1420} s={.68} frame={frame} cut={clamp(p/3)}/>
     <WoodenPloughDetail x={540} y={1170} s={.55} frame={frame}/>
-    <Stamp p={p} txt="YOK!" x={540} y={720} col="#e0342c" rot={7}/>
+    
     
    </g>}
    {n===8&&<g>
@@ -169,7 +169,7 @@ export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
   {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="" hot/>}
   {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="ÇÖKTÜ!" hot/>}
   {n===9&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="" hot/>}
-  {n===10&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="YOK!" hot/>}
+  {n===10&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="" hot/>}
   {n===1&&title('YIL 100 → 500','#39f0a0')}
   {n===2&&title('MADEN İÇİN SAVAŞ','#ff5a4a')}
   {n===3&&title('BRONZ PAHALI')}
