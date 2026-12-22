@@ -7,7 +7,7 @@ import { Meso, SimGrid, Silk } from './sets2';
 import { Person } from './chars';
 import { BigText, OutputCard, clamp } from './ui';
 import { CopperOre, TinOre, BronzeMap, TradeRoute, Caravan, RuinedCity, MeteorDagger, IronKey, IronKeyDetail, BronzeMapDetail, CrackEffect, SpeechBubble, MeteorImpact } from './demir';
-import { OreMine, OreCart, AnimatedTradeRoute, AnimatedCaravan, CollapsingCity, OreVein, BronzeForge, BronzeCasting, BronzeAtmosphere, BronzeNightVillage, Miner, IronShockLayer, BronzeLegion, BronzeShield, ArrowVolley, BronzeTower, DebrisRain, BronzeArmory, EmptyTinCrate, MetalFlare } from './demir2';
+import {OreMine, OreCart, AnimatedTradeRoute, AnimatedCaravan, CollapsingCity, OreVein, BronzeForge, BronzeCasting, BronzeAtmosphere, BronzeNightVillage, Miner, IronShockLayer, BronzeLegion, BronzeShield, BronzeTower, DebrisRain, BronzeArmory, EmptyTinCrate, MetalFlare} from './demir2';
 import { Glitch, Dust } from './fx';
 import CARDS from './ciktilar.json';
 
