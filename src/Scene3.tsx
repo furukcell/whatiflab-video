@@ -5,18 +5,18 @@ import { beats } from './scene';
 import { Stage } from './Stage';
 import { Meso, Silk, SimGrid } from './sets2';
 import { Person } from './chars';
-import { BigText, Chip, OutputCard, Bubble, clamp, easeOut } from './ui';
+import { BigText, OutputCard, Bubble, clamp, easeOut } from './ui';
 import { TinOre, WoodenPlough, BronzeSword, SpeechBubble, CrackEffect, WoodenPloughDetail } from './demir';
 import { TinQueue, EmptyTinCrate, BronzeLegion, BronzeShield, WoodenField, BronzeNightVillage, BronzeAtmosphere, SimulationHUD, IronShockLayer, PalacePriceTag, BronzeTower } from './demir2';
-import { Stamp, Dust } from './fx';
+import { Dust } from './fx';
 import CARDS from './ciktilar.json';
 
 const K = '#0a0a0a';
 const Year: React.FC<{t:number; p:number}> = ({t,p}) => <g>
-  <rect x="48" y="70" width="360" height="104" rx="24" fill="#07121e" stroke="#39f0a0" strokeWidth="7"/>
-  <text x="228" y="138" textAnchor="middle" fontSize="54" fontWeight="900" fill="#39f0a0" fontFamily="monospace">YIL {Math.round(clamp(p/7)*100)}</text>
+  <rect x="48" y="70" width="360" height="104" rx="24" fill="#07121e" stroke="#39f0a0" strokeWidth="3" opacity=".35"/>
+  <text x="228" y="138" textAnchor="middle" fontSize="30" fontWeight="700" fill="#39f0a0" opacity=".42" fontFamily="monospace">YIL {Math.round(clamp(p/7)*100)}</text>
   <rect x="720" y="80" width="310" height="72" rx="18" fill="#07121e" stroke="#8e9da9" strokeWidth="6"/>
-  <text x="875" y="128" textAnchor="middle" fontSize="34" fontWeight="900" fill="#fff">KALAY STOĞU</text>
+  <text x="875" y="128" textAnchor="middle" fontSize="22" fontWeight="700" fill="#fff" opacity=".4">KALAY STOĞU</text>
   <rect x="720" y="165" width="310" height="34" rx="14" fill="#202833" stroke={K} strokeWidth="5"/>
   <rect x="726" y="171" width={298*(1-clamp(p/7))} height="22" rx="10" fill="#ffd21f"/>
 </g>;
@@ -46,7 +46,7 @@ const FarmBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=
   </g>}
   {n===2&&<g>
    <EmptyTinCrate x={540} y={1240} s={.95} frame={frame} open={1}/>
-   <Stamp p={p} txt="YOK!" x={540} y={850} col="#e0342c" rot={-12}/>
+   
    <g opacity={.5}><path d="M-20 780 L1100 1280 M1100 780 L-20 1280" stroke="#e0342c" strokeWidth="22"/></g>
    <Dust frame={frame} n={36} col="#9baab5" op={.5} speed={1.4} up/>
   </g>}
@@ -64,7 +64,7 @@ const FarmBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=
   {n===5&&<g>
    <TinQueue x={540} y={1510} s={.9} frame={frame} price={clamp(p/2)}/>
    <PalacePriceTag x={540} y={920} s={.75} frame={frame} price="KALAY +%300"/>
-   <Stamp p={p} txt="ZAMLANDI!" x={540} y={680} col="#e0342c" rot={8}/>
+   
   </g>}
   {(n===6||n===7)&&<g>
    <WoodenField x={540} y={1390} s={.65} frame={frame} furrow={.45}/>
@@ -76,7 +76,7 @@ const FarmBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=
   {n===8&&<g>
    <EmptyTinCrate x={540} y={1280} s={.72} frame={frame} open={1}/>
    <WoodenField x={540} y={1460} s={.52} frame={frame} furrow={.45}/>
-   <Stamp p={p} txt="YOK!" x={540} y={820} col="#e0342c" rot={-7}/>
+   
    <Dust frame={frame} n={28} col="#d5a45d" op={.45} speed={.8}/>
   </g>}
  </g>
@@ -104,67 +104,67 @@ export const Scene3: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <TinOre x={540} y={850} s={0.7}/>
     <Person x={280} y={1530} s={1.5} frame={frame} act="think" shirt="#bd7b45" hat="straw"/>
     <Person x={800} y={1530} s={1.5} frame={frame} act="shrug" shirt="#3d7be0" hat="turban"/>
-    <Chip txt="KALAY BEKLENİYOR" at={at(1)+0.3} t={t} x={540} y={450} size={54}/>
+    
    </g>}
    {n===2&&<g>
     <rect x="260" y="820" width="560" height="420" rx="24" fill="#5b4632" stroke={K} strokeWidth="12"/>
     <rect x="310" y="880" width="460" height="300" fill="#1a1a1a" stroke="#9c805f" strokeWidth="8"/>
     <text x="540" y="1040" textAnchor="middle" fontSize="76" fontWeight="900" fill="#e0342c" stroke={K} strokeWidth="8" paintOrder="stroke fill">BOŞ!</text>
     <CrackEffect x={540} y={1050} s={0.8}/>
-    <Chip txt="KALAY KASASI: 0" at={at(2)+0.2} t={t} x={540} y={450} size={62} col="#ff5a4a"/>
+    
    </g>}
    {n===3&&<g>
     <Person x={780} y={1530} s={1.9} frame={frame} act="hold" shirt="#6a2f9a" hat="crown" mustache/>
     {[0,1,2,3].map(i=><g key={i} transform={`translate(${260+i*170} 1050) rotate(${Math.sin(frame/7+i)*10})`}><rect x="-42" y="-100" width="84" height="190" rx="12" fill="#b88945" stroke={K} strokeWidth="8"/><path d="M-20 -50 H20 M-20 0 H20 M-20 50 H20" stroke="#f2d18a" strokeWidth="8"/></g>)}
-    <Chip txt="BRONZ ÖNCE ASKERE" at={at(3)+0.25} t={t} x={540} y={450} size={58}/>
+    
    </g>}
    {n===4&&<g>
     <WoodenPlough x={540} y={1050} s={1.7}/>
     <Person x={300} y={1530} s={1.7} frame={frame} act="hold" shirt="#3da86b" hat="straw"/>
     <Person x={800} y={1530} s={1.4} frame={frame} act="think" shirt="#c58b4a" hat="hood"/>
-    <Chip txt="AHŞAP PULLUK" at={at(4)+0.25} t={t} x={540} y={450} size={64}/>
+    
    </g>}
    {n===5&&<g>
     <TinOre x={540} y={1000} s={1.1}/>
     <g transform={`translate(540 700) scale(${0.8+0.3*Math.sin(frame/5)})`}><rect x="-280" y="-85" width="560" height="170" rx="24" fill="#e0342c" stroke={K} strokeWidth="10"/><text textAnchor="middle" y="25" fontSize="72" fontWeight="900" fill="#fff">+%300</text></g>
     <Person x={220} y={1530} s={1.5} frame={frame} act="shrug" shirt="#3da86b" hat="straw"/>
-    <Chip txt="KALAY FİYATI ZAMLANDI" at={at(5)+0.2} t={t} x={540} y={450} size={48} col="#ff5a4a"/>
+    
    </g>}
    {n===6&&<g>
     <Person x={250} y={1530} s={1.7} frame={frame} act="hold" shirt="#3da86b" hat="straw"/>
     <Person x={830} y={1530} s={1.7} frame={frame} act="think" shirt="#c58b4a" hat="straw" flip/>
     <WoodenField x={540} y={1350} s={.65} frame={frame} furrow={clamp(p/3)}/>
     <WoodenPloughDetail x={540} y={1120} s={.58} frame={frame}/>
-    <Chip txt="KÖYLÜ TOPRAĞI EŞİYOR" at={at(6)+0.25} t={t} x={540} y={450} size={50}/>
+    
    </g>}
    {n===7&&<g>
     <Person x={250} y={1530} s={1.7} frame={frame} act="wave" shirt="#3da86b" hat="straw"/>
     <Person x={830} y={1530} s={1.7} frame={frame} act="think" shirt="#c58b4a" hat="straw" flip/>
     <Bubble x={350} y={900} lines={['KALAY','GELDİ Mİ?']} p={(p-0.1)/0.35} w={500} fs={54}/>
     <TinOre x={540} y={690} s={0.45}/>
-    <Chip txt="ÇİFTÇİ KOMŞUSUNA SESLENİYOR" at={at(7)+0.25} t={t} x={540} y={450} size={48}/>
+    
    </g>}
    {n===8&&<g>
     <Person x={250} y={1530} s={1.7} frame={frame} act="shrug" shirt="#3da86b" hat="straw"/>
     <Person x={830} y={1530} s={1.7} frame={frame} act="wave" shirt="#c58b4a" hat="straw" flip/>
     <Bubble x={740} y={1120} lines={['GELMEDİ.','TOPRAĞI İKNA EDECEĞİZ.']} p={(p-0.1)/0.4} w={620} fs={44}/>
     <EmptyTinCrate x={540} y={1320} s={.55} frame={frame} open={1}/>
-    <Chip txt="KOMŞU: KALAY YOK" at={at(8)+0.25} t={t} x={540} y={450} size={50} col="#ff5a4a"/>
+    
    </g>}
    <FarmBeatLayers frame={frame} n={n} p={p}/>
   </Stage>
-  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="YOK!" hot/>}
-  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="ZAMLANDI!" hot/>}
+  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="" hot}
+  {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="ZAMLANDI!" hot}
   {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="YOK!" hot/>}
-  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="BAŞLAMADI!" hot/>}
+  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="" hot}
   {n===1&&title('KRALLAR PANİKTE','#fff')}
   {n===2&&title('KALAY KASASI BOŞ','#ff5a4a')}
   {n===3&&title('ASKER ÖNCELİKLİ','#ffd21f')}
   {n===4&&title('PULLUK AHŞAPTA','#fff')}
   {n===5&&title('KALAY FİYATI: UÇTU','#ff5a4a')}
   {n===6&&title('TOPRAK EŞİLİYOR','#fff')}
-  {n===7&&title('KALAY GELDİ Mİ?','#fff')}
-  {n===8&&title('BU YIL DA TOPRAĞI İKNA','#ff5a4a')}
+  
+  
   {n===1&&title('YIL 0 → 100','#39f0a0')}
   <OutputCard t={t} at={cardAt('s3')} rows={(CARDS as any).s3}/>
  </AbsoluteFill>;
