@@ -5,10 +5,10 @@ import { beats } from './scene';
 import { Stage } from './Stage';
 import { Meso, Silk, SimGrid } from './sets2';
 import { Person } from './chars';
-import { BigText, OutputCard, Bubble, Stamp, clamp } from './ui';
+import { BigText, OutputCard, Bubble, clamp } from './ui';
 import { BronzeSword, BronzeMap, WoodenPlough, TradeRoute, SmallCity, CrackEffect, BronzeMapDetail, WoodenPloughDetail } from './demir';
 import { BronzeAtmosphere, BronzeLegion, BronzeShield, ArrowVolley, BronzeForest, BronzeBridge, BronzeTower, BronzeNightVillage, SimulationHUD, IronShockLayer, ImpactLabel } from './demir2';
-import { Dust } from './fx';
+import { Dust, Stamp } from './fx';
 import CARDS from './ciktilar.json';
 
 const K = '#0a0a0a';
