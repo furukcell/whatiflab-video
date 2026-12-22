@@ -73,13 +73,7 @@ const FarmBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=
    <g opacity={.6}><path d="M120 1150 Q540 980 960 1150" fill="none" stroke="#ffd21f" strokeWidth="12" strokeDasharray="24 18"/></g>
    <Dust frame={frame} n={28} col="#d5a45d" op={.4} speed={1}/>
   </g>}
-  {n===8&&<g>
-   <EmptyTinCrate x={540} y={1280} s={.72} frame={frame} open={1}/>
-   <WoodenField x={540} y={1460} s={.52} frame={frame} furrow={.45}/>
-   
-   <Dust frame={frame} n={28} col="#d5a45d" op={.45} speed={.8}/>
-  </g>}
- </g>
+   </g>
 );
 
 /** Sayaç: sahne içi n/p ile yıl ve kalay stoğu monotonic ilerler, bar S4'e yaklaşırken kızarır. */
@@ -96,7 +90,7 @@ export const Scene3: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
  const title=(txt:string,col='#ffd21f')=><BigText t={t} start={at(n)+0.22} end={at(n+1)} y={330} lines={[[{t:txt,c:col}]]} base={105}/>;
  return <AbsoluteFill>
   <Stage frame={frame} zoom={zoom} cy={1250} shake={n===2&&p<.3?Math.sin(frame*4)*12:n===5&&p<.25?Math.sin(frame*3)*10:0}>
-   {n<=2? <Silk frame={frame}/>:n<=6?<Meso frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
+   {n<=2? <Silk frame={frame}/>:n<=6?<Meso frame={frame}/>:n===7?<SimGrid frame={frame} tint="#39f0a0"/>:<rect width="1080" height="1920" fill="#101820"/>}
    <Year t={t} p={p}/>
    {n===1&&<g>
     <rect x="160" y="1040" width="760" height="230" rx="30" fill="#6b4b2e" stroke={K} strokeWidth="10"/>
@@ -144,20 +138,12 @@ export const Scene3: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,f
     <TinOre x={540} y={690} s={0.45}/>
     
    </g>}
-   {n===8&&<g>
-    <Person x={250} y={1530} s={1.7} frame={frame} act="shrug" shirt="#3da86b" hat="straw"/>
-    <Person x={830} y={1530} s={1.7} frame={frame} act="wave" shirt="#c58b4a" hat="straw" flip/>
-    <Bubble x={740} y={1120} lines={['GELMEDİ.','TOPRAĞI İKNA EDECEĞİZ.']} p={(p-0.1)/0.4} w={620} fs={44}/>
-    <EmptyTinCrate x={540} y={1320} s={.55} frame={frame} open={1}/>
-    
-   </g>}
-   <FarmBeatLayers frame={frame} n={n} p={p}/>
+      <FarmBeatLayers frame={frame} n={n} p={p}/>
   </Stage>
   {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="" hot/>}
   {n===5&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="ZAMLANDI!" hot/>}
   {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="" hot/>}
-  {n===8&&<IronShockLayer frame={frame} t={t} p={p} scene={3} stamp="" hot/>}
-  {n===1&&title('KRALLAR PANİKTE','#fff')}
+    {n===1&&title('KRALLAR PANİKTE','#fff')}
   {n===2&&title('KALAY KASASI BOŞ','#ff5a4a')}
   {n===3&&title('ASKER ÖNCELİKLİ','#ffd21f')}
   {n===4&&title('PULLUK AHŞAPTA','#fff')}
