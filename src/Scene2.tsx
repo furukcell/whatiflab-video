@@ -5,10 +5,10 @@ import { beats, lerp } from './scene';
 import { Stage } from './Stage';
 import { Meso, SimGrid, Silk } from './sets2';
 import { Person } from './chars';
-import { BigText, Chip, OutputCard, clamp } from './ui';
+import { BigText, OutputCard, clamp } from './ui';
 import { CopperOre, TinOre, BronzeMap, TradeRoute, Caravan, RuinedCity, MeteorDagger, IronKey, IronKeyDetail, BronzeMapDetail, CrackEffect, SpeechBubble, MeteorImpact } from './demir';
 import { OreMine, OreCart, AnimatedTradeRoute, AnimatedCaravan, CollapsingCity, OreVein, BronzeForge, BronzeCasting, BronzeAtmosphere, BronzeNightVillage, Miner, IronShockLayer, BronzeLegion, BronzeShield, ArrowVolley, BronzeTower, DebrisRain, BronzeArmory, EmptyTinCrate, MetalFlare } from './demir2';
-import { Stamp, Glitch, Dust } from './fx';
+import { Glitch, Dust } from './fx';
 import CARDS from './ciktilar.json';
 
 const K = '#0a0a0a';
