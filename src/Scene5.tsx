@@ -64,7 +64,7 @@ const TradeEraLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=
    <BronzeArmory x={540} y={1280} s={.78} frame={frame}/>
    <PalacePriceTag x={540} y={850} s={.58} frame={frame} price="KESKİ: MAAŞIN %50'Sİ"/>
    <Person x={240} y={1560} s={.75} frame={frame} act="wave" shirt="#8b4a32" hat="egypt"/>
-   <Person x={850} y={1560} s={.75} frame={frame} act="shrug" shirt="#b58b4a" hat="hood" flip/>
+   
    
   </g>}
   {n===8&&<g>
