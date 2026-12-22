@@ -61,7 +61,7 @@ const HistoricalBeatLayers:React.FC<{n:number;frame:number;p:number}> = ({n,fram
    <BronzeAtmosphere frame={frame} mode="sunset" p={p}/>
    <BronzeNightVillage x={540} y={1510} s={.75} frame={frame} lamp={.6}/>
    <BronzeTower x={540} y={1320} s={.62} frame={frame}/>
-   <Chip txt="GERÇEK TARİHİ İNCELEYELİM" at={0} t={0} x={540} y={500} size={46} col="#fff"/>
+   
   </g>}
   {n===2&&<g>
    <BronzeArmory x={540} y={1300} s={.82} frame={frame}/>
@@ -83,7 +83,7 @@ const HistoricalBeatLayers:React.FC<{n:number;frame:number;p:number}> = ({n,fram
   {n===6&&<CollapseSequence frame={frame} p={p}/>}
   {n===7&&<g>
    <TradeSequence frame={frame} p={p} broken/>
-   <Stamp p={p} txt="ÇÖKTÜ!" x={540} y={1000} col="#e0342c" rot={-10}/>
+   
    <Glitch frame={frame}/>
    <DebrisRain x={540} y={960} s={.9} frame={frame} amount={30} fall={1.6}/>
   </g>}
@@ -108,7 +108,7 @@ const HistoricalBeatLayers:React.FC<{n:number;frame:number;p:number}> = ({n,fram
   {n===11&&<g>
    <BronzeForge x={540} y={1450} s={.78} frame={frame} heat={1}/>
    <IronKeyDetail x={540} y={900} s={.7} frame={frame}/>
-   <Stamp p={p} txt="ZAMLANDI!" x={540} y={700} col="#e0342c" rot={7}/>
+   
    <Dust frame={frame} n={38} col="#ff9a36" op={.55} speed={1.5} up/>
   </g>}
   {n===12&&<g>
@@ -192,7 +192,7 @@ const RoutePulse:React.FC<{frame:number;p:number;broken?:boolean}> = ({frame,p,b
 const SimulationBadge:React.FC<{frame:number}> = ({frame})=>(
  <g transform={`translate(52 64) rotate(${Math.sin(frame/12)*1.5})`}>
   <rect width="300" height="70" rx="18" fill="#07121e" stroke="#ffd21f" strokeWidth="6"/>
-  <text x="150" y="46" textAnchor="middle" fontSize="34" fontWeight="900" fill="#ffd21f" fontFamily="monospace">SİMÜLASYON #10</text>
+  <text x="150" y="46" textAnchor="middle" fontSize="25" fontWeight="700" fill="#ffd21f" opacity=".48" fontFamily="monospace">SİMÜLASYON #10</text>
   <circle cx="275" cy="18" r="7" fill="#e0342c"/>
  </g>
 );
@@ -204,10 +204,10 @@ const KalayStockHUD:React.FC<{n:number;p:number}> = ({n,p})=>{
  const stock=1-.25*progress;
  return <g>
   <rect x="730" y="55" width="300" height="60" rx="20" fill="#07121e" stroke="#ffd21f" strokeWidth="6"/>
-  <text x="880" y="96" textAnchor="middle" fontSize="30" fontWeight="900" fill="#ffd21f">KALAY STOĞU</text>
+  <text x="880" y="96" textAnchor="middle" fontSize="22" fontWeight="700" fill="#ffd21f" opacity=".45">KALAY STOĞU</text>
   <rect x="730" y="128" width="300" height="44" rx="12" fill="#252a32" stroke={K} strokeWidth="5"/>
   <rect x="737" y="135" width={286*stock} height="30" rx="8" fill="#ffd21f"/>
-  <text x="880" y="218" textAnchor="middle" fontSize="32" fontWeight="900" fill="#fff">STOK: %{Math.round(stock*100)}</text>
+  <text x="880" y="218" textAnchor="middle" fontSize="23" fontWeight="700" fill="#fff" opacity=".42">STOK: %{Math.round(stock*100)}</text>
  </g>;
 };
 
@@ -217,17 +217,17 @@ export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }
   return <AbsoluteFill>
     <Stage frame={frame} zoom={n===1?1.12-Math.min(p*.035,.08):1.04+Math.min(p*.012,.12)} cy={1100} shake={n===6||n===7?Math.sin(frame*3.4)*14:n===9&&p<.3?Math.sin(frame*4)*10:0}>
       {n<=2?<Meso frame={frame}/>:n<=7?<Silk frame={frame}/>:<SimGrid frame={frame} tint={n>=11?'#ff9a36':'#39f0a0'}/>}
-      {n === 1 && <g><RuinedCity x={540} y={1050} s={1.5}/><Chip txt="MÖ 1200" at={at(1)+0.3} t={t} x={540} y={440} size={76}/></g>}
+      {n === 1 && <g><RuinedCity x={540} y={1050} s={1.5}/></g>}
       {n === 2 && <g><BronzeMap x={540} y={850} s={1.6}/><text x="540" y="1200" textAnchor="middle" fontSize="90" fontWeight="900" fill="#f3c27b" stroke={K} strokeWidth="10" paintOrder="stroke fill">BRONZ ÇAĞI</text></g>}
-      {n === 3 && <g><CopperOre x={300} y={900} s={1.3}/><TinOre x={780} y={900} s={1.3}/><Chip txt="BAKIR + KALAY" at={at(3)+0.3} t={t} x={540} y={440} size={64}/></g>}
+      {n === 3 && <g><CopperOre x={300} y={900} s={1.3}/><TinOre x={780} y={900} s={1.3}/></g>}
       {n === 4 && <g><CopperOre x={260} y={900} s={1}/><TinOre x={820} y={900} s={0.9}/><TradeRoute x={540} y={1050} s={1.2}/><Caravan x={540} y={1390} s={1.2} frame={frame}/></g>}
-      {n === 5 && <g><BronzeMap x={540} y={850} s={1.4}/><TradeRoute x={540} y={1050} s={1.35}/><Caravan x={540} y={1390} s={1.2} frame={frame}/><Chip txt="MEDENİYET TİCARETE BAĞLI" at={at(5)+0.3} t={t} x={540} y={440} size={48}/></g>}
-      {n === 6 && <g><RuinedCity x={540} y={1050} s={1.7}/><CrackEffect x={540} y={850} s={1.4}/><Chip txt="UYGARLIKLAR ÇÖKÜYOR" at={at(6)+0.3} t={t} x={540} y={440} size={54}/></g>}
-      {n === 7 && <g><TradeRoute x={540} y={930} s={1.3}/><path d="M430 820 L650 1040 M650 820 L430 1040" stroke="#e0342c" strokeWidth="30" strokeLinecap="round"/><Caravan x={540} y={1390} s={1.1} frame={frame}/><Chip txt="TİCARET AĞI KOPTU" at={at(7)+0.3} t={t} x={540} y={440} size={60}/></g>}
-      {n === 8 && <g><TinOre x={260} y={900} s={0.9}/><CopperOre x={820} y={900} s={0.9}/><IronKey x={540} y={950} s={1.6}/><Chip txt="SON SEÇENEK: DEMİR" at={at(8)+0.3} t={t} x={540} y={440} size={60}/></g>}
-      {n === 9 && <g><MeteorDagger x={540} y={880} s={1.7}/><Chip txt="GÖKTAŞI DEMİRİ" at={at(9)+0.3} t={t} x={540} y={440} size={62}/><text x="540" y="1250" textAnchor="middle" fontSize="48" fontWeight="900" fill="#fff" stroke={K} strokeWidth="9" paintOrder="stroke fill">TUTANKAMON'UN HANÇERİ</text></g>}
-      {n === 10 && <g><CopperOre x={240} y={950} s={1}/><TinOre x={540} y={950} s={1}/><IronKey x={840} y={950} s={1.2}/><Person x={540} y={1530} s={1.6} frame={frame} act="think" shirt="#6b4f35" hat="hood"/><Chip txt="CEVHER BOL • İŞLEMEK ZOR" at={at(10)+0.3} t={t} x={540} y={440} size={48}/></g>}
-      {n === 11 && <g><Person x={540} y={1530} s={1.7} frame={frame} act="shrug" shirt="#b5653a" hat="fez"/><IronKeyDetail x={540} y={850} s={.8} frame={frame}/><CrackEffect x={540} y={850} s={0.8}/><Chip txt="ÇARESİZLİKTEN ÖĞRENDİLER" at={at(11)+0.3} t={t} x={540} y={440} size={48}/></g>}
+      {n === 5 && <g><BronzeMap x={540} y={850} s={1.4}/><TradeRoute x={540} y={1050} s={1.35}/><Caravan x={540} y={1390} s={1.2} frame={frame}/></g>}
+      {n === 6 && <g><RuinedCity x={540} y={1050} s={1.7}/><CrackEffect x={540} y={850} s={1.4}/></g>}
+      {n === 7 && <g><TradeRoute x={540} y={930} s={1.3}/><path d="M430 820 L650 1040 M650 820 L430 1040" stroke="#e0342c" strokeWidth="30" strokeLinecap="round"/><Caravan x={540} y={1390} s={1.1} frame={frame}/></g>}
+      {n === 8 && <g><TinOre x={260} y={900} s={0.9}/><CopperOre x={820} y={900} s={0.9}/><IronKey x={540} y={950} s={1.6}/></g>}
+      {n === 9 && <g><MeteorDagger x={540} y={880} s={1.7}/><text x="540" y="1250" textAnchor="middle" fontSize="48" fontWeight="900" fill="#fff" stroke={K} strokeWidth="9" paintOrder="stroke fill">TUTANKAMON'UN HANÇERİ</text></g>}
+      {n === 10 && <g><CopperOre x={240} y={950} s={1}/><TinOre x={540} y={950} s={1}/><IronKey x={840} y={950} s={1.2}/><Person x={540} y={1530} s={1.6} frame={frame} act="think" shirt="#6b4f35" hat="hood"/></g>}
+      {n === 11 && <g><Person x={540} y={1530} s={1.7} frame={frame} act="shrug" shirt="#b5653a" hat="fez"/><IronKeyDetail x={540} y={850} s={.8} frame={frame}/><CrackEffect x={540} y={850} s={0.8}/></g>}
       {n === 12 && <g><IronKeyDetail x={540} y={850} s={.9} frame={frame}/><CrackEffect x={540} y={850} s={1.1}/><SpeechBubble x={540} y={1180} s={1} text="ÖĞRENMİYORLAR"/></g>}
       <SimulationBadge frame={frame}/><KalayStockHUD n={n} p={p}/>
       <HistoricalParallax frame={frame} n={n} p={p}/>
@@ -236,9 +236,9 @@ export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }
       {(n===5||n===7)&&<RoutePulse frame={frame} p={p} broken={n===7}/>} 
     </Stage>
     {n===6&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ÇÖKTÜ!" hot/>}
-    {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="YOK!" hot/>}
-    {n===11&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ZAMLANDI!" hot/>}
-    {n===12&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="BAŞLAMADI!" hot/>}
+    {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="" hot/>}
+    {n===11&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="" hot/>}
+    {n===12&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="" hot/>}
     {n===1 && title('ÖNCE GERÇEK TARİH','#fff')}{n===2 && title('MÖ 1200 • BRONZ SÜPER METAL')}{n===3 && title('BAKIR + KALAY')}{n===4 && title('KALAY UZAKTAN GELİYOR')}{n===5 && title('MEDENİYET AĞA BAĞLI')}{n===6 && title('ÇÖKÜŞLER BAŞLIYOR','#ff5a4a')}{n===7 && title('TİCARET KOPTU','#ff5a4a')}{n===8 && title('DEMİR SON UMUT','#39f0a0')}{n===9 && title('GÖKTAŞI HANÇER','#aeb7bf')}{n===10 && title('ERİTMEK ZOR','#ff9a36')}{n===11 && title('ÇARESİZLİK','#ff9a36')}{n===12 && title('BU DÜNYADA ÖĞRENİLMİYOR','#ff5a4a')}
     <OutputCard t={t} at={cardAt('s2')} rows={(CARDS as any).s2}/>
   </AbsoluteFill>;
