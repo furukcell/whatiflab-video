@@ -1,38 +1,38 @@
 {
   "s2": [
     "SİMÜLASYON ÇIKTISI #1",
-    "Demir işleme: 0",
-    "Bronz: tek seçenek",
-    "Kalay yolu: tek kırılma noktası"
+    "Zıplama: iki kat",
+    "Teyze: MVP",
+    "Duvar: acımasız"
   ],
   "s3": [
     "SİMÜLASYON ÇIKTISI #2",
-    "Pulluk: ahşap",
-    "Bronz önceliği: asker",
-    "Köylü: kalay bekliyor"
+    "Dijital tartı: yanılıyor",
+    "Kefeli terazi: efsane",
+    "Pazarcı: şüpheli"
   ],
   "s4": [
     "SİMÜLASYON ÇIKTISI #3",
-    "Ordular: küçük",
-    "Savaş sebebi: kalay madeni",
-    "Yeni tarla: açılamıyor"
+    "Hava basıncı: yarı",
+    "Nefes: zor",
+    "Çay: başarısız"
   ],
   "s5": [
     "SİMÜLASYON ÇIKTISI #4",
-    "Demir çivi: yok",
-    "Okyanus gemisi: yok",
-    "Şehirler: birbirinden kopuk"
+    "Fren mesafesi: iki kat",
+    "Viraj: tavsiye edilmez",
+    "Yol: tutmuyor"
   ],
   "s6": [
     "SİMÜLASYON ÇIKTISI #5",
-    "Çelik: yok",
-    "Fabrika: saray fiyatına",
-    "Sanayi Devrimi: başlamadı"
+    "Deniz: yükseldi",
+    "Sahil evi: akvaryum",
+    "Emlakçı: hâlâ iyimser"
   ],
   "s7": [
     "SİMÜLASYON ÇIKTISI #6",
-    "Gökdelen: yok",
-    "Demiryolu: yok",
-    "Teknoloji: 1700'lerde takıldı"
+    "Uydular: gitti",
+    "Ay: vedalaşıyor",
+    "Şairler: perişan"
   ]
 }
