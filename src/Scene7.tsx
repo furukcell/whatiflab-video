@@ -6,7 +6,7 @@ import { Stage } from './Stage';
 import { SimGrid, Street } from './sets2';
 import { Person } from './chars';
 import { BigText, OutputCard, Bubble, clamp } from './ui';
-import {EmptyHorizon, IronKey, IronNail, MachineFailure, CopperOre} from './demir';
+import {EmptyHorizon, MachineFailure, CopperOre} from './demir';
 import {BronzeAtmosphere, BronzeNightVillage, CandleNight, CandlePhoneCloseup, GhostInfrastructure, CoastBoundShip, BronzeDock, BronzeBridge, BronzeTower} from './demir2';
 import { Stamp, Dust } from './fx';
 import CARDS from './ciktilar.json';
