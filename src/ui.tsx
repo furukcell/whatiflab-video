@@ -84,7 +84,9 @@ export const Chip: React.FC<{ txt: string; at: number; t: number; x: number; y: 
 export const CITIES_LL: [number, number][] = [[139.7,35.7],[77.2,28.6],[121.5,31.2],[-46.6,-23.5],[-99.1,19.4],[31.2,30.0],[72.9,19.1],[116.4,39.9],[90.4,23.8],[135.5,34.7],[-74,40.7],[67,24.9],[29,41],[3.4,6.5],[37.6,55.8],[-0.1,51.5],[2.3,48.9],[-118.2,34.0],[-58.4,-34.6],[106.8,-6.2],[127,37.6],[100.5,13.8],[51.4,35.7],[-77,-12],[28,-26.2],[36.8,-1.3],[151.2,-33.9],[-87.6,41.9],[-79.4,43.7],[-3.7,40.4],[13.4,52.5],[12.5,41.9],[46.7,24.7],[-74.1,4.7],[15.3,-4.3],[121,14.6],[114.2,22.3],[106.7,10.8],[44.4,33.3],[38.7,9.0]];
 
 // SİMÜLASYON ÇIKTISI kartı. rows: ["Etiket: değer", ...] -- satırlar sırayla yazılır.
-export const OutputCard: React.FC<{ t: number; at: number; end?: number; title?: string; rows: string[]; y?: number }> = ({ t, at, end, title = 'SİMÜLASYON ÇIKTISI', rows, y = 230 }) => {
+export const OutputCard: React.FC<{ t: number; at: number; end?: number; title?: string; rows?: string[] | null; y?: number }> = ({ t, at, end, title = 'SİMÜLASYON ÇIKTISI', rows, y = 230 }) => {
+  // Scene data can omit rows or pass null; normalize before indexing or mapping.
+  rows = Array.isArray(rows) ? rows : [];
   if (rows[0] && rows[0].startsWith('SİMÜLASYON ÇIKTISI')) { title = rows[0]; rows = rows.slice(1); }
   const a = easeOut((t - at) / 0.3) * (end ? 1 - easeOut((t - end) / 0.25) : 1);
   if (a <= 0) return null;

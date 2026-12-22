@@ -1,180 +1,245 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
-import { L, W, cardAt } from './timing';
+import { cardAt } from './timing';
 import { beats, lerp } from './scene';
 import { Stage } from './Stage';
-import { Meso, SimGrid } from './sets2';
+import { Meso, SimGrid, Silk } from './sets2';
 import { Person } from './chars';
-import { Hen, Jug, Sack, Sheep, Emote, Burst, Feathers, Dust, Zigzag, rnd, Apricot } from './para';
-import { BigText, Chip, OutputCard, Bubble, clamp, easeOut } from './ui';
+import { BigText, OutputCard, clamp } from './ui';
+import { CopperOre, TinOre, BronzeMap, TradeRoute, Caravan, RuinedCity, MeteorDagger, IronKey, IronKeyDetail, BronzeMapDetail, CrackEffect, SpeechBubble, MeteorImpact } from './demir';
+import {OreMine, OreCart, AnimatedTradeRoute, AnimatedCaravan, CollapsingCity, OreVein, BronzeForge, BronzeCasting, BronzeAtmosphere, BronzeNightVillage, Miner, IronShockLayer, BronzeLegion, BronzeShield, BronzeTower, DebrisRain, BronzeArmory, EmptyTinCrate, MetalFlare} from './demir2';
+import { Glitch, Dust } from './fx';
 import CARDS from './ciktilar.json';
 
 const K = '#0a0a0a';
-const FONTSTR = "Inter,'DejaVu Sans',sans-serif";
-const Silver: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-90 40 L-60 -40 H60 L90 40 Z" fill="#cfd5dc" stroke={K} strokeWidth="8" strokeLinejoin="round" /><path d="M-50 -20 H40" stroke="#fff" strokeWidth="9" strokeLinecap="round" /></g>;
-const Shell: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-70 30 Q-80 -60 0 -70 Q80 -60 70 30 Q0 60 -70 30 Z" fill="#ffc2c8" stroke={K} strokeWidth="8" strokeLinejoin="round" />{[-36, -12, 12, 36].map((c) => <path key={c} d={`M${c} -62 Q${c * 1.2} -10 ${c * 0.8} 40`} stroke="#e08a95" strokeWidth="6" fill="none" />)}</g>;
-const StoneDisc: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}><circle r="170" fill="#aab0b8" stroke={K} strokeWidth="10" /><circle r="34" fill="#4a4f58" stroke={K} strokeWidth="8" /><path d="M-100 -90 q40 -50 110 -50" stroke="#d9dde2" strokeWidth="12" fill="none" strokeLinecap="round" />
-    <g transform="translate(250 130)"><rect x="-90" y="-60" width="180" height="62" rx="20" fill="#e0342c" stroke={K} strokeWidth="7" /><rect x="-50" y="-100" width="100" height="46" rx="16" fill="#9fd8f0" stroke={K} strokeWidth="7" />{[-52, 52].map((c) => <circle key={c} cx={c} cy="4" r="22" fill="#2a2a2a" stroke={K} strokeWidth="6" />)}</g></g>
+
+/** Maden kesiti: arka galeri, işçi katmanı, ray/vagon ve cevher parıltısı. */
+const MineSequence:React.FC<{frame:number;kind:'copper'|'tin';p:number;x?:number}> = ({frame,kind,p,x=540})=>(
+ <g>
+  <OreMine x={x} y={1150} s={.72} frame={frame} kind={kind} workers={3}/>
+  <OreCart x={x+lerp(-160,160,clamp(p/2))} y={1450} s={.62} frame={frame}/>
+  <OreVein x={x+(kind==='copper'?-180:180)} y={870} s={.48} frame={frame} kind={kind} glow={.9}/>
+  <g opacity={.55}>
+   <path d="M80 720 Q540 600 1000 720" fill="none" stroke="#d5a45d" strokeWidth="12" strokeDasharray="28 18"/>
+   <path d="M80 745 Q540 625 1000 745" fill="none" stroke="#4b382a" strokeWidth="22"/>
+  </g>
+  <Dust frame={frame} n={30} col="#c9b49b" op={.45} speed={1.2}/>
+ </g>
 );
-const Bulb: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`}><circle r="70" fill="#fff3a0" stroke={K} strokeWidth="9" /><rect x="-30" y="62" width="60" height="44" rx="10" fill="#cfd5dc" stroke={K} strokeWidth="8" />{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} transform={`rotate(${i * 36 - 90})`} d="M0 -96 V-130" stroke="#ffd21f" strokeWidth="10" strokeLinecap="round" />)}</g>;
-const Label: React.FC<{ x: number; y: number; txt: string; s?: number }> = ({ x, y, txt, s = 44 }) => <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight="900" fill="#fff" stroke={K} strokeWidth="10" paintOrder="stroke fill" fontFamily={FONTSTR}>{txt}</text>;
+
+/** Bronz ticaret bağı: harita üstünde ilerleyen rota, yürüyen kervan ve yükler. */
+const TradeSequence:React.FC<{frame:number;p:number;broken?:boolean}> = ({frame,p,broken=false})=>(
+ <g>
+  <BronzeMapDetail x={540} y={920} s={1.15} frame={frame}/>
+  <AnimatedTradeRoute x={540} y={1120} s={1.15} frame={frame} p={clamp(p/2.4)} broken={broken}/>
+  <AnimatedCaravan x={540+Math.sin(frame/18)*35} y={1480} s={.8} frame={frame}/>
+  <g transform={`translate(540 1580)`} opacity={.7}>
+   {[-210,-70,70,210].map((cx,i)=><g key={i} transform={`translate(${cx} ${Math.sin(frame/5+i)*8})`}><rect x="-40" y="-90" width="80" height="100" rx="12" fill={i%2?'#9baab5':'#b96b43'} stroke={K} strokeWidth="8"/><path d="M-25 -70 H25 M-25 -40 H25" stroke="#e7bd83" strokeWidth="7"/></g>)}
+  </g>
+  <Dust frame={frame} n={34} col="#d5a45d" op={.48} speed={1.8}/>
+ </g>
+);
+
+/** Yıkım beat'i: şehir parçalanır, taşlar dökülür, toz bulutu katmanlanır. */
+const CollapseSequence:React.FC<{frame:number;p:number}> = ({frame,p})=>(
+ <g>
+  <BronzeAtmosphere frame={frame} mode="war" p={p}/>
+  <BronzeTower x={540} y={1380} s={.82} frame={frame} breach={clamp(p/2)}/>
+  <CollapsingCity x={540} y={1240} s={1.0} frame={frame} collapse={clamp((p-.2)/1.6)}/>
+  <DebrisRain x={540} y={900} s={1} frame={frame} amount={42} fall={1.25}/>
+  <Dust frame={frame} n={54} col="#c9b49b" op={.75} speed={2.4} up/>
+  <g opacity={clamp((p-.4)/.5)}>
+   <path d="M-20 700 L1100 1240 M1100 700 L-20 1240" stroke="#e0342c" strokeWidth="28" strokeLinecap="round"/>
+  </g>
+ </g>
+);
+
+/** Dünya tarihi sahnesinin ilave planları: kalay, göktaşı ve demir işleme. */
+const HistoricalBeatLayers:React.FC<{n:number;frame:number;p:number}> = ({n,frame,p})=>(
+ <g>
+  {n===1&&<g>
+   <BronzeAtmosphere frame={frame} mode="sunset" p={p}/>
+   <BronzeNightVillage x={540} y={1510} s={.75} frame={frame} lamp={.6}/>
+   <BronzeTower x={540} y={1320} s={.62} frame={frame}/>
+   
+  </g>}
+  {n===2&&<g>
+   <BronzeArmory x={540} y={1300} s={.82} frame={frame}/>
+   <BronzeShield x={230} y={1050} s={.72} frame={frame}/>
+   <BronzeLegion x={820} y={1450} s={.62} frame={frame} count={4}/>
+  </g>}
+  {n===3&&<g>
+   <MineSequence frame={frame} kind="copper" p={p}/>
+   <MineSequence frame={frame} kind="tin" p={p}/>
+   <g transform={`translate(540 650)`}><path d="M-340 0 H340" stroke="#ffd21f" strokeWidth="12" strokeDasharray="22 18"/><circle cx={-340+clamp(p/2)*680} r="28" fill="#fff4b0" stroke={K} strokeWidth="8"/></g>
+  </g>}
+  {n===4&&<g>
+   <MineSequence frame={frame} kind="tin" p={p}/>
+   <OreCart x={lerp(-350,680,clamp(p/2))} y={1600} s={.95} frame={frame}/>
+   <Miner x={240} y={1570} s={.58} frame={frame} shirt="#b96b43"/>
+   <Miner x={830} y={1570} s={.58} frame={frame} shirt="#9baab5"/>
+  </g>}
+  {n===5&&<TradeSequence frame={frame} p={p}/>}
+  {n===6&&<CollapseSequence frame={frame} p={p}/>}
+  {n===7&&<g>
+   <TradeSequence frame={frame} p={p} broken/>
+   
+   <Glitch frame={frame}/>
+   <DebrisRain x={540} y={960} s={.9} frame={frame} amount={30} fall={1.6}/>
+  </g>}
+  {n===8&&<g>
+   <BronzeArmory x={540} y={1250} s={.7} frame={frame}/>
+   <IronKeyDetail x={540} y={900} s={.78} frame={frame}/>
+   <MetalFlare x={540} y={900} frame={frame} strength={.9}/>
+   <BronzeCasting x={540} y={1500} s={.65} frame={frame} pour={clamp(p/2)}/>
+  </g>}
+  {n===9&&<g>
+   <MeteorImpact x={540} y={950} s={.85} frame={frame}/>
+   <DebrisRain x={540} y={1080} s={.8} frame={frame} amount={38} fall={1.3}/>
+   <g transform={`translate(540 1400) rotate(${Math.sin(frame/6)*5})`}><MeteorDagger x={0} y={0} s={1.1}/></g>
+   <MetalFlare x={540} y={1220} frame={frame}/>
+  </g>}
+  {n===10&&<g>
+   <OreVein x={250} y={1040} s={.8} frame={frame} kind="copper" glow={.8}/>
+   <OreVein x={820} y={1040} s={.8} frame={frame} kind="tin" glow={.8}/>
+   <BronzeForge x={540} y={1460} s={.8} frame={frame} heat={1}/>
+   <BronzeCasting x={540} y={1100} s={.65} frame={frame} pour={clamp(p/2)}/>
+  </g>}
+  {n===11&&<g>
+   <BronzeForge x={540} y={1450} s={.78} frame={frame} heat={1}/>
+   <IronKeyDetail x={540} y={900} s={.7} frame={frame}/>
+   
+   <Dust frame={frame} n={38} col="#ff9a36" op={.55} speed={1.5} up/>
+  </g>}
+  {n===12&&<g>
+   <BronzeAtmosphere frame={frame} mode="night" p={p}/>
+   <EmptyTinCrate x={540} y={1320} s={1.05} frame={frame} open={1}/>
+   <BronzeArmory x={540} y={1480} s={.65} frame={frame}/>
+   <g opacity={clamp(p/1.2)}><path d="M-40 720 L1120 1320 M1120 720 L-40 1320" stroke="#e0342c" strokeWidth="28" strokeLinecap="round"/></g>
+   <Glitch frame={frame}/>
+  </g>}
+ </g>
+);
+
+
+
+/** Parallax atmosfer: uzak kıyı dağları, katmanlı bulutlar, meşale ışığı ve foreground grit. */
+const HistoricalParallax:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>(
+ <g pointerEvents="none">
+  <g opacity=".18">
+   <path d={`M0 ${520+Math.sin(frame/50)*18} L180 340 L340 500 L510 300 L700 500 L870 360 L1080 540 V800 H0 Z`} fill="#241c1a"/>
+   <path d={`M0 ${660+Math.cos(frame/45)*22} L220 500 L430 650 L650 470 L850 650 L1080 520 V900 H0 Z`} fill="#493324"/>
+  </g>
+  {Array.from({length:7},(_,i)=><g key={i} transform={`translate(${((i*240+frame*(n===6?-1.2:.45))%1500)-200} ${300+i*70+Math.sin(frame/18+i)*20})`} opacity={.2+i%3*.05}>
+   <ellipse rx={130+i%3*40} ry={28+i%2*18} fill={n===6?'#4b3529':'#f4d1a0'}/>
+   <ellipse cx="-70" rx="75" ry="42" fill={n===6?'#4b3529':'#f4d1a0'}/>
+   <ellipse cx="70" rx="85" ry="35" fill={n===6?'#4b3529':'#f4d1a0'}/>
+  </g>)}
+  <g opacity={.15+.1*Math.sin(frame/9)}>
+   <path d="M80 0 L320 1100 L250 1100 L0 0 Z" fill="#ffd21f"/>
+   <path d="M780 0 L620 1000 L700 1000 L940 0 Z" fill="#ff9a36"/>
+  </g>
+  {Array.from({length:24},(_,i)=>{
+   const xx=(i*137+frame*1.8)%1080;
+   const yy=500+(i*173)%1000+Math.sin(frame/7+i)*18;
+   return <g key={i} transform={`translate(${xx} ${yy})`} opacity={.25+.3*Math.sin(frame/5+i)}>
+    <circle r={4+i%3*2} fill={i%2?'#ffd21f':'#dce5ec'}/>
+    <path d="M-12 0 H12 M0 -12 V12" stroke="#fff4b0" strokeWidth="3"/>
+   </g>;
+  })}
+  <path d="M0 1720 Q180 1650 360 1720 T720 1700 T1080 1720 V1920 H0 Z" fill="#120f13" opacity=".45"/>
+  <path d="M0 1800 Q260 1740 540 1800 T1080 1790 V1920 H0 Z" fill="#05080e" opacity=".55"/>
+  <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#0a0a0a" strokeWidth="26"/>
+  <g opacity={clamp(p/4)*.14}><rect x="0" y="0" width="1080" height="1920" fill={n===6?'#e0342c':'#ffd21f'}/></g>
+ </g>
+);
+
+
+/** Zamanlanmış üç hit: amber flash, kırmızı deprem vuruşu ve metal cızırtı çizgileri. */
+const AncientCameraShocks:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>{
+ const hitA=n===3&&p<.16;
+ const hitB=n===6&&p<.24;
+ const hitC=n===9&&p<.2;
+ const active=hitA||hitB||hitC;
+ return <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,pointerEvents:'none'}}>
+  <defs><radialGradient id="ancient-hit"><stop offset="0%" stopColor="#fff4b0" stopOpacity=".7"/><stop offset="100%" stopColor="#ff9a36" stopOpacity="0"/></radialGradient></defs>
+  {active&&<rect width="1080" height="1920" fill={hitB?'#e0342c':'#ffd21f'} opacity={.24*(1-p/.24)}/>}
+  {active&&<circle cx="540" cy="920" r={260+frame%8*18} fill="url(#ancient-hit)" opacity={.8}/>}
+  {hitB&&<g opacity=".7"><path d="M0 720 L1080 1240 M1080 720 L0 1240" stroke="#e0342c" strokeWidth="26"/><path d="M0 760 L1080 1280 M1080 760 L0 1280" stroke="#ffd21f" strokeWidth="8"/></g>}
+  {hitC&&Array.from({length:8},(_,i)=><rect key={i} x={Math.sin(frame*i)*90} y={(i*241+frame*55)%1920} width="1080" height={10+i*4} fill={i%2?'#39f0ff':'#ff3d9a'} opacity=".55"/> )}
+  {Array.from({length:14},(_,i)=>{const a=i*Math.PI/7+frame/6;return <path key={i} d={`M${540+Math.cos(a)*150} ${920+Math.sin(a)*120} L${540+Math.cos(a)*310} ${920+Math.sin(a)*250}`} stroke="#fff4b0" strokeWidth="8" strokeLinecap="round" opacity={active?.6:0}/>;})}
+ </svg>;
+};
+
+
+/** Rota üzerinde akış yönünü takip eden hareketli ışık kılavuzu. */
+const RoutePulse:React.FC<{frame:number;p:number;broken?:boolean}> = ({frame,p,broken=false})=>(
+ <g opacity={clamp(p/1.5)}>
+  {Array.from({length:11},(_,i)=>{
+   const k=(frame*2.4+i*78)%860;
+   const x=100+k;
+   const y=920+Math.sin(k/130)*90;
+   return <g key={i} transform={`translate(${x} ${y})`} opacity={broken?.25:.65}>
+    <circle r={12+i%3*4} fill={broken?'#e0342c':'#ffd21f'} stroke={K} strokeWidth="5"/>
+    <circle r="4" fill="#fff4b0"/>
+   </g>;
+  })}
+  {broken&&<path d="M420 780 L510 930 L460 1020 L590 1160" fill="none" stroke="#e0342c" strokeWidth="24" strokeLinecap="round"/>}
+ </g>
+);
+
+
+const SimulationBadge:React.FC<{frame:number}> = ({frame})=>(
+ <g transform={`translate(52 64) rotate(${Math.sin(frame/12)*1.5})`}>
+  <rect width="300" height="70" rx="18" fill="#07121e" stroke="#ffd21f" strokeWidth="6"/>
+  <text x="150" y="46" textAnchor="middle" fontSize="25" fontWeight="700" fill="#ffd21f" opacity=".48" fontFamily="monospace">SİMÜLASYON #10</text>
+  <circle cx="275" cy="18" r="7" fill="#e0342c"/>
+ </g>
+);
+
+
+/** Kalay rezervi yalnız S2-S6 boyunca akar; MÖ tarih sahnesinde yıl HUD'suz meter. */
+const KalayStockHUD:React.FC<{n:number;p:number}> = ({n,p})=>{
+ const progress=clamp((n-1+p/4)/12);
+ const stock=1-.25*progress;
+ return <g>
+  <rect x="730" y="55" width="300" height="60" rx="20" fill="#07121e" stroke="#ffd21f" strokeWidth="6"/>
+  <text x="880" y="96" textAnchor="middle" fontSize="22" fontWeight="700" fill="#ffd21f" opacity=".45">KALAY STOĞU</text>
+  <rect x="730" y="128" width="300" height="44" rx="12" fill="#252a32" stroke={K} strokeWidth="5"/>
+  <rect x="737" y="135" width={286*stock} height="30" rx="8" fill="#ffd21f"/>
+  <text x="880" y="218" textAnchor="middle" fontSize="23" fontWeight="700" fill="#fff" opacity=".42">STOK: %{Math.round(stock*100)}</text>
+ </g>;
+};
 
 export const Scene2: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
-  const { n, p, at, dur } = beats('s2', t, s);
-  const potter = { shirt: '#b5653a', hat: 'none' as const };
-  const swapK = clamp((p - 0.3) / 1.3);
-  const dusk = n < 10 ? 0 : n === 10 ? clamp(p / dur(10)) * 0.55 : n === 11 ? 0.55 : 0.6;
-  const zoom = 1.2 * (n === 14 ? 1.04 + Math.min(p * 0.04, 0.14) : 1 + Math.min(p * 0.008, 0.04));
-  const shake = n === 3 && p > 1.2 ? 8 : 0;
-  const sim = n === 8 && p < 0.9;
-  return (
-    <AbsoluteFill>
-      <Stage frame={frame} zoom={zoom} cy={1500} shake={shake}>
-        {sim ? <SimGrid frame={frame} /> : <Meso frame={frame} />}
-        {!sim && n < 14 && <rect width="1080" height="1920" fill="#1b1040" opacity={dusk} />}
-        {n === 14 && <rect width="1080" height="1920" fill="#1b1040" opacity="0.5" />}
-
-        {/* 1-3: takas */}
-        {n <= 3 && (
-          <g>
-            <Person x={290} y={1520} s={1.7} frame={frame} act={n === 3 && p > 1.2 ? 'shrug' : 'idle'} shirt="#b5653a" />
-            <Person x={790} y={1520} s={1.7} frame={frame} act={n === 3 && p > 1.2 ? 'shrug' : 'idle'} shirt="#3da86b" hat="straw" flip />
-            {n === 1 && [0, 1].map((i) => { const k = clamp((p - 0.6 - i * 0.2) / 1.1); const a = i ? 1 - k : k; return <g key={i} transform={`translate(${lerp(i ? 760 : 300, i ? 300 : 760, k)} ${1070 - Math.sin(k * Math.PI) * 330})`} opacity={k > 0 && k < 1 ? 1 : 0}>{i ? <Jug x={0} y={40} s={0.7} rot={k * 360} /> : <Sack x={0} y={40} s={0.8} />}</g>; })}
-            {n === 1 && <Chip txt="TAKAS" at={at(1) + 0.4} t={t} x={540} y={460} size={78} />}
-            {n === 2 && <g><Bubble x={300} y={880} lines={['TESTİ']} p={p / 0.4} w={420} /><Bubble x={780} y={880} lines={['ARPA']} p={(p - 0.7) / 0.4} w={420} /><Jug x={300} y={1020} s={0.9} /><Sack x={780} y={1030} s={1} /></g>}
-            {n === 3 && <g>{p < 1.2 ? <g><Burst x={540} y={1100} t0={at(3)} t={t} r={220} c="#6fd08a" /><path d="M360 1100 q180 -90 360 0" stroke="#fff" strokeWidth="14" fill="none" strokeLinecap="round" /></g> : <g><Zigzag x={380} y={1000} w={320} frame={frame} /><Emote x={540} y={820} t0={at(3) + 1.2} t={t} kind="!?" s={1.6} dur={3} /></g>}</g>}
-          </g>
-        )}
-
-        {/* 4: reddediyor */}
-        {n === 4 && (
-          <g>
-            <Person x={290} y={1520} s={1.7} frame={frame} act="idle" {...potter} />
-            <Person x={790} y={1520} s={1.7} frame={frame} act="shrug" shirt="#3da86b" hat="straw" flip />
-            <Bubble x={300} y={860} lines={['ARPA?']} p={p / 0.4} w={420} crossed showCross={p > 1.0} />
-            <Sack x={780} y={1030} s={1} />
-            <Emote x={290} y={1000} t0={at(4) + 1.2} t={t} kind="💧" />
-            <path d={`M${560 - Math.min(1, Math.max(0, p - 0.9)) * 0} 1050`} />
-          </g>
-        )}
-
-        {/* 5: koyun */}
-        {n === 5 && (
-          <g>
-            <Person x={220} y={1520} s={1.6} frame={frame} act="idle" {...potter} />
-            <Sheep x={800} y={1500} s={1.2} frame={frame} walk={false} flip />
-            <Person x={930} y={1520} s={1.5} frame={frame} act="shrug" shirt="#6b4f35" hat="hood" flip />
-            <Bubble x={300} y={880} lines={['KOYUN?']} p={p / 0.4} w={440} />
-            <Bubble x={780} y={880} lines={['TESTİ?']} p={(p - 2.6) / 0.4} w={440} crossed showCross={p > 3.4} />
-            {p > 2.6 && <Jug x={780} y={1010} s={0.8} />}
-          </g>
-        )}
-
-        {/* 6: ekonomist */}
-        {n === 6 && (
-          <g>
-            <rect x="110" y="420" width="860" height="700" rx="30" fill="#2f5a46" stroke={K} strokeWidth="14" />
-            <rect x="90" y="1110" width="900" height="30" rx="12" fill="#7a4a2b" stroke={K} strokeWidth="8" />
-            <circle cx="360" cy="780" r="170" fill="#3d7be0" opacity="0.55" stroke="#fff" strokeWidth="8" /><circle cx="720" cy="780" r="170" fill="#e0623d" opacity="0.55" stroke="#fff" strokeWidth="8" />
-            <Label x={360} y={790} txt="İSTİYORUM" s={40} /><Label x={720} y={790} txt="İSTİYORUM" s={40} />
-            <text x="540" y="800" textAnchor="middle" fontSize="150" fontWeight="900" fill="#ffd21f" stroke={K} strokeWidth="10" paintOrder="stroke fill" opacity={0.5 + 0.5 * Math.abs(Math.sin(frame / 8))}>?</text>
-            <text x="540" y="540" textAnchor="middle" fontSize="54" fontWeight="900" fill="#fff" fontFamily={FONTSTR}>İHTİYAÇLARIN ÇAKIŞMASI</text>
-            <Person x={170} y={1560} s={1.5} frame={frame} act="think" shirt="#3a3a52" hat="top" tie mustache />
-          </g>
-        )}
-
-        {/* 7: gerçek tarihte ölçü */}
-        {n === 7 && (
-          <g>
-            <rect width="1080" height="1920" fill="#101a2e" opacity="0.55" />
-            {[
-              { k: 'arpa', x: 270, y: 640, d: <Sack x={0} y={70} s={1.3} c="#e8cf8a" top="#c9a24a" />, l: 'ARPA' },
-              { k: 'gümüş', x: 810, y: 640, d: <Silver x={0} y={0} s={1.5} />, l: 'GÜMÜŞ' },
-              { k: 'deniz', x: 270, y: 1050, d: <Shell x={0} y={0} s={1.5} />, l: 'DENİZ KABUĞU' },
-              { k: 'taş', x: 790, y: 1030, d: <StoneDisc x={0} y={0} s={0.8} />, l: 'DEV TAŞ DİSK' },
-            ].map((it, i) => { const k = clamp((t - W('s2_07', it.k) + 0.2) / 0.35); if (k <= 0) return null; const bob = Math.sin(frame / 8 + i) * 8;
-              return <g key={i} transform={`translate(${it.x} ${it.y + bob}) scale(${0.4 + 0.6 * easeOut(k)})`} opacity={easeOut(k)}><circle r="210" fill="#fff" opacity="0.92" stroke={K} strokeWidth="10" /><g transform="translate(0 -10)">{it.d}</g><Label x={0} y={270} txt={it.l} s={42} /></g>; })}
-          </g>
-        )}
-
-        {/* 9: kimse yanaşmıyor */}
-        {n === 9 && (
-          <g>
-            {[[150, '#b5653a', 'none'], [400, '#3da86b', 'straw'], [680, '#6b4f35', 'hood'], [930, '#c8342f', 'fez']].map(([x, c, h], i) => <g key={i}><Person x={x as number} y={1540} s={1.35} frame={frame + i * 5} act={i % 2 ? 'shrug' : 'idle'} shirt={c as string} hat={h as any} flip={i > 1} /><Emote x={(x as number) + 20} y={1010} t0={at(9) + 0.4 + i * 0.5} t={t} kind={i % 2 ? '?' : '!'} s={1} dur={2.5} /></g>)}
-            <g opacity={clamp((p - 0.2) / 0.3)} transform={`translate(540 ${700 + Math.sin(frame / 10) * 12})`}><Bulb x={0} y={0} s={1.3} /><path d="M-130 -130 L130 130 M130 -130 L-130 130" stroke="#e0342c" strokeWidth="26" strokeLinecap="round" opacity={clamp((p - 1.2) / 0.2)} /></g>
-          </g>
-        )}
-
-        {/* 10-13: çömlekçi dolaşıyor */}
-        {n === 10 && (() => { const k = clamp(p / dur(10)); const px = lerp(-100, 1100, k); return (
-          <g>
-            {[0, 1, 2, 3].map((i) => { const x = 140 + i * 280; const vend = ['#3da86b', '#6b4f35', '#c8342f', '#3d7be0'][i]; return <g key={i}><rect x={x - 90} y="1300" width="180" height="70" fill="#9b6a38" stroke={K} strokeWidth="7" /><Person x={x} y={1330} s={1.25} frame={frame + i * 9} act="shrug" shirt={vend} hat={(['straw', 'hood', 'fez', 'turban'] as const)[i]} /><Emote x={x} y={980} t0={at(10) + 0.5 + i * 0.9} t={t} kind="…" s={0.9} dur={1.5} /></g>; })}
-            <Person x={px} y={1560} s={1.7} frame={frame} act="walk" {...potter} />
-            {Array.from({ length: 5 }, (_, i) => <Jug key={i} x={px - 90 - (i % 2) * 20} y={1240 - i * 54 + Math.abs(Math.sin(frame / 3.5)) * 5} s={0.38} />)}
-            <Bubble x={Math.min(700, Math.max(500, px))} y={780} lines={['KOYUNUN VAR MI?']} p={(p - 0.5) / 0.4} w={900} fs={58} />
-            <g transform="translate(900 480)"><rect x="-130" y="-60" width="260" height="120" rx="26" fill="#fff" stroke={K} strokeWidth="9" /><text y="-4" textAnchor="middle" fontSize="38" fontWeight="900" fill={K} fontFamily={FONTSTR}>TESTİ</text><text y="40" textAnchor="middle" fontSize="48" fontWeight="900" fill="#e0342c" fontFamily={FONTSTR}>20</text></g>
-          </g>
-        ); })()}
-
-        {/* 11: koyun yok */}
-        {n === 11 && (
-          <g>
-            <Person x={260} y={1530} s={1.7} frame={frame} act="idle" {...potter} />
-            <Person x={820} y={1530} s={1.6} frame={frame} act="shrug" shirt="#6b4f35" hat="hood" flip />
-            <Sheep x={600} y={1500} s={1.0} frame={frame} walk={false} flip />
-            <Emote x={820} y={980} t0={at(11) + 0.3} t={t} kind="…" s={1.2} />
-            {p > 1.4 && <path d="M500 1090 L700 1290 M700 1090 L500 1290" stroke="#e0342c" strokeWidth="26" strokeLinecap="round" opacity={clamp((p - 1.4) / 0.2)} />}
-            <Jug x={260} y={1080} s={0.7} />
-            <Bubble x={780} y={820} lines={['İSTEMEM']} p={(p - 2) / 0.4} w={460} />
-          </g>
-        )}
-
-        {/* 12: tek takas */}
-        {n === 12 && (() => { const k = clamp((p - 0.8) / 0.9); return (
-          <g>
-            <Person x={260} y={1530} s={1.7} frame={frame} act="idle" {...potter} />
-            <Person x={820} y={1530} s={1.6} frame={frame} act="idle" shirt="#3da86b" hat="straw" flip />
-            <g transform={`translate(${lerp(300, 780, k)} ${1130 - Math.sin(k * Math.PI) * 260})`} opacity={k < 1 ? 1 : 0}><Jug x={0} y={40} s={0.7} rot={k * 200} /></g>
-            {k >= 1 && <Jug x={820} y={1140} s={0.7} />}
-            <g transform={`translate(${lerp(780, 330, k)} ${1330 - Math.sin(k * Math.PI) * 220})`}><Hen x={0} y={0} s={1.0} frame={frame} pose="flap" /></g>
-            <Feathers x={540} y={1100} t0={at(12) + 1.7} t={t} />
-            <Burst x={540} y={1060} t0={at(12) + 1.7} t={t} />
-            <g transform="translate(900 480)"><rect x="-130" y="-60" width="260" height="120" rx="26" fill="#fff" stroke={K} strokeWidth="9" /><text y="-4" textAnchor="middle" fontSize="38" fontWeight="900" fill={K} fontFamily={FONTSTR}>TESTİ</text><text y="40" textAnchor="middle" fontSize="48" fontWeight="900" fill="#e0342c" fontFamily={FONTSTR}>{p > 1.7 ? 19 : 20}</text></g>
-          </g>
-        ); })()}
-
-        {/* 13: eve gidiyor */}
-        {n === 13 && (() => { const px = lerp(150, 760, clamp(p / dur(13))); return (
-          <g>
-            <g transform="translate(860 1230)"><rect x="-100" y="-120" width="200" height="120" fill="#c99a66" stroke={K} strokeWidth="8" /><path d="M-130 -120 L0 -230 L130 -120 Z" fill="#8a5a2e" stroke={K} strokeWidth="8" strokeLinejoin="round" /><rect x="-26" y="-70" width="52" height="70" fill="#4a2f1c" stroke={K} strokeWidth="6" /></g>
-            <Person x={px} y={1540} s={1.7} frame={frame} act="walk" {...potter} />
-            <Hen x={px + 60} y={1380} s={0.8} frame={frame} pose="idle" />
-            <Emote x={px + 40} y={940} t0={at(13) + 0.5} t={t} kind="?" s={1.4} dur={2.5} />
-            <Emote x={px + 160} y={1130} t0={at(13) + 1.8} t={t} kind="…" s={0.9} dur={2} />
-            {Array.from({ length: 6 }, (_, i) => <Jug key={i} x={110 + (i % 3) * 80} y={1450 - Math.floor(i / 3) * 90} s={0.4} />)}
-          </g>
-        ); })()}
-
-        {/* 14: kriz */}
-        {n === 14 && (
-          <g>
-            {Array.from({ length: 19 }, (_, i) => { const row = Math.floor((Math.sqrt(8 * i + 1) - 1) / 2); const col = i - (row * (row + 1)) / 2; return <Jug key={i} x={250 + (col - row / 2) * 110} y={1420 - (5 - row) * 70 * 0 - row * 66} s={0.48} />; })}
-            <Person x={720} y={1560} s={1.7} frame={frame} act="think" {...potter} />
-            <Hen x={900} y={1440} s={0.9} frame={frame} pose="idle" flip />
-            <Emote x={760} y={1020} t0={at(14) + 0.4} t={t} kind="💧" s={1.2} dur={4} />
-          </g>
-        )}
-        <SimlessPad />
-      </Stage>
-      {n === 3 && p > 1.2 && <BigText t={t} start={at(3) + 1.2} end={at(4)} y={330} lines={[[{ t: 'AMA...', c: '#ffd21f' }]]} />}
-      {n === 6 && <BigText t={t} start={at(6) + 0.3} end={at(7)} y={300} lines={[[{ t: 'TAKAS ' }, { t: 'SORUNU', c: '#ffd21f' }]]} />}
-      {n === 8 && <BigText t={t} start={at(8) + 0.2} end={at(9)} y={380} lines={[[{ t: 'SİMÜLASYON' }], [{ t: 'DEĞİŞTİ', c: '#39f0a0' }]]} />}
-      {n === 9 && <BigText t={t} start={at(9) + 1.2} end={at(10)} y={330} lines={[[{ t: 'ORTAK ÖLÇÜ ' }, { t: 'YOK', c: '#ff5a4a' }]]} />}
-      {n === 12 && <BigText t={t} start={at(12) + 1.5} end={at(13)} y={330} lines={[[{ t: 'TEK TAKAS', c: '#ffd21f' }]]} />}
-      {n === 14 && <BigText t={t} start={at(14) + 0.3} y={380} lines={[[{ t: 'EKONOMİK' }], [{ t: 'KRİZ #1', c: '#ff5a4a' }]]} />}
-      <OutputCard t={t} at={cardAt('s2')} rows={(CARDS as any).s2} />
-    </AbsoluteFill>
-  );
+  const { n, p, at } = beats('s2', t, s);
+  const title = (txt: string, color = '#ffd21f') => <BigText t={t} start={at(n) + 0.25} end={at(n + 1)} y={300} lines={[[{ t: txt, c: color }]]} />;
+  return <AbsoluteFill>
+    <Stage frame={frame} zoom={n===1?1.12-Math.min(p*.035,.08):1.04+Math.min(p*.012,.12)} cy={1100} shake={n===6||n===7?Math.sin(frame*3.4)*14:n===9&&p<.3?Math.sin(frame*4)*10:0}>
+      {n<=2?<Meso frame={frame}/>:n<=7?<Silk frame={frame}/>:<SimGrid frame={frame} tint={n>=11?'#ff9a36':'#39f0a0'}/>}
+      {n === 1 && <g><RuinedCity x={540} y={1050} s={1.5}/></g>}
+      {n === 2 && <g><BronzeMap x={540} y={850} s={1.6}/><text x="540" y="1200" textAnchor="middle" fontSize="90" fontWeight="900" fill="#f3c27b" stroke={K} strokeWidth="10" paintOrder="stroke fill">BRONZ ÇAĞI</text></g>}
+      {n === 3 && <g><CopperOre x={300} y={900} s={1.3}/><TinOre x={780} y={900} s={1.3}/></g>}
+      {n === 4 && <g><CopperOre x={260} y={900} s={1}/><TinOre x={820} y={900} s={0.9}/><TradeRoute x={540} y={1050} s={1.2}/><Caravan x={540} y={1390} s={1.2} frame={frame}/></g>}
+      {n === 5 && <g><BronzeMap x={540} y={850} s={1.4}/><TradeRoute x={540} y={1050} s={1.35}/><Caravan x={540} y={1390} s={1.2} frame={frame}/></g>}
+      {n === 6 && <g><RuinedCity x={540} y={1050} s={1.7}/><CrackEffect x={540} y={850} s={1.4}/></g>}
+      {n === 7 && <g><TradeRoute x={540} y={930} s={1.3}/><path d="M430 820 L650 1040 M650 820 L430 1040" stroke="#e0342c" strokeWidth="30" strokeLinecap="round"/><Caravan x={540} y={1390} s={1.1} frame={frame}/></g>}
+      {n === 8 && <g><TinOre x={260} y={900} s={0.9}/><CopperOre x={820} y={900} s={0.9}/><IronKey x={540} y={950} s={1.6}/></g>}
+      {n === 9 && <g><MeteorDagger x={540} y={880} s={1.7}/><text x="540" y="1250" textAnchor="middle" fontSize="48" fontWeight="900" fill="#fff" stroke={K} strokeWidth="9" paintOrder="stroke fill">TUTANKAMON'UN HANÇERİ</text></g>}
+      {n === 10 && <g><CopperOre x={240} y={950} s={1}/><TinOre x={540} y={950} s={1}/><IronKey x={840} y={950} s={1.2}/><Person x={540} y={1530} s={1.6} frame={frame} act="think" shirt="#6b4f35" hat="hood"/></g>}
+      {n === 11 && <g><Person x={540} y={1530} s={1.7} frame={frame} act="shrug" shirt="#b5653a" hat="fez"/><IronKeyDetail x={540} y={850} s={.8} frame={frame}/><CrackEffect x={540} y={850} s={0.8}/></g>}
+      {n === 12 && <g><IronKeyDetail x={540} y={850} s={.9} frame={frame}/><CrackEffect x={540} y={850} s={1.1}/><SpeechBubble x={540} y={1180} s={1} text="ÖĞRENMİYORLAR"/></g>}
+      <SimulationBadge frame={frame}/><KalayStockHUD n={n} p={p}/>
+      <HistoricalParallax frame={frame} n={n} p={p}/>
+      <AncientCameraShocks frame={frame} n={n} p={p}/>
+      <HistoricalBeatLayers n={n} frame={frame} p={p}/>
+      {(n===5||n===7)&&<RoutePulse frame={frame} p={p} broken={n===7}/>} 
+    </Stage>
+    {n===6&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="ÇÖKTÜ!" hot/>}
+    {n===7&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="" hot/>}
+    {n===11&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="" hot/>}
+    {n===12&&<IronShockLayer frame={frame} t={t} p={p} scene={2} stamp="" hot/>}
+    {n===1 && title('ÖNCE GERÇEK TARİH','#fff')}{n===2 && title('MÖ 1200 • BRONZ SÜPER METAL')}{n===3 && title('BAKIR + KALAY')}{n===4 && title('KALAY UZAKTAN GELİYOR')}{n===5 && title('MEDENİYET AĞA BAĞLI')}{n===6 && title('ÇÖKÜŞLER BAŞLIYOR','#ff5a4a')}{n===7 && title('TİCARET KOPTU','#ff5a4a')}{n===8 && title('DEMİR SON UMUT','#39f0a0')}{n===9 && title('GÖKTAŞI HANÇER','#aeb7bf')}{n===10 && title('ERİTMEK ZOR','#ff9a36')}{n===11 && title('ÇARESİZLİK','#ff9a36')}{n===12 && title('BU DÜNYADA ÖĞRENİLMİYOR','#ff5a4a')}
+    <OutputCard t={t} at={cardAt('s2')} rows={(CARDS as any).s2}/>
+  </AbsoluteFill>;
 };
-const SimlessPad: React.FC = () => null;

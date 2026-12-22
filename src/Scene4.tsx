@@ -1,157 +1,186 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { cardAt } from './timing';
-import { beats, lerp, WX } from './scene';
+import { beats } from './scene';
 import { Stage } from './Stage';
-import { Silk as SilkBg, SimGrid } from './sets2';
+import { Meso, Silk, SimGrid } from './sets2';
 import { Person } from './chars';
-import { Camel, Silk, Sack, Carpet, Apricot, Emote, Burst, Feathers, Confetti, SpeedLines, Zigzag, Cloud, Dust, rnd } from './para';
-import { BigText, Chip, OutputCard, Bubble, clamp, easeOut } from './ui';
+import { BigText, OutputCard, Bubble, clamp } from './ui';
+import { BronzeSword, BronzeMap, WoodenPlough, TradeRoute, SmallCity, CrackEffect, BronzeMapDetail, WoodenPloughDetail } from './demir';
+import { BronzeAtmosphere, BronzeLegion, BronzeShield, ArrowVolley, BronzeForest, BronzeBridge, BronzeTower, BronzeNightVillage, SimulationHUD, IronShockLayer, ImpactLabel } from './demir2';
+import { Dust, Stamp } from './fx';
 import CARDS from './ciktilar.json';
 
 const K = '#0a0a0a';
-const FONTSTR = "Inter,'DejaVu Sans',sans-serif";
-const Label: React.FC<{ x: number; y: number; txt: string; s?: number; c?: string }> = ({ x, y, txt, s = 44, c = '#fff' }) => <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight="900" fill={c} stroke={K} strokeWidth="10" paintOrder="stroke fill" fontFamily={FONTSTR}>{txt}</text>;
-const Smile: React.FC<{ x: number; y: number; s?: number; frame: number }> = ({ x, y, s = 1, frame }) => (
-  <g transform={`translate(${x} ${y - Math.abs(Math.sin(frame / 4)) * 40}) rotate(${Math.sin(frame / 4) * 10}) scale(${s})`}><circle r="110" fill="#ff9d2e" stroke={K} strokeWidth="9" /><path d="M0 -110 q-8 24 0 48" stroke="#c9601a" strokeWidth="8" fill="none" strokeLinecap="round" /><path d="M0 -108 q34 -44 66 -22 q-28 36 -66 22 Z" fill="#4fae52" stroke={K} strokeWidth="7" /><circle cx="-38" cy="-12" r="14" fill={K} /><circle cx="38" cy="-12" r="14" fill={K} /><path d="M-48 30 q48 54 96 0" stroke={K} strokeWidth="10" fill="none" strokeLinecap="round" /><circle cx="-62" cy="22" r="14" fill="#ff7a5a" opacity="0.7" /><circle cx="62" cy="22" r="14" fill="#ff7a5a" opacity="0.7" /></g>
+const YearHUD: React.FC<{p:number; frame:number}> = ({p,frame}) => {
+ const year=Math.round(100+400*clamp(p/8));
+ const stock=1-clamp(p/8);
+ return <g>
+  <rect x="48" y="65" width="370" height="105" rx="22" fill="#07121e" stroke="#39f0a0" strokeWidth="7"/>
+  <text x="233" y="135" textAnchor="middle" fontSize="30" fontWeight="700" fill="#39f0a0" opacity=".42" fontFamily="monospace">YIL {year}</text>
+  <rect x="710" y="70" width="320" height="62" rx="18" fill="#07121e" stroke="#ff5a4a" strokeWidth="6"/>
+  <text x="870" y="113" textAnchor="middle" fontSize="22" fontWeight="700" fill="#ff5a4a" opacity=".4">KALAY STOĞU</text>
+  <rect x="710" y="145" width="320" height="38" rx="14" fill="#252a32" stroke={K} strokeWidth="5"/>
+  <rect x="716" y="151" width={308*stock} height="26" rx="10" fill="#e0342c"/>
+  {p>5&&<text x="870" y="230" textAnchor="middle" fontSize="24" fontWeight="700" fill="#ff5a4a" opacity=".4">KRİTİK!</text>}
+ </g>;
+};
+
+/** Savaş tozu atmosferi ve parallax surlar; kırmızı/amber ışık her beat'e nefes verir. */
+const WarAtmosphereLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>(
+ <g>
+  <BronzeAtmosphere frame={frame} mode="war" p={p}/>
+  <g opacity=".28">
+   <path d={`M0 ${1180+Math.sin(frame/35)*20} L170 980 L360 1160 L560 920 L820 1140 L1080 1000 V1520 H0 Z`} fill="#382a25"/>
+   <path d={`M0 ${1350+Math.cos(frame/30)*22} L240 1180 L440 1320 L660 1140 L900 1320 L1080 1200 V1640 H0 Z`} fill="#241c1a"/>
+  </g>
+  <BronzeNightVillage x={540} y={1590} s={.38} frame={frame} lamp={.15}/>
+  <Dust frame={frame} n={34} col="#c9b49b" op={.48} speed={1.3} up/>
+  {Array.from({length:16},(_,i)=><path key={i} d={`M${i*72} ${480+Math.sin(frame/8+i)*35} l60 -25`} stroke="#ff9a36" strokeWidth="7" opacity={.2+.2*Math.sin(frame/5+i)}/>)}
+ </g>
 );
-const Cross: React.FC<{ x: number; y: number; k: number; r?: number }> = ({ x, y, k, r = 110 }) => k <= 0 ? null : <path d={`M${x - r} ${y - r} L${x - r + 2 * r * clamp(k * 2)} ${y - r + 2 * r * clamp(k * 2)} M${x + r} ${y - r} L${x + r - 2 * r * clamp(k * 2 - 1)} ${y - r + 2 * r * clamp(k * 2 - 1)}`} stroke="#e0342c" strokeWidth="28" strokeLinecap="round" />;
-const Icon: React.FC<{ x: number; y: number; k: number; label: string; children: React.ReactNode; crossed?: number; s?: number }> = ({ x, y, k, label, children, crossed = 0, s = 1 }) => k <= 0 ? null : (
-  <g transform={`translate(${x} ${y}) scale(${(0.5 + 0.5 * easeOut(k)) * s})`} opacity={easeOut(k)}><circle r="150" fill="#fff" opacity="0.94" stroke={K} strokeWidth="10" /><g>{children}</g><Label x={0} y={215} txt={label} s={42} /><Cross x={0} y={0} k={crossed} r={120} /></g>
+
+/** Savaş/orman beat'leri için derin aksiyon ekleri: mızraklar, oklar, kalkanlar ve yıkılan sur. */
+const WarBeatLayers:React.FC<{frame:number;n:number;p:number}> = ({frame,n,p})=>(
+ <g>
+  {n===1&&<g>
+   <BronzeLegion x={540} y={1490} s={.58} frame={frame} count={5}/>
+   <BronzeShield x={240} y={1180} s={.58} frame={frame}/>
+   <BronzeShield x={840} y={1180} s={.58} frame={frame}/>
+   <BronzeTower x={540} y={1080} s={.48} frame={frame}/>
+  </g>}
+  {n===2&&<g>
+   <BronzeMapDetail x={540} y={1030} s={.9} frame={frame}/>
+   <ArrowVolley x={540} y={1000} s={.82} frame={frame} progress={clamp(p/2.2)}/>
+   <BronzeShield x={300} y={1300} s={.48} frame={frame} hit={clamp(p/2)}/>
+   <BronzeShield x={780} y={1300} s={.48} frame={frame} hit={clamp(p/2)}/>
+   
+  </g>}
+  {n===3&&<g>
+   <BronzeLegion x={540} y={1530} s={.65} frame={frame} count={3} alarm/>
+   <BronzeShield x={540} y={1050} s={.82} frame={frame}/>
+   <ImpactLabel x={540} y={760} s={.65} frame={frame} txt="PAHALI" col="#e0342c" scaleIn={.85+.1*Math.sin(frame/5)}/>
+  </g>}
+  {n===4&&<g>
+   <BronzeTower x={540} y={1220} s={.72} frame={frame} breach={clamp(p/3)}/>
+   <BronzeLegion x={540} y={1510} s={.52} frame={frame} count={4}/>
+   <Dust frame={frame} n={32} col="#c9b49b" op={.65} speed={1.7} up/>
+  </g>}
+  {n===5&&<g>
+   <BronzeMapDetail x={540} y={1040} s={.92} frame={frame}/>
+   <ArrowVolley x={540} y={1110} s={.65} frame={frame} progress={clamp(p/3)} reverse/>
+   <BronzeBridge x={540} y={1420} s={.52} frame={frame} fracture={clamp(p/3)}/>
+  </g>}
+  {n===8&&<g>
+   <SmallCity x={540} y={1050} s={.9}/>
+   <Person x={260} y={1530} s={1.1} frame={frame} act="think" shirt="#c58b4a" hat="hood"/>
+   <Person x={820} y={1530} s={1.1} frame={frame} act="shrug" shirt="#3d7be0" hat="turban"/>
+   <ImpactLabel x={540} y={760} s={.55} frame={frame} txt="NÜFUS: SINIRLI" col="#e0342c"/>
+  </g>}
+  {n===7&&<g>
+   <BronzeForest x={540} y={1400} s={.65} frame={frame} cut={.25}/>
+   <BronzeTower x={540} y={1200} s={.55} frame={frame} breach={.2}/>
+   <g opacity={.55}><path d="M-30 760 L1110 1280 M1110 760 L-30 1280" stroke="#e0342c" strokeWidth="22"/></g>
+  </g>}
+  {n===9&&<g>
+   <BronzeMapDetail x={540} y={1000} s={.95} frame={frame}/>
+   <ArrowVolley x={540} y={1050} s={.85} frame={frame} progress={clamp(p/2.4)}/>
+   <BronzeShield x={220} y={1300} s={.5} frame={frame}/>
+   <BronzeShield x={860} y={1300} s={.5} frame={frame} hit={clamp(p/2)}/>
+   
+  </g>}
+  {n>=9&&<g>
+   <BronzeBridge x={540} y={1320} s={.72} frame={frame} fracture={clamp(p/2)}/>
+   <BronzeTower x={540} y={1160} s={.55} frame={frame} breach={clamp(p/2)}/>
+   <Dust frame={frame} n={30} col="#c9b49b" op={.5} speed={1.5} up/>
+  </g>}
+ </g>
 );
-const CamelLine: React.FC<{ x0: number; y: number; frame: number; n: number; gap?: number; s?: number; walk?: boolean }> = ({ x0, y, frame, n, gap = 520, s = 0.95, walk = true }) => (
-  <g>{Array.from({ length: n }, (_, i) => <Camel key={i} x={x0 + i * gap} y={y} s={s} frame={frame + i * 5} walk={walk} load={<g><Silk x={-6} y={-30} s={0.8} c={['#9b4fd0', '#3da8a8', '#e0623d'][i % 3]} /></g>} />)}</g>
-);
 
-export const Scene4: React.FC<{ t: number; frame: number; s: number; e: number }> = ({ t, frame, s }) => {
-  const { n, p, at, dur } = beats('s4', t, s);
-  const merchant = { shirt: '#7a3fb0', hat: 'turban' as const, mustache: true };
-  const zoom = 1.12 * (1 + Math.min(p * 0.008, 0.04));
-  const sim = n === 5 && p < 0.8;
-  return (
-    <AbsoluteFill>
-      <Stage frame={frame} zoom={zoom} cy={1500}>
-        {sim ? <SimGrid frame={frame} /> : <SilkBg frame={frame} />}
-
-        {n === 1 && (
-          <g>
-            <CamelLine x0={lerp(1300, -2200, clamp(p / 6))} y={1620} frame={frame} n={5} gap={520} s={1.1} />
-            <SpeedLines frame={frame} a={0.35} />
-            <Chip txt="TİCARET YOLLARI" at={at(1) + 0.4} t={t} x={540} y={460} size={64} />
-          </g>
-        )}
-
-        {n === 2 && (() => { const k = clamp(p / dur(2)); return (
-          <g>
-            <path d="M120 760 Q540 420 960 760" stroke="#fff" strokeWidth="14" fill="none" strokeDasharray="30 26" strokeDashoffset={-frame * 2} strokeLinecap="round" />
-            <circle cx="120" cy="760" r="34" fill="#e0342c" stroke={K} strokeWidth="8" /><circle cx="960" cy="760" r="34" fill="#e0342c" stroke={K} strokeWidth="8" />
-            <Label x={130} y={850} txt="AKDENİZ" s={44} /><Label x={950} y={850} txt="ASYA" s={44} />
-            <g transform={`translate(${lerp(120, 960, k)} ${760 - Math.sin(k * Math.PI) * 230 - 40})`}><circle r="46" fill="#ffd21f" stroke={K} strokeWidth="8" /><text y="16" textAnchor="middle" fontSize="54" fontWeight="900" fill="#b88a1f">₺</text></g>
-            <CamelLine x0={lerp(-700, 700, k) - 300} y={1620} frame={frame} n={2} gap={520} s={1.2} />
-          </g>
-        ); })()}
-
-        {n === 3 && (() => { const sw = clamp((t - WX('s4_03', 'kğıt', 0) + 0.2) / 0.4); return (
-          <g>
-            {sw < 1 ? <g><Person x={330} y={1580} s={2.0} frame={frame} act="idle" shirt="#c8342f" hat="cap" /><g transform="translate(760 1230)">{[0, 1, 2].map((i) => <ellipse key={i} cx={(i - 1) * 80} cy={-i % 2 * 30} rx="70" ry="70" fill="#ffd21f" stroke={K} strokeWidth="8" />)}<rect x="-190" y="-30" width="380" height="220" rx="60" fill="#8a5a2e" stroke={K} strokeWidth="10" opacity="0.0" /></g>
-              <Sack x={760} y={1600} s={2.2} c="#b99a64" top="#ffd21f" /><Emote x={330} y={900} t0={at(3) + 0.5} t={t} kind="💧" s={1.4} dur={5} />
-              <Label x={760} y={1020} txt="AĞIR SİKKE" s={60} c="#ffd21f" /></g>
-              : <g><Person x={540} y={1580} s={2.0} frame={frame} act="cheer" shirt="#c8342f" hat="cap" />
-                <g transform={`translate(540 ${760 + Math.sin(frame / 8) * 14}) rotate(${Math.sin(frame / 12) * 6})`}><rect x="-300" y="-150" width="600" height="300" rx="26" fill="#bfe8c0" stroke={K} strokeWidth="12" /><rect x="-264" y="-114" width="528" height="228" rx="14" fill="none" stroke="#3f8f52" strokeWidth="8" strokeDasharray="14 10" /><circle r="70" fill="#8fd09a" stroke="#3f8f52" strokeWidth="8" /><text y="22" textAnchor="middle" fontSize="80" fontWeight="900" fill="#2f6f3f" fontFamily={FONTSTR}>₺</text><text x="-210" y="-70" fontSize="52" fontWeight="900" fill="#2f6f3f">100</text><text x="150" y="110" fontSize="52" fontWeight="900" fill="#2f6f3f">100</text></g>
-                <Burst x={540} y={760} t0={WX('s4_03', 'kğıt', 0)} t={t} r={320} c="#fff" /><Label x={540} y={1010} txt="KÂĞIT PARA!" s={64} c="#39f0a0" /></g>}
-          </g>
-        ); })()}
-
-        {n === 4 && (
-          <g>
-            {[[170, '#3a3a52', 'top'], [540, '#6b4f35', 'hood'], [900, '#a23a2c', 'fez']].map(([x, c, h], i) => <g key={i}><Person x={x as number} y={1580} s={1.8} frame={frame + i * 5} act="shrug" shirt={c as string} hat={h as any} mustache flip={i === 2} /><Emote x={(x as number) + 30} y={1000} t0={at(4) + 0.5 + i * 0.4} t={t} kind={i === 1 ? '!?' : '!'} s={1.2} dur={3.5} /></g>)}
-            <g transform={`translate(540 ${700 + Math.sin(frame / 9) * 10}) rotate(-4)`}><rect x="-250" y="-90" width="500" height="180" rx="24" fill="#bfe8c0" stroke={K} strokeWidth="10" /><text y="22" textAnchor="middle" fontSize="60" fontWeight="900" fill="#2f6f3f" fontFamily={FONTSTR}>KÂĞIT PARA</text></g>
-            <Bubble x={560} y={480} lines={['KÂĞIDA DEĞER Mİ?']} p={(p - 0.9) / 0.4} w={900} fs={56} />
-            <Zigzag x={380} y={1000} w={300} frame={frame} />
-          </g>
-        )}
-
-        {n === 5 && (
-          <g>
-            <CamelLine x0={lerp(1200, -300, clamp(p / 5))} y={1620} frame={frame} n={2} gap={540} s={1.2} />
-            <Chip txt="İPEK YOLU" at={at(5) + 0.9} t={t} x={540} y={460} size={72} col="#39f0a0" />
-          </g>
-        )}
-
-        {n === 6 && (() => { const k = clamp(p / dur(6)); return (
-          <g>
-            <Person x={lerp(-100, 260, clamp(p / 2))} y={1590} s={1.7} frame={frame} act="walk" {...merchant} />
-            <CamelLine x0={lerp(-900, 1500, k) - 1700} y={1620} frame={frame} n={6} gap={470} s={0.95} />
-            <g transform="translate(870 520)"><rect x="-170" y="-80" width="340" height="160" rx="26" fill="#fff" stroke={K} strokeWidth="10" /><text y="-6" textAnchor="middle" fontSize="40" fontWeight="900" fill={K} fontFamily={FONTSTR}>DEVE</text><text y="50" textAnchor="middle" fontSize="64" fontWeight="900" fill="#e0342c" fontFamily={FONTSTR}>{Math.min(20, Math.round(20 * clamp(p / 4)))}</text></g>
-            <Silk x={230} y={760} s={1.2} /><Label x={230} y={860} txt="İPEK" s={44} />
-          </g>
-        ); })()}
-
-        {n === 7 && (
-          <g>
-            <Person x={250} y={1580} s={1.9} frame={frame} act="hold" {...merchant} />
-            <Person x={830} y={1580} s={1.9} frame={frame} act="hold" shirt="#c8342f" hat="fez" mustache flip />
-            <Silk x={250} y={700} s={1.0} />
-            <Sack x={830} y={1130} s={1.2} c="#d8a860" top="#e0342c" /><Label x={830} y={1230} txt="BAHARAT" s={40} />
-            <Bubble x={540} y={520} lines={['İPEK?']} p={(p - 0.3) / 0.4} w={420} crossed showCross={p > 1.4} />
-            {p > 2.4 && <Icon x={830} y={600} k={(p - 2.4) / 0.4} label="HALI!" s={0.8}><Carpet x={0} y={0} s={0.5} roll /></Icon>}
-            <Emote x={250} y={900} t0={at(7) + 1.8} t={t} kind="…" s={1.2} />
-          </g>
-        )}
-
-        {n === 8 && (
-          <g>
-            <Person x={540} y={1580} s={2.1} frame={frame} act="shrug" shirt="#2f6fd6" hat="turban" mustache />
-            <Carpet x={150} y={1380} s={0.9} roll /><Carpet x={930} y={1380} s={0.9} roll />
-            <Icon x={190} y={700} k={(t - WX('s4_08', 'ipek', 0) + 0.2) / 0.3} label="İPEK" crossed={clamp((t - WX('s4_08', 'ipek', 0) - 0.2) / 0.3)} s={0.78}><Silk x={0} y={0} s={1.3} /></Icon>
-            <Icon x={540} y={560} k={(t - WX('s4_08', 'baharat', 0) + 0.2) / 0.3} label="BAHARAT" crossed={clamp((t - WX('s4_08', 'baharat', 0) - 0.2) / 0.3)} s={0.78}><Sack x={0} y={70} s={1.3} c="#d8a860" top="#e0342c" /></Icon>
-            <Icon x={890} y={700} k={(t - WX('s4_08', 'kayısı', 0) + 0.2) / 0.3} label="KAYISI!" s={0.9}><Apricot x={-34} y={20} s={1.3} /><Apricot x={40} y={-14} s={1.3} rot={20} /></Icon>
-          </g>
-        )}
-
-        {n === 9 && (() => { const tri: [number, number][] = [[540, 620], [880, 1130], [200, 1130]]; const names = ['HALI', 'KAYISI', 'İPEK']; const cues = [WX('s4_09', 'halı', 0), WX('s4_09', 'kayısı', 0), WX('s4_09', 'ipek', 0)];
-          return (
-          <g>
-            {[0, 1, 2].map((i) => { const a = tri[i], b = tri[(i + 1) % 3]; const k = clamp((t - cues[(i + 1) % 3] + 0.3) / 0.5); return <g key={i}><path d={`M${a[0]} ${a[1]} L${lerp(a[0], b[0], k)} ${lerp(a[1], b[1], k)}`} stroke="#fff" strokeWidth="26" strokeLinecap="round" opacity="0.95" /><path d={`M${a[0]} ${a[1]} L${lerp(a[0], b[0], k)} ${lerp(a[1], b[1], k)}`} stroke="#e0342c" strokeWidth="12" strokeLinecap="round" strokeDasharray="30 22" strokeDashoffset={-frame * 3} /></g>; })}
-            {[0, 1, 2].map((i) => <Icon key={i} x={tri[i][0]} y={tri[i][1]} k={(t - cues[i] + 0.5) / 0.3 + 1} label={names[i]} s={0.85}>{i === 0 ? <Carpet x={0} y={0} s={0.5} roll /> : i === 1 ? <g><Apricot x={-34} y={20} s={1.3} /><Apricot x={40} y={-14} s={1.3} rot={20} /></g> : <Silk x={0} y={0} s={1.3} />}</Icon>)}
-            <Chip txt="SONSUZ DÖNGÜ" at={at(9) + 3.4} t={t} x={540} y={420} size={60} col="#ff7a7a" />
-          </g>
-        ); })()}
-
-        {n === 10 && (() => { const k = clamp(p / dur(10)); return (
-          <g>
-            <g transform="translate(540 600)"><rect x="-440" y="-60" width="880" height="64" rx="32" fill="#2a1d44" stroke={K} strokeWidth="9" /><rect x="-430" y="-52" width={Math.min(880, 880 * clamp(p / 1.3)) * 0.5 - 10 + Math.max(0, clamp((p - 1.8) / 2)) * 420} height="48" rx="24" fill={p < 1.8 ? '#ffd21f' : '#e0342c'} /><Label x={-300} y={-90} txt="3 AY" s={54} c="#ffd21f" /><Label x={260} y={-90} txt="6 AY" s={54} c="#ff7a7a" /></g>
-            {Array.from({ length: 6 }, (_, i) => <g key={i}><Person x={110 + i * 175} y={1590 - (i % 2) * 20} s={1.0} frame={frame + i * 4} act="hold" shirt={['#7a3fb0', '#c8342f', '#2f6fd6', '#3da86b', '#b5653a', '#6b4f35'][i]} hat={(['turban', 'fez', 'hood', 'straw', 'cap', 'scarf'] as const)[i]} /><g transform={`translate(${110 + i * 175 + 60 + ((frame + i * 9) % 26) * 0} 1330)`}><Apricot x={0} y={0 + Math.sin(frame / 6 + i) * 8} s={0.55} /></g></g>)}
-            {Array.from({ length: 6 }, (_, i) => { const kk = (frame / 20 + i * 0.4) % 1; return <path key={i} d={`M${110 + i * 175 + 70} 1300 q${50} ${-60} ${105} 0`} stroke="#fff" strokeWidth="6" strokeDasharray="10 12" fill="none" opacity={0.5 + 0.5 * Math.sin(kk * 6)} />; })}
-            <g transform="translate(540 950)">{Array.from({ length: 8 }, (_, i) => { const pg = (frame / 4 + i * 6) % 48; return <g key={i} transform={`translate(${(i - 3.5) * 120} ${Math.sin(pg / 7.6) * 20}) rotate(${(i - 3.5) * 6})`} opacity={0.35 + i * 0.08}><rect x="-44" y="-52" width="88" height="104" rx="8" fill="#fff" stroke={K} strokeWidth="6" /><rect x="-44" y="-52" width="88" height="28" rx="8" fill="#e0342c" stroke={K} strokeWidth="6" /></g>; })}</g>
-          </g>
-        ); })()}
-
-        {n === 11 && (
-          <g>
-            <Camel x={250} y={1620} s={1.1} frame={frame} walk={false} />
-            <Person x={830} y={1600} s={1.8} frame={frame} act="think" {...merchant} />
-            <Emote x={250} y={960} t0={at(11) + 0.2} t={t} kind="💧" s={1.2} dur={3} />
-            <Emote x={830} y={1030} t0={at(11) + 1.2} t={t} kind="💧" s={1.2} dur={3} />
-            <Smile x={540} y={820} s={1.15} frame={frame} />
-            <Label x={540} y={1030} txt="BİR TEK KAYISI MUTLU" s={46} c="#ffd21f" />
-          </g>
-        )}
-
-        {n === 12 && (
-          <g>
-            <CamelLine x0={lerp(1300, -1500, clamp(p / dur(12)))} y={1640} frame={frame} n={4} gap={500} s={1.05} />
-            <g transform={`translate(540 1040) scale(${easeOut((p - 0.2) / 0.4)})`}><rect x="-26" y="-20" width="52" height="520" fill="#9b6a38" stroke={K} strokeWidth="9" /><g transform="rotate(-3)"><path d="M-420 -250 H400 L470 -170 L400 -90 H-420 Z" fill="#f4ead2" stroke={K} strokeWidth="12" strokeLinejoin="round" /><text x="-10" y="-150" textAnchor="middle" fontSize="62" fontWeight="900" fill="#8a3a1a" fontFamily={FONTSTR}>İPEK VE KAYISI</text><text x="-10" y="-102" textAnchor="middle" fontSize="40" fontWeight="900" fill="#8a3a1a" fontFamily={FONTSTR}>YOLU →</text></g></g>
-            <Confetti t={t} t0={at(12) + 0.6} n={26} />
-            {Array.from({ length: 10 }, (_, i) => { const kk = (p * 0.6 + rnd(i) * 3) % 3; return <Apricot key={i} x={60 + rnd(i + 4) * 960} y={300 + kk * 500} s={0.6} rot={kk * 200} />; })}
-          </g>
-        )}
-      </Stage>
-      {n === 3 && <BigText t={t} start={at(3) + 0.2} end={at(4)} y={330} lines={[[{ t: 'ÇİN • ', c: '#ff7a7a' }, { t: 'BİN YIL ÖNCE' }]]} />}
-      {n === 7 && <BigText t={t} start={at(7) + 3.2} end={at(8)} y={330} lines={[[{ t: 'AMA ' }, { t: 'HALI!', c: '#ffd21f' }]]} />}
-      {n === 9 && <BigText t={t} start={at(9) + 0.1} end={at(10)} y={330} lines={[[{ t: 'TAKAS ' }, { t: 'ZİNCİRİ', c: '#ffd21f' }]]} />}
-      {n === 10 && <BigText t={t} start={at(10) + 0.2} end={at(11)} y={330} lines={[[{ t: 'GECİKME ', c: '#ff5a4a' }, { t: 'x2' }]]} />}
-      <OutputCard t={t} at={cardAt('s4')} rows={(CARDS as any).s4} />
-    </AbsoluteFill>
-  );
+export const Scene4: React.FC<{t:number;frame:number;s:number;e:number}> = ({t,frame,s}) => {
+ const {n,p,at}=beats('s4',t,s);
+ const title=(txt:string,col='#ffd21f')=><BigText t={t} start={at(n)+0.22} end={at(n+1)} y={340} lines={[[{t:txt,c:col}]]} base={100}/>;
+ return <AbsoluteFill>
+  <Stage frame={frame} zoom={1.08+Math.min(p*0.01,0.1)} cy={1470} shake={n===4?Math.sin(frame*3)*6:0}>
+   {n<=2?<Silk frame={frame}/>:n<=7?<Meso frame={frame}/>:<SimGrid frame={frame} tint="#39f0a0"/>}
+   <SimulationHUD frame={frame} year={Math.round(100+400*clamp((n-1+p/4)/10))} stock={.55-.35*clamp((n-1+p/4)/10)} red={n>=5}/>
+   {n===1&&<g>
+    <BronzeMap x={540} y={960} s={1.3}/>
+    <TradeRoute x={540} y={1120} s={1.1}/>
+    
+   </g>}
+   {n===2&&<g>
+    <TradeRoute x={540} y={1000} s={1.2}/>
+    <path d={`M220 820 Q540 650 860 820`} stroke="#e0342c" strokeWidth="18" fill="none" strokeDasharray="26 20" strokeDashoffset={-frame*4}/>
+    
+   </g>}
+   {n===3&&<g>
+    {[0,1,2].map(i=><g key={i} transform={`translate(${280+i*260} 1080) rotate(${Math.sin(frame/5+i)*8})`}><Person x={0} y={250} s={1.2} frame={frame+i*3} act="hold" shirt="#9b4d37" hat="egypt"/><BronzeSword x={0} y={-80} s={0.55}/></g>)}
+    
+   </g>}
+   {n===4&&<g>
+    <SmallCity x={540} y={1000} s={1.3}/>
+    <BronzeSword x={540} y={760} s={1.2}/>
+    <CrackEffect x={540} y={950} s={1.1}/>
+    
+   </g>}
+   {n===5&&<g>
+    <BronzeMap x={540} y={1020} s={1.35}/>
+    <TradeRoute x={540} y={1000} s={1.35}/>
+    {[0,1,2,3].map(i=><path key={i} d={`M${260+i*170} 1300 L${500+i*18} 980`} stroke={['#ff5a4a','#ffd21f','#39f0a0','#fff'][i]} strokeWidth="14" strokeLinecap="round" strokeDasharray="16 12" strokeDashoffset={-frame*3}/>)}
+    
+   </g>}
+   {n===6&&<g>
+    <BronzeMapDetail x={540} y={980} s={.9} frame={frame}/>
+    <SmallCity x={230} y={1420} s={.6}/><SmallCity x={850} y={1420} s={.6}/>
+    <Stamp p={p} txt="YOK!" x={540} y={720} col="#e0342c" rot={-8}/>
+    
+   </g>}
+   {n===7&&<g>
+    <Person x={300} y={1530} s={1.6} frame={frame} act="hold" shirt="#3da86b" hat="straw"/>
+    <BronzeForest x={540} y={1420} s={.68} frame={frame} cut={clamp(p/3)}/>
+    <WoodenPloughDetail x={540} y={1170} s={.55} frame={frame}/>
+    
+    
+   </g>}
+   {n===8&&<g>
+    <SmallCity x={540} y={1050} s={1.2}/>
+    <Person x={260} y={1530} s={1.4} frame={frame} act="think" shirt="#c58b4a" hat="hood"/>
+    <Person x={820} y={1530} s={1.4} frame={frame} act="shrug" shirt="#3d7be0" hat="turban"/>
+    
+   </g>}
+   {n===9&&<g>
+    <Person x={250} y={1530} s={1.65} frame={frame} act="wave" shirt="#8b4a32" hat="egypt" mustache/>
+    <Person x={830} y={1530} s={1.65} frame={frame} act="think" shirt="#b58b4a" hat="turban" mustache/>
+    <BronzeMap x={540} y={770} s={0.9}/>
+    <TradeRoute x={540} y={940} s={0.95}/>
+    <Bubble x={350} y={850} lines={['ŞU KALAY','MADENİNİ AL!']} p={(p-0.1)/0.35} w={500} fs={46}/>
+    
+   </g>}
+   <WarBeatLayers frame={frame} n={n} p={p}/>
+   {n===10&&<g>
+    <Person x={250} y={1530} s={1.65} frame={frame} act="think" shirt="#8b4a32" hat="egypt" mustache/>
+    <Person x={830} y={1530} s={1.65} frame={frame} act="shrug" shirt="#b58b4a" hat="turban" mustache/>
+    <BronzeMapDetail x={540} y={970} s={.8} frame={frame}/>
+    <Bubble x={740} y={1160} lines={['HERKES AYNI','HARİTAYA BAKIYOR']} p={(p-0.1)/0.35} w={590} fs={40}/>
+    
+   </g>}
+  </Stage>
+  {n===2&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="" hot/>}
+  {n===4&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="ÇÖKTÜ!" hot/>}
+  {n===9&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="" hot/>}
+  {n===10&&<IronShockLayer frame={frame} t={t} p={p} scene={4} stamp="" hot/>}
+  {n===1&&title('YIL 100 → 500','#39f0a0')}
+  {n===2&&title('MADEN İÇİN SAVAŞ','#ff5a4a')}
+  {n===3&&title('BRONZ PAHALI')}
+  {n===4&&title('KÜÇÜK KRALLIK','#ff5a4a')}
+  {n===5&&title('GURUR BÜYÜK','#fff')}
+  {n===6&&title('BÜYÜK İMPARATORLUK YOK','#ff5a4a')}
+  {n===7&&title('ORMAN ELLE TEMİZLENİYOR','#fff')}
+  {n===8&&title('NÜFUS BÜYÜMÜYOR','#ff5a4a')}
+  
+  
+  
+  <OutputCard t={t} at={cardAt('s4')} rows={(CARDS as any).s4}/>
+ </AbsoluteFill>;
 };
