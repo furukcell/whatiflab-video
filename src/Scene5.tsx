@@ -7,7 +7,7 @@ import { Meso, Silk, SimGrid } from './sets2';
 import { Person } from './chars';
 import { BigText, OutputCard, Bubble, clamp } from './ui';
 import { BronzeMap, TradeRoute, BronzeShip, SmallCity, CrackEffect, BronzeMapDetail, IronRailDetail } from './demir';
-import { BronzeAtmosphere, TinQueue, CoastBoundShip, BronzeDock, BronzeBridge, BronzeArmory, PalacePriceTag, SimulationHUD, IronShockLayer, BronzeTower } from './demir2';
+import { BronzeAtmosphere, TinQueue, CoastBoundShip, BronzeDock, BronzeBridge, BronzeArmory, PalacePriceTag, IronShockLayer, BronzeTower } from './demir2';
 import { Dust } from './fx';
 import CARDS from './ciktilar.json';
 
