@@ -1,14 +1,14 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { cardAt } from './timing';
-import { beats, lerp } from './scene';
+import {beats} from './scene';
 import { Stage } from './Stage';
 import { Street, SimGrid } from './sets2';
 import { Person } from './chars';
 import { BigText, OutputCard, Bubble, clamp } from './ui';
 import { BronzeSteamEngine, BronzeFactory, MachineFailure, CrackEffect, SmallCity, BronzeSteamEngineDetail } from './demir';
-import { BronzeAtmosphere, BronzeForge, InventorMachine, PalacePriceTag, BronzeCasting, SimulationHUD, IronShockLayer, DebrisRain, BronzeTower } from './demir2';
-import { Glitch, Dust } from './fx';
+import {BronzeAtmosphere, BronzeForge, InventorMachine, PalacePriceTag, BronzeCasting, IronShockLayer, DebrisRain, BronzeTower} from './demir2';
+import {Dust} from './fx';
 import CARDS from './ciktilar.json';
 
 const K='#0a0a0a';
