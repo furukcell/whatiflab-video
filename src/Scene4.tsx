@@ -19,10 +19,10 @@ const YearHUD: React.FC<{p:number; frame:number}> = ({p,frame}) => {
   <rect x="48" y="65" width="370" height="105" rx="22" fill="#07121e" stroke="#39f0a0" strokeWidth="7"/>
   <text x="233" y="135" textAnchor="middle" fontSize="30" fontWeight="700" fill="#39f0a0" opacity=".42" fontFamily="monospace">YIL {year}</text>
   <rect x="710" y="70" width="320" height="62" rx="18" fill="#07121e" stroke="#ff5a4a" strokeWidth="6"/>
-  <text x="870" y="113" textAnchor="middle" fontSize="22" fontWeight="700" fill="#ff5a4a" opacity=".4>KALAY STOĞU</text>
+  <text x="870" y="113" textAnchor="middle" fontSize="22" fontWeight="700" fill="#ff5a4a" opacity=".4">KALAY STOĞU</text>
   <rect x="710" y="145" width="320" height="38" rx="14" fill="#252a32" stroke={K} strokeWidth="5"/>
   <rect x="716" y="151" width={308*stock} height="26" rx="10" fill="#e0342c"/>
-  {p>5&&<text x="870" y="230" textAnchor="middle" fontSize="24" fontWeight="700" fill="#ff5a4a" opacity=".4>KRİTİK!</text>}
+  {p>5&&<text x="870" y="230" textAnchor="middle" fontSize="24" fontWeight="700" fill="#ff5a4a" opacity=".4">KRİTİK!</text>}
  </g>;
 };
 
